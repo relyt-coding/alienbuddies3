@@ -1,8 +1,8 @@
 # Alien Buddies: notes for building
 
 <!-- ship:auto:start -->
-- Version: 0.2.254 · shipped 2026-11-28
-- Last change: On the hatch screen, SPACE or ENTER is AWESOME and SHIFT is NAME IT…
+- Version: 0.2.255 · shipped 2026-11-28
+- Last change: In the pad sound list the arrow keys now reach UP to the KEY BIND box…
 <!-- ship:auto:end -->
 
 **In flight / next:** nothing half-finished right now.
@@ -213,6 +213,10 @@ Pushing is deploying. Never force-push, never reuse a version number, never dele
   whenever the reveal element (re)appears, since js/50 rebuilds it. Section 6 = **typing with a controller**: `#padKeys` (A-Z, 0-9, space,
   ⌫, DONE) is built into `#anmEditSection` and shown only when `navigator.getGamepads()` reports a connected pad; it types into
   `#bdyTagField`, blurs the real field so no OS keyboard covers it, and DONE clicks SAVE.
+- v0.2.255: the pad sound list's keyboard ring now includes `#padKeybindDisplay` as its top row (computers only — `offsetParent` check); Enter
+  or Shift there starts the bind (the click is deferred a tick so the same key can't bind itself), Shift on a sound row previews it through
+  `playSound`, and rows carry `dataset.snd` for that (js/05). `cancelBinding` now removes the window listeners a bind session added — before
+  this, Escape left them attached and the next keypress anywhere silently bound the pad.
 - v0.2.213: showToast (js/04) also clears the ACTIVATE button's own rect (it's taller than #drumTrackerOverlay). Desktop `.pad-key` (not `.ghost-key`) is clickable:
   the pad's pointerdown opens openPadPicker(idx) when the target is the badge.
 - v0.2.214: alienCost(3/4/5) = 10,000 / 50,000 / 250,000 (0.5 / 2.5 / 12.5 J on sale); n≥6 = `_alienCurve(n-3)` (the old curve, shifted 3 buddies later),

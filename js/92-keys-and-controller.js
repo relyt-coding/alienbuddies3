@@ -159,34 +159,52 @@
   let pCur=null,pShown=false;
   const pModal=()=>{const m=$('padAssignModal');return !!m&&m.classList.contains('open');};
   const pItems=()=>[...document.querySelectorAll('#padAssignList .pa-item')];
-  function pPaint(){const cur=pCur;pItems().forEach(e=>e.classList.toggle('pa-cur',pShown&&e===cur));}
+  // v0.2.255: the KEY BIND box is the row above the sounds (computers only), so UP from the first sound reaches it
+  const kBind=()=>{const d=$('padKeybindDisplay');return d&&d.offsetParent!==null?d:null;};
+  const pAll=()=>{const k=kBind();return k?[k,...pItems()]:pItems();};
+  const pIsBind=el=>!!el&&el.id==='padKeybindDisplay';
+  function pPaint(){const cur=pCur;pAll().forEach(e=>e.classList.toggle('pa-cur',pShown&&e===cur));}
   function pFocus(el,scroll){pCur=el;pShown=true;pPaint();if(scroll&&el){try{el.scrollIntoView({block:'nearest'});}catch(e){}}}
-  function pStart(){const L=pItems();if(!L.length){pCur=null;pShown=true;return;}pFocus(L.find(e=>e.classList.contains('active'))||L[0],true);}
+  function pStart(){const L=pItems();if(!L.length&&!kBind()){pCur=null;pShown=true;return;}pFocus(L.find(e=>e.classList.contains('active'))||L[0]||kBind(),true);}
   function pMove(d){
-    const L=pItems();if(!L.length)return;
+    const L=pAll();if(!L.length)return;
     if(!pShown||!pCur||!L.includes(pCur)){pFocus(L[0],true);return;}
     const i=L.indexOf(pCur),j=Math.max(0,Math.min(L.length-1,i+d));
     if(j!==i)pFocus(L[j],true);
     else{const e=L[i];e.classList.remove('pa-bump');void e.offsetWidth;e.classList.add('pa-bump');}
   }
   function pVolume(d){
-    if(!pCur)return;
+    if(!pCur||pIsBind(pCur))return;
     const r=pCur.querySelector('.pa-vol-slider'),n=pCur.querySelector('.pa-vol-num');
     if(!r)return;
     const v=Math.max(0,Math.min(1,Math.round((parseFloat(r.value||0.75)+d)*100)/100));
     r.value=v;if(n)n.value=Math.round(v*100);
     r.dispatchEvent(new Event('input',{bubbles:true}));
   }
+  function pPreview(){
+    // SHIFT on a sound plays it at its own volume, so you can hear what you set before choosing it
+    if(!pCur||pIsBind(pCur))return;
+    const id=pCur.dataset&&pCur.dataset.snd;if(!id)return;
+    try{getCtx();playSound(id);}catch(e){}
+  }
   function pPick(){
-    const L=pItems();if(!L.length)return;
+    const L=pAll();if(!L.length)return;
     if(!pShown||!pCur||!L.includes(pCur)){pFocus(L[0],true);return;}
+    if(pIsBind(pCur)){setTimeout(()=>{const b=$('padKeybindDisplay');if(b)b.click();},0);return;}   // let this key finish first
     try{pCur.dispatchEvent(new PointerEvent('pointerdown',{bubbles:true,cancelable:true}));}
     catch(e){pCur.dispatchEvent(new MouseEvent('pointerdown',{bubbles:true,cancelable:true}));}
   }
   document.addEventListener('keydown',e=>{
-    if(!pModal()||e.ctrlKey||e.metaKey||e.altKey)return;
+    if(!pModal())return;
+    if(typeof bindingListenActive!=='undefined'&&bindingListenActive)return;   // js/05 is waiting for the key to bind
+    if(e.ctrlKey||e.metaKey||e.altKey)return;
     const t=e.target;if(t&&(t.isContentEditable||/^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName)))return;
     const k=e.code||e.key;
+    if(k==='ShiftLeft'||k==='ShiftRight'){
+      e.preventDefault();e.stopImmediatePropagation();
+      if(!e.repeat){if(pIsBind(pCur))pPick();else pPreview();}
+      return;
+    }
     if(k==='ArrowUp'){e.preventDefault();e.stopImmediatePropagation();if(!e.repeat)pMove(-1);return;}
     if(k==='ArrowDown'){e.preventDefault();e.stopImmediatePropagation();if(!e.repeat)pMove(1);return;}
     if(k==='ArrowLeft'){e.preventDefault();e.stopImmediatePropagation();pVolume(-.05);return;}
@@ -340,7 +358,8 @@
 #padAssignList .pa-item.pa-cur:not(.active){animation:paPulse 1.2s ease-in-out infinite;}
 @keyframes paPulse{50%{box-shadow:inset 0 0 0 3px #ffffff,inset 0 0 26px 6px rgba(0,255,170,.52);}}
 #padAssignList .pa-item.pa-bump{animation:paBump .25s ease-in-out;}
-@keyframes paBump{30%{transform:translateY(-3px);}70%{transform:translateY(3px);}}`;
+@keyframes paBump{30%{transform:translateY(-3px);}70%{transform:translateY(3px);}}
+#padKeybindDisplay.pa-cur{box-shadow:inset 0 0 0 3px #7fffd0,inset 0 0 18px 3px rgba(0,255,170,.32);}`;
   document.head.appendChild(pcss);
 
   // ── 2) controllers → keys ──

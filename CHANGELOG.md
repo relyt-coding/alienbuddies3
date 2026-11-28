@@ -2,6 +2,11 @@
 
 Newest first. Maintained by sync-alienbuddies.ps1.
 
+## v0.2.255 - 2026-11-28 09:04
+- In the pad sound list the arrow keys now reach UP to the KEY BIND box: press ENTER (or SHIFT) there to bind a key, then press the key you want. The arrow keys still won't bind themselves (they zoom the timelines).
+- SHIFT on a sound plays it at its own volume, so you can hear what you set before picking it.
+- Fixed: cancelling a key bind with Escape used to leave the listener running, so the next key you pressed anywhere quietly became that pad's key.
+
 ## v0.2.254 - 2026-11-28 08:00
 - On the hatch screen, SPACE or ENTER is AWESOME and SHIFT is NAME IT, just like before — and any arrow key now brings up a glowing choice between the two, so you can step onto NAME IT and press SPACE.
 - A controller can type a buddy's name now: with a pad connected, the name card grows a letter grid you can walk with the d-pad (A types, B deletes, DONE saves), so no phone keyboard is needed.

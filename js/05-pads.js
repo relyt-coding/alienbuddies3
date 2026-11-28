@@ -301,7 +301,7 @@ function buildPaList(){
     }
     if(soundVols[snd.id]===undefined)soundVols[snd.id]=SOUND_VOL_DEFAULT;
     const currentSnd=padAssignIdx!==null?padSounds[padAssignIdx]:null;
-    const item=document.createElement('div');item.className='pa-item'+(currentSnd===snd.id?' active':'');
+    const item=document.createElement('div');item.className='pa-item'+(currentSnd===snd.id?' active':'');item.dataset.snd=snd.id;
     const dot=document.createElement('div');dot.className='pa-dot';dot.style.background=snd.color;
     const info=document.createElement('div');info.className='pa-info';
     const name=document.createElement('div');name.className='pa-name';name.style.color=snd.color;name.textContent=snd.name;
@@ -412,26 +412,30 @@ function updateKeybindDisplay(padIdx){
   else { disp.textContent='CLICK TO BIND'; disp.style.color='#a0a8ff'; disp.style.borderColor='#2a2a4a'; }
 }
 
+// v0.2.255: the listeners a binding session adds have to come off again — cancelling with Escape used to leave them
+//   attached, so the NEXT key anybody pressed (anywhere) silently became that pad's key
+let _bindOff=null;
 function startBindingListen(padIdx){
   const disp=document.getElementById('padKeybindDisplay');
   if(!disp) return;
+  if(_bindOff)_bindOff();
   bindingListenActive=true;
   bindingForPad=padIdx;
   disp.textContent='PRESS ANY KEY OR MOUSE BUTTON…';
   disp.style.color='#e8ff00';
   disp.style.borderColor='#e8ff00';
   // Listen for key
+  const off=()=>{window.removeEventListener('keydown',onKey,true);window.removeEventListener('mousedown',onMouse,true);_bindOff=null;};
   const onKey=(e)=>{
     e.preventDefault();e.stopPropagation();
-    if(e.code==='Escape'){cancelBinding();return;}
+    if(e.code==='Escape'){off();cancelBinding();return;}
     // arrow keys are saved for zooming / scrolling timelines (VOX, automation), so they can't fire a pad
     if(/^Arrow/.test(e.code)){disp.textContent='ARROW KEYS ARE SAVED FOR ZOOM · PICK ANOTHER KEY';return;}
     const label=e.key.length===1?e.key.toUpperCase():e.code.replace('Key','').replace('Digit','');
     padBindings[padIdx]={key:e.code,label};
     savePadBindings();
     finishBinding(padIdx);
-    window.removeEventListener('keydown',onKey,true);
-    window.removeEventListener('mousedown',onMouse,true);
+    off();
   };
   // Listen for mouse button (1=middle, 2=right, 3=back, 4=forward)
   const onMouse=(e)=>{
@@ -442,14 +446,15 @@ function startBindingListen(padIdx){
     padBindings[padIdx]={mouse:e.button,label};
     savePadBindings();
     finishBinding(padIdx);
-    window.removeEventListener('keydown',onKey,true);
-    window.removeEventListener('mousedown',onMouse,true);
+    off();
   };
+  _bindOff=off;
   window.addEventListener('keydown',onKey,true);
   window.addEventListener('mousedown',onMouse,true);
 }
 
 function cancelBinding(){
+  if(_bindOff)_bindOff();
   bindingListenActive=false;
   if(bindingForPad!==null) updateKeybindDisplay(bindingForPad);
   bindingForPad=null;

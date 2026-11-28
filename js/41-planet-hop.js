@@ -41,7 +41,7 @@ function phGemVal(b,L){return b&&b.cleared?(+L===1?1.5:((b.dust||0)>=.999?1:.5))
   document.body.appendChild(ov);
   // v0.2.241: the boss arena's energy bar + ZAP button (hidden outside a fight)
   const bossHud=document.createElement('div');bossHud.id='phBossHud';
-  bossHud.innerHTML='<div class="pbh-energy"><i id="phEnergyFill"></i></div><button class="ww-btn pbh-zap" id="phZap" type="button">ZAP</button><div class="pbh-hp" id="phBossHp"></div>';
+  bossHud.innerHTML='<div class="pbh-energy"><i id="phEnergyFill"></i><b id="phWave"></b></div><button class="ww-btn pbh-zap" id="phZap" type="button">ZAP</button><div class="pbh-hp" id="phBossHp"></div>';
   ov.appendChild(bossHud);
   bossHud.querySelector('#phZap').addEventListener('pointerdown',e=>{e.preventDefault();input('z',e);});
   const cv=$('phCanvas'),g=mgLiteCtx(cv.getContext('2d'));
@@ -215,7 +215,9 @@ function phGemVal(b,L){return b&&b.cleared?(+L===1?1.5:((b.dust||0)>=.999?1:.5))
     const c=getCtx(),cp=fromCp?R.lv.cp:0;
     clearInterval(R.sched);
     R.attempt++;R.S=phNewState();R.idleS=null;R.ei=0;R.inputs=[];R.dead=null;R.won=0;R.trail=[];R.rings=[];
-    R.arena=R.lv.arena!=null?{at:R.lv.arena,energy:0,hp:R.lv.P.lvl===11?3:null,attacks:[],shots:[],nextAt:4,lastClick:-9,hitT:0,won:false}:null;
+    R.arena=R.lv.arena!=null?{at:R.lv.arena,energy:0,hp:R.lv.P.lvl===11?3:null,attacks:[],shots:[],nextAt:4,lastClick:-9,hitT:0,won:false,
+      // v0.2.261: a fight now has a shape: waves count up, the boss winds up before every strike, and the last stretch sends pairs
+      dodged:0,total:Math.max(1,Math.floor((R.lv.end-R.lv.arena-4)/2)+1),wind:0,recoil:0,downT:0}:null;
     if(fromCp){const k=R.cpSnap;R.S.s=cp;R.got=new Set(k.got);R.graded=new Set(k.graded);R.combo=0;R.maxCombo=k.maxCombo;R.timing=R.timing.slice(0,k.timing);R.onBeat=Object.assign({},k.onBeat);
       // restart the music from the checkpoint crystal, with a two-click count-in
       R.T0=c.currentTime+.25+2*R.beat-cp*R.beat;const at=cp*R.beat-1e-6;while(R.ei<R.lv.song.events.length&&R.lv.song.events[R.ei].t<at)R.ei++;
@@ -361,7 +363,11 @@ function phGemVal(b,L){return b&&b.cleared?(+L===1?1.5:((b.dust||0)>=.999?1:.5))
       showCrystalRoom(w,c,go);
     },R.lv.bossS<Infinity?1900:1700);
   }
-  // ── BOSS ARENA (v0.2.241): you stand at the checkpoint crystal, the boss attacks on the beat, jump over it ──
+  // ── BOSS ARENA (v0.2.241; v0.2.261 second pass) ────────────────────────────────────────────────
+  //  You stand at the checkpoint crystal and the boss strikes on the beat: jump over every strike. A clean jump banks
+  //  energy (three of them = one ZAP). v0.2.261: every strike is telegraphed a beat and a half ahead with a ring that
+  //  closes on the impact, the last half of the fight throws PAIRS, the HUD counts the waves, and beating the boss plays a
+  //  proper defeat instead of cutting to the results.
   function arenaZap(){
     const A=R&&R.arena;if(!A||A.hitT||A.won||R.state!=='play'||R.won)return;
     if(!(R.lv.P.lvl===11||(R.lv.P.lvl===7&&bossShot)))return;   // world 2's boss is where the shot is unlocked
@@ -378,11 +384,20 @@ function phGemVal(b,L){return b&&b.cleared?(+L===1?1.5:((b.dust||0)>=.999?1:.5))
     setTimeout(()=>{if(R&&R.state==='play')attempt(false,true);},900);
   }
   function arenaWin(){
-    if(!R||R.won)return;const A=R.arena;if(A){if(A.won)return;A.won=true;}
-    const lv=R.lv,S=R.S;S.s=lv.end-.25;S.h=0;S.vy=0;S.grounded=true;S.dead=null;
-    R.shake=18;for(let k=0;k<5;k++)burst(lv.end-1,1+Math.random()*2,['#ffd166','#ff66ff','#7fe8ff','#ffffff'][k],26,1.6);
-    if(lv.P.lvl===7&&typeof bossShot!=='undefined'&&!bossShot){bossShot=true;try{autoSave();}catch(e){}showToast('NEW ABILITY: the antenna shot! Press ZAP in a boss fight.');}
-    win();
+    if(!R||R.won)return;const A=R.arena;if(A){if(A.won)return;A.won=true;A.downT=performance.now();}
+    const lv=R.lv,S=R.S;
+    // v0.2.261: the boss goes down first — it sinks, bursts and flashes — then the level ends
+    R.shake=20;
+    for(let k=0;k<7;k++)burst(A.at+2.5,1+Math.random()*2.2,['#ffd166','#ff66ff','#7fe8ff','#ffffff'][k%4],22,1.5);
+    try{phSnd('special',.8);}catch(e){}
+    R.texts.push({s:A.at+2.6,h:3.2,txt:lv.P.lvl===11?'BOSS DOWN':'THE BOSS RETREATS',col:lv.P.lvl===11?'#ffd166':'#bfe9ff',life:2,sz:1.4});
+    if(lv.P.lvl===7&&typeof bossShot!=='undefined'&&!bossShot){bossShot=true;try{autoSave();}catch(e){}
+      setTimeout(()=>{try{showToast('NEW ABILITY: the antenna shot! Press ZAP in a boss fight.');}catch(e){}},1500);}
+    setTimeout(()=>{
+      if(!R||R.won||R.state!=='play')return;
+      S.s=lv.end-.25;S.h=0;S.vy=0;S.grounded=true;S.dead=null;
+      win();
+    },1600);
   }
   function arenaUpdate(dt){
     const A=R.arena,lv=R.lv,S=R.S;if(!A||A.won||R.won)return;
@@ -390,14 +405,37 @@ function phGemVal(b,L){return b&&b.cleared?(+L===1?1.5:((b.dust||0)>=.999?1:.5))
     while(R.inputs.length){const i=R.inputs.shift();if(i.w==='j'){const r=phJump(lv,S);if(r==='double')burst(S.s,S.h,'#00e5ff',10,.7);}}
     const s0=S.s;phStep(lv,S,dt);S.s=s0;
     const ab=tau()-A.at;
-    while(A.nextAt<=ab+1){A.attacks.push({t:A.at+A.nextAt,hit:A.at+A.nextAt+.5,res:false});A.nextAt+=2;}
+    // ── the boss arrives once: its name, a shake and its roar ──
+    if(!A.announced&&ab>=0){A.announced=true;R.shake=14;
+      R.texts.push({s:A.at+1.2,h:3.9,txt:lv.P.lvl===7?'FROST SCORPION':'MAGMA BLOOM',col:'#ffd166',life:2.2,sz:1.5});
+      try{phSnd('special',.7);}catch(e){}}
+    // ── waves: one every 2 beats; from the halfway point every third wave is a PAIR (a second strike 1.25 beats later) ──
+    while(A.nextAt<=ab+1){
+      const t=A.at+A.nextAt;
+      A.attacks.push({t,hit:t+.5,res:false,idx:Math.round(A.nextAt/2)});
+      const half=Math.ceil(A.total/2)+1;
+      if(Math.round(A.nextAt/2)>=half&&Math.round(A.nextAt/2)%3===0)A.attacks.push({t:t+1.25,hit:t+1.25+.5,res:false,idx:Math.round(A.nextAt/2),pair:true});
+      A.nextAt+=2;
+    }
+    // ── resolution: airborne = a clean dodge (bank energy), grounded = back to the crystal ──
     A.attacks.forEach(a=>{if(a.res||tau()<a.hit)return;a.res=true;
-      if(S.h>.22)A.energy=Math.min(1,A.energy+.34);else arenaHit();});
+      const ok=S.h>.22;a.dodged=ok;
+      if(ok){A.energy=Math.min(1,A.energy+.34);A.dodged++;
+        burst(S.s,S.h+.2,'#9ff6ff',12,.9);try{phSnd('hihat',.35);}catch(e){}}
+      else arenaHit();});
     A.shots.forEach(sh=>{if(sh.res||tau()<sh.hit)return;sh.res=true;
-      if(A.hp!=null){A.hp--;R.shake=8;burst(A.at+2.4,1.6,'#bff6ff',18,1.2);if(A.hp<=0)arenaWin();}});
+      if(A.hp!=null){A.hp--;A.recoil=1;R.shake=10;burst(A.at+2.4,1.6,'#bff6ff',22,1.3);
+        if(A.hp<=0)arenaWin();}});
+    // boss pose: wind-up rises over the beat and a half before the next strike, recoil decays after a hit
+    const na=A.attacks.find(a=>!a.res);
+    A.wind=na?Math.max(0,Math.min(1,1-(na.t-tau())/1.5)):0;
+    A.recoil*=Math.pow(.015,dt);
     if(A.hp==null&&tau()>=lv.end)arenaWin();
     if(A.hp!=null&&tau()>lv.end){const b=Math.floor(tau());if(b!==A.lastClick){A.lastClick=b;try{phSnd('rimshot',.5);}catch(e){}}}
+    // ── HUD ──
     const fill=$('phEnergyFill');if(fill)fill.style.width=(A.energy*100).toFixed(0)+'%';
+    const zap=$('phZap');if(zap){const ready=A.energy>=.999&&(A.hp==null||A.hp>0);zap.classList.toggle('lit',ready);}
+    const wave=$('phWave');if(wave)wave.textContent=A.hp==null?(Math.min(A.dodged,A.total)+' / '+A.total):'';   // the HP bosses count hearts instead
     const hp=$('phBossHp');if(hp)hp.textContent=A.hp!=null?'♥'.repeat(Math.max(0,A.hp)):'';
     $('phDust').textContent=R.got.size;
   }
@@ -940,24 +978,80 @@ function phGemVal(b,L){return b&&b.cleared?(+L===1?1.5:((b.dust||0)>=.999?1:.5))
     const A=R.arena;if(!A)return;
     const [bx,by,bf]=P(A.at+2.5,0);
     const sc=BP*.34;
-    g.save();g.translate(bx,by);g.rotate(bf);
-    g.fillStyle='rgba(0,0,0,.35)';g.beginPath();g.ellipse(0,0,sc*1.5,sc*.3,0,0,Math.PI*2);g.fill();
-    if(lv.P.planet===1)drawScorpion(sc,t,pulse);else drawLavaPlant(sc,t,pulse);
+    const downT=A.downT?(performance.now()-A.downT)/1000:0,sink=Math.max(0,Math.min(1,downT/1.2));
+    const [px,py]=P(A.at,0),u=tau();
+    // ── the strike you can see coming: a ring on your feet that closes exactly on the impact ──
+    A.attacks.forEach(a=>{
+      if(u<a.t-1.6||u>a.hit+.42)return;
+      if(u<a.hit){
+        const k=Math.max(0,Math.min(1,(u-(a.t-1.6))/1.6));
+        const rx=BP*(1.05*(1-k)+.28),ry=rx*.34;
+        g.save();
+        g.strokeStyle=`rgba(255,${Math.round(226-90*k)},${Math.round(140-90*k)},${.3+.6*k})`;
+        g.lineWidth=Math.max(2,BP*.05*(.55+.45*k));
+        g.beginPath();g.ellipse(px,py,rx,ry,0,0,Math.PI*2);g.stroke();
+        if(k>.7){g.fillStyle=`rgba(255,${Math.round(210*(1-k))},90,${.22*(k-.7)/.3})`;g.beginPath();g.ellipse(px,py,rx*1.06,ry*1.06,0,0,Math.PI*2);g.fill();}
+        g.restore();
+        // the attack itself, travelling in from the boss with a shadow under it
+        const p=Math.max(0,Math.min(1,(u-a.t)/.5));
+        const s=A.at+2.5-2.5*p;
+        const [ax,ay]=P(s,.15+Math.sin(p*Math.PI)*.6);
+        const [sx2,sy2]=P(s,0);
+        g.save();g.fillStyle=`rgba(0,0,0,${.28*p})`;g.beginPath();g.ellipse(sx2,sy2,BP*.24*p,BP*.09*p,0,0,Math.PI*2);g.fill();g.restore();
+        g.save();g.translate(ax,ay);g.rotate(bf*.3);
+        g.shadowColor=lv.P.planet===1?'#7fe8ff':'#ff6a1a';g.shadowBlur=16;
+        g.fillStyle=lv.P.planet===1?'rgba(150,235,255,.95)':'rgba(255,150,60,.95)';
+        g.beginPath();g.ellipse(0,0,BP*(.18+.07*p),BP*.11,0,0,Math.PI*2);g.fill();g.restore();
+      }else{
+        const k=Math.min(1,(u-a.hit)/.42);
+        const r=BP*(.3+.9*k);
+        g.save();
+        g.strokeStyle=a.dodged?`rgba(150,246,255,${.75*(1-k)})`:`rgba(255,110,80,${.8*(1-k)})`;
+        g.lineWidth=Math.max(2,BP*.06*(1-k));
+        g.beginPath();g.ellipse(px,py,r,r*.34,0,0,Math.PI*2);g.stroke();g.restore();
+      }
+    });
+    // ── the boss: rears back before every strike, recoils when zapped, sinks when beaten ──
+    g.save();
+    g.translate(bx,by+sink*sc*1.9);
+    g.rotate(bf);
+    g.globalAlpha=1-sink*.95;
+    g.fillStyle=`rgba(0,0,0,${.35*(1-sink)})`;g.beginPath();g.ellipse(0,0,sc*1.5,sc*.3,0,0,Math.PI*2);g.fill();
+    g.rotate(-A.wind*.2+A.recoil*.16);
+    const jit=A.wind>.8?(Math.random()-.5)*sc*.05:0;
+    g.translate(jit,0);
+    const s1=sc*(1+A.wind*.07-A.recoil*.1);
+    if(lv.P.planet===1)drawScorpion(s1,t,pulse+A.wind*.45);else drawLavaPlant(s1,t,pulse+A.wind*.45);
     g.restore();
-    A.attacks.forEach(a=>{const u=tau();if(u<a.t-.5||u>a.hit+.45)return;
-      const p=Math.max(0,Math.min(1,(u-a.t)/.5));
-      const s=A.at+2.5-2.5*p;
-      const [ax,ay]=P(s,0.15+Math.sin(p*Math.PI)*.55);
-      g.save();g.translate(ax,ay);g.rotate(bf*.3);
-      g.shadowColor=lv.P.planet===1?'#7fe8ff':'#ff6a1a';g.shadowBlur=16;
-      g.fillStyle=lv.P.planet===1?'rgba(150,235,255,.9)':'rgba(255,140,60,.9)';
-      g.beginPath();g.ellipse(0,0,BP*.24,BP*.11,0,0,Math.PI*2);g.fill();
-      g.restore();});
-    A.shots.forEach(sh=>{const u=tau();if(u<sh.t-.1||u>sh.hit+.3)return;
-      const p=Math.max(0,Math.min(1,(u-sh.t)/.45));
-      const [sx,sy]=P(A.at+2.5*p,0.9+Math.sin(p*Math.PI)*.6);
-      g.fillStyle='#dffcff';g.shadowColor='#4ae0ff';g.shadowBlur=18;g.beginPath();g.arc(sx,sy,BP*.1,0,Math.PI*2);g.fill();g.shadowBlur=0;});
-    if(A.hp!=null){g.save();g.font=`${Math.round(UP*.55)}px 'Bebas Neue',sans-serif`;g.fillStyle='#ff9a8a';g.textAlign='center';g.fillText('♥'.repeat(Math.max(0,A.hp)),bx,by-UP*3.4);g.restore();}
+    // ── its hits left, right over its head, and a white pop when one lands ──
+    if(A.hp!=null){
+      g.save();g.textAlign='center';g.font=`${Math.round(UP*.6)}px 'Bebas Neue',sans-serif`;
+      const y=by-UP*3.2;
+      for(let i=0;i<3;i++){const on=i<A.hp,col=on?'#ff6a5a':'#3a2a33';g.fillStyle=col;g.shadowColor=col;g.shadowBlur=on?10:0;
+        g.beginPath();g.arc(bx-(1-i)*UP*.42,y,UP*.13,0,Math.PI*2);g.fill();}
+      g.shadowBlur=0;g.restore();
+    }
+    if(A.recoil>.02){g.save();g.globalAlpha=A.recoil*.6;g.fillStyle='#dffcff';
+      g.beginPath();g.arc(bx,by-sc*.9,sc*(1+.9*(1-A.recoil)),0,Math.PI*2);g.fill();g.restore();}
+    // ── your ZAP shots: a bright bolt with a trail ──
+    A.shots.forEach(sh=>{const uu=tau();if(uu<sh.t-.1||uu>sh.hit+.35)return;
+      const p=Math.max(0,Math.min(1,(uu-sh.t)/.45));
+      for(let k=3;k>=0;k--){
+        const q=Math.max(0,p-k*.07);
+        const [sx,sy]=P(A.at+2.5*q,0.9+Math.sin(q*Math.PI)*.6);
+        g.save();g.globalAlpha=1-k*.24;g.fillStyle=k?'#7fe8ff':'#ffffff';
+        g.shadowColor='#4ae0ff';g.shadowBlur=k?10:22;g.beginPath();g.arc(sx,sy,BP*(.11-k*.02),0,Math.PI*2);g.fill();g.restore();}
+    });
+    // ── your energy: a ring under your feet once a ZAP is ready ──
+    if(A.energy>=.999&&!A.won){g.save();g.strokeStyle=`rgba(120,240,255,${.35+.35*Math.sin(t*7)})`;g.lineWidth=Math.max(2,BP*.04);
+      g.beginPath();g.ellipse(px,py,BP*.5,BP*.17,0,0,Math.PI*2);g.stroke();g.restore();}
+    // ── the fall: a flash and a ring where the boss goes down ──
+    if(A.downT){
+      const k=Math.min(1,downT/1.2);
+      g.save();g.globalAlpha=(1-k)*.85;g.fillStyle='#ffffff';g.beginPath();g.arc(bx,by-sc*.8,sc*(1+2.2*k),0,Math.PI*2);g.fill();g.restore();
+      g.save();g.strokeStyle=`rgba(255,230,150,${.8*(1-k)})`;g.lineWidth=Math.max(2,BP*.08*(1-k));
+      g.beginPath();g.ellipse(bx,by,BP*(.5+2*k),BP*(.16+.7*k),0,0,Math.PI*2);g.stroke();g.restore();
+    }
   }
   function draw(dt){
     if(!R)return;geo();makeBg();

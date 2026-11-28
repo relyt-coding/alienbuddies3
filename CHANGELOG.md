@@ -2,6 +2,11 @@
 
 Newest first. Maintained by sync-alienbuddies.ps1.
 
+## v0.2.261 - 2026-11-28 10:53
+- The Planet Hop bosses got a proper fight: every strike is telegraphed with a ring on the ground that closes exactly as it lands, the boss rears back before each one, and the last half of the fight throws double strikes.
+- Clearer results: the energy bar shows three segments, the fight counts the waves you have dodged, ZAP pulses when it is ready, and the boss's hearts sit over its head.
+- Beating one now has a moment: the boss sinks in a burst of light before the level ends, and each one is announced by name when you reach it — FROST SCORPION, MAGMA BLOOM.
+
 ## v0.2.260 - 2026-11-28 10:11
 - Two rows left Settings: BACKGROUND HUM (it switches itself off the moment you own the sequencer, and the switch still lives in the soundboard) and INTRO REPLAY (opening your file from the file select plays the intro anyway).
 

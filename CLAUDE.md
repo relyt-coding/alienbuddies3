@@ -1,8 +1,8 @@
 # Alien Buddies: notes for building
 
 <!-- ship:auto:start -->
-- Version: 0.2.259 · shipped 2026-11-28
-- Last change: Settings is tidier: it reads in groups now (AUDIO · PLAY · DISPLAY ·…
+- Version: 0.2.260 · shipped 2026-11-28
+- Last change: Two rows left Settings: BACKGROUND HUM (it switches itself off the…
 <!-- ship:auto:end -->
 
 **In flight / next:** nothing half-finished right now.
@@ -233,6 +233,9 @@ Pushing is deploying. Never force-push, never reuse a version number, never dele
   SOCIALS / ARCHIPELAGO / SUPPORT and a two-up footer (`.settings-actions`, SAVE & EXIT + DONE); the version moved to `.settings-foot`.
   Every id is unchanged (js/71 still injects MY ACCOUNT after `.settings-title`; js/56 uses `#settingsViewRow`; js/20 toggles
   `#settingsAlienLimitRow`). The desktop FULLSCREEN button is `.settings-mini-btn` and js/17 now labels it ENTER / EXIT.
+- v0.2.260: `#settingsBgMusicRow` and `#settingsIntroRow` are **gone from Settings** — the hum switch now lives only in the soundboard
+  (`#bgMusicToggle`), and re-opening a file from the file select replays the intro. Both ids are only ever looked up behind `if(el)` guards
+  (js/04, js/10, js/18, js/65), so nothing breaks; do not add them back.
 - v0.2.213: showToast (js/04) also clears the ACTIVATE button's own rect (it's taller than #drumTrackerOverlay). Desktop `.pad-key` (not `.ghost-key`) is clickable:
   the pad's pointerdown opens openPadPicker(idx) when the target is the badge.
 - v0.2.214: alienCost(3/4/5) = 10,000 / 50,000 / 250,000 (0.5 / 2.5 / 12.5 J on sale); n≥6 = `_alienCurve(n-3)` (the old curve, shifted 3 buddies later),

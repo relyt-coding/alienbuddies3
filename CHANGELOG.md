@@ -2,6 +2,9 @@
 
 Newest first. Maintained by sync-alienbuddies.ps1.
 
+## v0.2.260 - 2026-11-28 10:11
+- Two rows left Settings: BACKGROUND HUM (it switches itself off the moment you own the sequencer, and the switch still lives in the soundboard) and INTRO REPLAY (opening your file from the file select plays the intro anyway).
+
 ## v0.2.259 - 2026-11-28 09:48
 - Settings is tidier: it reads in groups now (AUDIO · PLAY · DISPLAY · MORE) with quiet section lines instead of one long column, the small links are three compact chips, and SAVE & EXIT / DONE sit together at the bottom with the version as a footnote.
 - FULLSCREEN only appears on a computer (where it does something), and its button simply says ENTER / EXIT.

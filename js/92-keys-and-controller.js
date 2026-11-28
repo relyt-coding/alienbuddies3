@@ -271,9 +271,10 @@
   }
   eWatch();setInterval(eWatch,700);
 
-  // ── 6) TYPING A BUDDY'S NAME WITH A CONTROLLER (v0.2.254) ──
-  //  A gamepad can't use the phone/computer keyboard, so when one is connected the name card grows a letter grid:
-  //  d-pad / stick walks it, A (Space) types, B (Escape) deletes and DONE saves. Touch and mouse players never see it.
+  // ── 6) THE BUDDY NAME CARD ON KEYS / CONTROLLER (v0.2.257) ──
+  //  Arrows walk everything on the card — ✕ · NAME FOR ME · SAVE · CLEAR · the letter grid when it is up · ‹ › — and
+  //  SPACE / ENTER presses what the ring is on (a grid cell types that letter, DONE saves). SHIFT saves. With a gamepad
+  //  connected the letter grid is added automatically, so a pad can type a name without any keyboard.
   const PAD_ROWS=[
     ['A','B','C','D','E','F','G'],
     ['H','I','J','K','L','M','N'],
@@ -307,42 +308,133 @@
     try{if(typeof bdyTagRender==='function')bdyTagRender();}catch(e){}
     try{const k=window.US_KIT;if(k&&k.mixer&&!(typeof sfxOn!=='undefined'&&!sfxOn)){const S=k.mixer(.25);if(S)k.tone(S,S.t,880,{type:'square',a:.004,d:.045});}}catch(e){}
   }
-  function pkCells(){return pkPanel?[...pkPanel.querySelectorAll('button')]:[];}
-  function pkPaint(){pkCells().forEach(b=>b.classList.toggle('pk-cur',pShown2&&b===pkCur));}
-  function pkFocus(b,scroll){pkCur=b;pShown2=true;pkPaint();if(scroll&&b)try{b.scrollIntoView({block:'nearest'});}catch(e){}}
-  function pkStart(){const L=pkCells();if(!L.length)return;pkFocus(L[0]);}
-  function pkMove(dx,dy){
-    const L=pkCells();if(!L.length)return;
-    if(!pShown2||!pkCur||!L.includes(pkCur)){pkFocus(L[0]);return;}
+  // everything on the card that a ring can land on, in DOM order (the grid's cells are buttons too, so they come along)
+  const nmCards=()=>{const b=$('alienNameBox');if(!b)return [];return [...b.querySelectorAll('button')].filter(x=>x.offsetParent!==null);};
+  const nmIsCell=x=>!!(pkPanel&&x&&pkPanel.contains(x)&&x.dataset&&x.dataset.ch);
+  function nmPaint(){const cur=pkCur;nmCards().forEach(b=>b.classList.toggle('pk-cur',pShown2&&b===cur));}
+  function nmFocus(b,scroll){pkCur=b;pShown2=true;nmPaint();if(scroll&&b)try{b.scrollIntoView({block:'nearest'});}catch(e){}}
+  function nmStart(){const L=nmCards();if(!L.length)return;const x=L.find(b=>b.id==='alienNameSave')||L[0];nmFocus(x);}
+  function nmMove(dx,dy){
+    const L=nmCards();if(!L.length)return;
+    if(!pShown2||!pkCur||!L.includes(pkCur)){nmFocus(L.find(b=>b.id==='alienNameSave')||L[0]);return;}
     const r0=pkCur.getBoundingClientRect(),cx=r0.left+r0.width/2,cy=r0.top+r0.height/2;
     let best=null,bd=Infinity;
     L.forEach(b=>{if(b===pkCur)return;const r=b.getBoundingClientRect(),x=r.left+r.width/2-cx,y=r.top+r.height/2-cy;
       const along=dx?x*dx:y*dy,side=dx?Math.abs(y):Math.abs(x);
       if(along<4)return;const d=along+Math.max(0,side-r.height*.5)*2.2;
       if(d<bd){bd=d;best=b;}});
-    if(best)pkFocus(best,true);
+    if(best)nmFocus(best,true);
   }
-  function pkPress(){const L=pkCells();if(!L.length)return;if(!pShown2||!pkCur){pkFocus(L[0]);return;}pkType(pkCur.dataset.ch);}
+  function nmPress(){
+    const L=nmCards();if(!L.length)return;
+    if(!pShown2||!pkCur||!L.includes(pkCur)){const s=$('alienNameSave');if(s&&s.offsetParent!==null){s.click();return;}nmFocus(L[0]);return;}
+    if(nmIsCell(pkCur))pkType(pkCur.dataset.ch);
+    else pkCur.click();
+  }
   document.addEventListener('keydown',e=>{
-    if(!nmModal()||!pkPanel||pkPanel.offsetParent===null)return;
+    if(!nmModal())return;
     const t=e.target;if(t&&(t.isContentEditable||/^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName)))return;
     const k=e.code||e.key;
+    if(k==='ShiftLeft'||k==='ShiftRight'){
+      const save=$('alienNameSave');
+      if(save&&save.offsetParent!==null){e.preventDefault();e.stopImmediatePropagation();if(!e.repeat)save.click();}
+      return;
+    }
     if(/^Arrow/.test(k)){e.preventDefault();e.stopImmediatePropagation();
-      const d={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[k];pkMove(d[0],d[1]);return;}
-    if(k==='Escape'){e.preventDefault();e.stopImmediatePropagation();pkType('⌫');return;}
-    if(k==='Space'||k==='Enter'||k==='NumpadEnter'||e.key===' '){e.preventDefault();e.stopImmediatePropagation();if(!e.repeat)pkPress();}
+      const d={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[k];nmMove(d[0],d[1]);return;}
+    if(k==='Escape'){
+      // B on a pad: delete a letter while the grid has the ring, otherwise close the card
+      if(pkPanel&&pkPanel.offsetParent!==null&&pShown2&&nmIsCell(pkCur)){e.preventDefault();e.stopImmediatePropagation();pkType('⌫');return;}
+      const x=$('alienNameClose');
+      if(x){e.preventDefault();e.stopImmediatePropagation();x.click();}
+      return;
+    }
+    if(k==='Space'||k==='Enter'||k==='NumpadEnter'||e.key===' '){
+      e.preventDefault();e.stopImmediatePropagation();
+      if(!e.repeat){if(e.shiftKey){const s=$('alienNameSave');if(s&&s.offsetParent!==null)s.click();}else nmPress();}
+    }
   },true);
   {const m=$('alienNameModal');
    if(m)new MutationObserver(()=>{
      const open=m.classList.contains('open');
      if(open&&padHas()){
-       const p=pkBuild();if(p){p.style.display='grid';pShown2=false;pkCur=null;setTimeout(pkStart,30);
+       const p=pkBuild();if(p){p.style.display='grid';pShown2=false;pkCur=null;setTimeout(nmStart,30);
          try{const inp=nmInput();if(inp)inp.blur();}catch(e){}}   // no OS keyboard over the grid
-     }else if(pkPanel){pkPanel.style.display='none';pShown2=false;pkCur=null;pkPaint();}
+     }else if(open){pkPanel&&(pkPanel.style.display='none');pShown2=false;pkCur=null;nmPaint();}
+     else{pkPanel&&(pkPanel.style.display='none');pShown2=false;pkCur=null;nmPaint();}
    }).observe(m,{attributes:true,attributeFilter:['class']});}
-  document.addEventListener('pointerdown',e=>{if(e.pointerType&&pShown2){pShown2=false;pkPaint();}},true);
+  document.addEventListener('pointerdown',e=>{if(e.pointerType&&pShown2){pShown2=false;nmPaint();}},true);
+
+  // ── 7) THE FILE SELECT ON KEYS / CONTROLLER (v0.2.257) ──
+  //  Arrows walk the save cards, SPACE / ENTER opens the one under the ring. First screen a controller ever meets.
+  let hCur=null,hShown=false;
+  const homeUp=()=>{const h=$('homeScreen');return !!h&&!h.classList.contains('hidden')&&h.style.display!=='none';};
+  const hCards=()=>[...document.querySelectorAll('#homeScreen .slot-card')].filter(e=>e.offsetParent!==null);
+  function hPaint(){const cur=hCur;hCards().forEach(e=>e.classList.toggle('pk-cur',hShown&&e===cur));}
+  function hFocus(e,scroll){hCur=e;hShown=true;hPaint();if(scroll&&e)try{e.scrollIntoView({block:'nearest'});}catch(e2){}}
+  function hMove(dx,dy){
+    const L=hCards();if(!L.length)return;
+    if(!hShown||!hCur||!L.includes(hCur)){hFocus(L[0]);return;}
+    const r0=hCur.getBoundingClientRect(),cx=r0.left+r0.width/2,cy=r0.top+r0.height/2;
+    let best=null,bd=Infinity;
+    L.forEach(e=>{if(e===hCur)return;const r=e.getBoundingClientRect(),x=r.left+r.width/2-cx,y=r.top+r.height/2-cy;
+      const along=dx?x*dx:y*dy,side=dx?Math.abs(y):Math.abs(x);
+      if(along<4)return;const d=along+Math.max(0,side-r.height*.5)*2.2;
+      if(d<bd){bd=d;best=e;}});
+    if(best)hFocus(best,true);
+  }
+  function hPress(){
+    const L=hCards();if(!L.length)return;
+    if(!hShown||!hCur||!L.includes(hCur)){hFocus(L[0]);return;}
+    const main=hCur.firstElementChild;if(main)main.click();   // the card's own start area (the card itself has no handler)
+  }
+  document.addEventListener('keydown',e=>{
+    if(!homeUp()||e.ctrlKey||e.metaKey||e.altKey)return;
+    const t=e.target;if(t&&(t.isContentEditable||/^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName)))return;
+    const k=e.code||e.key;
+    if(/^Arrow/.test(k)){e.preventDefault();e.stopImmediatePropagation();
+      const d={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[k];hMove(d[0],d[1]);return;}
+    if(k==='Space'||k==='Enter'||k==='NumpadEnter'||e.key===' '){e.preventDefault();e.stopImmediatePropagation();if(!e.repeat)hPress();}
+  },true);
+  document.addEventListener('pointerdown',e=>{if(e.pointerType&&hShown){hShown=false;hPaint();}},true);
+
+  // ── 8) THE COCKPIT ON KEYS / CONTROLLER (v0.2.257) ──
+  //  Arrows walk the cards (games, CRYSTALS, BACK …), SPACE opens the one under the ring.
+  let cCur=null,cShown=false;
+  const ckUp=()=>document.body.classList.contains('cockpit-open');
+  const ckItems=()=>[...document.querySelectorAll('#cockpitView button,#ckiList button,#ckList button,#mgList button')].filter(b=>b.offsetParent!==null);
+  function ckPaint(){const cur=cCur;ckItems().forEach(b=>b.classList.toggle('pk-cur',cShown&&b===cur));}
+  function ckFocus(b,scroll){cCur=b;cShown=true;ckPaint();if(scroll&&b)try{b.scrollIntoView({block:'nearest'});}catch(e){}}
+  function ckMove(dx,dy){
+    const L=ckItems();if(!L.length)return;
+    if(!cShown||!cCur||!L.includes(cCur)){ckFocus(L[0]);return;}
+    const r0=cCur.getBoundingClientRect(),cx=r0.left+r0.width/2,cy=r0.top+r0.height/2;
+    let best=null,bd=Infinity;
+    L.forEach(b=>{if(b===cCur)return;const r=b.getBoundingClientRect(),x=r.left+r.width/2-cx,y=r.top+r.height/2-cy;
+      const along=dx?x*dx:y*dy,side=dx?Math.abs(y):Math.abs(x);
+      if(along<4)return;const d=along+Math.max(0,side-r.height*.5)*2.2;
+      if(d<bd){bd=d;best=b;}});
+    if(best)ckFocus(best,true);
+  }
+  function ckPress(){
+    const L=ckItems();if(!L.length)return;
+    if(!cShown||!cCur||!L.includes(cCur)){ckFocus(L[0]);return;}
+    cCur.click();
+  }
+  document.addEventListener('keydown',e=>{
+    if(!ckUp()||e.ctrlKey||e.metaKey||e.altKey)return;
+    const t=e.target;if(t&&(t.isContentEditable||/^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName)))return;
+    const k=e.code||e.key;
+    if(/^Arrow/.test(k)){e.preventDefault();e.stopImmediatePropagation();
+      const d={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[k];ckMove(d[0],d[1]);return;}
+    if(k==='Space'||k==='Enter'||k==='NumpadEnter'||e.key===' '){e.preventDefault();e.stopImmediatePropagation();if(!e.repeat)ckPress();}
+  },true);
+  {const ck=$('cockpitView');
+   if(ck)new MutationObserver(()=>{if(!ckUp()){cShown=false;cCur=null;ckPaint();}}).observe(document.body,{attributes:true,attributeFilter:['class']});}
+  document.addEventListener('pointerdown',e=>{if(e.pointerType&&cShown){cShown=false;ckPaint();}},true);
 
   const ecss=document.createElement('style');ecss.textContent=`
+.pk-cur{outline:0;box-shadow:inset 0 0 0 3px #7fffd0,inset 0 0 18px 3px rgba(0,255,170,.35),inset 0 0 0 1px rgba(255,255,255,.25);}
 #eggReveal .er-cur{outline:3px solid #f7ffb0;outline-offset:-3px;box-shadow:inset 0 0 22px 4px rgba(247,255,176,.35);border-radius:12px;}
 #padKeys{display:none;grid-template-columns:repeat(7,1fr);gap:4px;margin-top:.55rem;width:100%;}
 #padKeys button{font-family:'Bebas Neue',sans-serif;font-size:.95rem;letter-spacing:.02em;padding:.45rem 0;border-radius:8px;

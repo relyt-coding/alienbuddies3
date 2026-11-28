@@ -2,6 +2,10 @@
 
 Newest first. Maintained by sync-alienbuddies.ps1.
 
+## v0.2.257 - 2026-11-28 09:18
+- The buddy name card works on keys and controllers now: arrows walk ✕, NAME FOR ME, SAVE, CLEAR, the ‹ › arrows and the letter grid, Space presses, Shift saves and Escape (B on a pad) closes it.
+- The file select and the Cockpit got the same treatment: arrows walk the save cards / minigame cards, Space opens the one you are on.
+
 ## v0.2.256 - 2026-11-28 09:11
 - Testing a sound in the pad list now flashes its row — a quick green glow — whether you press SHIFT or the ▶ button, so you can see the press landed even with the sound muted.
 

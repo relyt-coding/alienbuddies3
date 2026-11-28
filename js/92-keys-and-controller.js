@@ -186,6 +186,7 @@
     if(!pCur||pIsBind(pCur))return;
     const id=pCur.dataset&&pCur.dataset.snd;if(!id)return;
     try{getCtx();playSound(id);}catch(e){}
+    try{if(typeof paFlashItem==='function')paFlashItem(pCur);}catch(e){}
   }
   function pPick(){
     const L=pAll();if(!L.length)return;
@@ -359,7 +360,12 @@
 @keyframes paPulse{50%{box-shadow:inset 0 0 0 3px #ffffff,inset 0 0 26px 6px rgba(0,255,170,.52);}}
 #padAssignList .pa-item.pa-bump{animation:paBump .25s ease-in-out;}
 @keyframes paBump{30%{transform:translateY(-3px);}70%{transform:translateY(3px);}}
-#padKeybindDisplay.pa-cur{box-shadow:inset 0 0 0 3px #7fffd0,inset 0 0 18px 3px rgba(0,255,170,.32);}`;
+#padKeybindDisplay.pa-cur{box-shadow:inset 0 0 0 3px #7fffd0,inset 0 0 18px 3px rgba(0,255,170,.32);}
+#padAssignList .pa-item.pa-hit{animation:paHit .46s ease-out;}
+@keyframes paHit{
+  0%{box-shadow:inset 0 0 0 2px rgba(255,255,255,.85),inset 0 0 34px 10px rgba(120,255,200,.6);background:#0f2a1e;}
+  100%{box-shadow:inset 0 0 0 0 rgba(255,255,255,0),inset 0 0 0 0 rgba(120,255,200,0);}
+}`;
   document.head.appendChild(pcss);
 
   // ── 2) controllers → keys ──

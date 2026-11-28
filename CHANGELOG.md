@@ -2,6 +2,9 @@
 
 Newest first. Maintained by sync-alienbuddies.ps1.
 
+## v0.2.256 - 2026-11-28 09:11
+- Testing a sound in the pad list now flashes its row — a quick green glow — whether you press SHIFT or the ▶ button, so you can see the press landed even with the sound muted.
+
 ## v0.2.255 - 2026-11-28 09:04
 - In the pad sound list the arrow keys now reach UP to the KEY BIND box: press ENTER (or SHIFT) there to bind a key, then press the key you want. The arrow keys still won't bind themselves (they zoom the timelines).
 - SHIFT on a sound plays it at its own volume, so you can hear what you set before picking it.

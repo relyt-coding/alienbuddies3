@@ -276,6 +276,14 @@ function paGroupHeader(text,count,color){
   if(color)h.firstChild.style.color=color;
   padAssignListEl.appendChild(h);
 }
+// v0.2.256: a quick glow on a sound row whenever it is previewed (the ▶ button, SHIFT, or picking it), so you can see
+//   that the press landed even with the sound off / muted
+function paFlashItem(item){
+  if(!item)return;
+  item.classList.remove('pa-hit');void item.offsetWidth;item.classList.add('pa-hit');
+  clearTimeout(item._hitT);
+  item._hitT=setTimeout(()=>item.classList.remove('pa-hit'),460);
+}
 function buildPaList(){
   padAssignListEl.innerHTML='';
   const avail=paAvail();
@@ -316,12 +324,12 @@ function buildPaList(){
     volNum.addEventListener('pointerdown',e=>e.stopPropagation());
     volNum.addEventListener('click',e=>e.stopPropagation());
     const preview=document.createElement('div');preview.className='pa-preview';preview.textContent='▶';
-    preview.addEventListener('pointerdown',e=>{e.stopPropagation();getCtx();playSound(snd.id);});
+    preview.addEventListener('pointerdown',e=>{e.stopPropagation();getCtx();playSound(snd.id);paFlashItem(item);});
     volWrap.appendChild(vol);volWrap.appendChild(volNum);volWrap.appendChild(preview);
     item.appendChild(dot);item.appendChild(info);item.appendChild(volWrap);
     item.addEventListener('pointerdown',e=>{
       if(e.target===preview||e.target===vol)return;
-      getCtx();playSound(snd.id);
+      getCtx();playSound(snd.id);paFlashItem(item);
       if(padAssignIdx!==null){
         padSounds[padAssignIdx]=snd.id;
         const wasEdit=padEditMode;

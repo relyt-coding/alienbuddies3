@@ -1,8 +1,8 @@
 # Alien Buddies: notes for building
 
 <!-- ship:auto:start -->
-- Version: 0.2.255 · shipped 2026-11-28
-- Last change: In the pad sound list the arrow keys now reach UP to the KEY BIND box…
+- Version: 0.2.256 · shipped 2026-11-28
+- Last change: Testing a sound in the pad list now flashes its row — a quick green…
 <!-- ship:auto:end -->
 
 **In flight / next:** nothing half-finished right now.
@@ -217,6 +217,8 @@ Pushing is deploying. Never force-push, never reuse a version number, never dele
   or Shift there starts the bind (the click is deferred a tick so the same key can't bind itself), Shift on a sound row previews it through
   `playSound`, and rows carry `dataset.snd` for that (js/05). `cancelBinding` now removes the window listeners a bind session added — before
   this, Escape left them attached and the next keypress anywhere silently bound the pad.
+- v0.2.256: `paFlashItem(item)` (js/05) puts a 0.46 s `pa-hit` glow on a sound row — called by the ▶ preview, by picking a row, and by
+  SHIFT from js/92. Always give a preview a visual, not only a sound: Tyler plays muted.
 - v0.2.213: showToast (js/04) also clears the ACTIVATE button's own rect (it's taller than #drumTrackerOverlay). Desktop `.pad-key` (not `.ghost-key`) is clickable:
   the pad's pointerdown opens openPadPicker(idx) when the target is the badge.
 - v0.2.214: alienCost(3/4/5) = 10,000 / 50,000 / 250,000 (0.5 / 2.5 / 12.5 J on sale); n≥6 = `_alienCurve(n-3)` (the old curve, shifted 3 buddies later),

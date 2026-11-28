@@ -21,6 +21,8 @@ README.md covers the file layout, test mode and vocals in depth; this file is th
 5. Report the version, commit, tag and live status.
 
 Pushing is deploying. Never force-push, never reuse a version number, never delete a release tag.
+If `ship.mjs` warns `Live site shows <old version>` after 120 s, check `git log origin/main` first: if the commit is there, it is Netlify, not git.
+Open the Netlify usage page (build minutes / credits), then retrigger with an empty commit (`git commit --allow-empty -m "netlify: retrigger deploy"` + push) — topping up does not re-run deploys that were skipped.
 `AGENTS.md` holds the two-assistant handshake (pull before you start, push before you stop, one editor at a time, branches for big work, rollback).
 
 ## How the code is put together

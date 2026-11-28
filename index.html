@@ -37,51 +37,45 @@
 <!-- ═══════ SETTINGS PANEL ═══════ -->
 <div id="settingsPanel">
   <div id="settingsBox">
-    <div class="settings-title">⚙ SETTINGS</div>
+    <div class="settings-title">SETTINGS</div>
+    <!-- (js/71 injects the MY ACCOUNT row right after the title) -->
+
+    <div class="settings-sec">AUDIO</div>
     <div class="settings-row">
-      <div><div class="settings-label">🔊 MASTER VOLUME</div></div>
-      <div style="display:flex;gap:.5rem;align-items:center;">
-        <input type="range" class="sb-slider" id="settingsMasterSlider" min="0" max="1" step="0.01" value="1" style="width:90px;">
+      <div><div class="settings-label">MASTER VOLUME</div></div>
+      <div class="settings-ctl">
+        <input type="range" class="sb-slider" id="settingsMasterSlider" min="0" max="1" step="0.01" value="1">
         <button class="sb-mute-btn" id="settingsMuteBtn" title="Mute all">🔊</button>
       </div>
     </div>
     <div class="settings-row" id="settingsBgMusicRow">
-      <div><div class="settings-label">🎵 BACKGROUND HUM</div></div>
+      <div><div class="settings-label">BACKGROUND HUM</div></div>
       <label class="settings-toggle">
         <input type="checkbox" id="settingsBgMusic" checked>
         <span class="settings-toggle-track"></span>
         <span class="settings-toggle-thumb"></span>
       </label>
     </div>
+
+    <div class="settings-sec">PLAY</div>
     <div class="settings-row">
-      <div><div class="settings-label">🎮 CONTROLLER SUPPORT</div><div style="font-size:.6rem;color:#667;letter-spacing:.06em;margin-top:2px;">Play pads with a gamepad · shows controller binds in Edit Pads</div></div>
+      <div><div class="settings-label">CONTROLLER SUPPORT</div><div class="settings-sub">Pads on a gamepad · binds in Edit Pads</div></div>
       <label class="settings-toggle">
         <input type="checkbox" id="settingsController">
         <span class="settings-toggle-track"></span>
         <span class="settings-toggle-thumb"></span>
       </label>
     </div>
-
-    <div class="settings-row">
-      <div><div class="settings-label">🖥 LAYOUT</div><div id="settingsLayoutInfo" style="font-size:.6rem;color:#667;letter-spacing:.06em;margin-top:2px;"></div></div>
-      <select id="settingsLayoutSel" style="font-family:'Bebas Neue',sans-serif;font-size:16px;letter-spacing:.08em;background:#0d0d1c;border:1px solid #2a2a4a;border-radius:6px;color:#a0a8ff;padding:.3rem .4rem;">
-        <option value="auto">AUTO</option><option value="desktop">DESKTOP</option><option value="mobile">MOBILE</option>
-      </select>
-    </div>
     <div class="settings-row" id="settingsIntroRow">
-      <div><div class="settings-label">🎬 INTRO</div></div>
+      <div><div class="settings-label">INTRO</div></div>
       <button id="settingsIntroBtn" type="button" class="settings-mini-btn">▶ REPLAY</button>
     </div>
     <div class="settings-row" id="settingsViewRow" style="display:none;">
-      <div><div class="settings-label">👁 VIEW</div><div id="settingsViewSummary"></div></div>
+      <div><div class="settings-label">VIEW</div><div id="settingsViewSummary" class="settings-value"></div></div>
       <button id="settingsViewBtn" type="button" class="settings-mini-btn">OPEN ▸</button>
     </div>
     <div class="settings-row">
-      <div><div class="settings-label">🏷 VERSION</div></div>
-      <div id="settingsVersion" style="font-family:'Bebas Neue',sans-serif;font-size:1.1rem;letter-spacing:.12em;color:#44eebb;"></div>
-    </div>
-    <div class="settings-row">
-      <div><div class="settings-label"><span class="bi"></span> MORE THAN 10 ALIENS ON SCREEN</div><div style="font-size:.6rem;color:#886644;letter-spacing:.06em;margin-top:2px;">May affect game performance</div></div>
+      <div><div class="settings-label">MORE THAN 10 ALIENS</div><div class="settings-sub">May affect performance</div></div>
       <label class="settings-toggle">
         <input type="checkbox" id="settingsMoreAliens">
         <span class="settings-toggle-track"></span>
@@ -89,20 +83,38 @@
       </label>
     </div>
     <div class="settings-row" id="settingsAlienLimitRow" style="display:none;">
-      <div><div class="settings-label"><span class="bi"></span> ALIENS ON SCREEN</div></div>
-      <div style="display:flex;gap:.4rem;align-items:center;">
+      <div><div class="settings-label">ALIENS ON SCREEN</div></div>
+      <div class="settings-ctl">
         <button class="alien-step-btn" id="settingsAlienMinus">−</button>
         <input type="number" id="settingsAlienLimit" min="1" max="100" value="20" style="width:52px;font-family:'Bebas Neue',sans-serif;font-size:16px;text-align:center;background:#0d0d1c;border:1px solid #2a2a4a;border-radius:6px;color:#a0a8ff;padding:.25rem;">
         <button class="alien-step-btn" id="settingsAlienPlus">+</button>
       </div>
     </div>
 
-    <button class="settings-close-btn" id="settingsFullscreenBtn" style="display:none;">⛶ ENTER FULLSCREEN</button>
-    <button class="settings-close-btn" id="settingsSocialsBtn" style="background:#0a0a1a;border-color:#6699ff;color:#6699ff;">SOCIALS</button>
-    <button class="settings-close-btn" id="settingsArchipelagoBtn" style="background:#0a1a1a;border-color:#00ccaa;color:#00ccaa;" onclick="alert('🌐 Archipelago multiworld features coming soon!')">🌐 ARCHIPELAGO SETTINGS</button>
-    <button class="settings-close-btn" id="settingsDonateBtn" style="background:#0a0a1a;border-color:#6699ff;color:#6699ff;" onclick="window.open('https://streamlabs.com/attackingtucans/tip','_blank')">💙 SUPPORT THE DEVELOPER</button>
-    <button class="settings-close-btn" id="settingsSaveExitBtn" style="background:#0a1a0f;border-color:#00ff88;color:#00ff88;">💾 SAVE AND EXIT</button>
-    <button class="settings-close-btn" id="settingsCloseBtn">DONE</button>
+    <div class="settings-sec">DISPLAY</div>
+    <div class="settings-row">
+      <div><div class="settings-label">LAYOUT</div><div id="settingsLayoutInfo" class="settings-sub"></div></div>
+      <select id="settingsLayoutSel" class="settings-select">
+        <option value="auto">AUTO</option><option value="desktop">DESKTOP</option><option value="mobile">MOBILE</option>
+      </select>
+    </div>
+    <div class="settings-row" id="settingsFullscreenRow">
+      <div><div class="settings-label">FULLSCREEN</div></div>
+      <button class="settings-mini-btn" id="settingsFullscreenBtn" style="display:none;">⛶ ENTER</button>
+    </div>
+
+    <div class="settings-sec">MORE</div>
+    <div class="settings-chips">
+      <button class="settings-chip" id="settingsSocialsBtn">SOCIALS</button>
+      <button class="settings-chip" id="settingsArchipelagoBtn" onclick="if(typeof showToast==='function')showToast('Archipelago multiworld settings are coming soon')">ARCHIPELAGO</button>
+      <button class="settings-chip" id="settingsDonateBtn" onclick="window.open('https://streamlabs.com/attackingtucans/tip','_blank')">SUPPORT</button>
+    </div>
+
+    <div class="settings-actions">
+      <button class="settings-close-btn quiet" id="settingsSaveExitBtn">SAVE &amp; EXIT</button>
+      <button class="settings-close-btn primary" id="settingsCloseBtn">DONE</button>
+    </div>
+    <div class="settings-foot">ALIEN BUDDIES <span id="settingsVersion"></span></div>
   </div>
   <!-- Settings ▸ VIEW: its own panel (the same switches as the VIEW button by the sequencer) -->
   <div id="settingsViewSheet">

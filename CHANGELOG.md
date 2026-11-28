@@ -2,6 +2,10 @@
 
 Newest first. Maintained by sync-alienbuddies.ps1.
 
+## v0.2.259 - 2026-11-28 09:48
+- Settings is tidier: it reads in groups now (AUDIO · PLAY · DISPLAY · MORE) with quiet section lines instead of one long column, the small links are three compact chips, and SAVE & EXIT / DONE sit together at the bottom with the version as a footnote.
+- FULLSCREEN only appears on a computer (where it does something), and its button simply says ENTER / EXIT.
+
 ## v0.2.258 - 2026-11-28 09:29
 - The Fusebox works on keys now: arrows walk every card you can buy, Space buys the one you are on.
 - Settings too: arrows walk the rows, Space presses what is in the row (a switch flips, a button clicks) and Left/Right turn the volume slider.

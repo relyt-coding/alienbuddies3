@@ -82,7 +82,7 @@ function updateFullscreenBtn(){
   const btn=document.getElementById('settingsFullscreenBtn');
   if(!btn)return;
   const fs=isFullscreen();
-  btn.textContent=fs?'✕ EXIT FULLSCREEN':'⛶ ENTER FULLSCREEN';
+  btn.textContent=fs?'✕ EXIT':'⛶ ENTER';   /* v0.2.259: short, it lives on a settings row now */
   btn.style.color=fs?'#00ff88':'#888';
   btn.style.borderColor=fs?'#00ff88':'#333';
 }

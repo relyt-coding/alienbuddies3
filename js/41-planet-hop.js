@@ -952,27 +952,137 @@ function phGemVal(b,L){return b&&b.cleared?(+L===1?1.5:((b.dust||0)>=.999?1:.5))
   }
 
   // ── draw ──
-  // ── the boss and its attacks (v0.2.241) ──
+  // ── the boss and its attacks (v0.2.241; models redrawn in v0.2.262) ──
+  //  Both bosses are vector art drawn in a unit space where (0,0) is where they stand and -Y is up, then scaled by `sc`.
+  //  They read the arena's `wind` (rears back before a strike) and `recoil` (after a zap), so the drawing answers the fight.
   function drawScorpion(sc,t,pulse){
-    g.strokeStyle='#9fd8f0';g.lineWidth=sc*.06;g.lineCap='round';
-    for(let i=0;i<4;i++){const x=-sc*.8+i*sc*.5;g.beginPath();g.moveTo(x,-sc*.15);g.lineTo(x-sc*.25,sc*.35);g.stroke();}
-    const bg=g.createLinearGradient(0,-sc,0,0);bg.addColorStop(0,'#dff6ff');bg.addColorStop(1,'#4a8ab0');
-    g.fillStyle=bg;g.beginPath();g.ellipse(0,-sc*.45,sc*.95,sc*.55,0,0,Math.PI*2);g.fill();
-    [-1,1].forEach(k=>{g.save();g.translate(k*sc*.95,-sc*.55);g.rotate(k*.3);g.fillStyle='#bfeaf8';g.beginPath();g.ellipse(0,0,sc*.32,sc*.18,0,0,Math.PI*2);g.fill();g.fillStyle='#8fd0e8';g.beginPath();g.moveTo(k*sc*.2,0);g.lineTo(k*sc*.5,-sc*.15);g.lineTo(k*sc*.5,sc*.15);g.fill();g.restore();});
-    g.strokeStyle='#bfeaf8';g.lineWidth=sc*.16;g.beginPath();g.moveTo(-sc*.8,-sc*.5);g.quadraticCurveTo(-sc*1.3,-sc*1.2,-sc*.9,-sc*1.7);g.stroke();
-    g.fillStyle='#ff5a6a';g.beginPath();g.arc(-sc*.9,-sc*1.75,sc*.14,0,Math.PI*2);g.fill();
-    g.fillStyle='#ff3a5a';g.beginPath();g.arc(sc*.55,-sc*.62,sc*.07,0,Math.PI*2);g.arc(sc*.75,-sc*.55,sc*.06,0,Math.PI*2);g.fill();
+    // read at a glance: a plated shell on eight legs, one big pincer, a high tail with a glowing barb
+    const A=R.arena||{},wind=A.wind||0,open=.18+.5*wind,sway=Math.sin(t*1.3)*.08,br=1+.02*Math.sin(t*2.1);
+    const ICE='#f2fdff',ICE2='#9adcf5',ICE3='#3f80a4',DEEP='#0e2634';
+    g.save();g.scale(sc*br,sc*br);g.lineCap='round';g.lineJoin='round';
+    // ── six legs: hip → knee below the shell → pointed foot ──
+    for(let i=0;i<3;i++){
+      [[-1,-.7,.1],[1,-.52,.14]].forEach(([side,kneeY,w])=>{
+        const hx=-.34+i*.36,hy=-.6,kx=hx-.24,fx=hx-.44;
+        g.strokeStyle=DEEP;g.lineWidth=w;
+        g.beginPath();g.moveTo(hx,hy);g.lineTo(kx,kneeY);g.lineTo(fx,-.03);g.stroke();
+        g.strokeStyle=side>0?ICE2:ICE3;g.lineWidth=w*.45;
+        g.beginPath();g.moveTo(hx,hy);g.lineTo(kx,kneeY);g.stroke();
+      });
+    }
+    // ── tail: six big plates arching up and over, a barb that lights up as it winds up ──
+    const tail=[];
+    for(let i=0;i<=6;i++){const k=i/6,a=.15+k*2.5+sway;tail.push([.62+Math.cos(a)*.95*k,-.6-Math.sin(a)*1.35*k]);}
+    g.strokeStyle=DEEP;g.lineWidth=.3;g.beginPath();
+    tail.forEach(([x,y],i)=>i?g.lineTo(x,y):g.moveTo(x,y));g.stroke();
+    tail.forEach(([x,y],i)=>{
+      const r=.17-.012*i,tg=g.createRadialGradient(x-r*.35,y-r*.35,.02,x,y,r);
+      tg.addColorStop(0,'#ffffff');tg.addColorStop(.5,ICE2);tg.addColorStop(1,ICE3);
+      g.fillStyle=tg;g.beginPath();g.arc(x,y,r,0,Math.PI*2);g.fill();
+      g.strokeStyle='rgba(10,30,42,.85)';g.lineWidth=.028;g.stroke();
+    });
+    {const [tx,ty]=tail[6],hot=wind>.45;
+      g.fillStyle=hot?'#c8fbff':'#ff5f7e';g.shadowColor=hot?'#7ff0ff':'#ff2f52';g.shadowBlur=10+16*pulse*wind;
+      g.beginPath();g.moveTo(tx+.1,ty-.05);g.lineTo(tx-.44,ty-.3);g.lineTo(tx-.05,ty-.34);g.closePath();g.fill();g.shadowBlur=0;}
+    // ── far pincer (behind the body) ──
+    g.globalAlpha=.5;
+    g.strokeStyle=DEEP;g.lineWidth=.16;g.beginPath();g.moveTo(-.6,-.5);g.lineTo(-1.0,-.42);g.stroke();
+    g.fillStyle=ICE2;g.beginPath();g.ellipse(-1.06,-.42,.3,.16,-.2,0,Math.PI*2);g.fill();
+    g.globalAlpha=1;
+    // ── shell: bold outline, two thick seams, bright rim, dark belly ──
+    const bg=g.createLinearGradient(0,-1.15,0,-.15);
+    bg.addColorStop(0,'#ffffff');bg.addColorStop(.4,ICE);bg.addColorStop(1,ICE3);
+    g.fillStyle=bg;g.beginPath();g.ellipse(.02,-.68,.95,.44,-.05,0,Math.PI*2);g.fill();
+    g.strokeStyle=DEEP;g.lineWidth=.05;g.stroke();
+    g.fillStyle='rgba(20,60,84,.45)';g.beginPath();g.ellipse(.02,-.48,.86,.16,0,0,Math.PI);g.fill();
+    g.strokeStyle='rgba(22,66,90,.65)';g.lineWidth=.045;
+    [-.34,.12].forEach(k=>{g.beginPath();g.ellipse(k,-.68,.17,.4,.1,Math.PI*.2,Math.PI*.8,true);g.stroke();});
+    g.strokeStyle='rgba(255,255,255,.95)';g.lineWidth=.05;
+    g.beginPath();g.ellipse(.02,-.72,.84,.34,-.05,Math.PI*1.12,Math.PI*1.84);g.stroke();
+    // shards
+    [[-.5,-1.02,-.22],[.18,-1.02,.24]].forEach(([x,y,rr])=>{
+      g.save();g.translate(x,y);g.rotate(rr);
+      const sg=g.createLinearGradient(0,0,0,-.5);sg.addColorStop(0,ICE3);sg.addColorStop(1,'#ffffff');
+      g.fillStyle=sg;g.beginPath();g.moveTo(-.12,0);g.lineTo(0,-.46);g.lineTo(.12,0);g.closePath();g.fill();
+      g.strokeStyle=DEEP;g.lineWidth=.025;g.stroke();g.restore();});
+    // ── head: a darker plate with a visor and two big eyes ──
+    g.fillStyle='#2f6c8a';g.beginPath();g.ellipse(-.88,-.66,.36,.26,-.1,0,Math.PI*2);g.fill();
+    g.strokeStyle=DEEP;g.lineWidth=.045;g.stroke();
+    g.fillStyle='#0b1f2b';g.beginPath();g.ellipse(-.9,-.66,.26,.13,-.08,0,Math.PI*2);g.fill();
+    [[-.98,-.68,.105],[-.78,-.68,.085]].forEach(([x,y,r])=>{
+      g.fillStyle='#8ff4ff';g.shadowColor='#4ae0ff';g.shadowBlur=10+8*pulse;
+      g.beginPath();g.arc(x,y,r,0,Math.PI*2);g.fill();
+      g.fillStyle='#06222e';g.beginPath();g.arc(x,y,r*.42,0,Math.PI*2);g.fill();g.shadowBlur=0;});
+    // ── the near pincer: a thick arm and a two-part claw that opens with the wind-up ──
+    g.strokeStyle=DEEP;g.lineWidth=.2;
+    g.beginPath();g.moveTo(-.42,-.55);g.lineTo(-.78,-.6);g.stroke();
+    g.strokeStyle=ICE2;g.lineWidth=.11;
+    g.beginPath();g.moveTo(-.42,-.57);g.lineTo(-.76,-.61);g.stroke();
+    g.save();g.translate(-.82,-.6);g.rotate(open*-.35);
+    const cg=g.createLinearGradient(0,-.3,0,.3);cg.addColorStop(0,'#ffffff');cg.addColorStop(1,ICE2);
+    g.fillStyle=cg;g.strokeStyle=DEEP;g.lineWidth=.035;
+    // upper jaw
+    g.beginPath();g.moveTo(0,-.1);g.quadraticCurveTo(-.3,-.46,-.66,-.3);g.quadraticCurveTo(-.34,-.14,0,-.1);g.closePath();g.fill();g.stroke();
+    // lower jaw
+    g.beginPath();g.moveTo(0,.1);g.quadraticCurveTo(-.3,.38,-.62,.24);g.quadraticCurveTo(-.32,.1,0,.1);g.closePath();g.fill();g.stroke();
+    g.restore();
+    g.restore();
   }
   function drawLavaPlant(sc,t,pulse){
-    g.strokeStyle='#7a2a18';g.lineWidth=sc*.22;g.beginPath();g.moveTo(0,0);g.quadraticCurveTo(sc*.2,-sc*.8,0,-sc*1.4);g.stroke();
-    const cols=['#ff5a1a','#ff8a3a','#ffb066'];
-    for(let i=0;i<7;i++){const a=-Math.PI/2+(i-3)*.35+Math.sin(t*.8+i)*.04;
-      g.save();g.translate(0,-sc*1.5);g.rotate(a+Math.PI/2);
-      g.fillStyle=cols[i%3];g.beginPath();g.ellipse(0,-sc*.55,sc*.22,sc*.6,0,0,Math.PI*2);g.fill();g.restore();}
-    const cg=g.createRadialGradient(0,-sc*1.5,1,0,-sc*1.5,sc*.45);cg.addColorStop(0,'#fff3a0');cg.addColorStop(.5,'#ffb020');cg.addColorStop(1,'#ff3a1a');
-    g.fillStyle=cg;g.shadowColor='#ff6a1a';g.shadowBlur=24+12*pulse;g.beginPath();g.arc(0,-sc*1.5,sc*.35,0,Math.PI*2);g.fill();g.shadowBlur=0;
-    g.fillStyle='#1a0a06';g.beginPath();g.ellipse(0,-sc*1.5,sc*.1,sc*.16,0,0,Math.PI*2);g.fill();
-    g.strokeStyle='#4a1a10';g.lineWidth=sc*.08;g.beginPath();g.moveTo(0,0);g.quadraticCurveTo(-sc*.9,-sc*.3,-sc*1.1,sc*.2);g.moveTo(0,0);g.quadraticCurveTo(sc*.9,-sc*.3,sc*1.1,sc*.2);g.stroke();
+    const A=R.arena||{},wind=A.wind||0,open=.5+.5*wind,live=1+.05*Math.sin(t*2.4);
+    g.save();g.scale(sc,sc*live);g.lineCap='round';g.lineJoin='round';
+    // ── roots over the ground ──
+    g.strokeStyle='#33150e';g.lineWidth=.16;
+    [[-1.2,-.08,-1.45],[1.05,.06,1.45],[-.7,.14,-.85]].forEach(([x0,y0,x1])=>{
+      g.beginPath();g.moveTo(0,0);g.quadraticCurveTo(x0,y0,x1,.02);g.stroke();});
+    // ── gnarled stem, ridges, thorns ──
+    const stg=g.createLinearGradient(-.35,0,.35,0);
+    stg.addColorStop(0,'#240a06');stg.addColorStop(.45,'#6c2514');stg.addColorStop(1,'#33100a');
+    g.strokeStyle=stg;g.lineWidth=.42;
+    g.beginPath();g.moveTo(0,0);g.quadraticCurveTo(.22,-.8,-.02,-1.5);g.stroke();
+    g.strokeStyle='rgba(255,150,90,.22)';g.lineWidth=.06;
+    g.beginPath();g.moveTo(-.06,0);g.quadraticCurveTo(.15,-.8,-.06,-1.44);g.stroke();
+    [[-.5,.6,-.55],[-.9,-.6,.5]].forEach(([y,dir,rot])=>{
+      g.save();g.translate(dir*.18,y);g.rotate(rot);
+      g.fillStyle='#7a2a14';g.beginPath();g.moveTo(0,0);g.lineTo(.3,-.05);g.lineTo(0,.09);g.closePath();g.fill();g.restore();});
+    // ── the bloom: two rings of leaves, a maw of teeth, the heart ──
+    const cx=-.02,cy=-1.56;
+    const leaf=(ang,len,wid,c1,c2,a)=>{
+      g.save();g.translate(cx,cy);g.rotate(ang);
+      const pg=g.createLinearGradient(0,.05,0,-len);pg.addColorStop(0,c2);pg.addColorStop(1,c1);
+      g.globalAlpha=a;g.fillStyle=pg;
+      g.beginPath();g.moveTo(0,.06);g.quadraticCurveTo(-wid,-len*.55,-wid*.12,-len);g.quadraticCurveTo(wid*.5,-len*.5,0,.06);g.closePath();g.fill();
+      g.strokeStyle='rgba(255,225,160,.4)';g.lineWidth=.015;
+      g.beginPath();g.moveTo(0,.02);g.quadraticCurveTo(wid*.06,-len*.55,-wid*.04,-len*.9);g.stroke();
+      g.globalAlpha=1;g.restore();
+    };
+    for(let i=0;i<7;i++)leaf(-Math.PI/2+(i-3)*(1.7/7)*Math.PI*.55*(.92+.08*open),1.05,.34,'#ff6a24','#7a2008',1);
+    for(let i=0;i<5;i++)leaf(-Math.PI/2+(i-2)*(1.4/5)*Math.PI*.5*(.9+.1*open),.74,.26,'#ffc07a','#a83410',.95);
+    // throat
+    const th=g.createRadialGradient(cx,cy-.04,.02,cx,cy,.5);
+    th.addColorStop(0,'#fffbd2');th.addColorStop(.34,'#ffd23a');th.addColorStop(.7,'#ff6a1a');th.addColorStop(1,'rgba(110,18,0,0)');
+    g.fillStyle=th;g.beginPath();g.arc(cx,cy,.5*(1+.08*wind),0,Math.PI*2);g.fill();
+    // teeth round the maw
+    g.fillStyle='#2a0a06';
+    for(let i=0;i<9;i++){const ang=i/9*Math.PI*2+t*.12;if(Math.sin(ang)<-.5)continue;
+      g.save();g.translate(cx+Math.cos(ang)*.38,cy+Math.sin(ang)*.38);g.rotate(ang);
+      g.beginPath();g.moveTo(0,0);g.lineTo(.11,-.05);g.lineTo(0,.05);g.closePath();g.fill();g.restore();}
+    // the heart
+    const hg=g.createRadialGradient(cx,cy,.02,cx,cy,.26);
+    hg.addColorStop(0,'#ffffff');hg.addColorStop(.5,'#ffd27a');hg.addColorStop(1,'#ff541a');
+    g.fillStyle=hg;g.shadowColor='#ff7a1a';g.shadowBlur=16+14*pulse;
+    g.beginPath();g.arc(cx,cy,.17*(1+.1*Math.sin(t*5)),0,Math.PI*2);g.fill();g.shadowBlur=0;
+    // embers
+    for(let i=0;i<5;i++){const k=(t*.22+i*.2)%1;
+      g.globalAlpha=(1-k)*.85;g.fillStyle=i%2?'#ffb066':'#ffe9a0';
+      g.beginPath();g.arc(cx+Math.sin(t*.9+i)*.2+k*.5,cy-k*1.3,.035*(1-k*.6),0,Math.PI*2);g.fill();}
+    g.globalAlpha=1;
+    // side buds
+    [[-1,-.95,.55],[1,-1.15,-.5]].forEach(([dir,y,rot])=>{
+      g.save();g.translate(dir*.3,y);g.rotate(rot);
+      g.fillStyle='#6c2514';g.beginPath();g.ellipse(0,0,.16,.26,0,0,Math.PI*2);g.fill();
+      g.fillStyle='#ff9a3c';g.beginPath();g.arc(0,-.08,.09,0,Math.PI*2);g.fill();g.restore();});
+    g.restore();
   }
   function drawBossArena(lv,S,t,pulse){
     const A=R.arena;if(!A)return;

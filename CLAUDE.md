@@ -1,8 +1,8 @@
 # Alien Buddies: notes for building
 
 <!-- ship:auto:start -->
-- Version: 0.2.261 · shipped 2026-11-28
-- Last change: The Planet Hop bosses got a proper fight: every strike is telegraphed…
+- Version: 0.2.262 · shipped 2026-11-28
+- Last change: Both Planet Hop bosses were redrawn from scratch. The Frost Scorpion is…
 <!-- ship:auto:end -->
 
 **In flight / next:** nothing half-finished right now.
@@ -243,6 +243,9 @@ Open the Netlify usage page (build minutes / credits), then retrigger with an em
   so that is the fair minimum). Every attack is drawn as a ground ring closing on its impact (`a.hit`, `a.dodged`) plus a shadow under the
   incoming strike; the boss leans back by `wind` and recoils by `recoil`. `arenaWin()` now sets `downT` and calls `win()` after **1600 ms**
   so the defeat plays. HUD: `#phWave` (wave count, blank for the HP boss), pips at 33/66 %, and `#phZap.lit` pulses when full.
+- v0.2.262: both boss models redrawn (`drawScorpion` / `drawLavaPlant`). They draw in a **unit space** scaled by `sc` — write coordinates
+  in units, never multiply by `sc` by hand, and keep line widths ≥ .03 or they vanish at the ~45 px on-screen size. Silhouette first:
+  the scorpion's shell sits at y −.68 so its legs show, one bold near pincer, a six-plate tail; the plant is stem → two leaf rings → throat.
 - v0.2.213: showToast (js/04) also clears the ACTIVATE button's own rect (it's taller than #drumTrackerOverlay). Desktop `.pad-key` (not `.ghost-key`) is clickable:
   the pad's pointerdown opens openPadPicker(idx) when the target is the badge.
 - v0.2.214: alienCost(3/4/5) = 10,000 / 50,000 / 250,000 (0.5 / 2.5 / 12.5 J on sale); n≥6 = `_alienCurve(n-3)` (the old curve, shifted 3 buddies later),

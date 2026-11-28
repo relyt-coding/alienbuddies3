@@ -60,7 +60,8 @@
     return{x,y};
   }
   function radiusFor(id){const n=SKILL_MAP[id];return/^sun_/.test(id)?118:/^planet_/.test(id)?120:n&&n.hub?104:82;}
-  function flyTo(id){if(!SKILL_MAP[id])return;goal=id==='core'?null:id;kick();}
+  // v0.2.258: tapping/unlocking a node takes the ship off hand steering (WASD); 'core' sends it home again
+  function flyTo(id){if(!SKILL_MAP[id])return;goal=id==='core'?null:id;manual=false;for(const k in wasd)wasd[k]=0;kick();}
   window.shipFlyTo=flyTo;
 
   function dress(){
@@ -110,13 +111,25 @@
     const dt=Math.min(.05,(t-(last||t))/1000);last=t;
     if(!el||!el.isConnected)dress();
     let gx=0,gy=0,tx=0,ty=0;
-    if(goal){const p=nodePos(goal);if(p){const r=radiusFor(goal),a=t/1000*.55;gx=p.x+Math.cos(a)*r;gy=p.y+Math.sin(a)*r*.8;tx=-Math.sin(a);ty=Math.cos(a);}}
-    // spring towards the goal, but never faster than a steady cruise on long trips
-    const dx=gx-pos.x,dy=gy-pos.y,d=Math.hypot(dx,dy);
-    const want=Math.min(1100,d*2.4),wx=d>.5?dx/d*want:0,wy=d>.5?dy/d*want:0;
-    const k=Math.min(1,dt*5);vel.x+=(wx-vel.x)*k;vel.y+=(wy-vel.y)*k;
-    pos.x+=vel.x*dt;pos.y+=vel.y*dt;
-    const sp=Math.hypot(vel.x,vel.y),hx=sp>30?vel.x:(goal?tx:1),hy=sp>30?vel.y:(goal?ty:0);
+    if(manual){
+      // hand-flown (WASD): direct movement, no spring, clamped to the map
+      const mx=(wasd.d?1:0)-(wasd.a?1:0),my=(wasd.s?1:0)-(wasd.w?1:0),m=Math.hypot(mx,my);
+      if(m){
+        const sp=640;
+        vel.x=mx/m*sp;vel.y=my/m*sp;
+        pos.x+=vel.x*dt;pos.y+=vel.y*dt;
+        try{const b=(typeof stBox==='function')?stBox():null;if(b){pos.x=Math.max(b.x0,Math.min(b.x1,pos.x));pos.y=Math.max(b.y0,Math.min(b.y1,pos.y));}}catch(e){}
+        followShip();
+      }else{vel.x=0;vel.y=0;}
+    }else{
+      if(goal){const p=nodePos(goal);if(p){const r=radiusFor(goal),a=t/1000*.55;gx=p.x+Math.cos(a)*r;gy=p.y+Math.sin(a)*r*.8;tx=-Math.sin(a);ty=Math.cos(a);}}
+      // spring towards the goal, but never faster than a steady cruise on long trips
+      const dx=gx-pos.x,dy=gy-pos.y,d=Math.hypot(dx,dy);
+      const want=Math.min(1100,d*2.4),wx=d>.5?dx/d*want:0,wy=d>.5?dy/d*want:0;
+      const k=Math.min(1,dt*5);vel.x+=(wx-vel.x)*k;vel.y+=(wy-vel.y)*k;
+      pos.x+=vel.x*dt;pos.y+=vel.y*dt;
+    }
+    const sp=Math.hypot(vel.x,vel.y),hx=sp>30?vel.x:(manual?Math.cos(heading):(goal?tx:1)),hy=sp>30?vel.y:(manual?Math.sin(heading):(goal?ty:0));
     if(Math.abs(hx)>.01)face=hx<0?-1:1;
     const tilt=Math.max(-28,Math.min(28,Math.atan2(hy,Math.abs(hx)||1e-3)*180/Math.PI*.6));ang+=(tilt-ang)*Math.min(1,dt*6);
     // the 3D ship turns towards where it is going (and banks into the turn) instead of mirroring
@@ -129,6 +142,37 @@
     raf=requestAnimationFrame(step);
   }
   function kick(){if(!raf&&modal&&modal.classList.contains('open')){last=0;raf=requestAnimationFrame(step);}}
+
+  // ── WASD: fly the ship by hand while the map is open (v0.2.258) ──
+  //  Any WASD press takes the ship off its "fly to that node" course and steers it directly; letting go leaves it where
+  //  it is. The camera follows once it drifts too far from the middle, so you never lose it.
+  const wasd={};let manual=false;
+  const wkey=e=>{const k=(e.key||'').toLowerCase();return k.length===1&&'wasd'.indexOf(k)>=0?k:'';};
+  function followShip(){
+    try{
+      const cv=document.getElementById('skillTreeCanvas');if(!cv||typeof stAnchor!=='function')return;
+      const a=stAnchor(cv),s=stScale||1;
+      const tx=(a.x-stPanX)/s,ty=(a.y-stPanY)/s;
+      const dxs=(pos.x-tx)*s,dys=(pos.y-ty)*s;
+      const lim=Math.min(cv.clientWidth,cv.clientHeight)*.28;
+      const cx=Math.max(-lim,Math.min(lim,dxs)),cy=Math.max(-lim,Math.min(lim,dys));
+      const overX=dxs-cx,overY=dys-cy;
+      if(overX||overY){stPanX-=overX;stPanY-=overY;if(typeof applyStTransform==='function')applyStTransform();}
+    }catch(e){}
+  }
+  addEventListener('keydown',e=>{
+    if(!modal||!modal.classList.contains('open')||document.hidden)return;
+    if(e.ctrlKey||e.metaKey||e.altKey)return;
+    const k=wkey(e);if(!k)return;
+    const t=e.target;if(t&&(t.isContentEditable||/^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName)))return;
+    e.preventDefault();
+    if(e.repeat)return;
+    wasd[k]=1;manual=true;goal=null;
+    if(typeof stCamStop==='function')try{stCamStop();}catch(err){}
+    kick();
+  });
+  addEventListener('keyup',e=>{const k=wkey(e);if(k)wasd[k]=0;});
+  addEventListener('blur',()=>{for(const k in wasd)wasd[k]=0;});
   if(modal)new MutationObserver(kick).observe(modal,{attributes:true,attributeFilter:['class']});
   document.addEventListener('visibilitychange',kick);
 

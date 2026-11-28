@@ -2,6 +2,11 @@
 
 Newest first. Maintained by sync-alienbuddies.ps1.
 
+## v0.2.258 - 2026-11-28 09:29
+- The Fusebox works on keys now: arrows walk every card you can buy, Space buys the one you are on.
+- Settings too: arrows walk the rows, Space presses what is in the row (a switch flips, a button clicks) and Left/Right turn the volume slider.
+- Fly your ship by hand in the galaxy map with WASD. Tap a node to hand the controls back to autopilot — it flies there again.
+
 ## v0.2.257 - 2026-11-28 09:18
 - The buddy name card works on keys and controllers now: arrows walk ✕, NAME FOR ME, SAVE, CLEAR, the ‹ › arrows and the letter grid, Space presses, Shift saves and Escape (B on a pad) closes it.
 - The file select and the Cockpit got the same treatment: arrows walk the save cards / minigame cards, Space opens the one you are on.

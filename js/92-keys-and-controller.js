@@ -433,6 +433,107 @@
    if(ck)new MutationObserver(()=>{if(!ckUp()){cShown=false;cCur=null;ckPaint();}}).observe(document.body,{attributes:true,attributeFilter:['class']});}
   document.addEventListener('pointerdown',e=>{if(e.pointerType&&cShown){cShown=false;ckPaint();}},true);
 
+  // ── 9) THE FUSEBOX (shop) ON KEYS / CONTROLLER (v0.2.258) ──
+  //  Arrows walk every buyable card on the shop page, SPACE buys it. On a computer the shop is the right-hand sidebar, so
+  //  this only answers while that sidebar is open (and never while another panel owns the keyboard).
+  let shCur=null,shShown=false;
+  const stgUp=()=>{const p=$('settingsPanel');return !!p&&p.classList.contains('open');};
+  const shopUp=()=>{
+    if(stgUp())return false;
+    const b=document.body.classList;
+    if(b.contains('cockpit-open')||b.contains('vault-open'))return false;
+    const sv=$('storeView');if(!sv)return false;
+    if(b.contains('fuse-locked'))return false;
+    if(b.contains('desktop-mode'))return !sv.classList.contains('sidebar-collapsed');
+    return b.contains('store-open');
+  };
+  const shopItems=()=>{
+    const sel='#storeView button,#storeView .drum-buy-btn,#storeView .alien-store-card,#storeView .lock-btn,#storeView .vault-card';
+    const seen=new Set(),out=[];
+    document.querySelectorAll(sel).forEach(e=>{
+      if(seen.has(e)||e.offsetParent===null||e.disabled)return;
+      seen.add(e);out.push(e);
+    });
+    return out;
+  };
+  function shPaint(){const cur=shCur;shopItems().forEach(b=>b.classList.toggle('pk-cur',shShown&&b===cur));}
+  function shFocus(b,scroll){shCur=b;shShown=true;shPaint();if(scroll&&b)try{b.scrollIntoView({block:'nearest'});}catch(e){}}
+  function shMove(dx,dy){
+    const L=shopItems();if(!L.length)return;
+    if(!shShown||!shCur||!L.includes(shCur)){shFocus(L[0]);return;}
+    const r0=shCur.getBoundingClientRect(),cx=r0.left+r0.width/2,cy=r0.top+r0.height/2;
+    let best=null,bd=Infinity;
+    L.forEach(b=>{if(b===shCur)return;const r=b.getBoundingClientRect(),x=r.left+r.width/2-cx,y=r.top+r.height/2-cy;
+      const along=dx?x*dx:y*dy,side=dx?Math.abs(y):Math.abs(x);
+      if(along<4)return;const d=along+Math.max(0,side-r.height*.5)*2.2;
+      if(d<bd){bd=d;best=b;}});
+    if(best)shFocus(best,true);
+  }
+  function shPress(){
+    const L=shopItems();if(!L.length)return;
+    if(!shShown||!shCur||!L.includes(shCur)){shFocus(L[0]);return;}
+    shCur.click();
+  }
+  document.addEventListener('keydown',e=>{
+    if(!shopUp()||e.ctrlKey||e.metaKey||e.altKey)return;
+    const t=e.target;if(t&&(t.isContentEditable||/^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName)))return;
+    const k=e.code||e.key;
+    if(/^Arrow/.test(k)){e.preventDefault();e.stopImmediatePropagation();
+      const d={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[k];shMove(d[0],d[1]);return;}
+    if(k==='Space'||k==='Enter'||k==='NumpadEnter'||e.key===' '){e.preventDefault();e.stopImmediatePropagation();if(!e.repeat)shPress();}
+  },true);
+  document.addEventListener('pointerdown',e=>{if(e.pointerType&&shShown){shShown=false;shPaint();}},true);
+
+  // ── 10) SETTINGS ON KEYS / CONTROLLER (v0.2.258) ──
+  //  Arrows walk the rows, SPACE presses the control in the row (a switch flips, a button clicks), and LEFT / RIGHT nudge
+  //  a slider that has the ring. The ring is drawn round the whole row, so the little controls are easy to see.
+  let stCur=null,stShown=false;
+  const stItems=()=>{
+    const box=$('settingsBox');if(!box)return [];
+    return [...box.querySelectorAll('button,input[type=checkbox],input[type=range],select')].filter(e=>e.offsetParent!==null&&!e.disabled);
+  };
+  const stRow=el=>(el&&el.closest&&(el.closest('.settings-row')||el.closest('.sb-row')))||el;
+  function stPaint(){const cur=stCur;stItems().forEach(el=>{const r=stRow(el);if(r)r.classList.toggle('pk-cur',stShown&&el===cur);});}
+  function stFocus(el,scroll){stCur=el;stShown=true;stPaint();const r=stRow(el);if(scroll&&r)try{r.scrollIntoView({block:'nearest'});}catch(e){}}
+  function stMove(dx,dy){
+    const L=stItems();if(!L.length)return;
+    if(!stShown||!stCur||!L.includes(stCur)){stFocus(L[0]);return;}
+    const a0=stRow(stCur),r0=(a0||stCur).getBoundingClientRect(),cx=r0.left+r0.width/2,cy=r0.top+r0.height/2;
+    let best=null,bd=Infinity;
+    L.forEach(el=>{if(el===stCur)return;const row=stRow(el)||el,r=row.getBoundingClientRect();
+      const x=r.left+r.width/2-cx,y=r.top+r.height/2-cy;
+      const along=dx?x*dx:y*dy,side=dx?Math.abs(y):Math.abs(x);
+      if(along<4)return;const d=along+Math.max(0,side-r.height*.5)*2.2;
+      if(d<bd){bd=d;best=el;}});
+    if(best)stFocus(best,true);
+  }
+  function stPress(){
+    const L=stItems();if(!L.length)return;
+    if(!stShown||!stCur||!L.includes(stCur)){stFocus(L[0]);return;}
+    const el=stCur;
+    if(el.type==='range')return;                      // a slider is nudged with LEFT / RIGHT
+    if(el.tagName==='SELECT'){try{el.focus();}catch(e){}return;}
+    el.click();
+  }
+  function stNudge(dir){
+    const el=stCur;if(!el||el.type!=='range')return false;
+    const min=+el.min||0,max=+el.max||1,step=+el.step||.05;
+    const v=Math.max(min,Math.min(max,(+el.value||0)+dir*Math.max(step,(max-min)/20)));
+    el.value=String(Math.round(v*1000)/1000);
+    el.dispatchEvent(new Event('input',{bubbles:true}));
+    el.dispatchEvent(new Event('change',{bubbles:true}));
+    return true;
+  }
+  document.addEventListener('keydown',e=>{
+    if(!stgUp()||e.ctrlKey||e.metaKey||e.altKey)return;
+    const t=e.target;if(t&&(t.isContentEditable||/^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName)&&t.type!=='checkbox'&&t.type!=='range'))return;
+    const k=e.code||e.key;
+    if(k==='ArrowLeft'||k==='ArrowRight'){if(stNudge(k==='ArrowRight'?1:-1)){e.preventDefault();e.stopImmediatePropagation();}return;}
+    if(k==='ArrowUp'||k==='ArrowDown'){e.preventDefault();e.stopImmediatePropagation();if(!e.repeat)stMove(0,k==='ArrowDown'?1:-1);return;}
+    if(k==='Space'||k==='Enter'||k==='NumpadEnter'||e.key===' '){e.preventDefault();e.stopImmediatePropagation();if(!e.repeat)stPress();}
+  },true);
+  document.addEventListener('pointerdown',e=>{if(e.pointerType&&stShown){stShown=false;stPaint();}},true);
+
   const ecss=document.createElement('style');ecss.textContent=`
 .pk-cur{outline:0;box-shadow:inset 0 0 0 3px #7fffd0,inset 0 0 18px 3px rgba(0,255,170,.35),inset 0 0 0 1px rgba(255,255,255,.25);}
 #eggReveal .er-cur{outline:3px solid #f7ffb0;outline-offset:-3px;box-shadow:inset 0 0 22px 4px rgba(247,255,176,.35);border-radius:12px;}

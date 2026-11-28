@@ -1,8 +1,8 @@
 # Alien Buddies: notes for building
 
 <!-- ship:auto:start -->
-- Version: 0.2.257 · shipped 2026-11-28
-- Last change: The buddy name card works on keys and controllers now: arrows walk ✕…
+- Version: 0.2.258 · shipped 2026-11-28
+- Last change: The Fusebox works on keys now: arrows walk every card you can buy…
 <!-- ship:auto:end -->
 
 **In flight / next:** nothing half-finished right now.
@@ -224,6 +224,11 @@ Pushing is deploying. Never force-push, never reuse a version number, never dele
   Two more layers in js/92: **file select** (`#homeScreen .slot-card`, Space clicks the card's first child — the card itself has no
   handler) and **Cockpit** (`#cockpitView button`). Still uncovered on purpose: the skill tree (arrows already pan the map, js/20), the
   Fusebox cards and Settings rows (sliders/selects) — those need their own pass.
+- v0.2.258: **Fusebox** (`#storeView button, .drum-buy-btn, .alien-store-card, .lock-btn, .vault-card`, arrows + Space; open only when
+  `store-open` on a phone or the desktop sidebar is not collapsed — do NOT test `offsetParent` on `.view`, it is `position:fixed` and always
+  null) and **Settings** (`#settingsBox` controls, ring drawn on `.settings-row`, Space presses, Left/Right nudges the focused range).
+  **WASD flies the ship** by hand in the tree (js/87): `manual` bypasses the spring, `followShip()` walks the camera when the ship leaves a
+  28 % dead zone, and `flyTo()` drops manual mode so tapping a node resumes autopilot.
 - v0.2.213: showToast (js/04) also clears the ACTIVATE button's own rect (it's taller than #drumTrackerOverlay). Desktop `.pad-key` (not `.ghost-key`) is clickable:
   the pad's pointerdown opens openPadPicker(idx) when the target is the badge.
 - v0.2.214: alienCost(3/4/5) = 10,000 / 50,000 / 250,000 (0.5 / 2.5 / 12.5 J on sale); n≥6 = `_alienCurve(n-3)` (the old curve, shifted 3 buddies later),

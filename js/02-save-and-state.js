@@ -80,7 +80,7 @@ function autoSave(){
     totalAliens,alienData,
     drum:{pads:drum.pads,extraSounds:drum.extraSounds,seqTracks:drum.seqTracks},
     matchLevelsCompleted,matchingMultiplier,matchSavedState,matchCrystals,wormMultiplier,wormProgress,phMultiplier,phProgress,phCrystals,bossShot,
-    mgBought:(typeof mgBought!=='undefined')?mgBought:undefined,bdProgress:(typeof bdProgress!=='undefined')?bdProgress:undefined,tipsOwned,tipsSet,tipsMult,vaultSeen,vaultOwned,drumTrackerActive,seqTrackerActive,shopOpenCount,hasSeenSeqHint,
+    mgBought:(typeof mgBought!=='undefined')?mgBought:undefined,bdProgress:(typeof bdProgress!=='undefined')?bdProgress:undefined,tipsOwned,tipsSet,tipsMult,vaultSeen,vaultOwned,vaultKnown,vaultBadges,drumTrackerActive,seqTrackerActive,shopOpenCount,hasSeenSeqHint,
     savedPatterns,savedArrangements,songSlots,
     padSounds:[...padSounds],
     soundVols:{...soundVols},soundVolsV:2,
@@ -128,6 +128,8 @@ let tipsSet=[];  // which tips (0-based) are bought: they can be bought in any o
 let tipsMult=1; // permanent ×1.5 per tip
 let vaultSeen=[]; // Knowledge Vault entries already seen (js/68)
 let vaultOwned=[]; // Knowledge Vault lessons / words bought with points (×1.05 each, js/68)
+let vaultKnown=[]; // v0.2.263: Vault entries whose recall question was answered right (js/68)
+let vaultBadges=[]; // v0.2.263: Vault tabs finished — every recallable entry known (×1.25 each, js/68)
 let vaultMult=1;
 let trailsOn=true;      // v0.2.183 Alien Awakening: all buddy trails on/off (Alien Party menu, js/76)
 let alienSpeedMult=1;
@@ -292,7 +294,11 @@ function loadFromSave(data){
   tipsSet=Array.isArray(data.tipsSet)?data.tipsSet.filter(Number.isInteger):[...Array(tipsOwned).keys()];tipsOwned=tipsSet.length;
   tipsMult=data.tipsMult||1;
   vaultSeen=Array.isArray(data.vaultSeen)?data.vaultSeen.filter(x=>typeof x==='string'):[];
-  vaultOwned=Array.isArray(data.vaultOwned)?data.vaultOwned.filter(x=>typeof x==='string'):[];vaultMult=Math.pow(1.05,vaultOwned.length);
+  vaultOwned=Array.isArray(data.vaultOwned)?data.vaultOwned.filter(x=>typeof x==='string'):[];
+  // v0.2.263: recall marks + finished-tab badges (the Vault's mastery rings)
+  vaultKnown=Array.isArray(data.vaultKnown)?data.vaultKnown.filter(x=>typeof x==='string'):[];
+  vaultBadges=Array.isArray(data.vaultBadges)?data.vaultBadges.filter(x=>typeof x==='string'):[];
+  vaultMult=Math.pow(1.05,vaultOwned.length)*Math.pow(VAULT_BADGE_MULT,vaultBadges.length);
   incEggs=Array.isArray(data.incEggs)?data.incEggs.filter(e=>e&&typeof e==='object'):[];incRacers=Array.isArray(data.incRacers)?data.incRacers.filter(e=>e&&typeof e==='object'):[];
   incLampsBought=Math.max(0,Math.min(6,+data.incLampsBought||0));incAllow=Math.max(0,Math.min(3,+data.incAllow||0));founderEggGiven=!!data.founderEggGiven;spliceCount=Math.max(0,+data.spliceCount||0);goldRecords=Math.max(0,Math.floor(+data.goldRecords||0));vaultUnlocked=!!data.vaultUnlocked;fuseboxOwned=data.fuseboxOwned!==undefined?!!data.fuseboxOwned:!!(data.drum&&data.drum.seqTracks>=1);bunkersOwned=Math.max(1,Math.min(10,Math.floor(+data.bunkersOwned||1)));bunkerMeta=Array.isArray(data.bunkerMeta)?data.bunkerMeta.slice(0,10).map(m=>m&&typeof m==='object'?{name:String(m.name||'').slice(0,14),theme:String(m.theme||'')}:{}):[];raceStats=data.raceStats&&typeof data.raceStats==='object'?{races:+data.raceStats.races||0,wins:+data.raceStats.wins||0}:{races:0,wins:0};
   trailsOn=data.trailsOn!==false;alienSpeedMult=Math.min(3,Math.max(.5,+data.alienSpeed||1));

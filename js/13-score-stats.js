@@ -106,10 +106,14 @@ function buildScoreStats(){
   }
 
   // ── TIPS ──
-  if(tipsOwned>0||(typeof vaultOwned!=='undefined'&&vaultOwned.length)){
+  const _vKnown=(typeof vaultKnown!=='undefined'&&Array.isArray(vaultKnown))?vaultKnown.length:0;
+  const _vBadge=(typeof vaultBadges!=='undefined'&&Array.isArray(vaultBadges))?vaultBadges.length:0;
+  if(tipsOwned>0||(typeof vaultOwned!=='undefined'&&vaultOwned.length)||_vKnown){
     scoreStatsList.appendChild(ssLabel('KNOWLEDGE VAULT'));
     if(tipsOwned>0)scoreStatsList.appendChild(ssRow('💡',`TIPS (${tipsOwned})`,`${tipsOwned} tip${tipsOwned!==1?'s':''} purchased · ×1.5 each`,`×${formatMult(tipsMult)}`,true,'green'));
     if(typeof vaultOwned!=='undefined'&&vaultOwned.length)scoreStatsList.appendChild(ssRow('📚',`VAULT (${vaultOwned.length})`,`${vaultOwned.length} lesson${vaultOwned.length!==1?'s':''} & words unlocked · ×1.05 each`,`×${formatMult(vaultMult)}`,true,'green'));
+    // v0.2.263: what the rings are made of — questions answered right and tabs finished
+    if(_vKnown)scoreStatsList.appendChild(ssRow('🎯',`RECALLED (${_vKnown})`,`${_vKnown} question${_vKnown!==1?'s':''} answered right${_vBadge?' · '+_vBadge+' tab'+(_vBadge!==1?'s':'')+' complete':''}`,`×${formatMult(Math.pow(VAULT_BADGE_MULT,_vBadge))}`,true,'green'));
   }
 
   // ── MATCHING GAME ──

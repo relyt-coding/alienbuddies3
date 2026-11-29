@@ -7,7 +7,10 @@
 <title>Vault Editor · Alien Buddies</title>
 <!--
   VAULT EDITOR (v0.2.194) · alienbuddies.space/vault
-  Pick what goes into the game's Knowledge Vault: name, price, category (tab) and info for each entry.
+  Pick what goes into the game's Knowledge Vault: name, price, category (tab), info and a recall question for each entry.
+  • The recall question is what the card asks after the reading: a right answer pays half the price back and fills a
+    piece of the tab's mastery ring. The FIRST answer you type is the right one. MUSIC WORDS need no question — the game
+    builds one from the definition.
   • Your work saves as a draft in this browser automatically.
   • PREVIEW ON THIS DEVICE makes the game (same browser) use the draft, so you can test before publishing.
   • PUBLISH writes vault/entries.json to GitHub (relyt-coding/alienbuddies3, main) with your own access token; Netlify then
@@ -132,7 +135,8 @@ Promise.all([fetch('/vault/library.json').then(r=>r.json()),fetch('/vault/entrie
   const kinds=[...new Set(LIB.map(x=>x.kind))];$('libKind').innerHTML='<option value="">every kind</option>'+kinds.map(k=>`<option>${esc(k)}</option>`).join('');
   renderEntries();renderLib();status();
 }).catch(e=>{$('status').textContent='Could not load: '+e.message;});
-function status(){$('status').textContent=(dirty?'Draft saved in this browser · not published yet':'Matches the published Vault')+' · '+entries.length+' entr'+(entries.length===1?'y':'ies');}
+function status(){const nq=entries.filter(e=>e.ask&&e.ask.length>=3).length;
+  $('status').textContent=(dirty?'Draft saved in this browser · not published yet':'Matches the published Vault')+' · '+entries.length+' entr'+(entries.length===1?'y':'ies')+(entries.length?' · '+nq+' with a recall question':'');}
 function save(){try{localStorage.setItem(DRAFT,JSON.stringify({entries,at:Date.now()}));}catch(e){}dirty=JSON.stringify(entries)!==JSON.stringify(published);status();}
 // ── the entries ──
 function renderEntries(){
@@ -144,13 +148,20 @@ function renderEntries(){
       <div class="row"><div style="flex:1"><label>Price</label><div class="row"><input class="pr" value="${esc(fmtPrice(e.price))}" placeholder="e.g. 5 mJ"><span class="price-show"></span></div></div>
       <div style="flex:1.3"><label>Category</label><select class="tb">${TABS.map(x=>`<option value="${x.id}"${x.id===e.tab?' selected':''}>${esc(x.name)}</option>`).join('')}</select></div></div>
       <div class="lock">${t.req?'Players see this category once they unlock '+esc(t.req)+'.':''}</div>
-      <label>Info</label><textarea class="tx" placeholder="What players read when they open it">${esc(e.text)}</textarea>`;
+      <label>Info</label><textarea class="tx" placeholder="What players read when they open it">${esc(e.text)}</textarea>
+      <label style="margin-top:.55rem">Recall question <span style="color:#567;font-size:.75rem;letter-spacing:0">optional · asked right after the reading</span></label>
+      <input class="qq" placeholder="e.g. Which drum is the low thump in your chest?" value="${esc((e.ask&&e.ask[0])||'')}">
+      <div class="row" style="margin-top:.3rem"><input class="a1" placeholder="RIGHT answer" value="${esc((e.ask&&e.ask[1])||'')}"><input class="a2" placeholder="wrong answer" value="${esc((e.ask&&e.ask[2])||'')}"><input class="a3" placeholder="wrong (optional)" value="${esc((e.ask&&e.ask[3])||'')}"></div>`;
     const q=s=>c.querySelector(s);
     q('.nm').addEventListener('input',ev=>{e.name=ev.target.value;save();});
     const pr=q('.pr'),ps=q('.price-show');const showP=()=>{const v=parsePrice(pr.value);pr.classList.toggle('bad',v==null);ps.textContent=v==null?'?':'= '+fmtPrice(v);};showP();
     pr.addEventListener('input',()=>{const v=parsePrice(pr.value);if(v!=null){e.price=v;save();}showP();});
     q('.tb').addEventListener('change',ev=>{e.tab=ev.target.value;save();renderEntries();});
     q('.tx').addEventListener('input',ev=>{e.text=ev.target.value;save();});
+    // the recall question: [question, RIGHT answer, wrong, wrong?] — the first answer box is always the right one
+    const readAsk=()=>{const a=['.qq','.a1','.a2','.a3'].map(s=>q(s).value.trim());
+      if(a[0]&&a[1]&&a[2])e.ask=a[3]?[a[0],a[1],a[2],a[3]]:[a[0],a[1],a[2]];else delete e.ask;save();};
+    ['.qq','.a1','.a2','.a3'].forEach(s=>q(s).addEventListener('input',readAsk));
     q('.up').addEventListener('click',()=>{if(i>0){[entries[i-1],entries[i]]=[entries[i],entries[i-1]];save();renderEntries();}});
     q('.dn').addEventListener('click',()=>{if(i<entries.length-1){[entries[i+1],entries[i]]=[entries[i],entries[i+1]];save();renderEntries();}});
     q('.del').addEventListener('click',()=>{if(!confirm('Remove "'+e.name+'" from the Vault?'))return;entries.splice(i,1);save();renderEntries();renderLib();});
@@ -167,14 +178,18 @@ function renderLib(){
   list.slice(0,300).forEach(x=>{const t=tabOf(x.tab),d=document.createElement('div');d.className='li'+(used.has(x.id)?' used':'');d.style.setProperty('--c',t.col);
     d.innerHTML=`<div class="t"><b>${esc(x.name)}</b><span>${esc(x.kind)} · ${esc(t.name)} · was ${esc(fmtPrice(x.price))}</span><p>${esc(x.text)}</p></div><button class="go">${used.has(x.id)?'ADDED':'ADD'}</button>`;
     const b=d.querySelector('button');if(used.has(x.id))b.disabled=true;
-    b.addEventListener('click',()=>{entries.push({id:newId(x.name),from:x.id,name:x.name,tab:x.tab,text:x.text,price:x.price});save();renderEntries();renderLib();toast('Added: '+x.name);});
+    b.addEventListener('click',()=>{const e={id:newId(x.name),from:x.id,name:x.name,tab:x.tab,text:x.text,price:x.price};if(x.ask&&x.ask.length>=3)e.ask=x.ask.slice(0,4);entries.push(e);save();renderEntries();renderLib();toast('Added: '+x.name);});
     box.appendChild(d);});
   if(list.length>300)box.insertAdjacentHTML('beforeend','<div class="empty">…and '+(list.length-300)+' more: search to narrow it down.</div>');
 }
 ['q','libTab','libKind'].forEach(id=>$(id).addEventListener('input',renderLib));
 // ── preview / download / revert ──
 $('preview').addEventListener('change',ev=>{try{localStorage.setItem(PREV,ev.target.checked?'1':'0');}catch(e){}toast(ev.target.checked?'The game on this device now uses your draft':'The game uses the published Vault again');});
-function fileText(){return JSON.stringify({updated:new Date().toISOString().slice(0,10),entries:entries.map(e=>Object.assign({id:e.id,name:e.name.trim(),tab:e.tab,price:e.price,text:e.text.trim()},e.from?{from:e.from}:{}))},null,1)+'\n';}
+function fileText(){return JSON.stringify({updated:new Date().toISOString().slice(0,10),entries:entries.map(e=>{
+  const o={id:e.id,name:e.name.trim(),tab:e.tab,price:e.price,text:e.text.trim()};
+  if(e.ask&&e.ask.length>=3)o.ask=e.ask.slice(0,4);
+  if(e.from)o.from=e.from;
+  return o;})},null,1)+'\n';}
 $('download').addEventListener('click',()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([fileText()],{type:'application/json'}));a.download='entries.json';a.click();});
 $('revert').addEventListener('click',()=>{if(!confirm('Throw away the draft and go back to the published Vault?'))return;entries=JSON.parse(JSON.stringify(published));save();renderEntries();renderLib();});
 // ── publish to GitHub ──

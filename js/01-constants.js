@@ -105,7 +105,9 @@ function alienDiscount(n){
   return Math.pow(10,i<=k?ALIEN_L[i]:ALIEN_L[k]+(ALIEN_L[k]-ALIEN_L[k-1])*(i-k));
 }
 const _disc=c=>{const d=progressDiscount();return d>1?Math.max(1,Math.round(c/d)):c;};
-const GAME_VERSION='0.2.262'; // bump on every delivered build (shown in Settings and on the home screen)
+// Knowledge Vault (js/68): each finished tab pays one permanent ×1.25 tap multiplier, on top of the ×1.05 per entry
+const VAULT_BADGE_MULT=1.25;
+const GAME_VERSION='0.2.263'; // bump on every delivered build (shown in Settings and on the home screen)
 const BASE_CPS=5;
 const UNLOCK_COST=Math.round((bump30(60000000))*SHOP_SALE);
 const ALIEN_POWER_UNLOCK_COST=Math.round((bump30(600000000))*SHOP_SALE);

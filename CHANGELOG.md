@@ -2,6 +2,12 @@
 
 Newest first. Maintained by sync-alienbuddies.ps1.
 
+## v0.2.263 - 2026-11-28 19:52
+- The Knowledge Vault teaches now. Buy a lesson, read it, and the same card asks you one short question: answer it right and half the price comes straight back, and the card is stamped as recalled. A wrong answer costs nothing — it shows you the right one so you learn it.
+- Every tab has a mastery ring that fills as you recall what is in it, and each card you recall gets a star. Finish a tab and it is marked complete for a badge, one more permanent ×1.25 tap boost, and a short sting that climbs a step higher for each of the nine tabs.
+- Music words ask themselves ("Which word means…?") out of their own definitions, so every word in the Vault can be recalled too.
+- On a computer the Vault's arrow keys pick an answer and Space takes it, so nothing gets answered by accident.
+
 ## v0.2.262 - 2026-11-28 11:06
 - Both Planet Hop bosses were redrawn from scratch. The Frost Scorpion is a plated ice shell on six jointed legs with a dark visor and glowing eye, a big two-jawed pincer, ice shards along its back and a tail of plates arching over it with a barb that lights up as it winds up.
 - Magma Bloom is a gnarled stem with thorns and roots, two rings of leaves around a molten throat, teeth, a pumping heart of fire and embers drifting off it.

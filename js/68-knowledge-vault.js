@@ -167,13 +167,89 @@ function vaultPrices(){
 function vaultEntryCost(e){return e?(vaultPrices()[e.id]||VAULT_PRICE_FIRST):VAULT_PRICE_FIRST;}
 function vaultBuyEntry(e,quiet){
   const c=vaultEntryCost(e);if(vaultHasEntry(e)||score<c||!e.on())return false;
-  score-=c;vaultOwned.push(e.id);vaultMult=Math.pow(1.05,vaultOwned.length);if(!vaultSeen.includes(e.id))vaultSeen.push(e.id);
+  score-=c;vaultOwned.push(e.id);vaultRecalcMult();if(!vaultSeen.includes(e.id))vaultSeen.push(e.id);
   try{playSfxTierUnlock(Math.min(12,vaultOwned.length%12+1),0.3);}catch(err){}
   if(!quiet)showToast((e.kind==='word'?'New word: ':'Unlocked: ')+e.title+' · ×1.05 tap boost');
   if(typeof renderUI==='function')renderUI();if(typeof autoSave==='function')autoSave();
   return true;
 }
 function vaultAnyNew(){return VAULT_TABS.some(t=>vaultTabHasNew(t.id));}
+
+// ══════════════════════════════════════════════
+//  RECALL (v0.2.263) — the Vault teaches instead of filing.
+//  Reading a card still costs energy and still gives ×1.05. Then the card asks ONE short question:
+//    · right  → half the price comes straight back and the entry is KNOWN for good (a chip of the tab's ring)
+//    · wrong  → shows the right answer and costs nothing at all; the card can be opened again for another go
+//  A tab whose questions are all known is FINISHED: a badge, one more permanent ×1.25 boost and a sting that climbs a step
+//  for every tab (nine of them, they build). Everything stays inside the card — no quiz screen, no timers, no scores.
+// ══════════════════════════════════════════════
+const VAULT_KNOWN='c_';   // owned/known ids carry the custom-entry prefix (js/84)
+function vaultRecalcMult(){vaultMult=Math.pow(1.05,vaultOwned.length)*Math.pow(VAULT_BADGE_MULT,vaultBadges.length);}
+function vaultHash(s){let h=0;for(let i=0;i<s.length;i++)h=(h*31+s.charCodeAt(i))|0;return Math.abs(h);}
+function vaultEsc(s){return String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));}
+// The question for an entry: written by hand in the editor ("ask": [question, right, wrong, wrong?]). MUSIC WORDS carry no
+// hand-written question — their definition IS the question ("Which word means …?") and two neighbouring words are the wrong
+// answers, so all 160 of them work the day they are published.
+function vaultAskFor(e){
+  if(!e)return null;
+  if(Array.isArray(e.ask)&&e.ask.length>=3)return{q:e.ask[0],right:e.ask[1],wrongs:e.ask.slice(2,4)};
+  if(e.tab!=='words')return null;
+  const self=e.name||e.title;if(!self||!e.text)return null;
+  const pool=(typeof VAULT_CUSTOM!=='undefined'?VAULT_CUSTOM:[]).filter(x=>x.tab==='words'&&x.id!==e.id&&x.name&&x.text);
+  if(pool.length<2)return null;
+  const wrongs=[];let i=vaultHash(e.id)%pool.length;
+  for(let n=0;n<2&&n<pool.length;n++){
+    let guard=0;while(wrongs.indexOf(pool[i].name)>=0&&guard++<pool.length)i=(i+1)%pool.length;
+    wrongs.push(pool[i].name);i=(i+5)%pool.length;}
+  return{q:'Which word means: “'+e.text+'”?',right:self,wrongs};
+}
+function vaultKnowledge(){return typeof VAULT_CUSTOM!=='undefined'?VAULT_CUSTOM:[];}
+// ids arrive in both shapes (raw "l_kit" from the data, "c_l_kit" from the tiles), so one key for the save
+function vaultKnownKey(id){id=String(id==null?'':id);return id.indexOf(VAULT_KNOWN)===0?id:VAULT_KNOWN+id;}
+function vaultEntryKnown(id){return vaultKnown.indexOf(vaultKnownKey(id))>=0;}
+// what a tab's ring shows: entries in it that can be asked about, and how many of those are known
+function vaultMastery(tab){
+  const list=vaultKnowledge().filter(e=>e.tab===tab&&vaultAskFor(e));
+  const known=list.filter(e=>vaultEntryKnown(e.id)).length;
+  return{total:list.length,known,done:list.length>0&&known>=list.length};
+}
+// right answer: pay half the price back, mark it known, and finish the tab if that was the last one
+function vaultMarkKnown(e){
+  const id=vaultKnownKey(e.id);
+  if(vaultKnown.indexOf(id)>=0)return 0;
+  vaultKnown.push(id);
+  const bonus=Math.max(1,Math.round(vaultEntryCost(e)*0.5));
+  score+=bonus;
+  const tab=VAULT_TABS.find(t=>t.id===e.tab),m=vaultMastery(e.tab),done=m.done&&tab&&vaultBadges.indexOf(tab.id)<0;
+  if(done)vaultBadges.push(tab.id);
+  vaultRecalcMult();
+  try{playSfxVaultRecall(done);}catch(err){}
+  if(done){try{playSfxVaultTab(VAULT_TABS.indexOf(tab));}catch(err){}showToast('★ '+tab.name+' COMPLETE · ×'+VAULT_BADGE_MULT+' tap boost');}
+  if(typeof renderUI==='function')renderUI();
+  if(typeof autoSave==='function')autoSave();
+  return bonus;
+}
+// the right-answer chime; a finished tab swaps it for the tab sting
+function playSfxVaultRecall(tabDone){
+  if(typeof sfxOn!=='undefined'&&!sfxOn)return;if(tabDone)return;
+  let ctx=null;try{ctx=getCtx();}catch(e){return;}
+  if(!ctx||!masterGainNode)return;const now=ctx.currentTime;
+  [523.25,783.99,1046.5].forEach((f,i)=>{const o=ctx.createOscillator(),g=ctx.createGain();o.type='triangle';o.frequency.value=f;
+    g.gain.setValueAtTime(0,now+i*.06);g.gain.linearRampToValueAtTime(.12,now+i*.06+.02);g.gain.exponentialRampToValueAtTime(.001,now+i*.06+.4);
+    o.connect(g);g.connect(masterGainNode);o.start(now+i*.06);o.stop(now+i*.06+.45);});
+}
+// nine stings that build: tab 1 starts low, every later tab starts a step higher up a pentatonic ladder
+const VAULT_STING_STEPS=[0,2,4,7,9,12,14,16,19];
+function playSfxVaultTab(idx){
+  if(typeof sfxOn!=='undefined'&&!sfxOn)return;
+  let ctx=null;try{ctx=getCtx();}catch(e){return;}
+  if(!ctx||!masterGainNode)return;const now=ctx.currentTime;
+  const semi=VAULT_STING_STEPS[Math.max(0,Math.min(8,idx|0))];
+  [0,4,7,12].forEach((n,i)=>{const f=261.63*Math.pow(2,(semi+n)/12),o=ctx.createOscillator(),g=ctx.createGain();
+    o.type=i===3?'triangle':'sine';o.frequency.value=f;
+    g.gain.setValueAtTime(0,now+i*.1);g.gain.linearRampToValueAtTime(.14,now+i*.1+.03);g.gain.exponentialRampToValueAtTime(.001,now+i*.1+1.1);
+    o.connect(g);g.connect(masterGainNode);o.start(now+i*.1);o.stop(now+i*.1+1.15);});
+}
 
 // ── the page ──
 let vaultTab=null;
@@ -210,6 +286,32 @@ body.desktop-mode #vaultBox{border-radius:20px;height:86vh;}
 #vaultPop b{display:block;font-family:'Bebas Neue',sans-serif;font-weight:400;font-size:1.6rem;letter-spacing:.08em;color:var(--c);margin:.15rem 0 .45rem;}
 #vaultPop p{font-family:system-ui,-apple-system,'Segoe UI',sans-serif;color:#d0d0da;font-size:1rem;line-height:1.5;margin:0 0 .6rem;}
 #vaultPop .vpp-boost{font-family:'Bebas Neue',sans-serif;font-size:.95rem;letter-spacing:.12em;color:var(--c);opacity:.85;}
+/* v0.2.263: the recall question lives inside the card */
+#vaultPop .vpp-q{margin:.15rem 0 .1rem;}
+#vaultPop .vpp-ql{font-family:'Bebas Neue',sans-serif;font-size:.8rem;letter-spacing:.2em;color:#8a8a9a;}
+#vaultPop .vpp-qp{font-family:system-ui,-apple-system,'Segoe UI',sans-serif;font-size:.95rem;line-height:1.4;color:#e8e8f0;font-weight:600;margin:.15rem 0 .5rem;}
+#vaultPop .vpp-as{display:flex;flex-direction:column;gap:.35rem;}
+#vaultPop .vpp-a{display:block;width:100%;text-align:left;font-family:system-ui,-apple-system,'Segoe UI',sans-serif;font-size:.95rem;line-height:1.3;letter-spacing:0;
+  background:#16161f;color:#d8d8e4;border:1px solid #2a2a36;border-radius:10px;padding:.5rem .6rem;margin:0;cursor:pointer;}
+#vaultPop .vpp-a.sel{box-shadow:inset 0 0 0 2px #e0e055;}
+#vaultPop .vpp-a.right{background:#102a18;border-color:#3d8f56;color:#a8f0bd;}
+#vaultPop .vpp-a:disabled{opacity:.5;cursor:default;}
+#vaultPop .vpp-ok{font-family:'Bebas Neue',sans-serif;font-size:1.15rem;letter-spacing:.1em;color:#7bd88f;margin:.15rem 0 .1rem;}
+#vaultPop .vpp-r{color:#ffd23f;}
+#vaultPop .vpp-sub{font-family:system-ui,-apple-system,'Segoe UI',sans-serif;font-size:.88rem;line-height:1.45;color:#b9b9c8;letter-spacing:0;margin:.3rem 0 .1rem;}
+#vaultPop .vpp{max-height:92vh;overflow-y:auto;-webkit-overflow-scrolling:touch;}
+/* mastery: a ring on every tab pill, a recall line above the grid, a star on a known tile */
+.vt-ring{display:inline-block;width:15px;height:15px;vertical-align:-2px;margin-right:.35rem;flex-shrink:0;}
+.vt-ring svg{display:block;width:15px;height:15px;transform:rotate(-90deg);}
+.vt-ring-bg{fill:none;stroke:#2a2a34;stroke-width:3;}
+.vt-ring-fg{fill:none;stroke:var(--c);stroke-width:3;stroke-linecap:round;transition:stroke-dasharray .3s;}
+.vt-tab.done{border-color:var(--c);}
+.vt-tab.done .vt-label::after{content:' ★';}
+.vb-mast{display:flex;align-items:center;justify-content:space-between;gap:.5rem;font-family:'Bebas Neue',sans-serif;font-size:.9rem;letter-spacing:.14em;color:#7a7a8a;margin-bottom:.5rem;}
+.vb-mast b{font-weight:400;color:#e8e8f0;}
+.vb-badge{font-family:'Bebas Neue',sans-serif;font-size:.9rem;letter-spacing:.14em;color:#ffd23f;border:1px solid #4a4a1a;border-radius:8px;padding:.1rem .5rem;background:#14140a;}
+.vb-tile.known{background:linear-gradient(160deg,#121c16,#0b0b12);border-color:#2a4a32;}
+.vb-tile.known .vb-t-foot{color:#7bd88f;opacity:1;}
 #vaultPop button{margin-top:.8rem;font-family:'Bebas Neue',sans-serif;font-size:1.1rem;letter-spacing:.14em;background:var(--c);color:#111;border:0;border-radius:10px;padding:.45rem 1.6rem;cursor:pointer;}
 #vaultHelpBtn{flex-shrink:0;width:2.1rem;height:2.1rem;border-radius:50%;border:1px solid #4a4a2a;background:#14140a;color:#d8d860;font-family:'Bebas Neue',sans-serif;font-size:1.25rem;line-height:1;padding:0;cursor:pointer;position:absolute;left:1.1rem;top:50%;transform:translateY(-40%);}
 #vaultHelp{position:fixed;inset:0;z-index:100000;display:none;align-items:center;justify-content:center;background:rgba(0,0,0,.55);padding:1.2rem;}
@@ -298,25 +400,83 @@ function vaultPrep(){
 }
 // v0.2.159: how boosts work is a pop-up (the first time the Vault opens, then behind the ? button), not a line on every tab
 function vaultHelp(force){
-  if(!force&&vaultSeen.includes('__help'))return;
-  if(!vaultSeen.includes('__help'))vaultSeen.push('__help');
+  // v0.2.263: the help text now explains the recall question, so everyone gets it once more (the old key was '__help')
+  if(!force&&vaultSeen.includes('__help2'))return;
+  if(!vaultSeen.includes('__help2'))vaultSeen.push('__help2');
   let h=document.getElementById('vaultHelp');
   if(!h){h=document.createElement('div');h.id='vaultHelp';
-    h.innerHTML='<div class="vhp"><b>KNOWLEDGE VAULT</b><p>Every lesson, fact or music word you buy here is a permanent <em>×1.05</em> tap boost. Tips are bigger: <em>×1.5</em> each.</p><p>New pages show up as you unlock more of the game.</p><button type="button">GOT IT</button></div>';
+    h.innerHTML='<div class="vhp"><b>KNOWLEDGE VAULT</b><p>Every lesson, fact or music word you buy here is a permanent <em>×1.05</em> tap boost. Tips are bigger: <em>×1.5</em> each.</p><p>Then the card asks you <em>one short question</em>. Get it right and half the price comes straight back, and one piece of that tab\'s ring lights up. A wrong answer costs nothing — it shows you the right one.</p><p>Fill a whole tab\'s ring for a badge and a bigger boost.</p><button type="button">GOT IT</button></div>';
     h.addEventListener('click',e=>{if(e.target===h||e.target.tagName==='BUTTON')h.classList.remove('on');});
     document.body.appendChild(h);}
   h.classList.add('on');if(typeof autoSave==='function')try{autoSave();}catch(e){}
 }
-// v0.2.175: one entry, read in a pop-up
+// v0.2.175: one entry, read in a pop-up. v0.2.263: the same card then asks its ONE recall question.
+let vaultAskSel=-1;
 function vaultPop(o){
   let h=document.getElementById('vaultPop');
-  if(!h){h=document.createElement('div');h.id='vaultPop';h.innerHTML='<div class="vpp"><div class="vpp-k"></div><b></b><p></p><div class="vpp-boost"></div><button type="button">GOT IT</button></div>';
-    h.addEventListener('click',e=>{if(e.target===h||e.target.tagName==='BUTTON')h.classList.remove('on');});document.body.appendChild(h);}
+  if(!h){h=document.createElement('div');h.id='vaultPop';
+    h.innerHTML='<div class="vpp"><div class="vpp-k"></div><b class="vpp-t"></b><p class="vpp-tx"></p><div class="vpp-q"></div><div class="vpp-boost"></div><button class="vpp-go" type="button">GOT IT</button></div>';
+    h.addEventListener('click',e=>{const t=e.target;if(t===h||(t.closest&&t.closest('.vpp-go')))h.classList.remove('on');});document.body.appendChild(h);}
   const box=h.querySelector('.vpp');box.style.setProperty('--c',o.col);
-  h.querySelector('.vpp-k').textContent=o.kind;h.querySelector('b').textContent=o.title;h.querySelector('p').textContent=o.text;
+  h.querySelector('.vpp-k').textContent=o.kind;h.querySelector('.vpp-t').textContent=o.title;h.querySelector('.vpp-tx').textContent=o.text;
   h.querySelector('.vpp-boost').textContent=o.boost+' · ACTIVE';
+  const q=h.querySelector('.vpp-q');q.className='vpp-q';q.innerHTML='';vaultAskSel=-1;
+  if(o.known)q.innerHTML='<div class="vpp-ok">★ RECALLED</div>';
+  else if(o.ask&&o.entry)vaultAskBuild(q,o);
   h.classList.remove('on');void h.offsetWidth;h.classList.add('on');
 }
+// the question: answers are shuffled every time the card opens, so the position never gives it away
+function vaultAskBuild(q,o){
+  const opts=[{t:o.ask.right,ok:true}].concat(o.ask.wrongs.map(w=>({t:w,ok:false})));
+  for(let i=opts.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));const x=opts[i];opts[i]=opts[j];opts[j]=x;}
+  const lab=document.createElement('div');lab.className='vpp-ql';lab.textContent='QUICK RECALL';q.appendChild(lab);
+  const pr=document.createElement('div');pr.className='vpp-qp';pr.textContent=o.ask.q;q.appendChild(pr);
+  const wrap=document.createElement('div');wrap.className='vpp-as';
+  opts.forEach(op=>{
+    const b=document.createElement('button');b.type='button';b.className='vpp-a';b.textContent=op.t;
+    b.addEventListener('click',()=>{
+      if(!q.hasAttribute('data-ask'))return;
+      q.removeAttribute('data-ask');
+      if(op.ok){
+        const bonus=vaultMarkKnown(o.entry);
+        q.className='vpp-q known';
+        q.innerHTML='<div class="vpp-ok">★ RIGHT · +'+fmtJh(bonus)+' back</div>'+(vaultMastery(o.entry.tab).done?'<div class="vpp-sub">TAB COMPLETE · ×'+VAULT_BADGE_MULT+' tap boost</div>':'');
+      }else{
+        q.className='vpp-q shown';
+        const all=q.querySelectorAll('.vpp-a');
+        for(let i=0;i<all.length;i++){all[i].disabled=true;if(all[i].textContent===o.ask.right)all[i].classList.add('right');}
+        q.insertAdjacentHTML('beforeend','<div class="vpp-sub">It’s <span class="vpp-r">'+vaultEsc(o.ask.right)+'</span>. No bonus this time — open the card again for another go.</div>');
+      }
+      try{if(typeof renderVault==='function')renderVault();}catch(err){}
+    });
+    wrap.appendChild(b);
+  });
+  q.appendChild(wrap);
+  q.setAttribute('data-ask','1');
+}
+// keyboard: while a question is open the arrows pick an answer and Space / Enter takes it (the Vault's own ring, js/92,
+// would otherwise press the first thing it finds). Nothing is picked until the player moves, so Space can't answer by accident.
+document.addEventListener('keydown',e=>{
+  const h=document.getElementById('vaultPop');
+  if(!h||!h.classList.contains('on'))return;
+  const q=h.querySelector('.vpp-q');if(!q||!q.hasAttribute('data-ask'))return;
+  const btns=q.querySelectorAll('.vpp-a');if(!btns.length)return;
+  const k=e.code||e.key;
+  if(k==='ArrowDown'||k==='ArrowRight'||k==='ArrowUp'||k==='ArrowLeft'){
+    e.preventDefault();e.stopImmediatePropagation();
+    const d=(k==='ArrowDown'||k==='ArrowRight')?1:-1;
+    vaultAskSel=(vaultAskSel+d+btns.length)%btns.length;
+    for(let i=0;i<btns.length;i++)btns[i].classList.toggle('sel',i===vaultAskSel);
+    return;
+  }
+  if(k==='Space'||k==='Enter'||k==='NumpadEnter'){
+    e.preventDefault();e.stopImmediatePropagation();
+    if(e.repeat)return;
+    if(vaultAskSel<0){vaultAskSel=0;btns[0].classList.add('sel');return;}   // first press only picks the first answer
+    btns[vaultAskSel].click();
+  }
+},true);
+
 document.addEventListener('click',e=>{if(e.target&&e.target.id==='vaultHelpBtn'){e.stopPropagation();vaultHelp(true);}});
 function openVault(){
   if(vaultIsPage()&&typeof swipeNavGo==='function'){
@@ -362,7 +522,18 @@ function renderVault(scrollTab){
   tabsEl.innerHTML='';
   VAULT_TABS.forEach(t=>{
     if(!vaultTabShown(t.id))return;
-    const b=document.createElement('button');b.type='button';b.className='vt-tab'+(t.id===vaultTab?' on':'');b.style.setProperty('--c',t.col);b.textContent=t.name;
+    const b=document.createElement('button');b.type='button';b.className='vt-tab'+(t.id===vaultTab?' on':'');b.style.setProperty('--c',t.col);
+    // v0.2.263: the mastery ring — how much of this tab has been READ AND RECALLED, not just bought
+    const m=vaultMastery(t.id);
+    if(m.total){
+      const r=document.createElement('span');r.className='vt-ring';
+      const C=2*Math.PI*7.5,fill=C*m.known/m.total;
+      r.innerHTML='<svg viewBox="0 0 20 20" aria-hidden="true"><circle class="vt-ring-bg" cx="10" cy="10" r="7.5"></circle><circle class="vt-ring-fg" cx="10" cy="10" r="7.5" stroke-dasharray="'+fill.toFixed(1)+' '+C.toFixed(1)+'"></circle></svg>';
+      b.appendChild(r);
+      if(m.done)b.classList.add('done');
+      b.title=m.known+' / '+m.total+' recalled';
+    }
+    const lb=document.createElement('span');lb.className='vt-label';lb.textContent=t.name;b.appendChild(lb);
     const any=vaultEntries(t.id).some(e=>e.on())||vaultTipsIn(t.id).some(i=>i<far);if(!any)b.classList.add('empty');
     const buy=vaultTabCanBuy(t.id),nw=t.id!==vaultTab&&vaultTabHasNew(t.id);
     if(buy||nw){const d=document.createElement('i');d.className='vt-dot';b.appendChild(d);if(buy)b.classList.add('buy');}
@@ -381,16 +552,23 @@ function renderVault(scrollTab){
     box.innerHTML='<b>🔒 '+esc(tab.name)+'</b><span>Unlock '+esc(VAULT_REQ_NAME[tab.req]||'it')+' in the skill tree to open this part of the Vault.</span>';
     body.appendChild(box);if(!scrollTab)body.scrollTop=keepY;return;}
   let locked=0;
+  // v0.2.263: how much of this tab has been recalled — the ring on the tab, spelled out, over the grid
+  const mast=vaultMastery(tab.id);
+  if(mast.total){
+    const row=el('div','vb-mast');
+    row.innerHTML='<span>RECALLED <b>'+mast.known+'</b> / '+mast.total+'</span>'+(mast.done?'<span class="vb-badge">★ TAB COMPLETE</span>':'');
+    body.appendChild(row);
+  }
   // v0.2.175: a GRID of boxes, 4 per row. Tap a box you own to read it in a pop-up; tap one you can afford to unlock
   //   it (it opens straight away). Too expensive: the box gives a little shake.
   const grid=el('div','vb-grid');body.appendChild(grid);
-  const tile=(o)=>{const t=el('button','vb-tile'+(o.own?' own':' closed')+(o.can?' can':'')+(o.isNew?' new':''));t.type='button';t.style.setProperty('--c',o.col);
+  const tile=(o)=>{const t=el('button','vb-tile'+(o.own?' own':' closed')+(o.can?' can':'')+(o.isNew?' new':'')+(o.own&&o.known?' known':''));t.type='button';t.style.setProperty('--c',o.col);
     t.appendChild(el('span','vb-t-name',esc(o.title)));
-    t.appendChild(el('span','vb-t-foot',o.own?(o.badge||'✓'):fmtJh(o.cost)));
+    t.appendChild(el('span','vb-t-foot',o.own?(o.known?'★':(o.badge||'✓')):fmtJh(o.cost)));
     t.addEventListener('click',()=>{
       if(o.own){vaultPop(o);return;}
       if(!o.can){t.classList.remove('nope');void t.offsetWidth;t.classList.add('nope');return;}
-      if(o.buy()){vaultPop(o);renderVault();}});
+      if(o.buy()){vaultPop(Object.assign({},o,{own:true,known:false,ask:o.entry?vaultAskFor(o.entry):null}));renderVault();}});
     grid.appendChild(t);};
   // TIPS in this tab
   const tips=vaultTipsIn(tab.id);
@@ -403,7 +581,8 @@ function renderVault(scrollTab){
   // cheapest first (the MUSIC WORDS too), so the price climbs as you go down the page
   open.map((e,i)=>[vaultEntryCost(e),i,e]).sort((a,b)=>a[0]-b[0]||a[1]-b[1]).map(x=>x[2]).forEach(e=>{const own=vaultHasEntry(e),ec=vaultEntryCost(e);
     tile({own,cost:ec,can:!own&&score>=ec,col:tab.id==='words'?'#ffd23f':col,title:e.title,kind:tab.id==='words'?'MUSIC WORD':e.src?'FROM THE '+e.src:'LESSON',
-      text:e.text,boost:'×1.05 tap boost',isNew:vaultIsNew(e),buy:()=>vaultBuyEntry(e,true)});});
+      text:e.text,boost:'×1.05 tap boost',isNew:vaultIsNew(e),buy:()=>vaultBuyEntry(e,true),
+      entry:e,ask:own?vaultAskFor(e):null,known:own&&vaultEntryKnown(e.id)});});
   if(!open.length&&!shownTips.length)body.appendChild(el('div','vb-locked','NOTHING HERE YET'));
   if(!scrollTab)body.scrollTop=keepY;
 }

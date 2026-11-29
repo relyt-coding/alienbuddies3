@@ -62,7 +62,13 @@
 "tab": "basics",
 "text": "Every hit of a drum pad makes a little energy, counted in joules (J). A plain tap makes 0.1 millijoules (mJ), and a millijoule is a thousandth of a joule. 1,000 J is a kilojoule (kJ), 1,000 kJ is a megajoule (MJ), then gigajoules (GJ) and up. Multipliers stack by multiplying: a ×2 and a ×3 together make ×6, which is why small boosts add up fast.",
 "price": 50,
-"kind": "LESSON"
+"kind": "LESSON",
+"ask": [
+"A ×2 boost and a ×3 boost are both on. What do they make together?",
+"×6",
+"×5",
+"×2.5"
+]
 },
 {
 "id": "l_gems",
@@ -70,7 +76,13 @@
 "tab": "basics",
 "text": "Each alien buddy makes 1 Alien Gem every minute, even while you're busy doing something else. Gems are spent in the skill tree.",
 "price": 50,
-"kind": "LESSON"
+"kind": "LESSON",
+"ask": [
+"How often does each alien buddy make a gem?",
+"Every minute",
+"Every second",
+"Once a day"
+]
 },
 {
 "id": "l_tree",
@@ -78,7 +90,13 @@
 "tab": "basics",
 "text": "The skill tree is a map of galaxies. Every node you unlock opens a new sound, feature or minigame, and many of them teach you a new music fact. You'll find those facts again here in the Vault.",
 "price": 4500000000000000,
-"kind": "LESSON"
+"kind": "LESSON",
+"ask": [
+"What does each skill-tree node open?",
+"A new sound, feature or minigame",
+"A new save slot",
+"A new buddy name"
+]
 },
 {
 "id": "l_match",
@@ -86,7 +104,13 @@
 "tab": "basics",
 "text": "The Matching Game gives you permanent energy multipliers. The minigames in the Cockpit (Planet Hop, Worm Whack and more) boost your Alien Gems instead.",
 "price": 86,
-"kind": "LESSON"
+"kind": "LESSON",
+"ask": [
+"What does the Matching Game give you?",
+"Permanent energy multipliers",
+"Alien Gems",
+"Extra bunker space"
+]
 },
 {
 "id": "b_watt",
@@ -94,7 +118,13 @@
 "tab": "basics",
 "text": "Joules measure how much energy there is; watts measure how fast it flows. One watt is one joule every second. Picture a bucket and a hose: the water in the bucket is joules, and how fast the hose pours is watts. A 10 W LED bulb uses 10 joules every second, and a 1,000 W microwave uses 1,000. The watt is named after James Watt, who improved the steam engine, and the joule after James Joule, who showed that heat and movement are both forms of energy.",
 "price": 61,
-"kind": "LESSON"
+"kind": "LESSON",
+"ask": [
+"A watt measures how fast energy flows. Which one is a watt?",
+"One joule every second",
+"One joule every hour",
+"A thousand joules"
+]
 },
 {
 "id": "b_soundpower",
@@ -102,7 +132,13 @@
 "tab": "basics",
 "text": "Sound really does carry energy, just very little of it. A person talking puts out about a hundred-thousandth of a watt of sound, and a whole orchestra playing as loud as it can makes less than 100 watts. Your ears are astonishingly sensitive.",
 "price": 73,
-"kind": "LESSON"
+"kind": "LESSON",
+"ask": [
+"How much sound power does a whole orchestra at full volume make?",
+"Less than 100 watts",
+"About 10,000 watts",
+"About a megawatt"
+]
 },
 {
 "id": "b_compound",
@@ -110,7 +146,13 @@
 "tab": "basics",
 "text": "A ×1.05 boost looks tiny, but boosts multiply each other. Fourteen of them together are about ×2, and twenty-eight are about ×4. Growth that multiplies like this is called compound growth, and it is the same maths that makes savings grow in a bank.",
 "price": 89,
-"kind": "LESSON"
+"kind": "LESSON",
+"ask": [
+"Fourteen ×1.05 boosts together come to about…",
+"×2",
+"×14",
+"×1.7"
+]
 },
 {
 "id": "b_practice",
@@ -118,7 +160,13 @@
 "tab": "basics",
 "text": "Musicians get better faster with short practice every day than with one long session a week. Your brain keeps working on a new skill while you rest and sleep, so ten minutes today and ten tomorrow beats twenty minutes once.",
 "price": 110,
-"kind": "LESSON"
+"kind": "LESSON",
+"ask": [
+"Which practice makes a musician improve faster?",
+"A short session every day",
+"One long session a week",
+"Only practising before a show"
+]
 },
 {
 "id": "b_listen",
@@ -126,7 +174,13 @@
 "tab": "basics",
 "text": "Pick a song you love and listen to it four times. First follow only the drums, then only the bass, then the singer, then everything else. Producers call this active listening, and it is the fastest way to learn how songs are built.",
 "price": 1200,
-"kind": "LESSON"
+"kind": "LESSON",
+"ask": [
+"When you listen actively, what do you follow first?",
+"Only the drums",
+"Only the singer",
+"Everything at once"
+]
 },
 {
 "id": "b_party",
@@ -134,7 +188,13 @@
 "tab": "basics",
 "text": "People have danced to drums for as long as there have been drums. Music made for dancing keeps a steady, strong beat so a whole room can move together: that is true of a waltz, a samba, disco and house music alike.",
 "price": 1000000,
-"kind": "LESSON"
+"kind": "LESSON",
+"ask": [
+"Why does dance music keep such a strong, steady beat?",
+"So a whole room can move together",
+"So it is cheaper to record",
+"So the singers never run out of breath"
+]
 },
 {
 "id": "l_hatch",
@@ -142,7 +202,13 @@
 "tab": "buddies",
 "text": "Every alien buddy hatches from an egg, and no two games hatch them in the same order. Every 10th buddy comes from a special egg.",
 "price": 150,
-"kind": "LESSON"
+"kind": "LESSON",
+"ask": [
+"Which buddies come from a special egg?",
+"Every 10th one",
+"Only the first one",
+"Only the last one"
+]
 },
 {
 "id": "l_bunker",
@@ -150,7 +216,13 @@
 "tab": "buddies",
 "text": "The bunker is your buddies' home: 100 buddies fit in each bunker. Tap any buddy to see it up close and give it a name.",
 "price": 250,
-"kind": "LESSON"
+"kind": "LESSON",
+"ask": [
+"How many buddies fit in one bunker?",
+"100",
+"50",
+"250"
+]
 },
 {
 "id": "l_designer",
@@ -158,7 +230,13 @@
 "tab": "buddies",
 "text": "In the Alien Designer you can dress your buddies in hats, glasses and shoes. Every buddy keeps its own outfit, and it shows everywhere that buddy goes.",
 "price": 2.7e+50,
-"kind": "LESSON"
+"kind": "LESSON",
+"ask": [
+"What can you give a buddy in the Alien Designer?",
+"Hats, glasses and shoes",
+"A new voice",
+"A new name only"
+]
 },
 {
 "id": "a_golden",
@@ -166,7 +244,13 @@
 "tab": "buddies",
 "text": "In 1977 NASA launched two Voyager spacecraft, each carrying a gold-plated record for anyone out there who finds it. It holds greetings in 55 languages and music from around the world, from Bach and Beethoven to Chuck Berry's \"Johnny B. Goode\". Both spacecraft have now left the solar system.",
 "price": 2100000,
-"kind": "LESSON"
+"kind": "LESSON",
+"ask": [
+"What did NASA put on both Voyager spacecraft?",
+"A gold record of greetings and music",
+"A book of maps of Earth",
+"A radio for aliens to answer"
+]
 },
 {
 "id": "a_space",
@@ -174,7 +258,13 @@
 "tab": "buddies",
 "text": "Sound is a vibration, and it needs something to travel through: air, water or something solid. Space is almost completely empty, so sound cannot cross it. Astronauts talk by radio, which is a kind of light, not sound.",
 "price": 290000000000000,
-"kind": "LESSON"
+"kind": "LESSON",
+"ask": [
+"Why can't you hear a sound in space?",
+"There is nothing for the sound to travel through",
+"Space is far too cold",
+"Radios block the sound"
+]
 },
 {
 "id": "a_choir",
@@ -182,7 +272,13 @@
 "tab": "buddies",
 "text": "When many voices sing the same note, no two are exactly alike: each is a hair higher or lower and starts a moment earlier or later. Those tiny differences are what make a choir sound big and warm instead of like one loud voice.",
 "price": 21000000,
-"kind": "LESSON"
+"kind": "LESSON",
+"ask": [
+"Why does a choir sound big and warm?",
+"Every voice is a little different",
+"Everyone sings the exact same way",
+"The room adds electricity"
+]
 },
 {
 "id": "a_penta",
@@ -190,7 +286,13 @@
 "tab": "buddies",
 "text": "A pentatonic scale has just five notes, chosen so that none of them clash. Play them in any order and it sounds like a tune, which is why so much folk music, blues and rock around the world is built on it.",
 "price": 210000000,
-"kind": "LESSON"
+"kind": "LESSON",
+"ask": [
+"Why can you play the five notes of a pentatonic scale in any order and it still sounds like a tune?",
+"Its notes are chosen so none of them clash",
+"All five notes are the same",
+"The notes are all very high"
+]
 },
 {
 "id": "a_animals",
@@ -198,7 +300,13 @@
 "tab": "buddies",
 "text": "Humans are not the only music makers. Humpback whales sing songs that last for minutes and slowly change from year to year, and many birds learn their songs from their parents, the way you learn to talk.",
 "price": 7.9e+27,
-"kind": "LESSON"
+"kind": "LESSON",
+"ask": [
+"Which animal sings songs that slowly change from year to year?",
+"The humpback whale",
+"The house cat",
+"The goldfish"
+]
 },
 {
 "id": "s_pigment_lab",
@@ -206,7 +314,13 @@
 "tab": "buddies",
 "text": "Pigments make colour by soaking up some light and bouncing the rest back: a red pigment reflects red light and absorbs the others. That's why mixing paints makes colours darker, while mixing coloured lights makes them brighter.",
 "price": 7.9e+27,
-"kind": "SKILL TREE FACT"
+"kind": "SKILL TREE FACT",
+"ask": [
+"Why does mixing paints make colours darker?",
+"Each pigment soaks up some of the light",
+"Paints get heavier as they mix",
+"Wet paint blocks the light"
+]
 },
 {
 "id": "s_shape_shifter",
@@ -214,7 +328,13 @@
 "tab": "buddies",
 "text": "Real antennae are super-senses: insects use them to smell, touch and even hear. A male mosquito hears the hum of another mosquito's wings through the tiny hairs on its feathery antennae.",
 "price": 7.9e+27,
-"kind": "SKILL TREE FACT"
+"kind": "SKILL TREE FACT",
+"ask": [
+"What do insects use their antennae for?",
+"Smelling, touching and even hearing",
+"Only for balance",
+"Only for gripping"
+]
 },
 {
 "id": "s_dna_splice",
@@ -222,7 +342,13 @@
 "tab": "buddies",
 "text": "You get half of your DNA from each parent. That is why you can have one parent's eyes and the other's hair, and why brothers and sisters can look so different.",
 "price": 7.9e+27,
-"kind": "SKILL TREE FACT"
+"kind": "SKILL TREE FACT",
+"ask": [
+"How much of your DNA comes from each parent?",
+"Half",
+"None of it",
+"A quarter"
+]
 },
 {
 "id": "s_trail_comet",
@@ -230,7 +356,13 @@
 "tab": "buddies",
 "text": "A comet's tail always points away from the Sun, even when the comet is moving away from it: sunlight and the solar wind push the dust and gas behind it.",
 "price": 7.9e+27,
-"kind": "SKILL TREE FACT"
+"kind": "SKILL TREE FACT",
+"ask": [
+"Which way does a comet's tail always point?",
+"Away from the Sun",
+"Towards the Sun",
+"The way the comet is flying"
+]
 },
 {
 "id": "s_trail_frost",
@@ -238,7 +370,13 @@
 "tab": "buddies",
 "text": "Every snowflake has six sides, because water molecules lock together in a six-sided pattern when they freeze.",
 "price": 7.9e+27,
-"kind": "SKILL TREE FACT"
+"kind": "SKILL TREE FACT",
+"ask": [
+"Why does every snowflake have six sides?",
+"Water molecules lock together in a six-sided pattern when they freeze",
+"Wind blows them into star shapes",
+"Each side is one drop of rain"
+]
 },
 {
 "id": "s_trail_bubbles",
@@ -246,7 +384,13 @@
 "tab": "buddies",
 "text": "The swirling colours on a soap bubble come from light bouncing off the inside and outside of a film thinner than a hair. The colours change as the film gets thinner.",
 "price": 7.9e+27,
-"kind": "SKILL TREE FACT"
+"kind": "SKILL TREE FACT",
+"ask": [
+"Where do a bubble's swirling colours come from?",
+"Light bouncing off the inside and outside of the film",
+"Soap that changes colour",
+"The air inside the bubble"
+]
 },
 {
 "id": "s_trail_lightning",
@@ -254,7 +398,13 @@
 "tab": "buddies",
 "text": "Lightning heats the air around it to about 30,000 °C, five times hotter than the surface of the Sun. The air expands so fast it makes a boom: thunder.",
 "price": 7.9e+27,
-"kind": "SKILL TREE FACT"
+"kind": "SKILL TREE FACT",
+"ask": [
+"How hot is the air around a lightning strike?",
+"About 30,000 °C",
+"About 30 °C",
+"About 300 °C"
+]
 },
 {
 "id": "s_trail_aurora",
@@ -262,7 +412,13 @@
 "tab": "buddies",
 "text": "Auroras glow when particles from the Sun crash into gases high in the air: oxygen glows green and red, nitrogen glows blue and purple.",
 "price": 7.9e+27,
-"kind": "SKILL TREE FACT"
+"kind": "SKILL TREE FACT",
+"ask": [
+"Which gas glows green in an aurora?",
+"Oxygen",
+"Nitrogen",
+"Helium"
+]
 },
 {
 "id": "s_trail_soundwave",
@@ -270,7 +426,13 @@
 "tab": "buddies",
 "text": "Sound travels as a wave of squeezed and stretched air. A picture of that wave going up and down over time is called a waveform.",
 "price": 7.9e+27,
-"kind": "SKILL TREE FACT"
+"kind": "SKILL TREE FACT",
+"ask": [
+"What is a waveform a picture of?",
+"Sound going up and down over time",
+"How loud a speaker is",
+"How long a song lasts"
+]
 },
 {
 "id": "s_trail_eq",
@@ -278,7 +440,13 @@
 "tab": "buddies",
 "text": "An equalizer splits sound into bands, from low bass to high treble, and shows (or changes) how loud each band is.",
 "price": 7.9e+27,
-"kind": "SKILL TREE FACT"
+"kind": "SKILL TREE FACT",
+"ask": [
+"What does an equalizer show you?",
+"How loud each band of sound is",
+"How many notes a song has",
+"Which instrument plays the melody"
+]
 },
 {
 "id": "l_kit",
@@ -286,7 +454,13 @@
 "tab": "pads",
 "text": "Most beats are built from three drums. The KICK is the low thump you feel in your chest, the SNARE is the sharp crack, and the HI-HAT is the light tick that keeps time between them.",
 "price": 130,
-"kind": "LESSON"
+"kind": "LESSON",
+"ask": [
+"Which drum is the low thump you feel in your chest?",
+"The kick",
+"The snare",
+"The hi-hat"
+]
 },
 {
 "id": "l_backbeat",
@@ -294,7 +468,13 @@
 "tab": "pads",
 "text": "Count \"1, 2, 3, 4\" along with a song. In most pop, rock and hip-hop the kick lands on 1 and 3 and the snare on 2 and 4. That snare on 2 and 4 is called the backbeat, and it's what makes you want to nod your head.",
 "price": 160,
-"kind": "LESSON"
+"kind": "LESSON",
+"ask": [
+"In most pop, rock and hip-hop, which beats does the snare hit?",
+"2 and 4",
+"1 and 3",
+"1 and 2"
+]
 },
 {
 "id": "l_editpads",
@@ -302,7 +482,13 @@
 "tab": "pads",
 "text": "EDIT PADS lets you set how many pads are on screen, change each pad's sound and volume, and (on a computer) bind keyboard keys to the pads so you can play them like an instrument.",
 "price": 190,
-"kind": "LESSON"
+"kind": "LESSON",
+"ask": [
+"What can EDIT PADS change?",
+"How many pads there are, their sounds and their volume",
+"The tempo of your song",
+"The colour of your buddies"
+]
 },
 {
 "id": "l_finger",
@@ -310,7 +496,13 @@
 "tab": "pads",
 "text": "Finger drummers play beats on pads like these with their fingertips. Try using two fingers: one for the kick, one for the snare, and keep a steady pulse going.",
 "price": 430,
-"kind": "LESSON"
+"kind": "LESSON",
+"ask": [
+"Which two fingers do finger drummers usually start with?",
+"One for the kick, one for the snare",
+"Both thumbs",
+"The whole hand flat"
+]
 },
 {
 "id": "p_countin",
@@ -318,7 +510,13 @@
 "tab": "pads",
 "text": "Before a band starts, the drummer counts \"1, 2, 3, 4\" out loud or clicks the sticks together. The count-in tells everyone how fast the song goes and exactly when to come in.",
 "price": 230,
-"kind": "LESSON"
+"kind": "LESSON",
+"ask": [
+"What does the count-in tell the band?",
+"How fast the song goes and exactly when to come in",
+"Which song they are playing",
+"How loud to play"
+]
 },
 {
 "id": "p_dynamics",
@@ -326,7 +524,13 @@
 "tab": "pads",
 "text": "Playing every hit at the same loudness sounds like a machine. Real drummers make some hits strong (accents) and others gentle, and that rise and fall is called dynamics. It is a big part of what makes a beat feel alive.",
 "price": 280,
-"kind": "LESSON"
+"kind": "LESSON",
+"ask": [
+"What are dynamics?",
+"The rise and fall of loud and soft hits",
+"The speed of the song",
+"The names of the drums"
+]
 },
 {
 "id": "p_downup",
@@ -334,7 +538,13 @@
 "tab": "pads",
 "text": "The downbeat is beat 1, the strong start of every bar. The offbeats are the spots halfway between the beats: count \"1 and 2 and 3 and 4 and\", and every \"and\" is an offbeat. Reggae and ska guitars play almost only on the offbeats.",
 "price": 340,
-"kind": "LESSON"
+"kind": "LESSON",
+"ask": [
+"Where do the offbeats sit?",
+"Halfway between the beats",
+"On the beats",
+"Before beat 1"
+]
 },
 {
 "id": "p_kit",
@@ -342,7 +552,13 @@
 "tab": "pads",
 "text": "The drum kit is only a little over 100 years old. In the early 1900s drummers in American theatres and dance bands started setting several drums around one chair, and in 1909 the Ludwig company sold a bass drum pedal that let one player do the work of three.",
 "price": 410,
-"kind": "LESSON"
+"kind": "LESSON",
+"ask": [
+"About how old is the drum kit?",
+"A little over 100 years",
+"About 30 years",
+"More than 1,000 years"
+]
 },
 {
 "id": "p_ghost",
@@ -350,7 +566,13 @@
 "tab": "pads",
 "text": "Ghost notes are very quiet hits tucked between the main ones, usually on the snare. You almost feel them more than hear them, but take them away and a funky beat suddenly sounds stiff.",
 "price": 740,
-"kind": "LESSON"
+"kind": "LESSON",
+"ask": [
+"What are ghost notes?",
+"Very quiet hits tucked between the main ones",
+"Notes played by a ghost sound",
+"Loud accents on beat 1"
+]
 },
 {
 "id": "p_fill",
@@ -358,7 +580,13 @@
 "tab": "pads",
 "text": "A fill is a short burst of drumming, often at the end of every fourth or eighth bar, that breaks the pattern for a moment. It tells listeners that something new is coming, like a chorus.",
 "price": 1300,
-"kind": "LESSON"
+"kind": "LESSON",
+"ask": [
+"What is a drum fill for?",
+"To break the pattern and say something new is coming",
+"To make the song slower",
+"To tune the drums"
+]
 },
 {
 "id": "p_rudiments",
@@ -366,7 +594,13 @@
 "tab": "pads",
 "text": "Rudiments are the basic hand patterns drummers practise, like scales for a pianist. The most famous is the paradiddle: right, left, right, right, then left, right, left, left. Try tapping it on a table.",
 "price": 2200,
-"kind": "LESSON"
+"kind": "LESSON",
+"ask": [
+"What is the paradiddle?",
+"Right, left, right, right — then left, right, left, left",
+"Four hits with both hands together",
+"A fill played only on the kick"
+]
 },
 {
 "id": "p_hands",
@@ -374,7 +608,13 @@
 "tab": "pads",
 "text": "You already own a drum kit: stomp for a kick, clap for a snare and click your fingers for a hi-hat. Body percussion is used in music all over the world, from flamenco hand claps to stepping and hambone.",
 "price": 500,
-"kind": "LESSON"
+"kind": "LESSON",
+"ask": [
+"Which body percussion sound stands in for the kick drum?",
+"A stomp",
+"A clap",
+"A finger click"
+]
 },
 {
 "id": "l_stepseq",
@@ -382,7 +622,13 @@
 "tab": "seq",
 "text": "A step sequencer plays a loop of steps over and over. Light up a step and that sound plays when the beat reaches it. Drum machines like the Roland TR-808 (1980) worked exactly like this.",
 "price": 1700,
-"kind": "LESSON"
+"kind": "LESSON",
+"ask": [
+"In a step sequencer, when does a lit step play?",
+"When the loop reaches it",
+"When you tap it",
+"Only at the end of the song"
+]
 },
 {
 "id": "l_16",
@@ -390,7 +636,13 @@
 "tab": "seq",
 "text": "The 16 steps make one bar (or measure) of music in 4/4 time: 4 beats, each split into 4 sixteenth notes. Steps 1, 5, 9 and 13 are the four beats you'd tap your foot to.",
 "price": 2300,
-"kind": "LESSON"
+"kind": "LESSON",
+"ask": [
+"In 4/4 time, which steps are the four beats you tap your foot to?",
+"1, 5, 9 and 13",
+"1, 2, 3 and 4",
+"1, 4, 7 and 10"
+]
 },
 {
 "id": "l_bpm",
@@ -398,7 +650,13 @@
 "tab": "seq",
 "text": "Tempo is how fast music goes, measured in BPM (beats per minute). 60 BPM is one beat per second. Hip-hop often sits around 85–95 BPM, house music around 120–128, drum & bass around 170.",
 "price": 3100,
-"kind": "LESSON"
+"kind": "LESSON",
+"ask": [
+"60 BPM is…",
+"one beat every second",
+"one beat every minute",
+"six beats every second"
+]
 },
 {
 "id": "l_loop",
@@ -406,7 +664,13 @@
 "tab": "seq",
 "text": "A pattern is a short loop of music. Songs are built by repeating patterns and changing them from section to section, so the music feels familiar and still keeps moving.",
 "price": 4200,
-"kind": "LESSON"
+"kind": "LESSON",
+"ask": [
+"How are songs built from patterns?",
+"By repeating patterns and changing them section by section",
+"By never repeating anything",
+"By playing the same pattern all the way through"
+]
 },
 {
 "id": "s_four",
@@ -414,7 +678,13 @@
 "tab": "seq",
 "text": "Put a kick on every beat (steps 1, 5, 9 and 13) and you have \"four on the floor\", the heartbeat of disco, house and techno. It is the simplest dance beat there is, and one of the hardest to sit still to.",
 "price": 5700,
-"kind": "LESSON"
+"kind": "LESSON",
+"ask": [
+"\"Four on the floor\" puts the kick on…",
+"every beat",
+"every second beat",
+"only the last beat of the bar"
+]
 },
 {
 "id": "s_offhat",
@@ -422,7 +692,13 @@
 "tab": "seq",
 "text": "Try a hi-hat on steps 3, 7, 11 and 15: halfway between the beats. With a kick on every beat underneath, that \"boots, cats, boots, cats\" bounce is the classic sound of house music.",
 "price": 7700,
-"kind": "LESSON"
+"kind": "LESSON",
+"ask": [
+"Where do the hi-hats sit in the classic house pattern?",
+"Halfway between the beats",
+"On every beat with the kick",
+"Only on beat 1"
+]
 },
 {
 "id": "s_sync",
@@ -430,7 +706,13 @@
 "tab": "seq",
 "text": "Syncopation means putting a strong hit where the ear does not expect one, between the beats instead of on them. Move one kick a step early or late and listen to how the whole beat starts to lean and bounce.",
 "price": 10000,
-"kind": "LESSON"
+"kind": "LESSON",
+"ask": [
+"What is syncopation?",
+"A strong hit where the ear does not expect one",
+"Playing every note at once",
+"Playing slower than the beat"
+]
 },
 {
 "id": "s_sub",
@@ -438,7 +720,13 @@
 "tab": "seq",
 "text": "Every beat can be cut into smaller pieces. Split it in two and you get eighth notes, in four and you get sixteenth notes, the steps of this sequencer. Split it in three and you get triplets, which give music a rolling feel.",
 "price": 14000,
-"kind": "LESSON"
+"kind": "LESSON",
+"ask": [
+"Splitting one beat into three gives you…",
+"triplets",
+"sixteenth notes",
+"a half-time feel"
+]
 },
 {
 "id": "s_half",
@@ -446,7 +734,13 @@
 "tab": "seq",
 "text": "Move the snare from beats 2 and 4 to beat 3 only, and the beat feels half as fast even though the tempo has not changed. That is called half-time, and it is everywhere in trap, dubstep and rock breakdowns.",
 "price": 19000,
-"kind": "LESSON"
+"kind": "LESSON",
+"ask": [
+"In half-time, what changes?",
+"The snare moves to beat 3, so the beat feels half as fast",
+"The tempo doubles",
+"The kick stops playing"
+]
 },
 {
 "id": "s_poly",
@@ -454,7 +748,13 @@
 "tab": "seq",
 "text": "A polyrhythm is two different rhythms played at the same time. The most common is \"3 against 2\": one hand taps three evenly spaced hits while the other taps two. It is at the heart of a lot of West African and Afro-Cuban music.",
 "price": 26000,
-"kind": "LESSON"
+"kind": "LESSON",
+"ask": [
+"The most common polyrhythm is…",
+"3 against 2",
+"4 against 4",
+"2 against 2"
+]
 },
 {
 "id": "s_call",
@@ -462,7 +762,13 @@
 "tab": "seq",
 "text": "In call and response, one part plays a short idea and another part answers it, like a conversation. You can hear it in gospel choirs, in blues guitar answering the singer, and in a drum pattern that asks a question in bar 1 and answers it in bar 2.",
 "price": 36000,
-"kind": "LESSON"
+"kind": "LESSON",
+"ask": [
+"What happens in call and response?",
+"One part plays a short idea and another answers it",
+"Both parts play the same thing at once",
+"The drums stop for a whole bar"
+]
 },
 {
 "id": "s_phrase",
@@ -470,7 +776,13 @@
 "tab": "seq",
 "text": "Most popular music is built in groups of four: 4 beats in a bar, 4 bars in a phrase, and sections that last 8 or 16 bars. That is why you can often feel a change coming before it happens.",
 "price": 49000,
-"kind": "LESSON"
+"kind": "LESSON",
+"ask": [
+"Most popular music is built in groups of…",
+"four",
+"three",
+"seven"
+]
 },
 {
 "id": "s_amen",
@@ -478,7 +790,13 @@
 "tab": "seq",
 "text": "In 1969 Gregory Coleman played a few seconds of solo drums in the song \"Amen, Brother\" by The Winstons. Producers later sampled it, sped it up and chopped it, and it became one of the most reused recordings ever: the backbone of jungle and drum & bass.",
 "price": 66000,
-"kind": "LESSON"
+"kind": "LESSON",
+"ask": [
+"Which song did the Amen break come from?",
+"\"Amen, Brother\" by The Winstons",
+"\"Good Times\" by Chic",
+"\"Funky Drummer\" by James Brown"
+]
 },
 {
 "id": "s_metro",
@@ -486,7 +804,13 @@
 "tab": "seq",
 "text": "A metronome clicks at a steady tempo so you can practise in time. Johann Maelzel patented the wind-up kind in 1815, and Beethoven was one of the first composers to write metronome numbers on his music.",
 "price": 90000,
-"kind": "LESSON"
+"kind": "LESSON",
+"ask": [
+"What does a metronome do?",
+"Clicks at a steady tempo",
+"Records your song",
+"Changes the key"
+]
 },
 {
 "id": "s_less",
@@ -494,7 +818,13 @@
 "tab": "seq",
 "text": "A beat with every step lit up is just noise. The gaps matter as much as the hits: silence gives the next sound room to land. When a pattern feels crowded, try taking notes out before adding any.",
 "price": 120000,
-"kind": "LESSON"
+"kind": "LESSON",
+"ask": [
+"A pattern feels crowded. What should you try first?",
+"Take notes out",
+"Add more notes",
+"Turn the tempo up"
+]
 },
 {
 "id": "s_swing",
@@ -502,7 +832,13 @@
 "tab": "seq",
 "text": "Swing plays every second sixteenth note a little late, so the beat goes long-short, long-short instead of perfectly even. Drum machine designer Roger Linn made the amount adjustable in the 1980s, and that small delay is a big part of how hip-hop grooves.",
 "price": 3.5e+88,
-"kind": "LESSON"
+"kind": "LESSON",
+"ask": [
+"What does swing do to every second sixteenth note?",
+"Plays it a little late",
+"Plays it a little early",
+"Plays it twice"
+]
 },
 {
 "id": "s_tension",
@@ -510,7 +846,13 @@
 "tab": "seq",
 "text": "Good songs build tension and then let it go. Taking the drums away, adding a rising sound or repeating a pattern faster and faster all build tension. Bringing the full beat back is the release, the moment everyone has been waiting for.",
 "price": 1.8e+116,
-"kind": "LESSON"
+"kind": "LESSON",
+"ask": [
+"Which of these builds tension?",
+"Taking the drums away",
+"Bringing the full beat back",
+"Keeping everything exactly the same"
+]
 },
 {
 "id": "s_drop",
@@ -518,7 +860,13 @@
 "tab": "seq",
 "text": "In dance music a build-up strips the beat back and winds the energy up, often with a drum roll that gets faster. Then comes the drop: the bass and the full beat land together. The quiet bar just before the drop makes it hit harder.",
 "price": 2.7e+116,
-"kind": "LESSON"
+"kind": "LESSON",
+"ask": [
+"What makes a drop hit harder?",
+"The quiet bar just before it",
+"A long silence after it",
+"Playing the drop twice as slow"
+]
 },
 {
 "id": "s_mt_groove",
@@ -526,7 +874,13 @@
 "tab": "seq",
 "text": "Groove is the feel that makes music move: tiny differences in timing and loudness between notes. Two drummers can play the same pattern and sound totally different because of it.",
 "price": 1.1e+89,
-"kind": "SKILL TREE FACT"
+"kind": "SKILL TREE FACT",
+"ask": [
+"Two drummers play the same pattern. Why can they sound so different?",
+"Tiny differences in timing and loudness",
+"One of them uses more drums",
+"One of them plays faster notes"
+]
 },
 {
 "id": "s_mt_velocity",
@@ -534,7 +888,13 @@
 "tab": "seq",
 "text": "Velocity comes from MIDI keyboards: it measures how fast a key is pressed, which is why harder hits play louder.",
 "price": 1.4e+90,
-"kind": "SKILL TREE FACT"
+"kind": "SKILL TREE FACT",
+"ask": [
+"What does velocity measure on a MIDI keyboard?",
+"How fast the key is pressed",
+"How long the note is held",
+"Which key is pressed"
+]
 },
 {
 "id": "s_mt_arrangement",
@@ -542,7 +902,13 @@
 "tab": "seq",
 "text": "Arrangement is deciding what plays when: intro, verse, chorus, drop, outro. Most pop songs reuse only a handful of patterns, just in a smart order.",
 "price": 3.9e+116,
-"kind": "SKILL TREE FACT"
+"kind": "SKILL TREE FACT",
+"ask": [
+"What is arrangement?",
+"Deciding what plays when",
+"Tuning the instruments",
+"Choosing the song's key"
+]
 },
 {
 "id": "l_notes",
@@ -550,7 +916,13 @@
 "tab": "piano",
 "text": "Western music uses 12 different notes: C, C♯, D, D♯, E, F, F♯, G, G♯, A, A♯ and B. After B the pattern starts again at the next C, higher up.",
 "price": 5.6e+45,
-"kind": "LESSON"
+"kind": "LESSON",
+"ask": [
+"How many different notes does Western music use before the pattern repeats?",
+"12",
+"8",
+"7"
+]
 },
 {
 "id": "l_octave",
@@ -558,7 +930,13 @@
 "tab": "piano",
 "text": "An octave is the jump from one note to the next note with the same name, like C to the next C. The higher note vibrates exactly twice as fast, which is why the two sound so alike.",
 "price": 8.8e+45,
-"kind": "LESSON"
+"kind": "LESSON",
+"ask": [
+"An octave up, the higher note vibrates…",
+"exactly twice as fast",
+"exactly twice as slow",
+"at the same speed"
+]
 },
 {
 "id": "l_melody",
@@ -566,7 +944,13 @@
 "tab": "piano",
 "text": "The melody is the part you sing along to. The bassline sits low and holds the song up. Chords are three or more notes played together that colour the mood: happy, sad, tense or dreamy.",
 "price": 1.4e+46,
-"kind": "LESSON"
+"kind": "LESSON",
+"ask": [
+"What is the bassline?",
+"The low part that holds the song up",
+"The part you sing along to",
+"Three or more notes played together"
+]
 },
 {
 "id": "k_name",
@@ -574,7 +958,13 @@
 "tab": "piano",
 "text": "Around 1700 an Italian instrument maker, Bartolomeo Cristofori, built a keyboard that could play both soft and loud depending on how hard you pressed. People called it the \"pianoforte\", Italian for \"soft-loud\", and later just the piano.",
 "price": 2.2e+46,
-"kind": "LESSON"
+"kind": "LESSON",
+"ask": [
+"What does \"pianoforte\" mean?",
+"soft-loud",
+"loud-fast",
+"many keys"
+]
 },
 {
 "id": "k_88",
@@ -582,7 +972,13 @@
 "tab": "piano",
 "text": "A full-size piano has 88 keys: 52 white and 36 black. The lowest note vibrates about 27 times a second and the highest more than 4,000 times a second.",
 "price": 3.5e+46,
-"kind": "LESSON"
+"kind": "LESSON",
+"ask": [
+"A full-size piano has…",
+"88 keys",
+"61 keys",
+"100 keys"
+]
 },
 {
 "id": "k_middlec",
@@ -590,7 +986,13 @@
 "tab": "piano",
 "text": "Middle C is the C nearest the centre of a piano. It vibrates about 262 times a second, and it is the note most people learn first, because it sits right between the low notes and the high notes.",
 "price": 5.6e+46,
-"kind": "LESSON"
+"kind": "LESSON",
+"ask": [
+"Middle C vibrates about…",
+"262 times a second",
+"27 times a second",
+"4,000 times a second"
+]
 },
 {
 "id": "k_sharp",
@@ -598,7 +1000,13 @@
 "tab": "piano",
 "text": "The black keys are named after their white neighbours. A sharp (♯) is one step higher and a flat (♭) is one step lower, so the black key between C and D can be called C♯ or D♭. Same key, same sound, two names.",
 "price": 8.8e+46,
-"kind": "LESSON"
+"kind": "LESSON",
+"ask": [
+"The black key between C and D is called…",
+"C♯ or D♭",
+"C flat or D sharp",
+"B or E"
+]
 },
 {
 "id": "k_steps",
@@ -606,7 +1014,13 @@
 "tab": "piano",
 "text": "A half step is the distance from one key to the very next one, black or white. Two half steps make a whole step. Every scale and chord is just a pattern of half steps and whole steps.",
 "price": 1.4e+47,
-"kind": "LESSON"
+"kind": "LESSON",
+"ask": [
+"A whole step is…",
+"two half steps",
+"one half step",
+"three half steps"
+]
 },
 {
 "id": "k_major",
@@ -614,7 +1028,13 @@
 "tab": "piano",
 "text": "A major scale follows the pattern whole, whole, half, whole, whole, whole, half. Start on C and that pattern lands on only white keys: C, D, E, F, G, A, B, C. Start on any other note and you will need some black keys.",
 "price": 2.4e+80,
-"kind": "LESSON"
+"kind": "LESSON",
+"ask": [
+"Play a major scale starting on C. Which keys do you use?",
+"Only white keys",
+"Only black keys",
+"All the keys in order"
+]
 },
 {
 "id": "k_minor",
@@ -622,7 +1042,13 @@
 "tab": "piano",
 "text": "Music in a major key tends to sound bright or happy, and music in a minor key darker or sadder. The difference is small: a few notes of the scale are one half step lower in minor.",
 "price": 4e+80,
-"kind": "LESSON"
+"kind": "LESSON",
+"ask": [
+"What really separates major from minor?",
+"A few notes of the scale are one half step lower in minor",
+"Minor uses only black keys",
+"Minor is always faster"
+]
 },
 {
 "id": "k_triad",
@@ -630,7 +1056,13 @@
 "tab": "piano",
 "text": "The simplest chord is a triad: pick a note, skip one, play the next, skip one, play the next. C, E and G make a C major chord. A, C and E make an A minor chord.",
 "price": 2.2e+47,
-"kind": "LESSON"
+"kind": "LESSON",
+"ask": [
+"Which notes make a C major chord?",
+"C, E and G",
+"C, D and E",
+"C, F and A"
+]
 },
 {
 "id": "k_prog",
@@ -638,7 +1070,13 @@
 "tab": "piano",
 "text": "A chord progression is a row of chords that repeats. One of them, C, G, A minor, F (or the same shape in another key), has been used in hundreds of hit songs. Different melodies on top make them sound like different songs.",
 "price": 6.6e+80,
-"kind": "LESSON"
+"kind": "LESSON",
+"ask": [
+"C, G, A minor, F is famous as…",
+"a chord progression used in hundreds of hits",
+"a drum pattern",
+"a kind of piano"
+]
 },
 {
 "id": "k_black",
@@ -646,7 +1084,13 @@
 "tab": "piano",
 "text": "Play only the black keys of a piano, in any order, and it sounds like a tune. The five black keys form a pentatonic scale, where no two notes clash.",
 "price": 3.5e+47,
-"kind": "LESSON"
+"kind": "LESSON",
+"ask": [
+"Play only the black keys. What do you hear?",
+"A tune — they form a pentatonic scale",
+"A clash of wrong notes",
+"Nothing at all"
+]
 },
 {
 "id": "k_interval",
@@ -654,7 +1098,13 @@
 "tab": "piano",
 "text": "An interval is the distance between two notes. Seven half steps is called a fifth, and it sounds so strong and stable that rock \"power chords\" are made of just that. One half step is the tense, scary sound of the Jaws theme.",
 "price": 5.6e+47,
-"kind": "LESSON"
+"kind": "LESSON",
+"ask": [
+"Seven half steps is called…",
+"a fifth",
+"a fourth",
+"an octave"
+]
 },
 {
 "id": "k_root",
@@ -662,7 +1112,13 @@
 "tab": "piano",
 "text": "A simple way to write a bassline: play the note each chord is named after (its root), low down. Under a C chord play a low C, under an F chord a low F. Most basslines start from this idea.",
 "price": 6.4e+80,
-"kind": "LESSON"
+"kind": "LESSON",
+"ask": [
+"Which note should the bass play under a C chord?",
+"A low C",
+"A low G",
+"A high C"
+]
 },
 {
 "id": "k_roll",
@@ -670,7 +1126,13 @@
 "tab": "piano",
 "text": "Almost every music program draws notes the same way. Higher notes sit higher up, time runs from left to right, and a longer bar is a longer note. Once you can read one piano roll you can read them all.",
 "price": 6.3e+80,
-"kind": "LESSON"
+"kind": "LESSON",
+"ask": [
+"In a piano roll, what does a longer bar mean?",
+"A longer note",
+"A louder note",
+"A lower note"
+]
 },
 {
 "id": "k_tuning",
@@ -678,7 +1140,13 @@
 "tab": "piano",
 "text": "On modern instruments every half step makes the pitch about 6% higher. Do that twelve times and you have exactly doubled it, which is one octave. Tuning this way lets a piano play in every key.",
 "price": 1.1e+81,
-"kind": "LESSON"
+"kind": "LESSON",
+"ask": [
+"Each half step up raises the pitch by about…",
+"6%",
+"1%",
+"50%"
+]
 },
 {
 "id": "s_mt_key",
@@ -686,7 +1154,13 @@
 "tab": "piano",
 "text": "A key is the set of notes a song is built from. Every major key has a \"relative minor\" that uses the exact same 7 notes: C major and A minor share every note, they just feel at home on a different one.",
 "price": 1.8e+81,
-"kind": "SKILL TREE FACT"
+"kind": "SKILL TREE FACT",
+"ask": [
+"C major and A minor use…",
+"the same seven notes",
+"seven different notes",
+"only five notes"
+]
 },
 {
 "id": "s_mt_piano",
@@ -694,7 +1168,13 @@
 "tab": "piano",
 "text": "The name comes from player pianos: they read songs from long rolls of paper with holes punched in them, one hole per note. Music software still draws notes the same way.",
 "price": 6.3e+82,
-"kind": "SKILL TREE FACT"
+"kind": "SKILL TREE FACT",
+"ask": [
+"Where does the name \"piano roll\" come from?",
+"Long paper rolls with holes that player pianos read",
+"Rolling the piano across a stage",
+"A drum roll played on a piano"
+]
 },
 {
 "id": "s_mt_piano2",
@@ -702,7 +1182,13 @@
 "tab": "piano",
 "text": "A melody needs something under it: most songs layer a bassline, chords and a lead, each on its own instrument.",
 "price": 6.4e+81,
-"kind": "SKILL TREE FACT"
+"kind": "SKILL TREE FACT",
+"ask": [
+"What usually sits under a melody?",
+"A bassline and chords",
+"Another melody in the same range",
+"Only drums"
+]
 },
 {
 "id": "s_mt_midi",
@@ -710,7 +1196,13 @@
 "tab": "piano",
 "text": "MIDI (1983) lets instruments from any brand talk to each other. The same 5-pin standard still works today, now mostly over USB.",
 "price": 7.4e+80,
-"kind": "SKILL TREE FACT"
+"kind": "SKILL TREE FACT",
+"ask": [
+"What does MIDI let instruments do?",
+"Talk to each other, whatever the brand",
+"Play louder than normal",
+"Tune themselves automatically"
+]
 },
 {
 "id": "l_sound",
@@ -718,7 +1210,13 @@
 "tab": "sounds",
 "text": "Sound is vibration travelling through the air. The faster something vibrates, the higher the pitch. Pitch is measured in hertz (Hz): the A that orchestras tune to vibrates 440 times every second.",
 "price": 7.9e+37,
-"kind": "LESSON"
+"kind": "LESSON",
+"ask": [
+"What is pitch measured in?",
+"Hertz (Hz)",
+"Decibels",
+"Joules"
+]
 },
 {
 "id": "l_families",
@@ -726,7 +1224,13 @@
 "tab": "sounds",
 "text": "Instruments are grouped by how they make sound: PERCUSSION (hit or shaken), STRINGS (plucked or bowed), WOODWINDS and BRASS (blown), KEYBOARDS, and ELECTRONIC sounds made by synthesizers and samplers.",
 "price": 1.3e+38,
-"kind": "LESSON"
+"kind": "LESSON",
+"ask": [
+"Which family is a trumpet in?",
+"Brass",
+"Woodwind",
+"Percussion"
+]
 },
 {
 "id": "l_timbre",
@@ -734,7 +1238,13 @@
 "tab": "sounds",
 "text": "Timbre (say \"TAM-ber\") is the colour of a sound: why a piano and a flute playing the very same note still sound different. It comes from the mix of quieter, higher tones (overtones) hiding inside every note.",
 "price": 2.2e+38,
-"kind": "LESSON"
+"kind": "LESSON",
+"ask": [
+"What is timbre?",
+"The colour of a sound",
+"How loud a sound is",
+"How long a note lasts"
+]
 },
 {
 "id": "l_planets",
@@ -742,7 +1252,13 @@
 "tab": "sounds",
 "text": "Each planet in the galaxy has its own family of sounds, many based on real instruments from around the world. Unlock continents in the skill tree to collect them.",
 "price": 3.7e+38,
-"kind": "LESSON"
+"kind": "LESSON",
+"ask": [
+"How do you collect a planet's sounds?",
+"Unlock continents in the skill tree",
+"Buy them in the Vault",
+"Win them in the Cockpit"
+]
 },
 {
 "id": "i_wave",
@@ -750,7 +1266,13 @@
 "tab": "sounds",
 "text": "Synthesizers start from a few basic wave shapes. A sine wave is smooth and pure, like a whistle. A square wave is hollow, like old video game music. A sawtooth is bright and buzzy, and a triangle sits softly in between.",
 "price": 6.1e+38,
-"kind": "LESSON"
+"kind": "LESSON",
+"ask": [
+"Which wave shape is smooth and pure, like a whistle?",
+"Sine",
+"Square",
+"Sawtooth"
+]
 },
 {
 "id": "i_harm",
@@ -758,7 +1280,13 @@
 "tab": "sounds",
 "text": "Play one note on almost any instrument and you are really hearing many. Above the main pitch sit quieter ones at 2, 3, 4 times its frequency and more, called harmonics or overtones. Their mix is what gives each instrument its own colour.",
 "price": 1e+39,
-"kind": "LESSON"
+"kind": "LESSON",
+"ask": [
+"Harmonics or overtones sit above the main note at…",
+"2, 3, 4 times its frequency",
+"exactly the same frequency",
+"half its frequency"
+]
 },
 {
 "id": "i_adsr",
@@ -766,7 +1294,13 @@
 "tab": "sounds",
 "text": "Every sound has a shape in time. Attack is how fast it starts, decay is how quickly it settles, sustain is the level it holds, and release is how long it takes to fade. A drum has a fast attack and no sustain; a bowed violin can swell in slowly and hold.",
 "price": 1.7e+39,
-"kind": "LESSON"
+"kind": "LESSON",
+"ask": [
+"In a note's shape, which part is how fast it starts?",
+"Attack",
+"Sustain",
+"Release"
+]
 },
 {
 "id": "i_range",
@@ -774,7 +1308,13 @@
 "tab": "sounds",
 "text": "Young human ears hear from about 20 Hz (a deep rumble) up to about 20,000 Hz (a tiny hiss), and the top of that range fades as we get older. Dogs hear more than twice as high, and elephants talk in rumbles too low for us to hear.",
 "price": 2.8e+39,
-"kind": "LESSON"
+"kind": "LESSON",
+"ask": [
+"About how high can a young human ear hear?",
+"20,000 Hz",
+"2,000 Hz",
+"200 Hz"
+]
 },
 {
 "id": "i_db",
@@ -782,7 +1322,13 @@
 "tab": "sounds",
 "text": "Loudness is measured in decibels (dB). A whisper is about 30 dB, talking about 60 dB and a rock concert around 110 dB. Every extra 10 dB sounds roughly twice as loud. Long stretches above 85 dB can damage your hearing for good, so look after your ears.",
 "price": 4.7e+39,
-"kind": "LESSON"
+"kind": "LESSON",
+"ask": [
+"Every extra 10 dB sounds…",
+"roughly twice as loud",
+"ten times as loud",
+"exactly the same"
+]
 },
 {
 "id": "i_speed",
@@ -790,7 +1336,13 @@
 "tab": "sounds",
 "text": "Sound moves through air at about 343 metres every second, far slower than light. That is why you see lightning before you hear thunder: count the seconds between them, and every 3 seconds is about 1 kilometre.",
 "price": 7.9e+39,
-"kind": "LESSON"
+"kind": "LESSON",
+"ask": [
+"How far does sound travel through air in one second?",
+"About 343 metres",
+"About 3 metres",
+"About 3,000 metres"
+]
 },
 {
 "id": "i_reson",
@@ -798,7 +1350,13 @@
 "tab": "sounds",
 "text": "A guitar string on its own is very quiet. The hollow wooden body picks up its vibration and shakes a lot more air, making the note louder and fuller. That boost is called resonance, and drum shells, violin bodies and your own chest all do it.",
 "price": 2.7e+80,
-"kind": "LESSON"
+"kind": "LESSON",
+"ask": [
+"Why is a guitar string much louder on the guitar than on its own?",
+"The wooden body picks up the vibration",
+"The string is tighter on the guitar",
+"The pickups add electricity"
+]
 },
 {
 "id": "i_four",
@@ -806,7 +1364,13 @@
 "tab": "sounds",
 "text": "One way to sort every instrument on Earth is by what vibrates. In idiophones the whole body rings (bells, xylophones). Membranophones have a stretched skin (drums). Chordophones have strings, and aerophones use a column of air (flutes, trumpets).",
 "price": 8.5e+80,
-"kind": "LESSON"
+"kind": "LESSON",
+"ask": [
+"A drum is which kind of instrument?",
+"Membranophone — a stretched skin",
+"Idiophone — the whole body rings",
+"Aerophone — a column of air"
+]
 },
 {
 "id": "i_bowl",
@@ -814,7 +1378,13 @@
 "tab": "sounds",
 "text": "Rub a wet finger round the rim of a glass and it sings. A metal singing bowl works the same way: the mallet keeps catching and letting go of the rim, hundreds of times a second, and the whole bowl rings with a long, steady note.",
 "price": 1.7e+64,
-"kind": "LESSON"
+"kind": "LESSON",
+"ask": [
+"How does a singing bowl make its long, steady note?",
+"The mallet keeps catching and letting go of the rim",
+"It holds a hidden battery",
+"You blow across the top"
+]
 },
 {
 "id": "i_metal",
@@ -822,7 +1392,13 @@
 "tab": "sounds",
 "text": "Hit a block of wood and you get a short \"tok\". Hit a metal bar and it rings on and on. Metal is stiff and loses its energy very slowly, so the vibration lasts. Wood soaks the vibration up almost at once.",
 "price": 3.4e+80,
-"kind": "LESSON"
+"kind": "LESSON",
+"ask": [
+"Why does a metal bar ring longer than a wooden block?",
+"Metal loses its energy very slowly",
+"Metal is lighter than wood",
+"Wood is colder"
+]
 },
 {
 "id": "i_sub",
@@ -830,7 +1406,13 @@
 "tab": "sounds",
 "text": "The very lowest sounds, below about 60 Hz, are called sub-bass. You feel them in your chest as much as you hear them. Small phone speakers cannot play them at all, which is why producers check their songs on big speakers and tiny ones.",
 "price": 4.1e+80,
-"kind": "LESSON"
+"kind": "LESSON",
+"ask": [
+"Sub-bass sits below about…",
+"60 Hz",
+"600 Hz",
+"6,000 Hz"
+]
 },
 {
 "id": "i_tube",
@@ -838,7 +1420,13 @@
 "tab": "sounds",
 "text": "In a wind instrument the note depends on how long the tube of air is. A longer tube gives a lower note. Opening a finger hole makes the tube act shorter, so the note goes up. A piccolo is about half as long as a flute and plays an octave higher.",
 "price": 4.6e+80,
-"kind": "LESSON"
+"kind": "LESSON",
+"ask": [
+"In a wind instrument, a longer tube gives…",
+"a lower note",
+"a higher note",
+"the same note"
+]
 },
 {
 "id": "i_sampler",
@@ -846,7 +1434,13 @@
 "tab": "sounds",
 "text": "A sampler plays back recordings of real sounds. One of the first was the Mellotron (1963): every key pulled a strip of tape with a recorded flute, violin or choir on it. You can hear its flutes at the start of \"Strawberry Fields Forever\".",
 "price": 3.3e+80,
-"kind": "LESSON"
+"kind": "LESSON",
+"ask": [
+"Which early sampler pulled a strip of tape for every key?",
+"The Mellotron",
+"The TR-808",
+"The theremin"
+]
 },
 {
 "id": "i_moog",
@@ -854,7 +1448,13 @@
 "tab": "sounds",
 "text": "Robert Moog began selling his synthesizer in 1964. It made sound from electricity alone, shaped with knobs and cables. In 1968 Wendy Carlos used one to record \"Switched-On Bach\", and suddenly the whole world knew what a synthesizer was.",
 "price": 1.3e+81,
-"kind": "LESSON"
+"kind": "LESSON",
+"ask": [
+"What did Robert Moog start selling in 1964?",
+"A synthesizer",
+"A drum machine",
+"A sampler"
+]
 },
 {
 "id": "i_theremin",
@@ -862,7 +1462,13 @@
 "tab": "sounds",
 "text": "The theremin, invented in 1920 by Leon Theremin, is played without touching it. Moving one hand near an antenna changes the pitch and the other hand controls the volume. Its eerie wail became the sound of old science fiction films.",
 "price": 3.4e+81,
-"kind": "LESSON"
+"kind": "LESSON",
+"ask": [
+"How is a theremin played?",
+"Without touching it",
+"With a bow",
+"By blowing into it"
+]
 },
 {
 "id": "s_cont_rosewood",
@@ -870,7 +1476,13 @@
 "tab": "sounds",
 "text": "Concert marimba bars are usually rosewood. The tube hanging under each bar is cut to that bar's note, so the sound rings longer and louder.",
 "price": 8.8e+80,
-"kind": "SKILL TREE FACT"
+"kind": "SKILL TREE FACT",
+"ask": [
+"What hangs under each marimba bar?",
+"A tube cut to that bar's note",
+"A small speaker",
+"A strip of tape"
+]
 },
 {
 "id": "s_cont_bamboo",
@@ -878,7 +1490,13 @@
 "tab": "sounds",
 "text": "An angklung group from Indonesia gives each player just one or two notes. Shaking them at the right moments, the group plays whole songs together, like a hand-bell choir.",
 "price": 9.1e+80,
-"kind": "SKILL TREE FACT"
+"kind": "SKILL TREE FACT",
+"ask": [
+"How many notes does each angklung player usually have?",
+"One or two",
+"Ten",
+"All of them"
+]
 },
 {
 "id": "s_cont_oak",
@@ -886,7 +1504,13 @@
 "tab": "sounds",
 "text": "The cajón comes from Peru, where it began as a simple wooden box to sit on and slap. Hit the middle for a deep bass, the top edge for a sharp snap.",
 "price": 9.4e+80,
-"kind": "SKILL TREE FACT"
+"kind": "SKILL TREE FACT",
+"ask": [
+"Where does the cajón come from?",
+"Peru",
+"Japan",
+"Ireland"
+]
 },
 {
 "id": "s_cont_ebony",
@@ -894,7 +1518,13 @@
 "tab": "sounds",
 "text": "Claves play the clave rhythm, a pattern of five hits that holds Cuban son and salsa together.",
 "price": 9.7e+80,
-"kind": "SKILL TREE FACT"
+"kind": "SKILL TREE FACT",
+"ask": [
+"How many hits are in the clave rhythm?",
+"Five",
+"Three",
+"Eight"
+]
 },
 {
 "id": "s_cont_cedar",
@@ -902,7 +1532,13 @@
 "tab": "sounds",
 "text": "Many Native American flutes are carved from cedar. They have two chambers: a block on top steers your breath out of the first one and across a sharp edge into the second.",
 "price": 1e+81,
-"kind": "SKILL TREE FACT"
+"kind": "SKILL TREE FACT",
+"ask": [
+"How many chambers does a Native American flute have?",
+"Two",
+"One",
+"Four"
+]
 },
 {
 "id": "s_cont_chrome",
@@ -910,7 +1546,13 @@
 "tab": "sounds",
 "text": "The steel pan was invented in Trinidad and Tobago in the 1930s and 40s, hammered out of old oil drums. Every bump on its surface is tuned to its own note.",
 "price": 1.1e+81,
-"kind": "SKILL TREE FACT"
+"kind": "SKILL TREE FACT",
+"ask": [
+"What was the steel pan hammered out of?",
+"Old oil drums",
+"Car doors",
+"Church bells"
+]
 },
 {
 "id": "s_cont_cobalt",
@@ -918,7 +1560,13 @@
 "tab": "sounds",
 "text": "Orchestras use tubular bells whenever a piece needs church bells: real church bells are far too heavy to bring on stage.",
 "price": 1.1e+81,
-"kind": "SKILL TREE FACT"
+"kind": "SKILL TREE FACT",
+"ask": [
+"Why do orchestras use tubular bells instead of real church bells?",
+"Real bells are far too heavy for the stage",
+"Real bells are always out of tune",
+"Real bells are too quiet"
+]
 },
 {
 "id": "s_cont_titan",
@@ -926,7 +1574,13 @@
 "tab": "sounds",
 "text": "Verdi's opera Il Trovatore (1853) has a famous Anvil Chorus: a camp of singers keeps time by hammering on anvils.",
 "price": 1.1e+81,
-"kind": "SKILL TREE FACT"
+"kind": "SKILL TREE FACT",
+"ask": [
+"What does the Anvil Chorus in Il Trovatore keep time with?",
+"Hammering on anvils",
+"Clapping hands",
+"Stamping boots"
+]
 },
 {
 "id": "s_cont_nickel",
@@ -934,7 +1588,13 @@
 "tab": "sounds",
 "text": "The kalimba is a modern cousin of the mbira, a thumb piano from Zimbabwe that has been played for many centuries.",
 "price": 1.2e+81,
-"kind": "SKILL TREE FACT"
+"kind": "SKILL TREE FACT",
+"ask": [
+"Where does the mbira, the kalimba's ancestor, come from?",
+"Zimbabwe",
+"Brazil",
+"Norway"
+]
 },
 {
 "id": "s_cont_bronze",
@@ -942,7 +1602,13 @@
 "tab": "sounds",
 "text": "In Balinese gamelan, the instruments come in pairs tuned slightly apart. Played together they make a fast shimmer called ombak, which means \"wave\".",
 "price": 1.2e+81,
-"kind": "SKILL TREE FACT"
+"kind": "SKILL TREE FACT",
+"ask": [
+"In Balinese gamelan, paired instruments tuned slightly apart make…",
+"a fast shimmer called ombak",
+"a deep boom",
+"a long silence"
+]
 },
 {
 "id": "s_cont_subquake",
@@ -950,7 +1616,13 @@
 "tab": "sounds",
 "text": "The Roland TR-808 drum machine came out in 1980 and sold poorly at first, because its drums didn't sound like real ones. Its long, booming bass drum later became the foundation of hip-hop and trap.",
 "price": 1.3e+81,
-"kind": "SKILL TREE FACT"
+"kind": "SKILL TREE FACT",
+"ask": [
+"Why did the TR-808 sell poorly at first?",
+"Its drums didn't sound like real ones",
+"It cost too much to make",
+"It could only play one note"
+]
 },
 {
 "id": "s_cont_claptrap",
@@ -958,7 +1630,13 @@
 "tab": "sounds",
 "text": "The 808's handclap isn't a recording. It's a burst of filtered noise fired a few times in a row, so it sounds like several people clapping a split second apart.",
 "price": 1.4e+81,
-"kind": "SKILL TREE FACT"
+"kind": "SKILL TREE FACT",
+"ask": [
+"What is the 808's handclap made from?",
+"Bursts of filtered noise",
+"A real recording of hands",
+"Two square waves"
+]
 },
 {
 "id": "s_cont_hatstack",
@@ -966,7 +1644,13 @@
 "tab": "sounds",
 "text": "Trap producers program hi-hat rolls: fast runs of 16th, 32nd and even 64th notes between the main hits. The 808's hats are made from six square waves at clashing pitches, which gives them that metallic sizzle.",
 "price": 1.4e+81,
-"kind": "SKILL TREE FACT"
+"kind": "SKILL TREE FACT",
+"ask": [
+"What gives the 808's hi-hats their metallic sizzle?",
+"Six square waves at clashing pitches",
+"A recorded cymbal",
+"A metal spring"
+]
 },
 {
 "id": "s_cont_tomtom",
@@ -974,7 +1658,13 @@
 "tab": "sounds",
 "text": "Right after a drum is hit, its pitch drops a little: the hit stretches the skin tighter for a moment. The 808 copies this with a quick downward pitch sweep on its toms, congas and kick.",
 "price": 1.4e+81,
-"kind": "SKILL TREE FACT"
+"kind": "SKILL TREE FACT",
+"ask": [
+"Why does a drum's pitch drop just after a hit?",
+"The hit stretches the skin tighter for a moment",
+"The drum goes out of tune",
+"The room changes the note"
+]
 },
 {
 "id": "s_cont_cowbella",
@@ -982,7 +1672,13 @@
 "tab": "sounds",
 "text": "The 808 cowbell is just two square waves, about 540 and 800 Hz, played together through a filter. Their clashing pitches give it its famous clanky sound.",
 "price": 1.4e+81,
-"kind": "SKILL TREE FACT"
+"kind": "SKILL TREE FACT",
+"ask": [
+"How many square waves make the 808 cowbell?",
+"Two",
+"Six",
+"One"
+]
 },
 {
 "id": "s_cont_fluterra",
@@ -990,7 +1686,13 @@
 "tab": "sounds",
 "text": "A flute has no reed. You blow across a hole, and the air splits on its sharp edge, just like blowing over the top of a bottle.",
 "price": 1.5e+81,
-"kind": "SKILL TREE FACT"
+"kind": "SKILL TREE FACT",
+"ask": [
+"A flute makes its sound…",
+"by blowing across a hole with a sharp edge",
+"with a single reed",
+"with a metal string"
+]
 },
 {
 "id": "s_cont_clarion",
@@ -998,7 +1700,13 @@
 "tab": "sounds",
 "text": "A clarinet has one reed, and its tube is closed at the reed end, so it plays mostly odd harmonics. That gives it its hollow, woody sound.",
 "price": 1.5e+81,
-"kind": "SKILL TREE FACT"
+"kind": "SKILL TREE FACT",
+"ask": [
+"Why does a clarinet sound hollow and woody?",
+"Its closed tube plays mostly odd harmonics",
+"It is made of metal",
+"It has no reed"
+]
 },
 {
 "id": "s_cont_reedwood",
@@ -1006,7 +1714,13 @@
 "tab": "sounds",
 "text": "Before a concert the whole orchestra tunes to an A played by the oboe, because its clear, steady sound carries over everyone else.",
 "price": 1.5e+81,
-"kind": "SKILL TREE FACT"
+"kind": "SKILL TREE FACT",
+"ask": [
+"Which instrument does an orchestra tune to?",
+"The oboe",
+"The violin",
+"The tuba"
+]
 },
 {
 "id": "s_cont_saxony",
@@ -1014,7 +1728,13 @@
 "tab": "sounds",
 "text": "The saxophone is made of brass but counts as a woodwind, because it makes its sound with a reed. Adolphe Sax invented it in the 1840s.",
 "price": 1.5e+81,
-"kind": "SKILL TREE FACT"
+"kind": "SKILL TREE FACT",
+"ask": [
+"Why is the saxophone counted as a woodwind?",
+"It makes its sound with a reed",
+"It is made of wood",
+"It has no keys"
+]
 },
 {
 "id": "s_cont_windlands",
@@ -1022,7 +1742,13 @@
 "tab": "sounds",
 "text": "Vessel flutes like the ocarina are some of the oldest instruments people make: clay whistles like them have been found from thousands of years ago.",
 "price": 1.6e+81,
-"kind": "SKILL TREE FACT"
+"kind": "SKILL TREE FACT",
+"ask": [
+"Vessel flutes like the ocarina are usually made from…",
+"clay",
+"steel",
+"glass"
+]
 },
 {
 "id": "f_wetdry",
@@ -1030,7 +1756,13 @@
 "tab": "fx",
 "text": "A sound with no effect on it is called dry. The effected version is called wet. Most effects have a mix control that blends the two, and a little wet signal usually goes a long way.",
 "price": 1.4e+51,
-"kind": "LESSON"
+"kind": "LESSON",
+"ask": [
+"A sound with no effect on it is called…",
+"dry",
+"wet",
+"clean"
+]
 },
 {
 "id": "f_chain",
@@ -1038,7 +1770,13 @@
 "tab": "fx",
 "text": "Effects work one after another, like a chain, and the order changes the result. Echo followed by distortion makes the echoes gritty too. Distortion followed by echo keeps the echoes clean copies of the gritty sound.",
 "price": 2.1e+51,
-"kind": "LESSON"
+"kind": "LESSON",
+"ask": [
+"Echo first, then distortion. What do the echoes sound like?",
+"Gritty",
+"Perfectly clean",
+"Silent"
+]
 },
 {
 "id": "f_plate",
@@ -1046,7 +1784,13 @@
 "tab": "fx",
 "text": "Before computers, studios made reverb with real objects. A plate reverb (1957) was a steel sheet taller than a person, hung in a frame: sound made it shiver and microphones picked up the shimmer. Guitar amps use a small metal spring to do the same job.",
 "price": 9.6e+51,
-"kind": "LESSON"
+"kind": "LESSON",
+"ask": [
+"A plate reverb uses…",
+"a steel sheet that shivers",
+"a digital chip",
+"a small speaker"
+]
 },
 {
 "id": "f_feedback",
@@ -1054,7 +1798,13 @@
 "tab": "fx",
 "text": "Feedback means sending a sound's output back into its input. On an echo effect, the feedback control sets how many repeats you hear. Turn it too high and each repeat gets louder than the last, until it howls.",
 "price": 2.7e+51,
-"kind": "LESSON"
+"kind": "LESSON",
+"ask": [
+"What does the feedback control on an echo set?",
+"How many repeats you hear",
+"How loud the dry sound is",
+"The pitch of the echoes"
+]
 },
 {
 "id": "f_cutoff",
@@ -1062,7 +1812,13 @@
 "tab": "fx",
 "text": "A filter has two main controls. Cutoff sets where it starts removing sound. Resonance adds a peak right at that spot, which gives a filter its whistling, \"talking\" sound when you sweep it.",
 "price": 2.2e+54,
-"kind": "LESSON"
+"kind": "LESSON",
+"ask": [
+"What does a filter's resonance add?",
+"A peak right at the cutoff",
+"Extra volume everywhere",
+"A long echo"
+]
 },
 {
 "id": "f_drive",
@@ -1070,7 +1826,13 @@
 "tab": "fx",
 "text": "These are three strengths of the same idea: pushing a sound until its wave gets squashed. Overdrive is warm and gentle, distortion is thick and aggressive, and fuzz is wild and buzzy. The fuzz riff of \"Satisfaction\" (1965) made the effect famous.",
 "price": 1.1e+56,
-"kind": "LESSON"
+"kind": "LESSON",
+"ask": [
+"Which is the wildest of overdrive, distortion and fuzz?",
+"Fuzz",
+"Overdrive",
+"Distortion"
+]
 },
 {
 "id": "f_rate",
@@ -1078,7 +1840,13 @@
 "tab": "fx",
 "text": "Digital sound is a row of snapshots, called samples. A CD takes 44,100 of them every second, enough to capture everything a human can hear. Take far fewer and the sound turns crunchy and metallic, which is what a bitcrusher does on purpose.",
 "price": 2.2e+80,
-"kind": "LESSON"
+"kind": "LESSON",
+"ask": [
+"How many samples does a CD take every second?",
+"44,100",
+"1,000",
+"8,000"
+]
 },
 {
 "id": "f_lfo",
@@ -1086,7 +1854,13 @@
 "tab": "fx",
 "text": "An LFO (low-frequency oscillator) is a slow, repeating wave that moves a setting for you. Point it at the volume and you get tremolo. Point it at the pitch and you get vibrato. Point it at a filter and you get a wobble bass.",
 "price": 6e+79,
-"kind": "LESSON"
+"kind": "LESSON",
+"ask": [
+"Point an LFO at the volume and you get…",
+"tremolo",
+"vibrato",
+"echo"
+]
 },
 {
 "id": "f_spectrum",
@@ -1094,7 +1868,13 @@
 "tab": "fx",
 "text": "Engineers split sound into three rough zones. The lows (up to about 250 Hz) hold the kick and bass. The mids hold most of the voice and the instruments. The highs (above about 4,000 Hz) hold the sparkle of cymbals and the \"s\" sounds of speech.",
 "price": 4.1e+103,
-"kind": "LESSON"
+"kind": "LESSON",
+"ask": [
+"What lives in the highs, above about 4,000 Hz?",
+"Cymbals and the \"s\" sounds of speech",
+"The kick drum",
+"The bassline"
+]
 },
 {
 "id": "f_cut",
@@ -1102,7 +1882,13 @@
 "tab": "fx",
 "text": "When a sound is hard to hear, it is tempting to turn it up. Mix engineers often do the opposite: they find what is covering it and turn that down a little. A mix where everything is boosted has nowhere left to go.",
 "price": 1.9e+104,
-"kind": "LESSON"
+"kind": "LESSON",
+"ask": [
+"A sound is hard to hear in the mix. What do engineers often do?",
+"Turn down whatever is covering it",
+"Turn everything up",
+"Add more reverb"
+]
 },
 {
 "id": "f_loud",
@@ -1110,7 +1896,13 @@
 "tab": "fx",
 "text": "From the 1990s, records were squeezed harder and harder with compression so each would sound louder than the last. The cost was music with no quiet parts left. Today streaming services play every song at the same loudness, so there is nothing to win.",
 "price": 3.4e+105,
-"kind": "LESSON"
+"kind": "LESSON",
+"ask": [
+"What did the loudness war cost?",
+"Music with no quiet parts left",
+"Longer songs",
+"Fewer instruments"
+]
 },
 {
 "id": "f_stereo",
@@ -1118,7 +1910,13 @@
 "tab": "fx",
 "text": "Mono is one channel: the same sound from every speaker. Stereo is two, left and right, which lets a mix spread out like a stage. Stereo records went on sale in the late 1950s. Bass and kick usually stay in the middle, where both speakers can share the work.",
 "price": 8.5e+106,
-"kind": "LESSON"
+"kind": "LESSON",
+"ask": [
+"Where do the bass and kick usually sit in a stereo mix?",
+"In the middle",
+"Hard left",
+"Hard right"
+]
 },
 {
 "id": "f_clip",
@@ -1126,7 +1924,13 @@
 "tab": "fx",
 "text": "Every sound system has a ceiling. Push a signal past it and the tops of the waves get chopped off flat, which is called clipping and sounds harsh. Headroom is the safety gap you leave under the ceiling.",
 "price": 2.5e+101,
-"kind": "LESSON"
+"kind": "LESSON",
+"ask": [
+"What is clipping?",
+"The tops of the waves chopped off flat",
+"A sound that is too quiet",
+"Echoes piling up"
+]
 },
 {
 "id": "f_ref",
@@ -1134,7 +1938,13 @@
 "tab": "fx",
 "text": "Professionals mix with a finished song they love playing next to their own, and keep switching between the two. It shows straight away if the bass is too loud or the top is too dull. It is not cheating; it is how ears stay honest.",
 "price": 4.8e+101,
-"kind": "LESSON"
+"kind": "LESSON",
+"ask": [
+"Why do engineers mix with a reference track?",
+"It shows straight away if the bass or the top is off",
+"To copy the song",
+"To make their own song longer"
+]
 },
 {
 "id": "f_ears",
@@ -1142,7 +1952,13 @@
 "tab": "fx",
 "text": "After a while your ears get used to whatever they are hearing and stop noticing problems. Take a short break, or listen quietly, and mistakes jump out again. Many engineers do their most important listening at low volume.",
 "price": 9.3e+101,
-"kind": "LESSON"
+"kind": "LESSON",
+"ask": [
+"Why rest your ears while mixing?",
+"They get used to the sound and stop noticing problems",
+"They get too hot",
+"The mix gets quieter"
+]
 },
 {
 "id": "f_duck",
@@ -1150,7 +1966,13 @@
 "tab": "fx",
 "text": "Kick and bass live in the same low zone and fight for space. Ducking the bass for a split second each time the kick hits lets both be heard. Turn the effect up far enough and the whole track seems to breathe in time with the beat.",
 "price": 5.4e+109,
-"kind": "LESSON"
+"kind": "LESSON",
+"ask": [
+"What does ducking the bass do?",
+"Turns it down for a split second each time the kick hits",
+"Makes it twice as loud",
+"Removes the kick"
+]
 },
 {
 "id": "s_mt_effects",
@@ -1158,7 +1980,13 @@
 "tab": "fx",
 "text": "Effects (FX) change a sound after it is made. Reverb and echo are \"time-based\" effects: they add copies of the sound that arrive a little later, so it feels like it is happening in a real space.",
 "price": 6.3e+51,
-"kind": "SKILL TREE FACT"
+"kind": "SKILL TREE FACT",
+"ask": [
+"Reverb and echo are which kind of effects?",
+"Time-based",
+"Volume-based",
+"Pitch-based"
+]
 },
 {
 "id": "s_mt_reverb",
@@ -1166,7 +1994,13 @@
 "tab": "fx",
 "text": "Reverb is the wash of thousands of tiny reflections bouncing off walls. A cathedral can ring for 5+ seconds.",
 "price": 4.5e+52,
-"kind": "SKILL TREE FACT"
+"kind": "SKILL TREE FACT",
+"ask": [
+"How long can a cathedral reverb ring for?",
+"5 seconds or more",
+"A tenth of a second",
+"Exactly 1 second"
+]
 },
 {
 "id": "s_mt_echo",
@@ -1174,7 +2008,13 @@
 "tab": "fx",
 "text": "Echo (also called delay) repeats a sound in time with the beat. Dub producers in 1970s Jamaica turned it into an instrument of its own.",
 "price": 1.3e+52,
-"kind": "SKILL TREE FACT"
+"kind": "SKILL TREE FACT",
+"ask": [
+"Which producers turned echo into an instrument in 1970s Jamaica?",
+"Dub producers",
+"Surf guitarists",
+"Film composers"
+]
 },
 {
 "id": "s_mt_pingpong",
@@ -1182,7 +2022,13 @@
 "tab": "fx",
 "text": "Ping-pong delay bounces each echo between the left and right speakers. It sounds best on headphones.",
 "price": 2.5e+56,
-"kind": "SKILL TREE FACT"
+"kind": "SKILL TREE FACT",
+"ask": [
+"What does ping-pong delay do?",
+"Bounces each echo between the left and right speakers",
+"Repeats faster and faster",
+"Cuts all the high notes"
+]
 },
 {
 "id": "s_mt_filter",
@@ -1190,7 +2036,13 @@
 "tab": "fx",
 "text": "A low-pass filter lets low sounds through and cuts the highs. Slowly opening one up is the classic way DJs build tension before a drop.",
 "price": 5.6e+54,
-"kind": "SKILL TREE FACT"
+"kind": "SKILL TREE FACT",
+"ask": [
+"A low-pass filter…",
+"lets low sounds through and cuts the highs",
+"lets highs through and cuts the lows",
+"makes everything louder"
+]
 },
 {
 "id": "s_mt_distortion",
@@ -1198,7 +2050,13 @@
 "tab": "fx",
 "text": "Distorted guitar started with damaged amps and torn speakers in the 1950s. Players loved the sound, so pedals were built to do it on purpose.",
 "price": 1.1e+57,
-"kind": "SKILL TREE FACT"
+"kind": "SKILL TREE FACT",
+"ask": [
+"How did distorted guitar start?",
+"With damaged amps and torn speakers",
+"With a broken microphone",
+"With a radio station"
+]
 },
 {
 "id": "s_mt_chorus",
@@ -1206,7 +2064,13 @@
 "tab": "fx",
 "text": "Chorus copies a sound and wobbles the copy's timing a tiny bit. Roland's Juno synths had it built in, and it became part of their famous 80s sound.",
 "price": 6e+80,
-"kind": "SKILL TREE FACT"
+"kind": "SKILL TREE FACT",
+"ask": [
+"What does chorus do?",
+"Copies a sound and wobbles the copy's timing",
+"Adds a long echo",
+"Cuts the bass"
+]
 },
 {
 "id": "s_mt_bitcrusher",
@@ -1214,7 +2078,13 @@
 "tab": "fx",
 "text": "Bit depth is how many steps a sound wave can use. The E-mu SP-1200 sampler only had 12 bits, which is a big part of classic 90s hip-hop grit.",
 "price": 1e+81,
-"kind": "SKILL TREE FACT"
+"kind": "SKILL TREE FACT",
+"ask": [
+"How many bits did the E-mu SP-1200 sampler use?",
+"12",
+"16",
+"24"
+]
 },
 {
 "id": "s_mt_flanger",
@@ -1222,7 +2092,13 @@
 "tab": "fx",
 "text": "Flanging was first made with two tape machines: pressing a finger on the rim (the flange) of one reel slowed it down for a sweeping whoosh.",
 "price": 5.2e+80,
-"kind": "SKILL TREE FACT"
+"kind": "SKILL TREE FACT",
+"ask": [
+"How was flanging first made?",
+"Two tape machines, slowing one with a finger",
+"Two microphones in a tunnel",
+"A broken speaker"
+]
 },
 {
 "id": "s_mt_phaser",
@@ -1230,7 +2106,13 @@
 "tab": "fx",
 "text": "Phasers took off in the 1970s. The swooshing sweep on funk guitar and space-rock keyboards is very often a phaser.",
 "price": 5.4e+80,
-"kind": "SKILL TREE FACT"
+"kind": "SKILL TREE FACT",
+"ask": [
+"Which decade did phasers take off?",
+"The 1970s",
+"The 1950s",
+"The 1990s"
+]
 },
 {
 "id": "s_mt_tremolo",
@@ -1238,7 +2120,13 @@
 "tab": "fx",
 "text": "Tremolo is a volume wobble. Lots of guitar amps from the 1950s and 60s had it built in.",
 "price": 5.6e+80,
-"kind": "SKILL TREE FACT"
+"kind": "SKILL TREE FACT",
+"ask": [
+"Tremolo is a wobble in…",
+"volume",
+"pitch",
+"timing"
+]
 },
 {
 "id": "s_mt_mastering",
@@ -1246,7 +2134,13 @@
 "tab": "fx",
 "text": "Mixing is balancing every track against the others. Mastering is the final polish on the whole song, so it sounds good everywhere, from phone speakers to club systems.",
 "price": 1.8e+102,
-"kind": "SKILL TREE FACT"
+"kind": "SKILL TREE FACT",
+"ask": [
+"What is mastering?",
+"The final polish on the whole song",
+"Balancing one track against the others",
+"Recording the vocals"
+]
 },
 {
 "id": "s_mt_eq",
@@ -1254,7 +2148,13 @@
 "tab": "fx",
 "text": "EQ (equalization) turns certain frequencies up or down. Cutting a little low end from everything except the kick and bass is one of the oldest mixing tricks.",
 "price": 8.9e+104,
-"kind": "SKILL TREE FACT"
+"kind": "SKILL TREE FACT",
+"ask": [
+"Cutting a little low end from everything except the kick and bass is…",
+"one of the oldest mixing tricks",
+"a way to make a mix louder",
+"a kind of echo"
+]
 },
 {
 "id": "s_mt_compression",
@@ -1262,7 +2162,13 @@
 "tab": "fx",
 "text": "A compressor turns down the loudest moments so quiet and loud parts sit closer together. Almost every song on the radio uses it.",
 "price": 3.4e+106,
-"kind": "SKILL TREE FACT"
+"kind": "SKILL TREE FACT",
+"ask": [
+"What does a compressor do?",
+"Turns down the loudest moments",
+"Turns up only the quietest moments",
+"Adds echo"
+]
 },
 {
 "id": "s_mt_panning",
@@ -1270,7 +2176,13 @@
 "tab": "fx",
 "text": "Panning places a sound between the left and right speakers. Some early stereo mixes put the whole band on one side and the singer on the other.",
 "price": 2.7e+107,
-"kind": "SKILL TREE FACT"
+"kind": "SKILL TREE FACT",
+"ask": [
+"What does panning place?",
+"A sound between the left and right speakers",
+"A sound at the front or the back",
+"A sound higher or lower"
+]
 },
 {
 "id": "s_mt_sidechain",
@@ -1278,7 +2190,13 @@
 "tab": "fx",
 "text": "Sidechain makes other sounds duck every time the kick hits, creating the \"pumping\" feel of dance music. Stardust's \"Music Sounds Better With You\" (1998) made it famous.",
 "price": 5.4e+110,
-"kind": "SKILL TREE FACT"
+"kind": "SKILL TREE FACT",
+"ask": [
+"Which 1998 song made sidechain famous?",
+"\"Music Sounds Better With You\"",
+"\"Believe\"",
+"\"Strawberry Fields Forever\""
+]
 },
 {
 "id": "s_mt_automation",
@@ -1286,7 +2204,13 @@
 "tab": "fx",
 "text": "Automation lets settings move by themselves during a song, like a filter slowly opening before the drop. Big mixing desks of the late 1970s added motorized faders that could replay every move.",
 "price": 1.2e+122,
-"kind": "SKILL TREE FACT"
+"kind": "SKILL TREE FACT",
+"ask": [
+"What did big mixing desks of the late 1970s add?",
+"Motorized faders that could replay every move",
+"Built-in microphones",
+"Digital screens"
+]
 },
 {
 "id": "v_voice",
@@ -1294,7 +2218,13 @@
 "tab": "vocals",
 "text": "Air from your lungs pushes through two small folds in your throat and makes them flutter. A low adult voice flutters about 100 times a second, a child's speaking voice about 300, and a soprano's highest notes more than 1,000.",
 "price": 3.8e+120,
-"kind": "LESSON"
+"kind": "LESSON",
+"ask": [
+"What makes your voice sound?",
+"Two small folds in your throat fluttering",
+"Your tongue vibrating",
+"Air trapped in your ears"
+]
 },
 {
 "id": "v_warm",
@@ -1302,7 +2232,13 @@
 "tab": "vocals",
 "text": "Singers warm up like athletes do. Humming, blowing air through loose lips like a motorboat, and sliding from low to high like a siren all get the voice moving gently. A glass of water helps too.",
 "price": 4.8e+120,
-"kind": "LESSON"
+"kind": "LESSON",
+"ask": [
+"Which of these is a singing warm-up?",
+"Sliding from low to high like a siren",
+"Holding your breath",
+"Shouting as loud as you can"
+]
 },
 {
 "id": "v_breath",
@@ -1310,7 +2246,13 @@
 "tab": "vocals",
 "text": "Good singing breath goes low: your belly moves out as you breathe in, and your shoulders stay still. The muscle doing the work is the diaphragm, under your lungs. A slow, steady stream of air holds a note much better than a big push.",
 "price": 5.9e+120,
-"kind": "LESSON"
+"kind": "LESSON",
+"ask": [
+"Which muscle does the work when you breathe for singing?",
+"The diaphragm",
+"Your shoulders",
+"Your jaw"
+]
 },
 {
 "id": "v_pop",
@@ -1318,7 +2260,13 @@
 "tab": "vocals",
 "text": "Say \"p\" or \"b\" with your hand in front of your mouth and you will feel a puff of air. That puff hits a microphone as a thump. A pop filter, the round screen in front of studio microphones, breaks the puff up and lets the sound through.",
 "price": 7.4e+120,
-"kind": "LESSON"
+"kind": "LESSON",
+"ask": [
+"What does a pop filter do?",
+"Breaks up the puff of air before it hits the microphone",
+"Makes the voice louder",
+"Adds echo"
+]
 },
 {
 "id": "v_close",
@@ -1326,7 +2274,13 @@
 "tab": "vocals",
 "text": "Most studio microphones add bass when you get very close to them. Radio presenters use this for a deep, warm voice. Move back a hand's width and the voice sounds lighter and more natural.",
 "price": 9.2e+120,
-"kind": "LESSON"
+"kind": "LESSON",
+"ask": [
+"What happens when you sing very close to a studio microphone?",
+"It adds bass",
+"It cuts the bass",
+"Nothing at all"
+]
 },
 {
 "id": "v_room",
@@ -1334,7 +2288,13 @@
 "tab": "vocals",
 "text": "A microphone hears the room as well as you. Hard, bare walls bounce the sound around and make a recording echoey. Soft things soak it up, which is why so many home recordings are made in a wardrobe full of clothes.",
 "price": 1.1e+121,
-"kind": "LESSON"
+"kind": "LESSON",
+"ask": [
+"Why are so many home recordings made in a wardrobe full of clothes?",
+"Soft clothes soak up the echoes",
+"It looks good on camera",
+"It is the warmest room"
+]
 },
 {
 "id": "v_phones",
@@ -1342,7 +2302,13 @@
 "tab": "vocals",
 "text": "If the beat played from speakers while you recorded, the microphone would pick it up along with your voice, and the two could never be separated again. Headphones keep the beat in your ears and out of the microphone.",
 "price": 1.4e+121,
-"kind": "LESSON"
+"kind": "LESSON",
+"ask": [
+"Why sing with headphones on?",
+"So the beat doesn't get recorded along with your voice",
+"So you can hear yourself louder",
+"So the microphone works"
+]
 },
 {
 "id": "v_beatbox",
@@ -1350,7 +2316,13 @@
 "tab": "vocals",
 "text": "Beatboxers play a whole drum kit with their mouth. The three basic sounds are a \"b\" for the kick, a \"t\" for the hi-hat and a \"k\" or \"pf\" for the snare. Say \"boots and cats and boots and cats\" in time and you are already doing it.",
 "price": 1.8e+121,
-"kind": "LESSON"
+"kind": "LESSON",
+"ask": [
+"Which beatbox sound is the kick?",
+"A \"b\"",
+"A \"t\"",
+"A \"k\""
+]
 },
 {
 "id": "v_register",
@@ -1358,7 +2330,13 @@
 "tab": "vocals",
 "text": "Low notes buzz in your chest: put a hand there and you can feel it. High notes feel like they ring in your head. Singers call these chest voice and head voice, and a lot of training is about moving smoothly between them.",
 "price": 2.2e+121,
-"kind": "LESSON"
+"kind": "LESSON",
+"ask": [
+"Where do low notes feel like they buzz?",
+"In your chest",
+"In your head",
+"In your hands"
+]
 },
 {
 "id": "v_hook",
@@ -1366,7 +2344,13 @@
 "tab": "vocals",
 "text": "A hook is the short bit of a song that sticks in your head, often the title line of the chorus. Hooks are usually simple, repeated a lot and easy to sing after one listen.",
 "price": 2.8e+121,
-"kind": "LESSON"
+"kind": "LESSON",
+"ask": [
+"What is a hook?",
+"The short bit of a song that sticks in your head",
+"The first drum fill",
+"The last note of the song"
+]
 },
 {
 "id": "v_words",
@@ -1374,7 +2358,13 @@
 "tab": "vocals",
 "text": "Lyrics are rhythm as well as meaning. Every word has strong and weak syllables, and they feel best when the strong ones land on the beat. Rappers call the way their syllables ride the beat their flow.",
 "price": 3.4e+121,
-"kind": "LESSON"
+"kind": "LESSON",
+"ask": [
+"What do rappers call the way their syllables ride the beat?",
+"Their flow",
+"Their hook",
+"Their range"
+]
 },
 {
 "id": "v_thirds",
@@ -1382,7 +2372,13 @@
 "tab": "vocals",
 "text": "The simplest vocal harmony: sing the same melody starting two notes higher in the scale. This is called singing in thirds, and it is the sweet, close sound you hear in countless duets and pop choruses.",
 "price": 5e+120,
-"kind": "LESSON"
+"kind": "LESSON",
+"ask": [
+"Singing the same melody starting two notes higher is called…",
+"singing in thirds",
+"singing in octaves",
+"double tracking"
+]
 },
 {
 "id": "v_adlib",
@@ -1390,7 +2386,13 @@
 "tab": "vocals",
 "text": "Ad-libs are the little extra shouts, echoes and \"yeah\"s around the main vocal. They fill the gaps between lines and add energy. In a lot of hip-hop, the ad-libs are as recognisable as the artist's voice.",
 "price": 1.3e+121,
-"kind": "LESSON"
+"kind": "LESSON",
+"ask": [
+"What are ad-libs?",
+"Little extra shouts and \"yeah\"s around the main vocal",
+"The main chorus",
+"The drum fills"
+]
 },
 {
 "id": "v_tight",
@@ -1398,7 +2400,13 @@
 "tab": "vocals",
 "text": "When you stack takes, the consonants give you away: ten \"t\"s that do not line up sound like a spray of clicks. Singers often leave the last consonant off the backing takes, so only the lead vocal says it.",
 "price": 3.2e+120,
-"kind": "LESSON"
+"kind": "LESSON",
+"ask": [
+"Why do singers leave the last consonant off backing takes?",
+"Ten \"t\"s that don't line up sound like a spray of clicks",
+"It is easier to sing that way",
+"It saves studio time"
+]
 },
 {
 "id": "v_pitchfx",
@@ -1406,7 +2414,13 @@
 "tab": "vocals",
 "text": "Pitch correction can be used two ways. Set gently, it nudges a slightly off note into place and nobody notices. Set to snap instantly, it makes the voice jump between notes like a robot, a sound artists choose on purpose.",
 "price": 6.2e+120,
-"kind": "LESSON"
+"kind": "LESSON",
+"ask": [
+"What happens when pitch correction is set to snap instantly?",
+"The voice jumps between notes like a robot",
+"The voice gets quieter",
+"The voice gains an echo"
+]
 },
 {
 "id": "s_mt_vocals",
@@ -1414,7 +2428,13 @@
 "tab": "vocals",
 "text": "Multitrack recording puts every part on its own track, so each one can be redone or changed later. Guitarist Les Paul pioneered it in the 1940s and 50s, stacking his guitar and Mary Ford's voice again and again on modified tape machines.",
 "price": 4.3e+121,
-"kind": "SKILL TREE FACT"
+"kind": "SKILL TREE FACT",
+"ask": [
+"Who pioneered multitrack recording by stacking guitars and voices?",
+"Les Paul",
+"Brian Wilson",
+"Robert Moog"
+]
 },
 {
 "id": "s_mt_vox4",
@@ -1422,7 +2442,13 @@
 "tab": "vocals",
 "text": "Double-tracking means singing the same part twice on two tracks: the tiny differences make a voice sound bigger. The Beatles did it so often that Abbey Road engineers invented ADT (artificial double tracking) in 1966 to fake it.",
 "price": 3.2e+121,
-"kind": "SKILL TREE FACT"
+"kind": "SKILL TREE FACT",
+"ask": [
+"What does double-tracking mean?",
+"Singing the same part twice on two tracks",
+"Singing twice as fast",
+"Two singers trading lines"
+]
 },
 {
 "id": "s_mt_vox7",
@@ -1430,7 +2456,13 @@
 "tab": "vocals",
 "text": "Stacking means recording the same line many times and layering the takes. Big pop choruses often hide 10 or more vocal takes behind the lead.",
 "price": 3.2e+122,
-"kind": "SKILL TREE FACT"
+"kind": "SKILL TREE FACT",
+"ask": [
+"How many vocal takes can hide behind a big pop chorus?",
+"10 or more",
+"Two",
+"Exactly four"
+]
 },
 {
 "id": "s_mt_vox10",
@@ -1438,7 +2470,13 @@
 "tab": "vocals",
 "text": "A classic choir has four parts: soprano, alto, tenor and bass (SATB). With 10 layers you can sing all four and still double them.",
 "price": 1.1e+121,
-"kind": "SKILL TREE FACT"
+"kind": "SKILL TREE FACT",
+"ask": [
+"Which four parts make a classic choir?",
+"Soprano, alto, tenor and bass",
+"Solo, duet, trio and choir",
+"High, low, loud and soft"
+]
 },
 {
 "id": "s_mt_takes",
@@ -1446,7 +2484,13 @@
 "tab": "vocals",
 "text": "Comping (from \"compiling\") means recording several takes and stitching the best moments together. Most lead vocals you hear are comped from many passes.",
 "price": 4.9e+120,
-"kind": "SKILL TREE FACT"
+"kind": "SKILL TREE FACT",
+"ask": [
+"What is comping?",
+"Stitching the best moments of several takes together",
+"Playing a chord on a keyboard",
+"Singing along to the radio"
+]
 },
 {
 "id": "s_mt_fades",
@@ -1454,7 +2498,13 @@
 "tab": "vocals",
 "text": "Cutting audio in the middle of a wave makes a click. Engineers add tiny fades of a few milliseconds to every edit so nobody hears the joins.",
 "price": 2.2e+121,
-"kind": "SKILL TREE FACT"
+"kind": "SKILL TREE FACT",
+"ask": [
+"Why add tiny fades to every edit?",
+"So nobody hears a click at the join",
+"To make the song quieter",
+"To change the key"
+]
 },
 {
 "id": "s_mt_chops",
@@ -1462,7 +2512,13 @@
 "tab": "vocals",
 "text": "Chopping means slicing a recording into short pieces and playing them back in a new order. Vocal chops are all over house, hip-hop and future bass.",
 "price": 1.9e+121,
-"kind": "SKILL TREE FACT"
+"kind": "SKILL TREE FACT",
+"ask": [
+"What is chopping?",
+"Slicing a recording and playing the pieces in a new order",
+"Singing very high",
+"Cutting the bass out"
+]
 },
 {
 "id": "s_mt_chopauto",
@@ -1470,7 +2526,13 @@
 "tab": "vocals",
 "text": "A transient is the sharp start of a sound, like a consonant or a drum hit. Samplers look for them to cut a recording right where each syllable begins.",
 "price": 2e+121,
-"kind": "SKILL TREE FACT"
+"kind": "SKILL TREE FACT",
+"ask": [
+"What is a transient?",
+"The sharp start of a sound",
+"The quiet tail of a sound",
+"A kind of echo"
+]
 },
 {
 "id": "s_mt_choptricks",
@@ -1478,7 +2540,13 @@
 "tab": "vocals",
 "text": "Backwards vocals are an old studio trick: The Beatles ended \"Rain\" (1966) with a vocal played in reverse.",
 "price": 7.1e+121,
-"kind": "SKILL TREE FACT"
+"kind": "SKILL TREE FACT",
+"ask": [
+"Which Beatles song ends with vocals played backwards?",
+"\"Rain\"",
+"\"Hey Jude\"",
+"\"Let It Be\""
+]
 },
 {
 "id": "s_mt_chopkeys",
@@ -1486,7 +2554,13 @@
 "tab": "vocals",
 "text": "Playing one recorded sound across a whole keyboard is how early samplers like the Fairlight CMI turned a single voice into a choir.",
 "price": 1.2e+122,
-"kind": "SKILL TREE FACT"
+"kind": "SKILL TREE FACT",
+"ask": [
+"Which early sampler turned a single voice into a choir?",
+"The Fairlight CMI",
+"The TR-808",
+"The Mellotron"
+]
 },
 {
 "id": "s_mt_chopbank",
@@ -1494,7 +2568,13 @@
 "tab": "vocals",
 "text": "Akai's MPC samplers put 16 pads under your fingers, and that 4×4 grid became the classic way to play chops.",
 "price": 7.1e+121,
-"kind": "SKILL TREE FACT"
+"kind": "SKILL TREE FACT",
+"ask": [
+"How many pads did Akai MPC samplers put under your fingers?",
+"16",
+"8",
+"32"
+]
 },
 {
 "id": "s_mt_autotune",
@@ -1502,7 +2582,13 @@
 "tab": "vocals",
 "text": "Auto-Tune was invented by Andy Hildebrand, an engineer who used the same math to read oil-field seismic data. Cher's \"Believe\" (1998) made its instant, robotic setting famous.",
 "price": 6.2e+121,
-"kind": "SKILL TREE FACT"
+"kind": "SKILL TREE FACT",
+"ask": [
+"Who invented Auto-Tune?",
+"Andy Hildebrand",
+"Robert Moog",
+"Adolphe Sax"
+]
 },
 {
 "id": "s_mt_harmonizer",
@@ -1510,7 +2596,13 @@
 "tab": "vocals",
 "text": "Eventide's H910 Harmonizer (1975) was one of the first digital pitch shifters. Studios used it to thicken voices and to make new harmonies from a single take.",
 "price": 2.8e+121,
-"kind": "SKILL TREE FACT"
+"kind": "SKILL TREE FACT",
+"ask": [
+"What was the Eventide H910 (1975)?",
+"One of the first digital pitch shifters",
+"A drum machine",
+"A reverb plate"
+]
 },
 {
 "id": "s_mt_voicefx",
@@ -1518,7 +2610,13 @@
 "tab": "vocals",
 "text": "Formants are the resonances of your throat and mouth: they make a voice sound like you. Shift them up and a voice sounds tiny, shift them down and it sounds huge, even at the same pitch.",
 "price": 6.2e+120,
-"kind": "SKILL TREE FACT"
+"kind": "SKILL TREE FACT",
+"ask": [
+"What are formants?",
+"The resonances of your throat and mouth",
+"The words you sing",
+"The echoes in the room"
+]
 },
 {
 "id": "s_mt_vocoder",
@@ -1526,7 +2624,13 @@
 "tab": "vocals",
 "text": "The vocoder was invented at Bell Labs in the 1930s by Homer Dudley, to squeeze speech down phone lines. Decades later, bands like Kraftwerk made it sing.",
 "price": 1.3e+121,
-"kind": "SKILL TREE FACT"
+"kind": "SKILL TREE FACT",
+"ask": [
+"What was the vocoder invented to do?",
+"Squeeze speech down phone lines",
+"Make drums louder",
+"Tune guitars"
+]
 },
 {
 "id": "w_Beat",

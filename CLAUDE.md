@@ -1,11 +1,14 @@
 # Alien Buddies: notes for building
 
 <!-- ship:auto:start -->
-- Version: 0.2.262 · shipped 2026-11-28
-- Last change: Both Planet Hop bosses were redrawn from scratch. The Frost Scorpion is…
+- Version: 0.2.263 · shipped 2026-11-28
+- Last change: The Knowledge Vault teaches now. Buy a lesson, read it, and the same…
 <!-- ship:auto:end -->
 
-**In flight / next:** nothing half-finished right now.
+**In flight / next:** the Vault now asks one recall question per card and fills a mastery ring per tab (v0.2.263), but
+`vault/entries.json` is still `{}`, so no tab shows for players. `vault/library.json` holds the 354 ready entries (10 tips +
+344 lessons/words) and every lesson/fact in it carries an `"ask"` question; MUSIC WORDS build theirs from the definition.
+Publishing it is still Tyler's call (editor at /vault, or one write of entries.json).
 **Off limits:** (none)
 
 Live at **alienbuddies.space** (Netlify deploys `main` of `relyt-coding/alienbuddies3`). Plain HTML/CSS/JS, no build step.

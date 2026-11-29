@@ -1,8 +1,8 @@
 # Alien Buddies: notes for building
 
 <!-- ship:auto:start -->
-- Version: 0.2.271 · shipped 2026-11-29
-- Last change: Planet Hop can be paused: P or ESC freezes the run exactly where it is…
+- Version: 0.2.272 · shipped 2026-11-29
+- Last change: SPACE is the game's again. The Fusebox sidebar on a computer used to…
 <!-- ship:auto:end -->
 
 **In flight / next:** the Vault is EMPTY on purpose — Tyler is writing the entries and their recall questions himself in the

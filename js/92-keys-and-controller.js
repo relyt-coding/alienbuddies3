@@ -478,13 +478,20 @@
   //  this only answers while that sidebar is open (and never while another panel owns the keyboard).
   let shCur=null,shShown=false;
   const stgUp=()=>{const p=$('settingsPanel');return !!p&&p.classList.contains('open');};
+  // v0.2.272: the shop only answers the keyboard while the pointer is over it (computers) or the Fusebox page is open
+  //   (phones). Before this, the always-open desktop sidebar quietly armed its own ring on any arrow key and then ate SPACE,
+  //   so pressing SPACE stopped activating things in the game.
+  let shopHover=false;
+  {const sv0=$('storeView');if(sv0){const on=()=>{shopHover=true;},off=()=>{shopHover=false;};sv0.addEventListener('mouseenter',on);sv0.addEventListener('pointerenter',on);sv0.addEventListener('mouseleave',off);sv0.addEventListener('pointerleave',off);}}
   const shopUp=()=>{
     if(stgUp())return false;
     const b=document.body.classList;
     if(b.contains('cockpit-open')||b.contains('vault-open'))return false;
+    const vm=$('vaultModal');if(vm&&vm.classList.contains('open'))return false;
+    const nm=$('alienNameModal');if(nm&&nm.classList.contains('open'))return false;
     const sv=$('storeView');if(!sv)return false;
     if(b.contains('fuse-locked'))return false;
-    if(b.contains('desktop-mode'))return !sv.classList.contains('sidebar-collapsed');
+    if(b.contains('desktop-mode'))return shopHover&&!sv.classList.contains('sidebar-collapsed');
     return b.contains('store-open');
   };
   const shopItems=()=>{
@@ -513,6 +520,9 @@
     const L=shopItems();if(!L.length)return;
     if(!shShown||!shCur||!L.includes(shCur)){shFocus(L[0]);return;}
     shCur.click();
+    // v0.2.272: one SPACE per arming. The ring only takes SPACE after the arrows have picked something, and it hands SPACE
+    //   straight back afterwards, so the next press is the game's own unlock instead of another shop card.
+    shShown=false;shPaint();
   }
   document.addEventListener('keydown',e=>{
     if(eggUp()||!shopUp()||e.ctrlKey||e.metaKey||e.altKey)return;

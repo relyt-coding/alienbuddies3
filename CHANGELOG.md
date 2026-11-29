@@ -2,6 +2,10 @@
 
 Newest first. Maintained by sync-alienbuddies.ps1.
 
+## v0.2.272 - 2026-11-28 23:02
+- SPACE is the game's again. The Fusebox sidebar on a computer used to answer the arrow keys all the time, so it quietly picked a card in the background and then swallowed SPACE — pressing SPACE looked like it did nothing (or clicked the wrong card). Now the sidebar only takes the keyboard while the pointer is actually over it, and it hands SPACE straight back after one press; the Vault window and the buddy card also stop it listening.
+- No more egg streaking in from the top-left corner before a hatch: the little egg only flies up into the hatch card when it is really on screen, and if it isn't, the card simply opens.
+
 ## v0.2.271 - 2026-11-28 22:44
 - Planet Hop can be paused: P or ESC freezes the run exactly where it is (music and all), and the pause card lets you RESUME (P / ESC), go to LEVEL SELECT (L) or leave for the SPACESHIP (SHIFT).
 - Your jump is the kick now. Where a level asks you to jump, the song leaves its own kick out, so you hear one kick instead of two a few milliseconds apart — a clean run sounds like the beat, and a missed jump is a hole in it.

@@ -173,9 +173,14 @@
     while(alienData.length<1)alienData.push({name:'',color:''});
     if(eggPick&&!alienData[0].base)alienData[0].base=eggPick;
     const src=egg.querySelector('canvas'),r=src.getBoundingClientRect(),S=eggSize();
-    window.__eggOpenOpts={landed:true,hideMs:600};holdUntil=performance.now()+1500;
+    // v0.2.272: only fly the little egg up if it is really on screen. When it is not (a page it isn't shown on, a layout
+    //   that has just changed), its rect is all zeros — which is how the egg used to streak in from the top-left corner
+    //   for a split second before the hatch card opened.
+    const onScreen=r.width>4&&r.height>4&&r.right>0&&r.bottom>0&&r.left<innerWidth&&r.top<innerHeight;
+    window.__eggOpenOpts={landed:true,hideMs:onScreen?600:0};holdUntil=performance.now()+1500;
     buyAlien();
     if(totalAliens<1){window.__eggOpenOpts=null;return;}
+    if(!onScreen)return;   // no fly-in: the hatch card simply opens with the egg already there
     // a copy of the egg flies up into the hatch window and lands exactly on its egg
     eggFlying=true;
     // (painted at the big size so it lands crisp; it starts scaled down to exactly cover the little one)

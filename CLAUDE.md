@@ -1,8 +1,8 @@
 # Alien Buddies: notes for building
 
 <!-- ship:auto:start -->
-- Version: 0.2.264 · shipped 2026-11-28
-- Last change: The Knowledge Vault is full: 344 lessons, music words and skill-tree…
+- Version: 0.2.265 · shipped 2026-11-28
+- Last change: A pad you have not bought yet no longer answers its key on the…
 <!-- ship:auto:end -->
 
 **In flight / next:** the Vault is open — all 344 lessons/words are published in `vault/entries.json` (v0.2.264) and every one

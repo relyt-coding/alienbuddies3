@@ -343,6 +343,9 @@ function buildPaList(){
 }
 
 function openPadPicker(padIdx){
+  // v0.2.265: never open the sound list for a pad that is not unlocked yet — pads unlock in order and buying is what
+  //   unlocks them, so a list for pad 5 on a one-pad save is a door with nothing behind it.
+  if(!(padIdx>=0&&padIdx<drum.pads))return;
   padAssignIdx=padIdx;
   const currentSnd=padSounds[padIdx];
   document.getElementById('padAssignTitle').textContent=currentSnd?`REASSIGN PAD ${padIdx+1}`:`ASSIGN SOUND TO PAD ${padIdx+1}`;
@@ -502,9 +505,13 @@ window.addEventListener('keydown',e=>{
     if(b.key&&e.code===b.key){
       e.preventDefault();
       const i=parseInt(idx);
-      // the next pad's key buys it (v0.2.206); not enough energy yet: the outline shakes
-      if(i===drum.pads&&i<visiblePads+1){const g=document.getElementById('ghostPad');
-        if(g){if(score>=PAD_COSTS[i])unlockGhostPad();else{g.classList.remove('nope');void g.offsetWidth;g.classList.add('nope');}}return;}
+      // pads unlock in order: only the NEXT pad answers a key, and its key buys it (v0.2.206). A pad further along is not
+      // yours yet, so its key does nothing at all (v0.2.265 — before this, a key for an unowned pad opened its sound list).
+      if(i>=drum.pads){
+        if(i===drum.pads&&i<visiblePads+1){const g=document.getElementById('ghostPad');
+          if(g){if(score>=PAD_COSTS[i])unlockGhostPad();else{g.classList.remove('nope');void g.offsetWidth;g.classList.add('nope');}}}
+        return;
+      }
       // v0.2.249: a pad with no sound yet: its key opens the sound list so you can pick one (arrow keys + Space)
       // v0.2.250: SHIFT + the pad's key opens that pad's sound list even when it already has a sound
       if(e.shiftKey||!padSounds[i]){openPadPicker(i);return;}

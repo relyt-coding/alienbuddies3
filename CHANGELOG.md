@@ -2,6 +2,9 @@
 
 Newest first. Maintained by sync-alienbuddies.ps1.
 
+## v0.2.265 - 2026-11-28 20:43
+- A pad you have not bought yet no longer answers its key on the keyboard: before this, pressing the key for a later pad opened its sound list, so you could pick a sound for a pad that was not there yet. That key now does nothing until you own the pad — the next pad's key still buys it.
+
 ## v0.2.264 - 2026-11-28 20:19
 - The Knowledge Vault is full: 344 lessons, music words and skill-tree facts across its nine tabs, from Game Basics and Alien Buddies up to 160 Music Words.
 - Every one of them asks you a short question after you have read it — get it right and half the price comes back, the card gets a star and the tab's ring fills a little. Finish a tab for the badge and its bigger boost.

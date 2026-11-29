@@ -2,6 +2,9 @@
 
 Newest first. Maintained by sync-alienbuddies.ps1.
 
+## v0.2.269 - 2026-11-28 21:38
+- Fixed the frozen hatch: on a busy computer the first frame after the egg cracked could be drawn with a negative buddy size, which crashed the canvas half way through the picture — the buddy never appeared and the scene sat still behind the buttons. The frame timing and the sprite size are both clamped now, and a bad size can no longer break the drawing at all.
+
 ## v0.2.268 - 2026-11-28 21:20
 - Naming a buddy on a keyboard is a straight line now: LEFT and RIGHT move the caret inside the name box (and stay put when it is empty), UP and DOWN step out of the box onto NAME FOR ME · SAVE · CLEAR, UP from that line drops you back into typing, and DOWN carries on to the ‹ › arrows. Anything you pick gets the usual glowing ring.
 - The BUNKER and FUSEBOX tabs down the sides hide themselves while the buddy card is open, so nothing behind the card can be seen or tapped.

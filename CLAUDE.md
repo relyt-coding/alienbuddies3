@@ -1,8 +1,8 @@
 # Alien Buddies: notes for building
 
 <!-- ship:auto:start -->
-- Version: 0.2.268 · shipped 2026-11-29
-- Last change: Naming a buddy on a keyboard is a straight line now: LEFT and RIGHT…
+- Version: 0.2.269 · shipped 2026-11-29
+- Last change: Fixed the frozen hatch: on a busy computer the first frame after the…
 <!-- ship:auto:end -->
 
 **In flight / next:** the Vault is EMPTY on purpose — Tyler is writing the entries and their recall questions himself in the

@@ -503,6 +503,9 @@
     const m=Math.sin(Math.min(1,a/.07)*Math.PI/2)*(a<.18?1:Math.max(0,1-(a-.18)/.38));
     const h=a<.38?Math.sin(a/.38*Math.PI):0;return{m,h};};
   window.drawBuddy=function(g,x,y,size,o){
+    // v0.2.269: a zero or negative size used to make u negative, and createRadialGradient then threw (r0 < 0), so the
+    //   whole frame died with half the scene on the canvas (seen in the egg reveal when the frame clock ran behind).
+    if(!(size>0)||!isFinite(size))return;
     o=o||{};const B=o.look||(o.idx!=null?buddyLook(o.idx):BUDDIES[o.id||current]||BUDDIES.chloe),u=size/100;
     if(o.sing==null&&o.idx!=null){const sg=buddySing(o.idx);if(sg){o=Object.assign({},o,{sing:sg.m});if(o.view!=='float')y-=size*.1*sg.h;}}   // (floating sprites hop with CSS instead: no room in their canvas)
     if(o.A===undefined){const ad=o.idx!=null&&typeof alienData!=='undefined'&&alienData[o.idx];o=Object.assign({},o,{A:ad&&ad.acc||null});}

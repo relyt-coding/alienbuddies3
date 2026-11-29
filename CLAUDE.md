@@ -1,8 +1,8 @@
 # Alien Buddies: notes for building
 
 <!-- ship:auto:start -->
-- Version: 0.2.269 · shipped 2026-11-29
-- Last change: Fixed the frozen hatch: on a busy computer the first frame after the…
+- Version: 0.2.270 · shipped 2026-11-29
+- Last change: The egg answers the moment you touch it: pressing the egg (or Space)…
 <!-- ship:auto:end -->
 
 **In flight / next:** the Vault is EMPTY on purpose — Tyler is writing the entries and their recall questions himself in the

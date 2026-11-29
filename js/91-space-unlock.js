@@ -54,7 +54,8 @@
       if(er.classList.contains('show-btns')){if(!e.repeat){const ok=$('erOk');ok&&ok.click();}return;}
       if(er.classList.contains('open-burst'))return;   // already cracked: the card's buttons arrive in a moment
       const now=performance.now();
-      if(now-eggTapAt>180){eggTapAt=now;const cv=$('erCanvas');cv&&press(cv,'down');}
+      // separate presses always count; only a HELD key is throttled (holding Space taps the egg about five times a second)
+      if(!e.repeat||now-eggTapAt>180){eggTapAt=now;const cv=$('erCanvas');cv&&press(cv,'down');}
       return;}
     if(e.repeat)return;
     // v0.2.215: the matching game: on the win screen Space claims the prize (during a round it does nothing)
@@ -81,27 +82,4 @@
     const pick=afford||L[0];   // nothing affordable: the cheapest shakes "not yet"
     press(pick.el,pick.how);
   });
-})();
-
-// __VTEST__ (temporary, removed before shipping)
-(function(){
-  if(!/[?&]et=1/.test(location.search))return;
-  const log=(k,v)=>{let p=document.getElementById('vtdbg');if(!p){p=document.createElement('pre');p.id='vtdbg';document.body.appendChild(p);}p.textContent+='\n'+k+'='+JSON.stringify(v);};
-  const sleep=ms=>new Promise(r=>setTimeout(r,ms));
-  const er=()=>document.getElementById('eggReveal');
-  const cls=()=>er()?er().className:'(none)';
-  const fire=()=>{const ev=new KeyboardEvent('keydown',{code:'Space',key:' ',bubbles:true,cancelable:true});document.body.dispatchEvent(ev);return ev.defaultPrevented;};
-  addEventListener('load',()=>setTimeout(async()=>{
-    try{
-      document.body.classList.add('game-active');   // home screen LEFT VISIBLE (file-select layer up)
-      await sleep(300);
-      openEggReveal(0);await sleep(120);
-      log('open',{cls:cls(),handled:fire()});
-      await sleep(700);log('t0.8',cls());
-      fire();await sleep(250);log('t1.05_after_2',cls());
-      fire();await sleep(1600);log('t2.7_after_3',cls());
-      fire();await sleep(250);log('after_close_press',{cls:cls()});
-      document.title='ETE_OK';
-    }catch(e){document.title='ETE_ERR '+(e&&e.message);}
-  },600));
 })();

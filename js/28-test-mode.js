@@ -580,3 +580,41 @@ addEventListener('pagehide',saveRun);
 window.TM={run:()=>run,opts,startAutoplay,stopAutoplay,analyse,summaryText,perfNow,stressTest,snap}; // handy from the browser console
 render();
 })();
+
+// ══════════════════════════════════════════════
+//  CANVAS WATCHDOG (v0.2.270, test mode only)
+//  A negative or NaN radius makes a canvas call throw, and an uncaught throw inside a frame loop leaves half a picture on
+//  screen that never moves — that is exactly how the "frozen hatch" looked (a bad sprite size made a shadow gradient
+//  negative). Every invalid argument is recorded here with the caller, so test-mode play surfaces the next one instead of
+//  hiding it. Nothing is changed: the calls still run exactly as they did.
+// ══════════════════════════════════════════════
+window.__canvasIssues=[];
+(function(){
+  try{
+    const P=CanvasRenderingContext2D.prototype;
+    const finite=a=>typeof a==='number'&&isFinite(a);
+    const bad=(a,b,c,d,e,f)=>{
+      if(a!==undefined&&!finite(a))return true;
+      if(b!==undefined&&!finite(b))return true;
+      if(c!==undefined&&!finite(c))return true;
+      if(d!==undefined&&!finite(d))return true;
+      if(e!==undefined&&!finite(e))return true;
+      if(f!==undefined&&!finite(f))return true;
+      return false;
+    };
+    const note=(fn,why)=>{
+      const stack=String(new Error().stack||'').split('\n').slice(2,6).join(' | ').replace(/https?:\/\/[^/]+/g,'').replace(/\s+/g,' ');
+      if(window.__canvasIssues.some(x=>x.fn===fn&&x.why===why&&x.stack===stack))return;
+      window.__canvasIssues.push({fn,why,stack,at:Date.now()});
+      try{console.warn('[canvas] '+fn+' | '+why+' | '+stack);}catch(e){}
+    };
+    const wrap=(name,check)=>{const orig=P[name];if(typeof orig!=='function')return;
+      P[name]=function(){try{check.apply(null,arguments);}catch(e){}return orig.apply(this,arguments);};};
+    wrap('createRadialGradient',(x0,y0,r0,x1,y1,r1)=>{
+      if(bad(x0,y0,r0,x1,y1,r1))note('createRadialGradient','not finite');
+      else if(r0<0||r1<0)note('createRadialGradient','negative radius '+Math.round(r0)+' / '+Math.round(r1));});
+    wrap('arc',(x,y,r)=>{if(bad(x,y,r))note('arc','not finite');else if(r<0)note('arc','negative radius '+Math.round(r));});
+    wrap('ellipse',(x,y,rx,ry)=>{if(bad(x,y,rx,ry))note('ellipse','not finite');else if(rx<0||ry<0)note('ellipse','negative radius '+Math.round(rx)+' / '+Math.round(ry));});
+    wrap('roundRect',(x,y,w,h,r)=>{if(bad(x,y,w,h))note('roundRect','not finite');else if(typeof r==='number'&&r<0)note('roundRect','negative radius '+Math.round(r));});
+  }catch(e){}
+})();

@@ -219,8 +219,7 @@
       return;
     }
     // ── open: flash, the top flies off, the buddy spins out to face you ──
-    const o=(now-st.hatchT)/1000;
-    const rays=document.querySelector('#eggReveal .er-rays');
+    const o=Math.max(0,(now-st.hatchT)/1000);
     // bottom shell
     const LS=lampState(W,H);drawLampCone(W,H,LS,cx,baseY+eh*1.02,ew*1.45);
     const P=hatchPose(o,W,H),shA=Math.max(0,Math.min(1,(2.6-o)/.8)),bobS=P.bob,shW=ew*(.62+.28*shA)*(1-bobS*.04);g.fillStyle=`rgba(0,0,0,${.3+.05*shA-bobS*.03})`;g.beginPath();g.ellipse(cx,baseY+eh*1.02,shW,shW*.2,0,0,TAU);g.fill();
@@ -247,13 +246,9 @@
     if(st.phase==='open'){if((performance.now()-st.hatchT)>500&&typeof buddyVoice==='function'){buddyVoice(st.idx,1);st.shake=.6;
       const W=S;burst(5,W/2+(Math.random()-.5)*W*.3,W*1.12*.42,['#00ff88','#ff9ccf','#9fc5ff','#ffd27a'],140,.8);}return;}
     const t=(performance.now()-st.t0)/1000;
-    // v0.2.266: a press while the egg is still dropping is kept, not thrown away — it counts the moment the egg lands, so
-    //   the first press on the hatch screen (a Space, say) always does something instead of silently vanishing.
-    if(t<.6){
-      st.pend=Math.min(3,(st.pend||0)+1);
-      if(!st.pendT)st.pendT=setTimeout(()=>{if(!st||st.phase!=='egg')return;const n=st.pend||0;st.pend=0;for(let i=0;i<n;i++)hit();},Math.max(40,640-(performance.now()-st.t0)));
-      return;
-    }
+    // v0.2.270: a press while the egg is still dropping lands it at once and counts — before, the first press waited for
+    //   the drop (up to 0.6 s) before anything visible happened, which felt like the click had been missed.
+    if(t<.6)st.t0=performance.now()-.65;
     hit();
   }
   function hit(){

@@ -2,6 +2,11 @@
 
 Newest first. Maintained by sync-alienbuddies.ps1.
 
+## v0.2.270 - 2026-11-28 21:58
+- The egg answers the moment you touch it: pressing the egg (or Space) now lands and cracks it straight away instead of ignoring the first press while it drops, three quick presses open it as fast as you can press, and holding Space taps it for you.
+- A drawing watchdog now runs in test mode and reports any canvas call given an impossible value, so a single frame can never quietly die half-drawn again (that is what the frozen hatch was).
+- A buddy is never drawn at a broken size: if a screen ever works one out wrong, it now draws nothing for that frame instead of throwing.
+
 ## v0.2.269 - 2026-11-28 21:38
 - Fixed the frozen hatch: on a busy computer the first frame after the egg cracked could be drawn with a negative buddy size, which crashed the canvas half way through the picture — the buddy never appeared and the scene sat still behind the buttons. The frame timing and the sprite size are both clamped now, and a bad size can no longer break the drawing at all.
 

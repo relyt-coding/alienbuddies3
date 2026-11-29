@@ -245,7 +245,18 @@
     // v0.2.208: once hatched, tapping the buddy makes it sing its sound (js/90)
     if(st.phase==='open'){if((performance.now()-st.hatchT)>500&&typeof buddyVoice==='function'){buddyVoice(st.idx,1);st.shake=.6;
       const W=S;burst(5,W/2+(Math.random()-.5)*W*.3,W*1.12*.42,['#00ff88','#ff9ccf','#9fc5ff','#ffd27a'],140,.8);}return;}
-    const t=(performance.now()-st.t0)/1000;if(t<.6||(performance.now()-st.lampT0)/1000<LAMP_T)return;   // let it land and the lamp warm it first
+    const t=(performance.now()-st.t0)/1000;
+    // v0.2.266: a press while the egg is still dropping is kept, not thrown away — it counts the moment the egg lands, so
+    //   the first press on the hatch screen (a Space, say) always does something instead of silently vanishing.
+    if(t<.6){
+      st.pend=Math.min(3,(st.pend||0)+1);
+      if(!st.pendT)st.pendT=setTimeout(()=>{if(!st||st.phase!=='egg')return;const n=st.pend||0;st.pend=0;for(let i=0;i<n;i++)hit();},Math.max(40,640-(performance.now()-st.t0)));
+      return;
+    }
+    hit();
+  }
+  function hit(){
+    if(!st||st.phase!=='egg')return;
     st.taps++;st.shake=1;document.getElementById('erHint').classList.remove('on');sfx('crack');
     const W=S,cx=W/2,cy=W*1.12*.55;
     burst(6,cx+(Math.random()-.5)*W*.2,cy,st.special?['#ffd23f','#fff3a0','#e08a10']:['#f4ead8','#cdbfa6','#ffffff'],160,.7);

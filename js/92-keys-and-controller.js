@@ -16,6 +16,10 @@
 // ══════════════════════════════════════════════
 (function(){
   const B=document.body.classList,$=id=>document.getElementById(id);
+  // v0.2.266: while the hatch screen is up it owns the keyboard. Every other pad of this file (file select, cockpit,
+  //   shop, name card, matching game, Vault, pad list) stands down, so SPACE / ENTER / the arrows always reach the egg —
+  //   before this, a computer with the Fusebox sidebar open could swallow SPACE and the egg never cracked.
+  const eggUp=()=>{const e=$('eggReveal');return !!(e&&e.classList.contains('on'));};
 
   // ── 1) matching game cursor ──
   let cur=-1,shown=false;
@@ -61,7 +65,7 @@
     L[cur].click();
   }
   document.addEventListener('keydown',e=>{
-    if(!modalOpen()||winOpen()||e.ctrlKey||e.metaKey||e.altKey)return;
+    if(eggUp()||!modalOpen()||winOpen()||e.ctrlKey||e.metaKey||e.altKey)return;
     const t=e.target;if(t&&(t.isContentEditable||/^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName)))return;
     const k=e.code||e.key,dir={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[k];
     if(dir){e.preventDefault();e.stopImmediatePropagation();move(dir[0],dir[1]);return;}
@@ -126,7 +130,7 @@
     const el=items.find(([k])=>k===vCur)[1];if(el)el.click();
   }
   document.addEventListener('keydown',e=>{
-    if(!vOpen()||e.ctrlKey||e.metaKey||e.altKey)return;
+    if(eggUp()||!vOpen()||e.ctrlKey||e.metaKey||e.altKey)return;
     const t=e.target;if(t&&(t.isContentEditable||/^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName)))return;
     const k=e.code||e.key,dir={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[k];
     if(dir){e.preventDefault();e.stopImmediatePropagation();vMove(dir[0],dir[1]);return;}
@@ -196,7 +200,7 @@
     catch(e){pCur.dispatchEvent(new MouseEvent('pointerdown',{bubbles:true,cancelable:true}));}
   }
   document.addEventListener('keydown',e=>{
-    if(!pModal())return;
+    if(eggUp()||!pModal())return;
     if(typeof bindingListenActive!=='undefined'&&bindingListenActive)return;   // js/05 is waiting for the key to bind
     if(e.ctrlKey||e.metaKey||e.altKey)return;
     const t=e.target;if(t&&(t.isContentEditable||/^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName)))return;
@@ -332,7 +336,7 @@
     else pkCur.click();
   }
   document.addEventListener('keydown',e=>{
-    if(!nmModal())return;
+    if(eggUp()||!nmModal())return;
     const t=e.target;if(t&&(t.isContentEditable||/^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName)))return;
     const k=e.code||e.key;
     if(k==='ShiftLeft'||k==='ShiftRight'){
@@ -389,7 +393,7 @@
     const main=hCur.firstElementChild;if(main)main.click();   // the card's own start area (the card itself has no handler)
   }
   document.addEventListener('keydown',e=>{
-    if(!homeUp()||e.ctrlKey||e.metaKey||e.altKey)return;
+    if(eggUp()||!homeUp()||e.ctrlKey||e.metaKey||e.altKey)return;
     const t=e.target;if(t&&(t.isContentEditable||/^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName)))return;
     const k=e.code||e.key;
     if(/^Arrow/.test(k)){e.preventDefault();e.stopImmediatePropagation();
@@ -422,7 +426,7 @@
     cCur.click();
   }
   document.addEventListener('keydown',e=>{
-    if(!ckUp()||e.ctrlKey||e.metaKey||e.altKey)return;
+    if(eggUp()||!ckUp()||e.ctrlKey||e.metaKey||e.altKey)return;
     const t=e.target;if(t&&(t.isContentEditable||/^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName)))return;
     const k=e.code||e.key;
     if(/^Arrow/.test(k)){e.preventDefault();e.stopImmediatePropagation();
@@ -475,7 +479,7 @@
     shCur.click();
   }
   document.addEventListener('keydown',e=>{
-    if(!shopUp()||e.ctrlKey||e.metaKey||e.altKey)return;
+    if(eggUp()||!shopUp()||e.ctrlKey||e.metaKey||e.altKey)return;
     const t=e.target;if(t&&(t.isContentEditable||/^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName)))return;
     const k=e.code||e.key;
     if(/^Arrow/.test(k)){e.preventDefault();e.stopImmediatePropagation();
@@ -525,7 +529,7 @@
     return true;
   }
   document.addEventListener('keydown',e=>{
-    if(!stgUp()||e.ctrlKey||e.metaKey||e.altKey)return;
+    if(eggUp()||!stgUp()||e.ctrlKey||e.metaKey||e.altKey)return;
     const t=e.target;if(t&&(t.isContentEditable||/^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName)&&t.type!=='checkbox'&&t.type!=='range'))return;
     const k=e.code||e.key;
     if(k==='ArrowLeft'||k==='ArrowRight'){if(stNudge(k==='ArrowRight'?1:-1)){e.preventDefault();e.stopImmediatePropagation();}return;}

@@ -1,14 +1,14 @@
 # Alien Buddies: notes for building
 
 <!-- ship:auto:start -->
-- Version: 0.2.265 · shipped 2026-11-28
-- Last change: A pad you have not bought yet no longer answers its key on the…
+- Version: 0.2.266 · shipped 2026-11-28
+- Last change: Hatching an egg with the space bar works properly now. Before, a press…
 <!-- ship:auto:end -->
 
-**In flight / next:** the Vault is open — all 344 lessons/words are published in `vault/entries.json` (v0.2.264) and every one
-asks a recall question. The 10 TIP cards in `vault/library.json` are deliberately NOT published (custom-Vault mode has no tip
-slot; they would need a real title and a question first). Next: slice 4 (ask about what the player just did). Watch the MUSIC
-WORDS ring (0 / 160) — if it feels like a mountain, chunk it.
+**In flight / next:** the Vault is EMPTY on purpose — Tyler is writing the entries and their recall questions himself in the
+editor (`/vault`), so `vault/entries.json` is `{}` and `vault/library.json` is back to its original 354 items with no `ask`
+fields. The 184 questions once written here are only in git (commit of v0.2.263) if he ever wants them back. The recall
+mechanic itself is live and ready (js/68 + js/84 + the editor's question field).
 **Off limits:** (none)
 
 Live at **alienbuddies.space** (Netlify deploys `main` of `relyt-coding/alienbuddies3`). Plain HTML/CSS/JS, no build step.

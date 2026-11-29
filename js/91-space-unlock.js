@@ -38,19 +38,25 @@
   }
   // v0.2.223: the press that closes the hatch screen never also starts the matching game: it waits for the NEXT press
   let hatchClosedAt=-1e9;
+  // v0.2.266: holding SPACE (or ENTER) on the egg taps it, like holding a finger on it — at most one tap every 180 ms
+  let eggTapAt=-1e9;
   document.addEventListener('egg-reveal-closed',()=>{hatchClosedAt=performance.now();});
   document.addEventListener('keydown',e=>{
     // v0.2.252: ENTER does everything Space does (keyboard and controller players expect either)
     const _kc=e.code||e.key;
-    if(!(_kc==='Space'||_kc==='Enter'||_kc==='NumpadEnter')||e.repeat||e.ctrlKey||e.metaKey||e.altKey)return;
+    if(!(_kc==='Space'||_kc==='Enter'||_kc==='NumpadEnter')||e.ctrlKey||e.metaKey||e.altKey)return;
     const t=e.target;if(t&&(t.isContentEditable||/^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName)))return;
     if(!B.contains('game-active'))return;
     if(document.querySelector('#raceOverlay.on')||B.contains('cockpit-open'))return;   // minigames use Space themselves
     // the hatch screen: tap the egg, then AWESOME!
     const er=$('eggReveal');
     if(er&&er.classList.contains('on')){e.preventDefault();
-      if(er.classList.contains('show-btns')){const ok=$('erOk');ok&&ok.click();}else{const cv=$('erCanvas');cv&&press(cv,'down');}
+      if(er.classList.contains('show-btns')){if(!e.repeat){const ok=$('erOk');ok&&ok.click();}return;}
+      if(er.classList.contains('open-burst'))return;   // already cracked: the card's buttons arrive in a moment
+      const now=performance.now();
+      if(now-eggTapAt>180){eggTapAt=now;const cv=$('erCanvas');cv&&press(cv,'down');}
       return;}
+    if(e.repeat)return;
     // v0.2.215: the matching game: on the win screen Space claims the prize (during a round it does nothing)
     const mm=$('matchingModal');
     if(mm&&getComputedStyle(mm).display!=='none'){e.preventDefault();
@@ -75,4 +81,27 @@
     const pick=afford||L[0];   // nothing affordable: the cheapest shakes "not yet"
     press(pick.el,pick.how);
   });
+})();
+
+// __VTEST__ (temporary, removed before shipping)
+(function(){
+  if(!/[?&]et=1/.test(location.search))return;
+  const log=(k,v)=>{let p=document.getElementById('vtdbg');if(!p){p=document.createElement('pre');p.id='vtdbg';document.body.appendChild(p);}p.textContent+='\n'+k+'='+JSON.stringify(v);};
+  const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+  const er=()=>document.getElementById('eggReveal');
+  const cls=()=>er()?er().className:'(none)';
+  const fire=()=>{const ev=new KeyboardEvent('keydown',{code:'Space',key:' ',bubbles:true,cancelable:true});document.body.dispatchEvent(ev);return ev.defaultPrevented;};
+  addEventListener('load',()=>setTimeout(async()=>{
+    try{
+      document.body.classList.add('game-active');   // home screen LEFT VISIBLE (file-select layer up)
+      await sleep(300);
+      openEggReveal(0);await sleep(120);
+      log('open',{cls:cls(),handled:fire()});
+      await sleep(700);log('t0.8',cls());
+      fire();await sleep(250);log('t1.05_after_2',cls());
+      fire();await sleep(1600);log('t2.7_after_3',cls());
+      fire();await sleep(250);log('after_close_press',{cls:cls()});
+      document.title='ETE_OK';
+    }catch(e){document.title='ETE_ERR '+(e&&e.message);}
+  },600));
 })();

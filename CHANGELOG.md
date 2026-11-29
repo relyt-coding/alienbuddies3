@@ -2,6 +2,10 @@
 
 Newest first. Maintained by sync-alienbuddies.ps1.
 
+## v0.2.266 - 2026-11-28 21:05
+- Hatching an egg with the space bar works properly now. Before, a press in the first second and a half did nothing, holding the space bar counted once, and on a computer with the Fusebox open the shop's keyboard layer could swallow the space bar completely. Every press now counts as soon as the egg is on screen, holding space taps it, and the hatch screen owns the keyboard while it is up.
+- The Knowledge Vault's lessons are being rewritten by hand, so its tabs are empty again for now.
+
 ## v0.2.265 - 2026-11-28 20:43
 - A pad you have not bought yet no longer answers its key on the keyboard: before this, pressing the key for a later pad opened its sound list, so you could pick a sound for a pad that was not there yet. That key now does nothing until you own the pad — the next pad's key still buys it.
 

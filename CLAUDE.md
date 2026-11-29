@@ -1,8 +1,8 @@
 # Alien Buddies: notes for building
 
 <!-- ship:auto:start -->
-- Version: 0.2.266 · shipped 2026-11-28
-- Last change: Hatching an egg with the space bar works properly now. Before, a press…
+- Version: 0.2.267 · shipped 2026-11-28
+- Last change: Vault cleanup: the built-in library is back to plain entries, ready for…
 <!-- ship:auto:end -->
 
 **In flight / next:** the Vault is EMPTY on purpose — Tyler is writing the entries and their recall questions himself in the

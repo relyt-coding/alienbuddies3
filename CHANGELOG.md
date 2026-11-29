@@ -2,6 +2,9 @@
 
 Newest first. Maintained by sync-alienbuddies.ps1.
 
+## v0.2.267 - 2026-11-28 21:12
+- Vault cleanup: the built-in library is back to plain entries, ready for the questions to be written by hand.
+
 ## v0.2.266 - 2026-11-28 21:05
 - Hatching an egg with the space bar works properly now. Before, a press in the first second and a half did nothing, holding the space bar counted once, and on a computer with the Fusebox open the shop's keyboard layer could swallow the space bar completely. Every press now counts as soon as the egg is on screen, holding space taps it, and the hatch screen owns the keyboard while it is up.
 - The Knowledge Vault's lessons are being rewritten by hand, so its tabs are empty again for now.

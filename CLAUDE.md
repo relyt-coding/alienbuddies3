@@ -1,14 +1,14 @@
 # Alien Buddies: notes for building
 
 <!-- ship:auto:start -->
-- Version: 0.2.263 · shipped 2026-11-28
-- Last change: The Knowledge Vault teaches now. Buy a lesson, read it, and the same…
+- Version: 0.2.264 · shipped 2026-11-28
+- Last change: The Knowledge Vault is full: 344 lessons, music words and skill-tree…
 <!-- ship:auto:end -->
 
-**In flight / next:** the Vault now asks one recall question per card and fills a mastery ring per tab (v0.2.263), but
-`vault/entries.json` is still `{}`, so no tab shows for players. `vault/library.json` holds the 354 ready entries (10 tips +
-344 lessons/words) and every lesson/fact in it carries an `"ask"` question; MUSIC WORDS build theirs from the definition.
-Publishing it is still Tyler's call (editor at /vault, or one write of entries.json).
+**In flight / next:** the Vault is open — all 344 lessons/words are published in `vault/entries.json` (v0.2.264) and every one
+asks a recall question. The 10 TIP cards in `vault/library.json` are deliberately NOT published (custom-Vault mode has no tip
+slot; they would need a real title and a question first). Next: slice 4 (ask about what the player just did). Watch the MUSIC
+WORDS ring (0 / 160) — if it feels like a mountain, chunk it.
 **Off limits:** (none)
 
 Live at **alienbuddies.space** (Netlify deploys `main` of `relyt-coding/alienbuddies3`). Plain HTML/CSS/JS, no build step.

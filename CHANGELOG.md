@@ -2,6 +2,10 @@
 
 Newest first. Maintained by sync-alienbuddies.ps1.
 
+## v0.2.264 - 2026-11-28 20:19
+- The Knowledge Vault is full: 344 lessons, music words and skill-tree facts across its nine tabs, from Game Basics and Alien Buddies up to 160 Music Words.
+- Every one of them asks you a short question after you have read it — get it right and half the price comes back, the card gets a star and the tab's ring fills a little. Finish a tab for the badge and its bigger boost.
+
 ## v0.2.263 - 2026-11-28 19:52
 - The Knowledge Vault teaches now. Buy a lesson, read it, and the same card asks you one short question: answer it right and half the price comes straight back, and the card is stamped as recalled. A wrong answer costs nothing — it shows you the right one so you learn it.
 - Every tab has a mastery ring that fills as you recall what is in it, and each card you recall gets a star. Finish a tab and it is marked complete for a badge, one more permanent ×1.25 tap boost, and a short sting that climbs a step higher for each of the nine tabs.

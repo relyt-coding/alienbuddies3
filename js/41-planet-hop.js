@@ -409,9 +409,9 @@ function phGemVal(b,L){return b&&b.cleared?(+L===1?1.5:((b.dust||0)>=.999?1:.5))
     setTimeout(()=>{
       if(!worldEnd||typeof showCrystalRoom!=='function'){go();return;}
       const w=L<=3?0:L<=7?1:2;
-      const c=typeof recordPhCrystal==='function'?recordPhCrystal(w):null;
-      showCrystalRoom(w,c,go);
-    },R.lv.bossS<Infinity?1900:1700);
+      // v0.2.273: the room opens the moment the portal/exit run finishes, and the crystal is only banked when you TAKE it
+      showCrystalRoom(w,null,go);
+    },R.lv.P.finish==='portal'?700:(R.lv.bossS<Infinity?1900:1200));
   }
   // ── BOSS ARENA (v0.2.241; v0.2.261 second pass) ────────────────────────────────────────────────
   //  You stand at the checkpoint crystal and the boss strikes on the beat: jump over every strike. A clean jump banks
@@ -524,6 +524,28 @@ function phGemVal(b,L){return b&&b.cleared?(+L===1?1.5:((b.dust||0)>=.999?1:.5))
   }
 
   window.findNextWorld=findNextWorld;
+  // ── v0.2.273: FOREGROUND SILHOUETTES ──
+  //  A few near-black shapes at the very front, off to one side, every dozen beats or so. They move a little faster than the
+  //  world (they are closer to the camera), and they are deliberately rare: one on screen is depth, five is wallpaper.
+  function drawFore(lv,S,CX,CY,t,s0,s1){
+    const pl=lv.P.planet;
+    for(let k=Math.floor((s0-2)/12);k<=Math.ceil((s1+2)/12);k++){
+      if(hsh(k,41)>.5)continue;                                  // most slots stay empty
+      const ss=k*12+2+hsh(k,42)*6,side=hsh(k,43)<.5?-1:1;
+      const [x,fy]=[P(ss,0)[0],P(ss,0)[1]];
+      if(x<W*.06||x>W*.94)continue;
+      const bx=side<0?Math.min(x,W*.2):Math.max(x,W*.8);
+      const sz=UP*(1.0+hsh(k,44)*.8);
+      g.save();g.translate(bx+side*UP*.5,fy+UP*.55);g.rotate(side*(.1+hsh(k,45)*.14));
+      g.globalAlpha=.55;g.fillStyle=pl===2?'#070302':pl===1?'#050c16':'#05050b';
+      g.beginPath();g.moveTo(-sz*.55,sz*.25);
+      g.quadraticCurveTo(-sz*.44,-sz*.42,-sz*.1,-sz*.95);
+      g.quadraticCurveTo(sz*.14,-sz*.5,sz*.5,sz*.25);
+      g.closePath();g.fill();
+      g.globalAlpha=.22;g.beginPath();g.ellipse(0,sz*.2,sz*.62,sz*.17,0,0,Math.PI*2);g.fill();
+      g.globalAlpha=1;g.restore();
+    }
+  }
   // ── effects ──
   function burst(s,h,col,n,spd){for(let k=0;k<n;k++){const a=Math.random()*Math.PI*2,v=(1.2+Math.random()*3)*(spd||1);R.fx.push({s,h,vs:Math.cos(a)*v*.5,vh:Math.sin(a)*v,life:1,col,z:2+Math.random()*3});}}
 
@@ -586,11 +608,17 @@ function phGemVal(b,L){return b&&b.cleared?(+L===1?1.5:((b.dust||0)>=.999?1:.5))
     const cg=g.createRadialGradient(CX,CY,r0,CX,CY,r0+UP*3.5);cg.addColorStop(0,C.ceil[0]);cg.addColorStop(1,C.ceil[1]);
     g.fillStyle=cg;g.beginPath();edge.forEach((q,i)=>i?g.lineTo(q[0],q[1]):g.moveTo(q[0],q[1]));g.arc(CX,CY,r1,ang(sb),ang(sa),true);g.closePath();g.fill();
     g.strokeStyle=C.glow+'55';g.lineWidth=2;g.beginPath();edge.forEach((q,i)=>i?g.lineTo(q[0],q[1]):g.moveTo(q[0],q[1]));g.stroke();
-    for(let k=Math.floor((s0-1)/.7);k<=(s1+1)/.7;k++){const ss=k*.7+hsh(k,11)*.35;if(ss>stopAt-.2)continue;
+    for(let k=Math.floor((s0-1)/.9);k<=(s1+1)/.9;k++){const ss=k*.9+hsh(k,11)*.4;if(ss>stopAt-.2)continue;
       if((lv.falls||[]).some(sp=>sp.icicle&&Math.abs(sp.s-ss)<.5))continue;   // leave room for the icicles that will fall
-      const CH=phCaveH(lv,ss),len=(.35+hsh(k,12)*1.05)*Math.min(1.4,.75+(CH-3.3)*.15),w=.12+hsh(k,13)*.14,[ax,ay]=P(ss-w,CH+.05),[bx,by]=P(ss+w,CH+.05),[cx,cy]=P(ss,CH-len);
-      g.fillStyle=C.ceil[0];g.beginPath();g.moveTo(ax,ay);g.lineTo(cx,cy);g.lineTo(bx,by);g.fill();
-      g.strokeStyle=C.tip;g.lineWidth=1.2;g.beginPath();g.moveTo(ax,ay);g.lineTo(cx,cy);g.stroke();
+      if(hsh(k,16)<.22)continue;                                               // v0.2.273: fewer of them, so each one reads
+      const CH=phCaveH(lv,ss),len=(.5+hsh(k,12)*1.1)*Math.min(1.5,.7+(CH-3.3)*.16),w=.12+hsh(k,13)*.12;
+      const [ax,ay]=P(ss-w,CH+.02),[bx,by]=P(ss+w,CH+.02),[cx,cy]=P(ss-.02,CH-len);
+      // v0.2.273: a tapered, softly shaded stalactite instead of a flat triangle
+      const lg2=g.createLinearGradient(ax,ay,cx,cy);lg2.addColorStop(0,C.ceil[0]);lg2.addColorStop(.7,C.ceil[1]);lg2.addColorStop(1,C.tip);
+      g.fillStyle=lg2;g.beginPath();g.moveTo(ax,ay);
+      g.quadraticCurveTo(ax+(cx-ax)*.3,ay+(cy-ay)*.72,cx,cy);
+      g.quadraticCurveTo(bx+(cx-bx)*.3,by+(cy-by)*.72,bx,by);g.closePath();g.fill();
+      g.strokeStyle='rgba(255,255,255,.16)';g.lineWidth=1.1;g.beginPath();g.moveTo(ax+(bx-ax)*.18,ay+(by-ay)*.18);g.quadraticCurveTo(ax+(cx-ax)*.35,ay+(cy-ay)*.75,cx,cy);g.stroke();
       if(hsh(k,14)<.3){const gl=.5+.5*Math.sin(t*2+k),[gx,gy]=P(ss+.25,CH-.15),gg=g.createRadialGradient(gx,gy,0,gx,gy,UP*.6);gg.addColorStop(0,C.glow+'88');gg.addColorStop(1,C.glow+'00');
         g.globalAlpha=.5+.5*gl;g.fillStyle=gg;g.beginPath();g.arc(gx,gy,UP*.6,0,Math.PI*2);g.fill();g.fillStyle=C.glow;g.beginPath();g.moveTo(gx-3,gy-2);g.lineTo(gx,gy+UP*.28);g.lineTo(gx+3,gy-2);g.fill();g.globalAlpha=1;}}
   }
@@ -618,7 +646,7 @@ function phGemVal(b,L){return b&&b.cleared?(+L===1?1.5:((b.dust||0)>=.999?1:.5))
       // a clean crater: a smooth bowl with shaded walls, low rounded rims and a lit hole into the cave below
       const a=e+.75,b=e+3.05,m=(a+b)/2,T=PH_THEME[pl],D=3.1,N=16,sL=[],sR=[],dd=[];
       for(let i=0;i<=N;i++){const u=i/N,fl=Math.pow(u,1.3)*.5;dd.push(u*D);sL.push(a-fl);sR.push(b+fl);}   // the walls open OUT with depth</
-      const top=[];for(let i=1;i<14;i++){const q=P(b-(b-a)*i/14,.02);top.push([q[0],q[1]]);}
+      const top=[];for(let i=1;i<24;i++){const q=P(b-(b-a)*i/24,.02);top.push([q[0],q[1]]);}
       const wallL=sL.map((x,i)=>P(x,-dd[i])),wallR=sR.map((x,i)=>P(x,-dd[i]));
       const out=wallL.concat([...wallR].reverse()).map(q=>[q[0],q[1]]).concat(top);
       const wg=g.createRadialGradient(CX,CY,RP-D*UP,CX,CY,RP);wg.addColorStop(0,'#020208');wg.addColorStop(.6,pl===2?'#160604':'#0b0b18');wg.addColorStop(1,T.deep);
@@ -819,8 +847,7 @@ function phGemVal(b,L){return b&&b.cleared?(+L===1?1.5:((b.dust||0)>=.999?1:.5))
     wall(L,1);wall(Rr,-1);
     // fade the walls into darkness further down
     const fd=g.createRadialGradient(CX,CY,RP-D*UP,CX,CY,RP-.4*UP);fd.addColorStop(0,pl===2?'rgba(20,4,2,.95)':'rgba(2,2,8,.95)');fd.addColorStop(.75,'rgba(2,2,8,.35)');fd.addColorStop(1,'rgba(2,2,8,0)');g.fillStyle=fd;poly(outline);g.fill();
-    if(pl===0){for(let k=0;k<10;k++){const ss=p.a+(p.b-p.a)*(.15+.7*hsh(p.a+k,6)),dd=-1-hsh(p.a+k,8)*1.6,[x,y]=P(ss,dd),tw=.5+.5*Math.sin(t*2+k);g.fillStyle=`rgba(200,195,255,${.25+.45*tw})`;g.beginPath();g.arc(x,y,.8+tw,0,Math.PI*2);g.fill();}
-      const [gx,gy]=P((p.a+p.b)/2,-D*.8),gg=g.createRadialGradient(gx,gy,0,gx,gy,BP*(p.b-p.a)*.6+20);gg.addColorStop(0,'rgba(140,120,255,.18)');gg.addColorStop(1,'rgba(140,120,255,0)');g.fillStyle=gg;g.fillRect(gx-BP*3,gy-BP*3,BP*6,BP*6);}
+    if(pl===0){const [gx,gy]=P((p.a+p.b)/2,-D*.82),gg=g.createRadialGradient(gx,gy,0,gx,gy,BP*(p.b-p.a)*.55+20);gg.addColorStop(0,'rgba(150,130,255,.16)');gg.addColorStop(1,'rgba(150,130,255,0)');g.fillStyle=gg;g.fillRect(gx-BP*3,gy-BP*3,BP*6,BP*6);}
     if(pl===1){const [gx,gy]=P((p.a+p.b)/2,-2.2),gg=g.createRadialGradient(gx,gy,0,gx,gy,Math.min(BP*1.2,BP*(p.b-p.a)*.4+20));gg.addColorStop(0,'rgba(127,232,255,.22)');gg.addColorStop(1,'rgba(127,232,255,0)');g.fillStyle=gg;g.fillRect(gx-BP*3,gy-BP*3,BP*6,BP*6);}
     if(pl===2){// a lava river a little way down, glowing up the walls
       const lv0=1.5,lg=g.createRadialGradient(CX,CY,RP-(lv0+.5)*UP,CX,CY,RP-lv0*UP);lg.addColorStop(0,'#ff5a1a');lg.addColorStop(.7,'#ffb02e');lg.addColorStop(1,'#ffe27a');
@@ -1352,6 +1379,8 @@ function phGemVal(b,L){return b&&b.cleared?(+L===1?1.5:((b.dust||0)>=.999?1:.5))
     // particles
     R.fx=R.fx.filter(p=>(p.life-=dt*1.4)>0);
     R.fx.forEach(p=>{p.s+=p.vs*dt;p.h+=p.vh*dt;p.vh-=6*dt;const [x,y]=P(p.s,p.h+.35);g.globalAlpha=p.life;g.fillStyle=p.col;g.beginPath();g.arc(x,y,p.z,0,Math.PI*2);g.fill();});g.globalAlpha=1;
+    // v0.2.273: rare silhouettes right at the front of the camera — they give the run some depth without cluttering it
+    drawFore(lv,S,CX,CY,t,s0,s1);
     // count-in / death
     const tt=R.state==='play'&&!R.dead?tau():1;
     if(R.dead){const k=(performance.now()-R.dead.t)/900;g.fillStyle=`rgba(255,40,80,${.35*(1-k)})`;g.fillRect(0,0,W,H);g.fillStyle='#fff';g.font=`${Math.round(Math.min(W,H)*.16)}px 'Bebas Neue',sans-serif`;g.textAlign='center';g.textBaseline='middle';g.fillText(Math.floor(R.dead.pct*100)+'%',W/2,H*.4);g.textBaseline='alphabetic';}

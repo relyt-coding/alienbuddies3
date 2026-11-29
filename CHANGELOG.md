@@ -2,6 +2,12 @@
 
 Newest first. Maintained by sync-alienbuddies.ps1.
 
+## v0.2.273 - 2026-11-28 23:31
+- The crystal room opens the moment a world's portal or cave exit finishes (it used to arrive after a long pause), and the crystal is not banked until you TAKE it — walk in, take the crystal, then the level results.
+- Crystals you have won now sit right under PLANET HOP in the Bunker (◆ LUNA ×1.5 …), until the crystal hall takes over later.
+- Pits no longer sparkle — the little stars inside the hole are gone, leaving just a faint glow deep down.
+- The mouth of the last cave is smoother where it cuts the ground, stalactites are fewer and properly tapered instead of flat triangles, and there are rare dark foreground shapes at the edges of the run for some depth.
+
 ## v0.2.272 - 2026-11-28 23:02
 - SPACE is the game's again. The Fusebox sidebar on a computer used to answer the arrow keys all the time, so it quietly picked a card in the background and then swallowed SPACE — pressing SPACE looked like it did nothing (or clicked the wrong card). Now the sidebar only takes the keyboard while the pointer is actually over it, and it hands SPACE straight back after one press; the Vault window and the buddy card also stop it listening.
 - No more egg streaking in from the top-left corner before a hatch: the little egg only flies up into the hatch card when it is really on screen, and if it isn't, the card simply opens.

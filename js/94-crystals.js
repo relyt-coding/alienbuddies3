@@ -39,25 +39,30 @@
   };
 
   // ── the crystal room ──
-  let room=null,roomDone=null;
+  let room=null,roomDone=null,roomPending=null;
   function buildRoom(){
     room=document.createElement('div');room.id='phCrystalRoom';
     room.innerHTML='<div class="pcr-glow"></div><div class="pcr-rig"><div class="pcr-base"></div><div class="pcr-crystal"><i class="pcr-f1"></i><i class="pcr-f2"></i><i class="pcr-f3"></i></div></div>'+
       '<div class="pcr-kicker" id="pcrKicker"></div><div class="pcr-title" id="pcrTitle"></div><div class="pcr-mult" id="pcrMult"></div><div class="pcr-sub" id="pcrSub"></div>'+
       '<button class="pcr-go" id="pcrGo" type="button">CONTINUE</button>';
     document.body.appendChild(room);
-    $('pcrGo').addEventListener('click',()=>{room.classList.remove('open');const d=roomDone;roomDone=null;if(d)d();});
+    $('pcrGo').addEventListener('click',()=>{
+      // v0.2.273: the crystal is banked when it is taken, not before — the room is a place you walk into and leave with it
+      if(roomPending!=null&&typeof recordPhCrystal==='function'){try{recordPhCrystal(roomPending);}catch(e){}}
+      roomPending=null;
+      room.classList.remove('open');const d=roomDone;roomDone=null;if(d)d();});
   }
   window.showCrystalRoom=function(w,c,onDone){
     if(!room)buildRoom();
-    roomDone=onDone;
-    const W=WORLDS[w],tier=c?c.tier:tierForAvg(worldAvg(w)),avg=c?c.avg:worldAvg(w);
+    roomDone=onDone;roomPending=c?null:w;
+    const info=c||phCrystalInfo(w),tier=info.tier,avg=info.avg;
     room.dataset.tier=String(tier);
-    $('pcrKicker').textContent=W.name+' CRYSTAL';
-    $('pcrTitle').textContent=NAMES[tier];
+    $('pcrKicker').textContent=info.world+' CRYSTAL';
+    $('pcrTitle').textContent=info.name;
     const m=phValue(w,tier);
     $('pcrMult').textContent='×'+(+m.toFixed(2))+' Alien Gems · ×'+(+m.toFixed(2))+' energy';
     $('pcrSub').textContent=Math.round(avg*100)+'% stardust'+(tier===3?' · every drop collected':'');
+    $('pcrGo').textContent=roomPending!=null?'TAKE THE CRYSTAL':'CONTINUE';
     room.classList.add('open');
     try{const k=window.US_KIT;if(k&&k.mixer){const S=k.mixer(.6);if(S)[0,4,7,12].forEach((s,i)=>k.tone(S,S.t+i*.09,261.63*Math.pow(2,s/12),{type:'triangle',a:.02,d:.7,rv:.6}));}}catch(e){}
   };

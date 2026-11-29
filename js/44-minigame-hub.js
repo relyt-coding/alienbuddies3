@@ -137,6 +137,12 @@ function mgRefresh(){
     // v0.2.225: it flashes (like the matching game) when you can afford to unlock it, or a level is open that you haven't cleared yet
     let fresh=false;if(on&&typeof phLevelOpen==='function'&&typeof phProgress!=='undefined')for(let L=1;L<=11;L++)if(phLevelOpen(L)&&!(phProgress.best[L]||{}).cleared){fresh=true;break;}
     ph.classList.toggle('ph-glow',on?fresh:(typeof alienGems!=='undefined'&&alienGems>=MG_PRICE.ph));}
+  // v0.2.273: crystals you have won sit right under PLANET HOP in the Bunker, until the crystal hall takes over
+  let cr=$('phCrystalChips');
+  if(ph&&!cr){cr=document.createElement('div');cr.id='phCrystalChips';ph.insertAdjacentElement('afterend',cr);}
+  if(cr){const have=[];for(let i=0;i<3;i++){try{const info=typeof phCrystalInfo==='function'?phCrystalInfo(i):null;if(info&&info.earned)have.push({n:info.world,m:info.mult,c:info.col,t:info.tier});}catch(e){}}
+    if(!have.length){cr.style.display='none';}
+    else{cr.style.display='flex';cr.innerHTML=have.map(c=>'<span title="'+c.n+' crystal · '+['','BLUE','VIOLET','GOLD'][c.t]+'" style="display:inline-flex;align-items:center;gap:.3rem;font-family:\'Bebas Neue\',sans-serif;font-size:.78rem;letter-spacing:.08em;color:'+c.c+';border:1px solid '+c.c+'55;background:'+c.c+'14;border-radius:999px;padding:.1rem .45rem">◆ '+c.n+' ×'+(+c.m.toFixed(2))+'</span>').join('');}}
   if(typeof updateMatchingBtn==='function')updateMatchingBtn();
   // cockpit header + bonus + coming-soon cards
   const p=mgGemParts(),tot=1+p.ph+p.ww+p.bd;

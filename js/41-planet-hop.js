@@ -37,7 +37,12 @@ function phGemVal(b,L){return b&&b.cleared?(+L===1?1.5:((b.dust||0)>=.999?1:.5))
       <div class="ww-detail" id="phDetail"></div></div>
       <div id="phMinePane" class="ww-detail" style="display:none"></div>
     </div></div>
-    <div class="ww-panel" id="phResults"><div class="ww-panel-inner ww-res" id="phResInner" style="box-shadow:0 0 40px -10px #7fe8ff"></div></div>`;
+    <div class="ww-panel" id="phResults"><div class="ww-panel-inner ww-res" id="phResInner" style="box-shadow:0 0 40px -10px #7fe8ff"></div></div>
+    <div class="ww-panel" id="phPause"><div class="ww-panel-inner ww-res" style="box-shadow:0 0 40px -10px #7fe8ff">
+      <div class="ww-big" style="color:#7fe8ff">PAUSED</div>
+      <div class="ww-sub" style="margin:4px 0 10px">P or ESC carries on where you left off</div>
+      <div class="ww-res-btns"><button class="ww-btn ww-play" id="phResume">RESUME</button><button class="ww-btn" id="phPauseLevels">LEVEL SELECT · L</button><button class="ww-btn" id="phPauseShip">SPACESHIP · SHIFT</button></div>
+    </div></div>`;
   document.body.appendChild(ov);
   // v0.2.241: the boss arena's energy bar + ZAP button (hidden outside a fight)
   const bossHud=document.createElement('div');bossHud.id='phBossHud';
@@ -176,7 +181,30 @@ function phGemVal(b,L){return b&&b.cleared?(+L===1?1.5:((b.dust||0)>=.999?1:.5))
     return{stop(){const t=c.currentTime;out.gain.cancelScheduledValues(t);out.gain.setValueAtTime(out.gain.value,t);out.gain.linearRampToValueAtTime(0,t+.6);try{n.stop(t+.7);lfo.stop(t+.7);}catch(e){}}};}
   function phLoopsOff(){if(!R)return;if(R.hum){R.hum.stop();R.hum=null;}if(R.wind){R.wind.stop();R.wind=null;}}
   function phRoll(id,midi,at,dur,vel,layer){const B=phBus(),d=drumMasterGain,r=rvbNode;drumMasterGain=B.in;rvbNode=B.rvIn;try{playRollNote(id,midi,at,dur,vel,layer);}finally{drumMasterGain=d;rvbNode=r;}}
-  function stop(){if(!R)return;clearInterval(R.sched);cancelAnimationFrame(R.raf);clearTimeout(R.rt);try{phLoopsOff();}catch(e){}R.state='stopped';R=null;try{phFx(false,false);}catch(e){}}
+  function stop(){if(!R)return;clearInterval(R.sched);cancelAnimationFrame(R.raf);clearTimeout(R.rt);try{phLoopsOff();}catch(e){}try{if(R.paused&&audioCtx&&audioCtx.state==='suspended')audioCtx.resume();}catch(e){}R.state='stopped';R=null;try{phFx(false,false);}catch(e){}}
+  // ── PAUSE (v0.2.271): P or ESC freezes a run in place. The audio clock is suspended, so the music, the beat and every
+  //   scheduled sound just stop where they are — on resume nothing has drifted. The menu offers the two ways out.
+  function pause(){
+    if(!R||R.state!=='play'||R.dead||R.won||R.paused)return;
+    R.paused=performance.now();
+    clearInterval(R.sched);cancelAnimationFrame(R.raf);
+    try{phLoopsOff();}catch(e){}
+    try{getCtx().suspend();}catch(e){}
+    const p=$('phPause');if(p)p.classList.add('open');
+  }
+  function unpause(){
+    if(!R||!R.paused)return;
+    R.paused=0;R.lp=0;
+    const p=$('phPause');if(p)p.classList.remove('open');
+    try{getCtx().resume();}catch(e){}
+    if(R.state==='play'&&!R.dead)R.raf=requestAnimationFrame(frame);
+    R.sched=setInterval(schedule,25);
+  }
+  function pauseLevels(){const L=R&&R.L,custom=R&&R.custom;if(!R)return;unpause();stop();if(!custom&&L)sel=L;showSelect();}
+  function pauseShip(){if(!R)return;unpause();stop();close();}
+  // ▶ buttons on the pause card (and the keys below do the same)
+  ['phResume','phPauseLevels','phPauseShip'].forEach((id,i)=>{const b=$(id);if(!b)return;
+    b.addEventListener('click',()=>{if(i===0)unpause();else if(i===1)pauseLevels();else pauseShip();});});
   function lat(){const c=getCtx();return(c.outputLatency||0)+(c.baseLatency||0)*.5;}
   // JUMP plays your kick pad, BOUNCE your snare/clap pad (a plain kick / snare if you haven't got one)
   function phPadSound(w){const ps=(typeof padSounds!=='undefined'?padSounds:[]).filter(id=>id&&SOUND_MAP[id]);
@@ -237,6 +265,14 @@ function phGemVal(b,L){return b&&b.cleared?(+L===1?1.5:((b.dust||0)>=.999?1:.5))
     const c=getCtx(),ahead=c.currentTime+.18,ev=R.lv.song.events;
     while(R.ei<ev.length&&R.T0+ev[R.ei].t<ahead){
       const e=ev[R.ei++],at=Math.max(c.currentTime,R.T0+e.t);
+      // v0.2.271: where the chart asks for a JUMP, the song leaves its own kick out — your jump IS the kick on that beat, so
+      //   a clean run sounds like the beat and a missed jump is a hole in it (before, the song's kick and your kick landed a
+      //   few milliseconds apart and clicked twice).
+      if(e.kind==='drum'&&/kick|808|thud|boom|sub/i.test(e.id||'')&&R.lv.acts.length){
+        const b=e.t/R.beat;let covered=false;
+        for(let i=0;i<R.lv.acts.length;i++){const a=R.lv.acts[i];if(a.w==='j'&&Math.abs(a.t-b)<=.09){covered=true;break;}}
+        if(covered)continue;
+      }
       try{if(e.kind==='drum')phSnd(e.id,e.vel,at,e.ch);else if(e.kind==='ice')sChime(e.midi,at,e.vel,2.2);else if(typeof playRollNote==='function'&&SOUND_MAP[e.id])phRoll(e.id,e.midi,at,e.dur,e.vel,e.layer==null?-1:e.layer);}catch(err){}
     }
     // meteors and icicles make their sound on the beat they land
@@ -246,7 +282,7 @@ function phGemVal(b,L){return b&&b.cleared?(+L===1?1.5:((b.dust||0)>=.999?1:.5))
 
   // ── input (timestamped, applied inside the physics at the exact beat it happened) ──
   function input(w,ev){
-    if(!R||R.state!=='play'||R.dead)return;
+    if(!R||R.state!=='play'||R.dead||R.paused)return;
     if(w==='z'){arenaZap();return;}
     let t=tau();if(ev&&ev.timeStamp){const lag=(performance.now()-ev.timeStamp)/1000;if(lag>0&&lag<.25)t-=lag/R.beat;}
     // during the count-in (or the checkpoint count-in) you can hop on the spot for fun: nothing is judged
@@ -275,7 +311,21 @@ function phGemVal(b,L){return b&&b.cleared?(+L===1?1.5:((b.dust||0)>=.999?1:.5))
     ['touchstart','touchend','dblclick','selectstart'].forEach(ev=>b.addEventListener(ev,e=>{if(e.cancelable)e.preventDefault();},{passive:false}));});
   addEventListener('keydown',e=>{
     if(!ov.classList.contains('open'))return;
-    if(e.code==='Escape'){e.preventDefault();e.stopImmediatePropagation();if(R&&R.state==='play'){stop();showSelect();}else close();return;}
+    const k=e.code||e.key;
+    // v0.2.271: P or ESC pauses a run. In the pause card the same keys resume, L is LEVEL SELECT and SHIFT is SPACESHIP.
+    if(R&&R.paused){
+      if(k==='KeyP'||k==='Escape'){e.preventDefault();e.stopImmediatePropagation();unpause();return;}
+      if(k==='KeyL'){e.preventDefault();e.stopImmediatePropagation();pauseLevels();return;}
+      if(k==='ShiftLeft'||k==='ShiftRight'){e.preventDefault();e.stopImmediatePropagation();pauseShip();return;}
+      return;                                   // everything else belongs to the pause card
+    }
+    if(k==='KeyP'||k==='Escape'){
+      e.preventDefault();e.stopImmediatePropagation();
+      if(R&&R.state==='play'&&!R.dead)pause();
+      else if(R){stop();showSelect();}          // a finished run: back to the levels, like before
+      else close();
+      return;
+    }
     if(!R||R.state!=='play')return;
     let w=null;
     if(['Space','Enter','NumpadEnter','ArrowUp','KeyW'].includes(e.code))w='j';else if(['ShiftLeft','ShiftRight','ArrowDown','KeyS'].includes(e.code))w='b';
@@ -566,8 +616,8 @@ function phGemVal(b,L){return b&&b.cleared?(+L===1?1.5:((b.dust||0)>=.999?1:.5))
     if(e>s1+4||e<s0-6)return;
     if(f==='dive'){
       // a clean crater: a smooth bowl with shaded walls, low rounded rims and a lit hole into the cave below
-      const a=e+1,b=e+2.8,m=(a+b)/2,T=PH_THEME[pl],D=2.7,N=14,sL=[],sR=[],dd=[];
-      for(let i=0;i<=N;i++){const u=i/N,ins=(1-Math.cos(u*Math.PI*.5))*.62;dd.push(u*D);sL.push(a+ins);sR.push(b-ins);}
+      const a=e+.75,b=e+3.05,m=(a+b)/2,T=PH_THEME[pl],D=3.1,N=16,sL=[],sR=[],dd=[];
+      for(let i=0;i<=N;i++){const u=i/N,fl=Math.pow(u,1.3)*.5;dd.push(u*D);sL.push(a-fl);sR.push(b+fl);}   // the walls open OUT with depth</
       const top=[];for(let i=1;i<14;i++){const q=P(b-(b-a)*i/14,.02);top.push([q[0],q[1]]);}
       const wallL=sL.map((x,i)=>P(x,-dd[i])),wallR=sR.map((x,i)=>P(x,-dd[i]));
       const out=wallL.concat([...wallR].reverse()).map(q=>[q[0],q[1]]).concat(top);
@@ -749,8 +799,13 @@ function phGemVal(b,L){return b&&b.cleared?(+L===1?1.5:((b.dust||0)>=.999?1:.5))
   // a chasm: rounded lips, softly shaded walls that drop out of sight, and each world's depths
   // (a faint starry void on Luna, glowing ice on Glacia, a lava river on Magmora)
   function drawPit(lv,p,t,CX,CY,ang){
-    const T=PH_THEME[lv.P.planet],pl=lv.P.planet,D=Math.max(2.6,(H-GY)/UP+.8),N=10,L=[],Rr=[],sl=[],sr=[];
-    for(let i=0;i<=N;i++){const u=i/N,d=u*D,ins=.1*Math.sin(Math.min(1,u*2.2)*Math.PI*.5);sl.push(p.a+ins+(hsh(p.a*13+i,4)-.5)*.025);sr.push(p.b-ins+(hsh(p.b*13+i,5)-.5)*.025);L.push(P(sl[i],-d));Rr.push(P(sr[i],-d));}
+    const T=PH_THEME[lv.P.planet],pl=lv.P.planet,D=Math.max(2.6,(H-GY)/UP+.8),N=14,L=[],Rr=[],sl=[],sr=[];
+    // v0.2.271: a chasm, not a slot. The mouth is a touch wider than the fall zone (it is painted over the ground, so this
+    // is only how it looks) and the walls open OUT with depth instead of pinching shut.
+    const V=.06,open=Math.min(.7,(p.b-p.a)*1.1);
+    const A=p.a-V,B=p.b+V;
+    for(let i=0;i<=N;i++){const u=i/N,d=u*D,f=open*Math.pow(u,1.2);
+      sl.push(A-f+(hsh(p.a*13+i,4)-.5)*.025);sr.push(B+f+(hsh(p.b*13+i,5)-.5)*.025);L.push(P(sl[i],-d));Rr.push(P(sr[i],-d));}
     const top=[];for(let i=1;i<12;i++){const q=P(sr[0]-(sr[0]-sl[0])*i/12,.02);top.push([q[0],q[1]]);}   // follow the curve across the top
     const outline=L.map(q=>[q[0],q[1]]).concat([...Rr].reverse().map(q=>[q[0],q[1]])).concat(top);
     const gr=g.createRadialGradient(CX,CY,RP-D*UP,CX,CY,RP);
@@ -774,7 +829,7 @@ function phGemVal(b,L){return b&&b.cleared?(+L===1?1.5:((b.dust||0)>=.999?1:.5))
       g.fillStyle='rgba(255,235,150,.9)';for(let k=0;k<4;k++){const ss=p.a+(p.b-p.a)*((k+.5)/4),bub=(t*1.2+k*.31+p.a)%1;const [x,y]=P(ss,-lv0+bub*.6);g.globalAlpha=1-bub;g.beginPath();g.arc(x,y,2+bub*3.5,0,Math.PI*2);g.fill();}g.globalAlpha=1;}
     g.restore();
     // rounded lips on both edges so the ground curls over into the pit
-    [[p.a,-1],[p.b,1]].forEach(([e0,dir])=>{const [x,y,f]=P(e0,0);g.save();g.translate(x,y);g.rotate(f);const rw=BP*.13,rh=UP*.16;
+    [[p.a-V,-1],[p.b+V,1]].forEach(([e0,dir])=>{const [x,y,f]=P(e0,0);g.save();g.translate(x,y);g.rotate(f);const rw=BP*.16,rh=UP*.17;
       const lg2=g.createLinearGradient(0,-rh,0,rh*1.6);lg2.addColorStop(0,T.top);lg2.addColorStop(.45,T.crust);lg2.addColorStop(1,T.body);g.fillStyle=lg2;g.beginPath();g.ellipse(dir*rw*.15,rh*.2,rw,rh*1.2,0,0,Math.PI*2);g.fill();
       g.strokeStyle=pl===1?'rgba(240,252,255,.9)':pl===2?'rgba(255,130,50,.6)':'rgba(255,255,255,.35)';g.lineWidth=1.6;g.beginPath();g.ellipse(dir*rw*.15,rh*.2,rw,rh*1.2,0,Math.PI*1.05,Math.PI*1.95);g.stroke();g.restore();
       if(pl===1)for(let k=0;k<3;k++){const ss=e0-dir*(.03+k*.06),len=.18+hsh(e0+k,2)*.22,[x1,y1]=P(ss-.022,-.12),[x2,y2]=P(ss+.022,-.12),[x3,y3]=P(ss,-.12-len);

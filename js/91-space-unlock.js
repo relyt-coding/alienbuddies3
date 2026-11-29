@@ -38,8 +38,16 @@
   }
   // v0.2.223: the press that closes the hatch screen never also starts the matching game: it waits for the NEXT press
   let hatchClosedAt=-1e9;
-  // v0.2.266: holding SPACE (or ENTER) on the egg taps it, like holding a finger on it — at most one tap every 180 ms
+  // v0.2.271: holding SPACE (or ENTER) on the egg taps it, like holding a finger on it — at most one tap every 180 ms
   let eggTapAt=-1e9;
+  // v0.2.271: "Planet Hop has new levels" — a level it lets you play that has not been cleared (the same test js/44 uses to
+  //   make the card flash), so Space only offers it when there is actually something new to play.
+  function phFresh(){
+    const b=$('planetHopBtn');if(!b||!vis(b)||!b.classList.contains('ph-glow'))return false;
+    if(typeof phLevelOpen!=='function'||typeof phProgress==='undefined')return false;
+    for(let L=1;L<=11;L++)if(phLevelOpen(L)&&!(phProgress.best[L]||{}).cleared)return true;
+    return false;
+  }
   document.addEventListener('egg-reveal-closed',()=>{hatchClosedAt=performance.now();});
   document.addEventListener('keydown',e=>{
     // v0.2.252: ENTER does everything Space does (keyboard and controller players expect either)
@@ -70,13 +78,20 @@
     const L=candidates();
     const can=L.filter(c=>typeof score==='number'&&score>=c.cost);
     const afford=can.find(c=>c.big)||can[0];
-    // nothing to unlock right now, but a matching-game level is ready: play it
+    // nothing to unlock right now, but a minigame level is ready: play it
     const mg=$('matchingGameBtn');
     // v0.2.220: only once the Bunker is unlocked AND showing (its button visible on screen, the first-buddy cutscene over)
     const mgReady=mg&&vis(mg)&&!B.contains('nav-locked')&&!B.contains('buddy-hold')&&typeof totalAliens==='number'&&totalAliens>=1;
-    // v0.2.228: the matching game is Space's LAST choice: never while a buddy can be hatched (even if its egg isn't on screen yet)
+    // v0.2.228: minigames are Space's LAST choice: never while a buddy can be hatched (even if its egg isn't on screen yet)
     const buddyCan=typeof totalAliens==='number'&&totalAliens<99&&typeof alienCost==='function'&&typeof score==='number'&&score>=alienCost(totalAliens);
-    if(!afford&&mgReady&&!buddyCan&&performance.now()-hatchClosedAt>700&&!document.querySelector('.cornerEgg.lit')&&mg.classList.contains('match-glow')&&typeof openMatchingGame==='function'){e.preventDefault();openMatchingGame();return;}
+    // v0.2.271: PLANET HOP first when it has a level open and uncleared — its levels are shorter and easier than a matching
+    //   board, so it sits one step above it. Everything else is the matching game's rules: a visible glowing button, no
+    //   buddy waiting to hatch, and never on the same press that closed the hatch screen.
+    const quiet=!afford&&!buddyCan&&performance.now()-hatchClosedAt>700&&!document.querySelector('.cornerEgg.lit');
+    if(quiet){
+      if(phFresh()&&typeof openPlanetHop==='function'){e.preventDefault();openPlanetHop();return;}
+      if(mgReady&&mg.classList.contains('match-glow')&&typeof openMatchingGame==='function'){e.preventDefault();openMatchingGame();return;}
+    }
     if(!L.length)return;
     e.preventDefault();   // (also stops Space from pressing whatever button has focus)
     const pick=afford||L[0];   // nothing affordable: the cheapest shakes "not yet"

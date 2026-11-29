@@ -1,8 +1,8 @@
 # Alien Buddies: notes for building
 
 <!-- ship:auto:start -->
-- Version: 0.2.270 · shipped 2026-11-29
-- Last change: The egg answers the moment you touch it: pressing the egg (or Space)…
+- Version: 0.2.271 · shipped 2026-11-29
+- Last change: Planet Hop can be paused: P or ESC freezes the run exactly where it is…
 <!-- ship:auto:end -->
 
 **In flight / next:** the Vault is EMPTY on purpose — Tyler is writing the entries and their recall questions himself in the

@@ -2,6 +2,13 @@
 
 Newest first. Maintained by sync-alienbuddies.ps1.
 
+## v0.2.271 - 2026-11-28 22:44
+- Planet Hop can be paused: P or ESC freezes the run exactly where it is (music and all), and the pause card lets you RESUME (P / ESC), go to LEVEL SELECT (L) or leave for the SPACESHIP (SHIFT).
+- Your jump is the kick now. Where a level asks you to jump, the song leaves its own kick out, so you hear one kick instead of two a few milliseconds apart — a clean run sounds like the beat, and a missed jump is a hole in it.
+- The cave you drop into at the end of a level is a proper cave mouth: wider, smooth, opening out as it goes down, with no spiky rocks on the rim.
+- Holes are wider and open out with depth too, instead of pinching to a slot — they look like something you would not want to fall into. (The spot where you actually fall stays exactly where it was, so no jump gets harder.)
+- SPACE now starts Planet Hop when it has a level you have not cleared yet, one step before the matching game.
+
 ## v0.2.270 - 2026-11-28 21:58
 - The egg answers the moment you touch it: pressing the egg (or Space) now lands and cracks it straight away instead of ignoring the first press while it drops, three quick presses open it as fast as you can press, and holding Space taps it for you.
 - A drawing watchdog now runs in test mode and reports any canvas call given an impossible value, so a single frame can never quietly die half-drawn again (that is what the frozen hatch was).

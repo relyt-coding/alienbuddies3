@@ -315,12 +315,35 @@
   // everything on the card that a ring can land on, in DOM order (the grid's cells are buttons too, so they come along)
   const nmCards=()=>{const b=$('alienNameBox');if(!b)return [];return [...b.querySelectorAll('button')].filter(x=>x.offsetParent!==null);};
   const nmIsCell=x=>!!(pkPanel&&x&&pkPanel.contains(x)&&x.dataset&&x.dataset.ch);
-  function nmPaint(){const cur=pkCur;nmCards().forEach(b=>b.classList.toggle('pk-cur',pShown2&&b===cur));}
-  function nmFocus(b,scroll){pkCur=b;pShown2=true;nmPaint();if(scroll&&b)try{b.scrollIntoView({block:'nearest'});}catch(e){}}
+  // v0.2.268: the rows of the card, so UP / DOWN walk a line instead of hunting for the nearest box
+  const nmIsRow=x=>{const r=$('alienNameBtns');return !!r&&!!x&&r.contains(x);};
+  const nmIsPager=x=>!!x&&/^anm(Prev|Next)Btn$/.test(x.id||'');
+  // the name box itself is the first "line": the ring can sit on it and typing carries straight on
+  const nmInputOk=()=>{const i=nmInput();return !!i&&i.offsetParent!==null&&!(pkPanel&&pkPanel.offsetParent!==null);};
+  function nmPaint(){const cur=pkCur;nmCards().forEach(b=>b.classList.toggle('pk-cur',pShown2&&b===cur));const i=nmInput();if(i)i.classList.toggle('pk-cur',pShown2&&i===cur);}
+  function nmFocus(b,scroll){pkCur=b;pShown2=true;
+    if(b!==nmInput()){const i=nmInput();if(i&&document.activeElement===i)try{i.blur();}catch(e){}}   // leave the box: stop typing into it
+    nmPaint();if(scroll&&b)try{b.scrollIntoView({block:'nearest'});}catch(e){}}
+  function nmFocusInput(){
+    const i=nmInput();if(!i||i.offsetParent===null)return false;
+    pkCur=i;pShown2=true;nmPaint();
+    try{i.focus({preventScroll:true});}catch(e){try{i.focus();}catch(e2){}}
+    try{const n=(i.value||'').length;i.setSelectionRange(n,n);}catch(e){}
+    return true;
+  }
   function nmStart(){const L=nmCards();if(!L.length)return;const x=L.find(b=>b.id==='alienNameSave')||L[0];nmFocus(x);}
   function nmMove(dx,dy){
     const L=nmCards();if(!L.length)return;
-    if(!pShown2||!pkCur||!L.includes(pkCur)){nmFocus(L.find(b=>b.id==='alienNameSave')||L[0]);return;}
+    const inp=nmInput();
+    if(!pShown2||!pkCur||(pkCur!==inp&&!L.includes(pkCur))){
+      // first arrow on a keyboard: start in the name box so LEFT / RIGHT move the caret from the start
+      if(nmInputOk()&&nmFocusInput())return;
+      nmFocus(L.find(b=>b.id==='alienNameSave')||L[0]);return;}
+    // the name box is a line of its own: UP or DOWN leaves it for NAME FOR ME / SAVE / CLEAR
+    if(pkCur===inp){const s=$('alienNameSave')||L[0];if(s)nmFocus(s,true);return;}
+    if(dy<0&&nmIsRow(pkCur)&&nmInputOk()){nmFocusInput();return;}                    // back up into typing
+    if(dy>0&&nmIsRow(pkCur)){const p=$('anmNextBtn');if(p&&p.offsetParent!==null){nmFocus(p,true);return;}}   // down to ‹ ›
+    if(dy<0&&nmIsPager(pkCur)){const s=$('alienNameSave');if(s&&s.offsetParent!==null){nmFocus(s,true);return;}}
     const r0=pkCur.getBoundingClientRect(),cx=r0.left+r0.width/2,cy=r0.top+r0.height/2;
     let best=null,bd=Infinity;
     L.forEach(b=>{if(b===pkCur)return;const r=b.getBoundingClientRect(),x=r.left+r.width/2-cx,y=r.top+r.height/2-cy;
@@ -331,14 +354,27 @@
   }
   function nmPress(){
     const L=nmCards();if(!L.length)return;
+    if(pkCur===nmInput()){nmFocusInput();return;}
     if(!pShown2||!pkCur||!L.includes(pkCur)){const s=$('alienNameSave');if(s&&s.offsetParent!==null){s.click();return;}nmFocus(L[0]);return;}
     if(nmIsCell(pkCur))pkType(pkCur.dataset.ch);
     else pkCur.click();
   }
   document.addEventListener('keydown',e=>{
     if(eggUp()||!nmModal())return;
-    const t=e.target;if(t&&(t.isContentEditable||/^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName)))return;
+    const t=e.target;const inBox=!!t&&t===nmInput();
     const k=e.code||e.key;
+    // v0.2.268: in the name box LEFT / RIGHT belong to the caret (and do nothing when it is empty); UP / DOWN step out
+    //   of the box onto the line below (NAME FOR ME · SAVE · CLEAR), so the keyboard is never trapped in the field.
+    if(inBox){
+      if(k==='ArrowLeft'||k==='ArrowRight')return;
+      if(k==='ArrowUp'||k==='ArrowDown'){
+        e.preventDefault();e.stopImmediatePropagation();
+        const s=$('alienNameSave')||$('alienNameRandom')||$('alienNameClear');
+        if(s&&s.offsetParent!==null){pShown2=false;nmFocus(s,true);}
+        return;
+      }
+    }
+    if(t&&(t.isContentEditable||/^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName)))return;
     if(k==='ShiftLeft'||k==='ShiftRight'){
       const save=$('alienNameSave');
       if(save&&save.offsetParent!==null){e.preventDefault();e.stopImmediatePropagation();if(!e.repeat)save.click();}
@@ -547,6 +583,8 @@
 #padKeys button:nth-last-child(2){border-color:#4a2a2a;color:#ff9f9f;}
 #padKeys button:last-child{border-color:#2a5a3a;color:#66ffb0;grid-column:span 2;}
 #padKeys button.pk-cur{outline:0;box-shadow:inset 0 0 0 2px #7fffd0,inset 0 0 14px 2px rgba(0,255,170,.35);color:#fff;}
+/* v0.2.268: the name box itself when the ring is on it */
+#alienNameModal #bdyTagField.pk-cur{box-shadow:inset 0 0 0 3px #7fffd0,0 0 16px rgba(127,255,208,.35);border-color:#7fffd0;}
 `;
   document.head.appendChild(ecss);
 

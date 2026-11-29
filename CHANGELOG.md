@@ -2,6 +2,10 @@
 
 Newest first. Maintained by sync-alienbuddies.ps1.
 
+## v0.2.268 - 2026-11-28 21:20
+- Naming a buddy on a keyboard is a straight line now: LEFT and RIGHT move the caret inside the name box (and stay put when it is empty), UP and DOWN step out of the box onto NAME FOR ME · SAVE · CLEAR, UP from that line drops you back into typing, and DOWN carries on to the ‹ › arrows. Anything you pick gets the usual glowing ring.
+- The BUNKER and FUSEBOX tabs down the sides hide themselves while the buddy card is open, so nothing behind the card can be seen or tapped.
+
 ## v0.2.267 - 2026-11-28 21:12
 - Vault cleanup: the built-in library is back to plain entries, ready for the questions to be written by hand.
 

@@ -83,6 +83,15 @@
   }
   let wasOpen=false;
   new MutationObserver(()=>{const o=modal.classList.contains('open');if(o&&!wasOpen)fit();if(!o&&wasOpen)modal.style.paddingTop='';wasOpen=o;}).observe(modal,{attributes:true,attributeFilter:['class']});
+
+  // v0.2.268: while the card is up it owns the screen — the BUNKER / FUSEBOX side tabs behind it must not show or take
+  //   a click. A body class keeps it in one place (the card can open from the bunker, the designer, an egg…).
+  {const css=document.createElement('style');
+   css.textContent='body.naming #collapseBunkerBtn,body.naming #collapseShopBtn{visibility:hidden!important;pointer-events:none!important;}';
+   document.head.appendChild(css);
+   const sync=()=>document.body.classList.toggle('naming',modal.classList.contains('open'));
+   new MutationObserver(sync).observe(modal,{attributes:true,attributeFilter:['class']});
+   sync();}
   // turning the phone (not typing): re-pick
   window.addEventListener('orientationchange',()=>setTimeout(()=>{if(document.activeElement===input)return;if(modal.classList.contains('open'))fit();else pickMode();},350));
 

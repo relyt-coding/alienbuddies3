@@ -1,8 +1,8 @@
 # Alien Buddies: notes for building
 
 <!-- ship:auto:start -->
-- Version: 0.2.279 · shipped 2026-11-29
-- Last change: Fixed the 3D skill tree going flat and then crashing Safari. Every node…
+- Version: 0.2.280 · shipped 2026-11-29
+- Last change: The four Quad Suns sit still on their docking rings until you own all…
 <!-- ship:auto:end -->
 
 **In flight / next:** the Vault is EMPTY on purpose — Tyler is writing the entries and their recall questions himself in the

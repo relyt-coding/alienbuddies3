@@ -2,6 +2,9 @@
 
 Newest first. Maintained by sync-alienbuddies.ps1.
 
+## v0.2.280 - 2026-11-29 23:23
+- The four Quad Suns sit still on their docking rings until you own all four. Buy the last one and they begin their slow glide around the core.
+
 ## v0.2.279 - 2026-11-29 20:04
 - Fixed the 3D skill tree going flat and then crashing Safari. Every node was running its own endless bobbing animation at the same time as being turned to face you, and Safari cannot do both: it dropped the whole galaxy flat and then the tab died. In 3D the bubbles now hold still — the flat map still bobs.
 - The rest of the 3D view got much cheaper too: the camera only turns the nodes a few times a second instead of every frame, the suns glide at a gentler update rate, and the big orbit ring no longer spins or glows its shadow.

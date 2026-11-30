@@ -268,12 +268,26 @@ function stTurn(dYaw, dTilt){
       const n = SKILL_MAP[el.dataset.sun];
       return { el, n, a0: Math.atan2(n.y, n.x), R: Math.hypot(n.x, n.y) };
     });
+    if(!sunsAllOwned()){
+      // v0.2.280: the four suns sit still on their docks until the last one is bought, and the orbit starts from home
+      offset = 0;
+      suns.forEach(s => { s.el.style.translate = '0px 0px'; });
+      return;
+    }
     place(performance.now());
+    kick();
   };
+  // all four Quad Suns bought? (the node element carries .unlocked once it is)
+  function sunsAllOwned(){
+    if(suns.length < 4) return false;
+    for(let i = 0; i < suns.length; i++) if(!suns[i].el.classList.contains('unlocked')) return false;
+    return true;
+  }
 
   // ── animation: suns glide round the ring (paused while a sun's info bubble is open, so it stays put) ──
   let raf = 0, offset = 0, last = performance.now(), _orbitAt = 0;
   function place(t){
+    if(!sunsAllOwned()){ return; }   // parked on their docks until the fourth Quad Sun is bought
     const dt = Math.min(100, t - last); last = t;
     const pop = document.getElementById('stDetailPop');
     const holding = pop && pop.classList.contains('open') && typeof _stDetailNode !== 'undefined' && _stDetailNode && /^sun_/.test(_stDetailNode);
@@ -287,6 +301,7 @@ function stTurn(dYaw, dTilt){
   function loop(t){
     raf = 0;
     if(!modal.classList.contains('open') || document.hidden){ return; }
+    if(!sunsAllOwned()){ return; }   // nothing to glide: no loop is scheduled until stOrbitRefresh restarts it
     // v0.2.279: the suns used to be re-placed every animation frame; 20 fps is identical to the eye on a 120 s orbit
     // and a quarter of the work on a phone (each sun is a 3D layer inside the camera).
     if(t - _orbitAt >= 50){

@@ -2,6 +2,11 @@
 
 Newest first. Maintained by sync-alienbuddies.ps1.
 
+## v0.2.282 - 2026-11-30 09:45
+- The Bunker is on the keyboard: the arrows walk the 99 cells (up and down a full row), SPACE or ENTER opens the buddy under the ring, SHIFT + LEFT/RIGHT switches to your previous or next bunker, and ESC lets go.
+- The Buddy Designer answers the keyboard too — arrows ring its tabs, swatches and options, SPACE picks one, LEFT/RIGHT moves a slider. The Cockpit already worked this way (arrows over its cards, SPACE opens one).
+- Swiping between pages puts the KNOWLEDGE VAULT to the LEFT of the minigame Cockpit now.
+
 ## v0.2.281 - 2026-11-30 09:20
 - CTRL (a quick tap of either one) switches the instrument between DRUMS and KEYS — the same switch the DRUMS | KEYS buttons use, so your sound and labels follow.
 - The sequencer works on the keyboard: arrows walk a glowing ring over the steps, SPACE (or ENTER) lights or clears a step, SHIFT + SPACE plays that track's sound, SHIFT + LEFT/RIGHT jumps a beat and CTRL + LEFT/RIGHT a bar, P starts or stops the loop, and ESC lets go.

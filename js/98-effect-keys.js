@@ -17,7 +17,7 @@
   const $=id=>document.getElementById(id);
   const vis=e=>{if(!e||!e.isConnected)return false;const s=getComputedStyle(e);if(s.display==='none'||s.visibility==='hidden'||+s.opacity<.05)return false;const r=e.getBoundingClientRect();return r.width>2&&r.height>2;};
   // the panels that hold effects, most modal first
-  const PANELS=[()=>$('fxModal'),()=>$('keyModal'),()=>$('rollPickModal'),()=>$('voxView'),()=>$('autoView'),()=>$('chopPanel'),()=>$('seqRollGrid')];
+  const PANELS=[()=>$('fxModal'),()=>$('keyModal'),()=>$('rollPickModal'),()=>$('buddyDesigner'),()=>$('voxView'),()=>$('autoView'),()=>$('chopPanel'),()=>$('seqRollGrid')];
   function activePanel(){
     for(const f of PANELS){const el=f();if(el&&vis(el))return el;}
     if($('seqRollGrid')&&$('seqRollBar')&&$('seqRollBar').style.display!=='none')return $('seqRollGrid');

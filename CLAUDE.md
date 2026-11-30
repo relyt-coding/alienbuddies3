@@ -1,8 +1,8 @@
 # Alien Buddies: notes for building
 
 <!-- ship:auto:start -->
-- Version: 0.2.291 · shipped 2026-11-30
-- Last change: The skill tree now sells the pads themselves. Seven new bubbles lead…
+- Version: 0.2.292 · shipped 2026-11-30
+- Last change: The sequencer moved onto the skill tree too. Six bubbles lead on from…
 <!-- ship:auto:end -->
 
 **In flight / next:** the Vault is EMPTY on purpose — Tyler is writing the entries and their recall questions himself in the

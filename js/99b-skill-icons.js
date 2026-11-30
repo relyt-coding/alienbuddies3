@@ -65,6 +65,17 @@
         else{g.fillStyle=lg(g,x,y,x+S,y+S,['#3a3f66','#20233c']);g.fill();ink(g,1.9);}
       }},
 
+    // a 16 step row: the sequencer
+    steps(g){glow(g,50,50,42,'rgba(120,240,180',.28);
+      const S=6,G=2,x0=50-(8*S+7*G)/2;
+      const on={0:1,3:1,6:1,9:1,12:1,14:1};
+      for(let r=0;r<2;r++)for(let c=0;c<8;c++){
+        const x=x0+c*(S+G),y=36+r*12,k=on[r*8+c];
+        g.beginPath();g.rect(x,y,S,S);
+        if(k){g.fillStyle=rg(g,x+S/2,y+S/2,S*.85,['#ffffff','#5ef2a0','#12a868']);g.fill();ink(g,1.6);}
+        else{g.fillStyle='#232a44';g.fill();ink(g,1.6);}
+      }},
+
     bell(g){glow(g,50,48,44,'rgba(255,205,80',.3);
       g.beginPath();g.moveTo(50,18);g.bezierCurveTo(32,18,28,40,26,60);g.lineTo(74,60);g.bezierCurveTo(72,40,68,18,50,18);g.closePath();
       g.fillStyle=lg(g,26,18,74,62,['#fff6cf','#ffd24d','#c98a10']);g.fill();ink(g);
@@ -341,6 +352,9 @@
   };
 
   const cache={};
+  // v0.2.292: the gear trails (pads, sequencer) reuse pictures that already exist
+  for(let n=2;n<=8;n++)MAP['pad_lvl_'+n]='drum';
+  for(let n=1;n<=6;n++)MAP['seq_lvl_'+n]='steps';
   window.stIconURL=function(id){
     const key=MAP[id]||'i:star';
     if(cache[key])return cache[key];

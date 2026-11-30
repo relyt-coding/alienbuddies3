@@ -73,6 +73,20 @@ const MUSIC_TREE_NODES=(function(){
     padPos=side(padPos,104);
   }
 
+  // ── THE SEQUENCER (v0.2.292) ──
+  //  The second gear trail: one node per track, straight on from the end of the pad cards. Track 1 is the sequencer
+  //  itself, so buying it runs the same boot-up the shop card ran (starter beat, animation, sound).
+  let seqPos=along(pad_kit,120);
+  for(let n=1;n<=MAX_SEQ_TRACKS;n++){
+    const id='seq_lvl_'+n;
+    br(id,'🎛',n===1?'Sequencer':('Track '+n),
+      n===1?'Builds the SEQUENCER: a loop of 16 steps that plays itself, and every step makes energy. Paid in energy.'
+           :'Adds sequencer track '+n+': one more sound in the same loop. Your drum multiplier goes up ×1.2. Paid in energy.',
+      seqTrackCost(n-1),n===1?'pad_kit':('seq_lvl_'+(n-1)),seqPos,
+      {pay:'j',gear:'seq',gemMult:0});
+    seqPos=along(seqPos,112);
+  }
+
   // EFFECTS — Reverb / Echo (+ Ping-Pong) on one side, a chain of sound-shaping effects on the other
   const fx=hub('mt_effects','🌀','Effects','Opens the world of audio effects. Unlock Reverb, Echo and a whole chain of sound-shaping effects from here. Effects work on sequencer tracks and piano roll layers. ×1.5 Alien Gems, ×1.5 points.',
     'Effects (FX) change a sound after it is made. Reverb and echo are "time-based" effects: they add copies of the sound that arrive a little later, so it feels like it is happening in a real space.',
@@ -605,22 +619,33 @@ function fmtGems(v){return v<100000?Math.round(v).toLocaleString():formatStore(v
 function skillPayJ(node){return !!node&&node.pay==='j';}
 function skillPriceHtml(node,n){return skillPayJ(node)?fmtJh(n):'💎 '+fmtGems(n);}
 function skillHaveJ(){return typeof score==='number'?Math.floor(score):0;}
+// ── gear trails (v0.2.292) ──
+//  Every ladder the Fusebox used to sell is described once, here: the node prefix, how many levels, the node it hangs
+//  from, and the shop card that retires when the branch takes over. Adding the next ladder is one line.
+const GEAR_TRAILS=[
+  {kind:'pad', pref:'pad_lvl_', max:8, parent:'pad_kit', card:'padButtonsCard', have:()=>drum.pads},
+  {kind:'seq', pref:'seq_lvl_', max:MAX_SEQ_TRACKS, parent:'pad_kit', card:'seqCard', have:()=>drum.seqTracks}
+];
 // gear bought in the Fusebox before the tree opened already owns its node
 function stSyncGearNodes(){
   if(typeof drum==='undefined'||typeof skillTreeUnlocked==='undefined'||!skillTreeUnlocked)return false;
   let changed=false;
-  for(let n=2;n<=8;n++){const id='pad_lvl_'+n;if(n<=drum.pads&&!unlockedSkills[id]){unlockedSkills[id]=true;changed=true;}}
+  GEAR_TRAILS.forEach(t=>{
+    const have=t.have();
+    for(let n=2;n<=t.max;n++){const id=t.pref+n;if(n<=have&&!unlockedSkills[id]){unlockedSkills[id]=true;changed=true;}}
+  });
   return changed;
 }
-// once the galaxies are open, the pads card in the Fusebox retires: those pads live on the branch now
-// The pads card retires only once the branch can actually sell the pads: the player owns the Tuning Fork, which is the
-// parent of the pad trail. Until then the Fusebox keeps selling them, so nobody is ever stuck with no way to buy a pad.
+// The shop card retires only once the branch can actually sell those things: the player owns the node the trail hangs
+// from. Until then the Fusebox keeps selling them, so nobody is ever stuck with no way to buy one.
 function stRetireShopGear(){
-  const card=document.getElementById('padButtonsCard');
-  if(!card)return;
-  const gone=typeof skillTreeUnlocked!=='undefined'&&skillTreeUnlocked&&!!unlockedSkills['neural_tap_1'];
-  if(gone&&card.style.display!=='none')card.style.display='none';
-  else if(!gone&&card.style.display==='none')card.style.display='';
+  GEAR_TRAILS.forEach(t=>{
+    const card=document.getElementById(t.card);
+    if(!card)return;
+    const gone=typeof skillTreeUnlocked!=='undefined'&&skillTreeUnlocked&&!!unlockedSkills[t.parent];
+    if(gone&&card.style.display!=='none')card.style.display='none';
+    else if(!gone&&card.style.display==='none')card.style.display='';
+  });
 }
 // opening the Fusebox checks both, so the swap happens the first time you look after unlocking the galaxies
 if(typeof openStore==='function'){
@@ -719,6 +744,14 @@ function buySkill(id){
       const before = drum.pads;
       buyNextPad();                       // this is the only place that knows how a pad is added
       if(drum.pads === before) { showToast('That pad is not ready yet.'); return; }
+    }
+    if(node.gear==='seq'){
+      const want = parseInt(String(id).replace('seq_lvl_',''),10);   // tracks owned after this purchase
+      if(drum.seqTracks >= want){ unlockedSkills[id]=true; renderSkillTree(); autoSave(); return; }
+      if(drum.seqTracks !== want-1) { showToast('Build the track before it first.'); return; }
+      const before = drum.seqTracks;
+      buySeqTrack();                      // boots the sequencer on the first one, adds a track after that
+      if(drum.seqTracks === before) { showToast('That track is not ready yet.'); return; }
     }
     unlockedSkills[id] = true;
     applySkillEffects();

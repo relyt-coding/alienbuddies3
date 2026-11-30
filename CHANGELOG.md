@@ -2,6 +2,12 @@
 
 Newest first. Maintained by sync-alienbuddies.ps1.
 
+## v0.2.292 - 2026-11-30 22:46
+- The sequencer moved onto the skill tree too. Six bubbles lead on from the drum pad cards: SEQUENCER, then Track 2 up to Track 6.
+- Track 1 boots the sequencer exactly the way the Fusebox did, starter beat and all. Every track after it joins the loop and lifts your drum multiplier.
+- Paid in energy, same prices as before. The Fusebox stops selling sequencer tracks once the drum pad cards are owned.
+- The pads and the sequencer are now described in one place, so the next ladder (buddy keys, then sounds) is a single line of work.
+
 ## v0.2.291 - 2026-11-30 22:42
 - The skill tree now sells the pads themselves. Seven new bubbles lead off the end of the drum pad cards: 2nd Pad up to 8th Pad.
 - Those seven are paid in ENERGY, not gems. Same prices the Fusebox charged, so nothing got more expensive. Tap, then build.

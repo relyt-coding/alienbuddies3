@@ -2,6 +2,13 @@
 
 Newest first. Maintained by sync-alienbuddies.ps1.
 
+## v0.2.295 - 2026-11-30 23:53
+- The last five Fusebox cards are on the tree: MULTI-CLICK, ALIEN POWER, DRUM DOTS, STEP DOTS and STEP MULTI-CLICK. They fan out south of the Tucana Core, so they are there as soon as the galaxies open rather than hiding behind a deep hub.
+- Each one is an unlock bubble plus its levels, all paid in energy at the shop's own prices. Buying one runs the same code the Fusebox card ran, so the counters, the effects and your save all behave exactly as before.
+- Multi-Click and Alien Power now stop at six levels, which is what keeps them to a finite trail. Drum Dots, Step Dots and Step Multi-Click keep the seven the shop already allowed.
+- The Fusebox no longer shows any of the five cards.
+- Fixed a pricing slip from the earlier gear builds: the pads and sequencer bubbles were being charged the branch's five times price markup on top of the shop price. They now show and charge exactly the shop price.
+
 ## v0.2.294 - 2026-11-30 23:27
 - ALIEN PARTY moved to the skill tree, on the alien branch: seven bubbles from ALIEN PARTY up to PLANET HOP style, paid in energy at the same prices. Each one buys the same style the Fusebox sold, so the party button and the styles behave exactly as before.
 - Hatching moved out of the Fusebox. There is now a small egg button in the top left corner of the screen, always there while you are playing, showing what the next buddy costs. Same price, same hatch screen.

@@ -1,8 +1,8 @@
 # Alien Buddies: notes for building
 
 <!-- ship:auto:start -->
-- Version: 0.2.294 · shipped 2026-11-30
-- Last change: ALIEN PARTY moved to the skill tree, on the alien branch: seven bubbles…
+- Version: 0.2.295 · shipped 2026-11-30
+- Last change: The last five Fusebox cards are on the tree: MULTI-CLICK, ALIEN POWER…
 <!-- ship:auto:end -->
 
 **In flight / next:** the Vault is EMPTY on purpose — Tyler is writing the entries and their recall questions himself in the

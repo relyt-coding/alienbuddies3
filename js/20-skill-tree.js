@@ -69,7 +69,7 @@ const MUSIC_TREE_NODES=(function(){
   for(let n=2;n<=8;n++){
     const id='pad_lvl_'+n;
     br(id,'🥁',PAD_NODE_NAMES[n],'Builds '+PAD_NODE_NAMES[n].toLowerCase()+' on your drum: one more sound you can hit. Each pad adds ×1.2 to your drum multiplier. Paid in energy.',PAD_COSTS[n-1],n===2?'pad_kit':('pad_lvl_'+(n-1)),padPos,
-      {pay:'j',gear:'pad',gemMult:0});
+      {pay:'j',gear:'pad',gemMult:0,fixedCost:true});
     padPos=side(padPos,104);
   }
 
@@ -83,7 +83,7 @@ const MUSIC_TREE_NODES=(function(){
       n===1?'Builds the SEQUENCER: a loop of 16 steps that plays itself, and every step makes energy. Paid in energy.'
            :'Adds sequencer track '+n+': one more sound in the same loop. Your drum multiplier goes up ×1.2. Paid in energy.',
       seqTrackCost(n-1),n===1?'pad_kit':('seq_lvl_'+(n-1)),seqPos,
-      {pay:'j',gear:'seq',gemMult:0});
+      {pay:'j',gear:'seq',gemMult:0,fixedCost:true});
     seqPos=along(seqPos,112);
   }
 
@@ -576,7 +576,7 @@ const SKILL_TREE_NODES = [
     if(/^sun_/.test(n.id)){n.cost=100;return;}   // v0.2.209: each Quad Sun is 100 Alien Gems
     if(MG[n.id]!=null){n.cost=MG[n.id];return;}
     if(FIRST[n.id]!=null){n.cost=FIRST[n.id];return;}
-    if(!n.id.startsWith('mt_')&&BR[n.branch])n.cost=Math.round(n.cost*BR[n.branch]);
+    if(!n.id.startsWith('mt_')&&!n.fixedCost&&BR[n.branch])n.cost=Math.round(n.cost*BR[n.branch]);
   });
 })();
 const SKILL_MAP = {};
@@ -640,7 +640,9 @@ function stSyncGearNodes(){
 // from. Until then the Fusebox keeps selling them, so nobody is ever stuck with no way to buy one.
 function stRetireShopGear(){
   GEAR_TRAILS.forEach(t=>{
-    const card=document.getElementById(t.card);
+    // some cards in the Fusebox have no id of their own: they are found from a button inside them
+    let card=t.card?document.getElementById(t.card):null;
+    if(!card&&t.cardBtn){const btn=document.getElementById(t.cardBtn);card=btn&&btn.closest?btn.closest('.upgrade-card'):null;}
     if(!card)return;
     const gone=typeof skillTreeUnlocked!=='undefined'&&skillTreeUnlocked&&!!unlockedSkills[t.parent];
     if(gone&&card.style.display!=='none')card.style.display='none';
@@ -769,6 +771,8 @@ function buySkill(id){
       buyPartyNext();
       if(((shop.partyLevel||0)) === have) { showToast('That party style is not ready yet.'); return; }
     }
+    // v0.2.295: the five power trails own their own buy logic (js/47b), so the tree stays generic here
+    if(node.mulGear&&typeof stBuyMultGear==='function'){ stBuyMultGear(id); return; }
     unlockedSkills[id] = true;
     applySkillEffects();
     updateGemDisplays(); renderSkillTree(); updateSkillTreeBtn(); renderUI(); autoSave();

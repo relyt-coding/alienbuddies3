@@ -898,7 +898,13 @@ function renderSkillTree(){
     else if(isSilhouette) circle.style.borderColor = '#0a0a0f';
     else circle.style.borderColor = BRANCH_COLORS[node.branch] || '#333';
     // Silhouette shows ? instead of icon
-    circle.textContent = isSilhouette ? '?' : node.icon;
+    if(isSilhouette){ circle.textContent = '?'; }
+    else if(typeof window.stIconURL==='function'){
+      // v0.2.288: a drawn picture instead of the emoji (see js/99b-skill-icons.js)
+      const _u = window.stIconURL(node.id);
+      if(_u){ const _ic = document.createElement('span'); _ic.className = 'st-ico'; _ic.style.backgroundImage = 'url(' + _u + ')'; circle.appendChild(_ic); }
+      else circle.textContent = node.icon;
+    } else circle.textContent = node.icon;
 
     const check = document.createElement('div');
     check.className = 'st-node-check';
@@ -947,7 +953,12 @@ function openStDetail(id, fromEl){
   const canAfford = Math.floor(alienGems) >= price;
   const isPlaceholder = node.placeholder;
 
-  document.getElementById('stDetailIcon').textContent = node.icon;
+  const _icEl = document.getElementById('stDetailIcon');
+  if(_icEl && typeof window.stIconURL === 'function'){
+    _icEl.textContent = '';
+    const _s = document.createElement('span'); _s.className = 'st-ico-big'; _s.style.backgroundImage = 'url(' + window.stIconURL(node.id) + ')';
+    _icEl.appendChild(_s);
+  } else document.getElementById('stDetailIcon').textContent = node.icon;
   document.getElementById('stDetailName').textContent = node.name;
   document.getElementById('stDetailDesc').textContent = node.desc;
   const factEl = document.getElementById('stDetailFact');

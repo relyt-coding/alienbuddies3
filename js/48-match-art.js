@@ -192,6 +192,8 @@
       ball(g,82,22,7,['#ffd0f0','#ff4fa8','#a01f6a']);ball(g,18,26,5,['#d9f6ff','#5ad1ff','#1f6fb0']);},
   };
   window.MATCH_ICONS=Object.keys(ICONS);
+  // v0.2.288: the skill tree shows the same pictures instead of emoji, so it needs the plain sprite
+  window.matchIconSprite=function(key,N){ return spriteFor('i:'+key,N||96); };
   // a pose per buddy (the same on both cards of a pair, different from buddy to buddy)
   const POSES=[
     ()=>({view:'turn',angle:18}),

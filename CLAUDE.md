@@ -1,8 +1,8 @@
 # Alien Buddies: notes for building
 
 <!-- ship:auto:start -->
-- Version: 0.2.287 · shipped 2026-11-30
-- Last change: The crystal room opens again when you finish a world's last level. It…
+- Version: 0.2.288 · shipped 2026-11-30
+- Last change: Every bubble in the galaxy shows a drawn picture now instead of an…
 <!-- ship:auto:end -->
 
 **In flight / next:** the Vault is EMPTY on purpose — Tyler is writing the entries and their recall questions himself in the

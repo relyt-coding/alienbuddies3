@@ -2,6 +2,10 @@
 
 Newest first. Maintained by sync-alienbuddies.ps1.
 
+## v0.2.288 - 2026-11-30 18:58
+- Every bubble in the galaxy shows a drawn picture now instead of an emoji. Where the matching game already had the right picture it uses that one — rocket, flying saucer, gem, DNA, moon, star, galaxy, satellite, flask — and everything else has a new picture drawn in the same style: bells, drums, a singing bowl, shells, leaves, a wave, a log, a crown, a trophy, a snowflake, a volcano, the worm and the rest.
+- The card that opens when you tap a node shows the same picture at the top.
+
 ## v0.2.287 - 2026-11-30 11:30
 - The crystal room opens again when you finish a world's last level. It was appearing behind the Planet Hop screen all along, so the level just sat there until you closed it.
 - The crater you dive into reads as a hole now: it has a lit rim and a purple glow at the bottom instead of a plain black slab.

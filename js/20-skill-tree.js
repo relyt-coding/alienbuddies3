@@ -49,6 +49,17 @@ const MUSIC_TREE_NODES=(function(){
   const br=(id,icon,name,desc,cost,req,pos,extra)=>{N.push(Object.assign({id,icon,name,desc,cost,requires:[req],x:pos.x,y:pos.y,branch:'points',mult:0,gemMult:1.2},extra||{}));return pos;};
   const fork={x:340,y:-300};
 
+  // ── DRUM PADS 101 (v0.2.290) ──
+  //  The first reading chapter, hung as a short trail above the Tuning Fork. Each node carries one of the three cards
+  //  (js/68b) — same title, same text, same picture — because a fact is only written once. Reading the card in the Vault
+  //  is what pays the little boost; the node is the branch's copy of it.
+  br('pad_what','🟪','Drum Pad','What a drum pad actually is: a rubber square that answers your tap with a sound. ×1.2 Alien Gems.',140,'neural_tap_1',rel(fork,180,220),
+    {card:'cd_what',fact:'A drum pad is a square of rubber you hit with your finger, and a drum sound comes out. There is no drum skin and no stick: just a pad that listens for your tap and answers with a sound.'});
+  br('pad_hard','✨','The Spark Inside','How a pad knows how hard you hit it: a thin disc that turns a tap into a tiny spark of electricity. ×1.2 Alien Gems.',220,'pad_what',rel(fork,165,320),
+    {card:'cd_hard',fact:'Under every pad sits a thin disc of brass with a layer of crystal-like ceramic on it. Squeeze the ceramic and it makes a tiny spark of electricity, and the harder the tap the bigger the spark. The machine measures the spark and plays the sound at that strength.'});
+  br('pad_kit','🔲','The 4×4 Square','Why real pad controllers are a square of four by four: sixteen sounds, two hands, no sticks. ×1.2 Alien Gems.',300,'pad_hard',rel(fork,150,410),
+    {card:'cd_kit',fact:'Real pad controllers put their pads in a square of four by four, because that is how many different sounds two hands can reach without looking. One small square holds a whole drum kit.'});
+
   // EFFECTS — Reverb / Echo (+ Ping-Pong) on one side, a chain of sound-shaping effects on the other
   const fx=hub('mt_effects','🌀','Effects','Opens the world of audio effects. Unlock Reverb, Echo and a whole chain of sound-shaping effects from here. Effects work on sequencer tracks and piano roll layers. ×1.5 Alien Gems, ×1.5 points.',
     'Effects (FX) change a sound after it is made. Reverb and echo are "time-based" effects: they add copies of the sound that arrive a little later, so it feels like it is happening in a real space.',

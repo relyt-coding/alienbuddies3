@@ -2,6 +2,12 @@
 
 Newest first. Maintained by sync-alienbuddies.ps1.
 
+## v0.2.290 - 2026-11-30 20:55
+- DRUM PADS in the Vault opens on a new reading chapter: DRUM PADS 101, three cards you swipe through (or use the arrows). What a drum pad is, how it knows how hard you hit it, and why real pad controllers are a square of four by four. No quiz — reading is the reward.
+- Every card you read for the first time is a permanent ×1.02 tap boost, and the tabs keep count (0 / 3 READ).
+- The same three cards are three new bubbles at the start of the MUSICAL TOOLKIT branch, up and to the right of the Tuning Fork, so the tree and the Vault now show the same thing. Each one carries its card's picture.
+- The four old single drum-pad lessons are gone from that tab, replaced by the chapter.
+
 ## v0.2.289 - 2026-11-30 19:58
 - SPACE and ENTER do their own job again on the pads screen: hatch the egg, buy the next pad or upgrade, and play the matching game or Planet Hop. The first press used to be swallowed to ready the arrow ring, and with no sound pill on that screen nothing appeared to happen at all for six seconds.
 - The arrow ring is still there, it just waits for an actual arrow key now. The same goes for the VOX, AUTO and ROLL views, which sit on the same screen.

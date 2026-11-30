@@ -16,6 +16,55 @@
   const star=(g,x,y,R,r,n,rot)=>{g.beginPath();for(let i=0;i<n*2;i++){const a=rot+i*Math.PI/n,d=i%2?r:R;i?g.lineTo(x+Math.cos(a)*d,y+Math.sin(a)*d):g.moveTo(x+Math.cos(a)*d,y+Math.sin(a)*d);}g.closePath();};
 
   const ART={
+    // ── v0.2.290: the three Drum Pads 101 cards (js/68b) ──
+    padhit(g){glow(g,50,54,46,'rgba(160,168,255',.32);
+      // the hit ripple, straight on
+      g.strokeStyle='rgba(200,208,255,.5)';g.lineWidth=2.2;
+      g.beginPath();g.ellipse(50,52,36,15,0,0,TAU);g.stroke();
+      g.globalAlpha=.55;g.beginPath();g.ellipse(50,52,29,11,0,0,TAU);g.stroke();g.globalAlpha=1;
+      // the pad itself: a rounded square seen at a shallow angle
+      g.save();g.translate(50,54);g.scale(1,.78);
+      const r=23;
+      g.beginPath();g.moveTo(-r,-r+7);g.quadraticCurveTo(-r,-r,-r+7,-r);g.lineTo(r-7,-r);g.quadraticCurveTo(r,-r,r,-r+7);
+      g.lineTo(r,r-7);g.quadraticCurveTo(r,r,r-7,r);g.lineTo(-r+7,r);g.quadraticCurveTo(-r,r,-r,r-7);g.closePath();
+      g.fillStyle=lg(g,0,-r,0,r,['#aab2e8','#5c639e','#2a2e50']);g.fill();ink(g,3);
+      g.beginPath();g.ellipse(0,-3,16,12,0,0,TAU);
+      g.fillStyle=rg(g,0,-3,16,['#f2f4ff','#a8b0ea','#4e5590']);g.fill();ink(g,2.4);
+      g.restore();},
+
+    padcrystal(g){glow(g,50,42,42,'rgba(120,255,220',.3);
+      // the pad slice on top
+      g.save();g.translate(50,26);g.scale(1,.7);
+      g.beginPath();g.moveTo(-25,-11);g.quadraticCurveTo(-25,-19,-16,-19);g.lineTo(16,-19);g.quadraticCurveTo(25,-19,25,-11);
+      g.lineTo(25,9);g.quadraticCurveTo(25,17,16,17);g.lineTo(-16,17);g.quadraticCurveTo(-25,17,-25,9);g.closePath();
+      g.fillStyle=lg(g,0,-19,0,17,['#b9c0f2','#646bab','#2b2f52']);g.fill();ink(g,3);
+      g.restore();
+      // the brass disc
+      g.fillStyle=lg(g,0,34,0,48,['#ffe6a8','#e0a83c','#8a5c10']);
+      g.beginPath();g.ellipse(50,40,27,8,0,0,TAU);g.fill();ink(g,2.8);
+      // the ceramic layer, lit
+      g.fillStyle=rg(g,50,48,20,['#ffffff','#7fffe0','#12a88c']);
+      g.beginPath();g.ellipse(50,48,20,6,0,0,TAU);g.fill();ink(g,2.4);
+      // the spark running down the wire
+      g.strokeStyle='#12251f';g.lineWidth=2.6;g.lineJoin='round';
+      g.beginPath();g.moveTo(70,46);g.lineTo(84,62);g.lineTo(66,66);g.lineTo(78,84);g.stroke();
+      g.strokeStyle='#8dffd8';g.lineWidth=1.6;g.beginPath();g.moveTo(70,46);g.lineTo(84,62);g.lineTo(66,66);g.lineTo(78,84);g.stroke();
+      g.fillStyle='#e9fffa';[[84,62],[66,66],[78,84]].forEach(([x,y])=>{g.beginPath();g.arc(x,y,2.6,0,TAU);g.fill();});},
+
+    padgrid(g){glow(g,50,50,44,'rgba(160,168,255',.3);
+      const S=13,G=3,x0=50-(4*S+3*G)/2,y0=50-(4*S+3*G)/2;
+      const lit={};lit[3*4+0]='#5ef2a0';lit[2*4+1]='#ff8f6b';lit[1*4+2]='#7fd0ff';lit[0*4+3]='#ffd23f';
+      for(let r=0;r<4;r++)for(let c=0;c<4;c++){
+        const x=x0+c*(S+G),y=y0+r*(S+G),k=lit[r*4+c];
+        g.beginPath();
+        const rad=3.2;
+        g.moveTo(x+rad,y);g.lineTo(x+S-rad,y);g.quadraticCurveTo(x+S,y,x+S,y+rad);g.lineTo(x+S,y+S-rad);
+        g.quadraticCurveTo(x+S,y+S,x+S-rad,y+S);g.lineTo(x+rad,y+S);g.quadraticCurveTo(x,y+S,x,y+S-rad);
+        g.lineTo(x,y+rad);g.quadraticCurveTo(x,y,x+rad,y);g.closePath();
+        if(k){g.fillStyle=rg(g,x+S/2,y+S/2,S*.7,['#ffffff',k,k]);g.fill();ink(g,1.9);}
+        else{g.fillStyle=lg(g,x,y,x+S,y+S,['#3a3f66','#20233c']);g.fill();ink(g,1.9);}
+      }},
+
     bell(g){glow(g,50,48,44,'rgba(255,205,80',.3);
       g.beginPath();g.moveTo(50,18);g.bezierCurveTo(32,18,28,40,26,60);g.lineTo(74,60);g.bezierCurveTo(72,40,68,18,50,18);g.closePath();
       g.fillStyle=lg(g,26,18,74,62,['#fff6cf','#ffd24d','#c98a10']);g.fill();ink(g);
@@ -272,6 +321,7 @@
 
   // node id → picture. 'i:' = reuse the matching game sprite, anything else is drawn above.
   const MAP={
+    pad_what:'padhit', pad_hard:'padcrystal', pad_kit:'padgrid',
     cont_om:'bell', snd_om_bell:'bell', snd_om_bowl:'bowl', snd_om_rim:'drum', cont_sohum:'drum', snd_om_shaker2:'notes',
     cont_manas:'i:galaxy', cont_floww:'splash', snd_fw_waterdrip:'splash',
     snd_sh_metalclick:'gear', snd_sh_tinpan:'can', snd_sh_steeldrum:'trumpet', snd_sh_cymbal_lo:'disc', snd_sh_chain:'chain',

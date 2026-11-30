@@ -51,10 +51,8 @@ const VAULT_LEARN=[
   ['l_bunker','buddies','The Bunker','The bunker is your buddies\' home: 100 buddies fit in each bunker. Tap any buddy to see it up close and give it a name.',()=>_vBuddies(1)],
   ['l_designer','buddies','Alien Designer','In the Alien Designer you can dress your buddies in hats, glasses and shoes. Every buddy keeps its own outfit, and it shows everywhere that buddy goes.',()=>_vHas('buddy_designer')],
   // DRUM PADS
-  ['l_kit','pads','The Drum Kit','Most beats are built from three drums. The KICK is the low thump you feel in your chest, the SNARE is the sharp crack, and the HI-HAT is the light tick that keeps time between them.',()=>_vPads(2)],
-  ['l_backbeat','pads','The Backbeat','Count "1, 2, 3, 4" along with a song. In most pop, rock and hip-hop the kick lands on 1 and 3 and the snare on 2 and 4. That snare on 2 and 4 is called the backbeat, and it\'s what makes you want to nod your head.',()=>_vPads(3)],
-  ['l_editpads','pads','Edit Pads','EDIT PADS lets you set how many pads are on screen, change each pad\'s sound and volume, and (on a computer) bind keyboard keys to the pads so you can play them like an instrument.',()=>true],
-  ['l_finger','pads','Finger Drumming','Finger drummers play beats on pads like these with their fingertips. Try using two fingers: one for the kick, one for the snare, and keep a steady pulse going.',()=>_vPads(4)],
+  // (v0.2.290: the four single lessons here became the DRUM PADS 101 card deck in js/68b — the tab now opens on
+  //   the chapter and you swipe through three cards. The old ids stay in js/74's price table, harmlessly unused.)
   // SEQUENCER
   ['l_stepseq','seq','The Step Sequencer','A step sequencer plays a loop of steps over and over. Light up a step and that sound plays when the beat reaches it. Drum machines like the Roland TR-808 (1980) worked exactly like this.',()=>_vSeq()],
   ['l_16','seq','16 Steps = 1 Bar','The 16 steps make one bar (or measure) of music in 4/4 time: 4 beats, each split into 4 sixteenth notes. Steps 1, 5, 9 and 13 are the four beats you\'d tap your foot to.',()=>_vSeq()],
@@ -127,7 +125,9 @@ function vaultTabForNode(n){
 }
 function vaultTreeFacts(){
   if(typeof SKILL_TREE_NODES==='undefined')return [];
-  return SKILL_TREE_NODES.filter(n=>n.fact).map(n=>({id:'s_'+n.id,tab:vaultTabForNode(n),title:n.name.replace(/^Continent:\s*/,''),text:n.fact,on:()=>_vHas(n.id),src:'SKILL TREE'}));
+  // v0.2.290: a node with a `card` is one of the reading cards (js/68b) — the deck is its home, so it is not
+  //   listed again here as a second copy of the same text.
+  return SKILL_TREE_NODES.filter(n=>n.fact&&!n.card).map(n=>({id:'s_'+n.id,tab:vaultTabForNode(n),title:n.name.replace(/^Continent:\s*/,''),text:n.fact,on:()=>_vHas(n.id),src:'SKILL TREE'}));
 }
 
 // every entry in a tab: {kind:'tip'|'learn'|'word', id, title, text, on}
@@ -184,7 +184,7 @@ function vaultAnyNew(){return VAULT_TABS.some(t=>vaultTabHasNew(t.id));}
 //  for every tab (nine of them, they build). Everything stays inside the card — no quiz screen, no timers, no scores.
 // ══════════════════════════════════════════════
 const VAULT_KNOWN='c_';   // owned/known ids carry the custom-entry prefix (js/84)
-function vaultRecalcMult(){vaultMult=Math.pow(1.05,vaultOwned.length)*Math.pow(VAULT_BADGE_MULT,vaultBadges.length);}
+function vaultRecalcMult(){vaultMult=Math.pow(1.05,vaultOwned.length)*Math.pow(1.02,(typeof deckRead!=='undefined'?deckRead.length:0))*Math.pow(VAULT_BADGE_MULT,vaultBadges.length);}
 function vaultHash(s){let h=0;for(let i=0;i<s.length;i++)h=(h*31+s.charCodeAt(i))|0;return Math.abs(h);}
 function vaultEsc(s){return String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));}
 // The question for an entry: written by hand in the editor ("ask": [question, right, wrong, wrong?]). MUSIC WORDS carry no

@@ -2,6 +2,11 @@
 
 Newest first. Maintained by sync-alienbuddies.ps1.
 
+## v0.2.278 - 2026-11-29 19:24
+- The file select is a real title screen now. Deep space behind a glowing ALIEN BUDDIES logo, with a slow curve of planet along the bottom and three buddies drifting past (a new trio every time you come back).
+- Each save file is a card with your best buddy standing on it, plus your energy, how many aliens you have hatched, your Alien Gems and when you last played. Files still start, rename and delete the same way, and the arrows and SPACE still work on them.
+- Only one NEW GAME card is offered, and only while a save slot is free. A brand-new player sees just that one card.
+
 ## v0.2.277 - 2026-11-29 01:05
 - Effects work on the keyboard. In the EFFECTS window, the musical-key window, the VOX / AUTO / ROLL sequencer views and the chop editor: the arrow keys walk a glowing ring over whatever is on screen, SPACE or ENTER presses it (open a section, flip a switch, choose a value), LEFT / RIGHT moves a slider (SHIFT for a big step, CTRL for a fine one) and ESC closes the panel through its own close button.
 

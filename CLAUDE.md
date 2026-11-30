@@ -1,8 +1,8 @@
 # Alien Buddies: notes for building
 
 <!-- ship:auto:start -->
-- Version: 0.2.277 · shipped 2026-11-29
-- Last change: Effects work on the keyboard. In the EFFECTS window, the musical-key…
+- Version: 0.2.278 · shipped 2026-11-29
+- Last change: The file select is a real title screen now. Deep space behind a glowing…
 <!-- ship:auto:end -->
 
 **In flight / next:** the Vault is EMPTY on purpose — Tyler is writing the entries and their recall questions himself in the

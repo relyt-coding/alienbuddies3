@@ -3093,3 +3093,162 @@ body.stats-open #gemRing{display:none !important;}
 #phBossHud .pbh-zap.lit{background:#0a2a3a;box-shadow:0 0 14px #4ae0ff;animation:pbhZap .9s ease-in-out infinite;}
 @keyframes pbhZap{50%{box-shadow:0 0 22px 4px #4ae0ff;}}
 #phBossHud .pbh-hp{font-family:'Bebas Neue',sans-serif;color:#ff9a8a;font-size:1.15rem;letter-spacing:.08em;min-width:3ch;text-align:center;}
+
+/* ════════════════════════════════════════════════════════════════════════════
+   FILE SELECT — v0.2.278  (js/99-file-select.js builds this screen)
+   Deep space behind the wordmark, three drifting buddies, and save cards that
+   look like game boxes. Everything here is scoped to #homeScreen or to the
+   .fs- / .ab- / .slot- classes the new builder creates.
+   ════════════════════════════════════════════════════════════════════════════ */
+#homeScreen{
+  background:#04070c;
+  background-image:
+    radial-gradient(120% 70% at 50% -14%, rgba(0,255,136,.17), rgba(0,255,136,0) 60%),
+    radial-gradient(85% 55% at 10% 24%, rgba(96,74,255,.20), rgba(96,74,255,0) 68%),
+    radial-gradient(85% 60% at 92% 36%, rgba(255,74,160,.13), rgba(255,74,160,0) 70%),
+    linear-gradient(180deg,#05080e 0%,#061019 44%,#04120c 100%);
+}
+.fs-space{position:fixed;left:0;top:0;right:0;bottom:0;z-index:0;pointer-events:none;overflow:hidden;}
+.fs-nebula{position:absolute;left:0;top:0;right:0;bottom:0;
+  background:radial-gradient(70% 45% at 50% 88%, rgba(0,255,136,.16), rgba(0,255,136,0) 70%);}
+.fs-stars{position:absolute;left:0;top:0;display:block;}
+.fs-planet{position:absolute;left:50%;top:78%;width:200vmax;height:200vmax;margin-left:-100vmax;border-radius:50%;
+  background:
+    radial-gradient(circle at 50% 6%, rgba(0,255,136,.22), rgba(0,255,136,0) 26%),
+    linear-gradient(180deg,#0a2a1c 0%,#07190f 22%,#040f0a 60%,#030b07 100%);
+  box-shadow:0 -1px 0 rgba(0,255,136,.45),0 -16px 60px rgba(0,255,136,.22);}
+
+/* the three drifters: outer div slides across, inner div bobs (both transform-only) */
+.fs-drifters{position:absolute;left:0;top:0;right:0;bottom:0;}
+.fs-drift{position:absolute;left:0;will-change:transform;animation-name:fsDriftX;animation-timing-function:linear;animation-iteration-count:infinite;}
+.fs-bob{animation-name:fsBob;animation-timing-function:ease-in-out;animation-iteration-count:infinite;will-change:transform;}
+.fs-drift canvas{display:block;filter:drop-shadow(0 0 12px rgba(0,255,136,.25));}
+.fs-drift-0{bottom:24vh;opacity:.62;animation-duration:76s;animation-delay:-9s;}
+.fs-drift-0 .fs-bob{animation-duration:7.5s;}
+.fs-drift-1{bottom:11vh;opacity:.44;animation-duration:104s;animation-delay:-64s;}
+.fs-drift-1 .fs-bob{animation-duration:9.2s;animation-delay:-3s;}
+.fs-drift-2{bottom:41vh;opacity:.30;animation-duration:134s;animation-delay:-101s;}
+.fs-drift-2 .fs-bob{animation-duration:11s;animation-delay:-6s;}
+@keyframes fsDriftX{from{transform:translate3d(-22vw,0,0)}to{transform:translate3d(122vw,0,0)}}
+@keyframes fsBob{0%,100%{transform:translate3d(0,0,0)}50%{transform:translate3d(0,-9px,0)}}
+
+/* real content sits above the sky */
+#homeScreen .fs-content{position:relative;z-index:1;}
+
+/* ─── the wordmark ─── */
+.home-logo{position:relative;margin-top:.4rem;}
+.ab-lockup{position:relative;display:flex;flex-direction:column;align-items:center;line-height:.9;}
+.ab-halo{position:absolute;left:50%;top:52%;width:min(96vw,430px);height:min(96vw,430px);margin:-50% 0 0 -50%;
+  background:radial-gradient(circle, rgba(0,255,136,.26) 0%, rgba(0,255,136,.07) 44%, rgba(0,255,136,0) 72%);
+  animation:abHalo 5.5s ease-in-out infinite;pointer-events:none;}
+@keyframes abHalo{0%,100%{opacity:.55}50%{opacity:1}}
+.ab-alien{font-family:'Bebas Neue',sans-serif;font-size:clamp(.95rem,4.6vw,1.45rem);letter-spacing:.66em;text-indent:.66em;
+  color:#8affc9;text-shadow:0 0 14px rgba(0,255,136,.85),0 0 34px rgba(0,255,136,.45);}
+.ab-buddies{font-family:'Bebas Neue',sans-serif;font-size:clamp(3.2rem,15.6vw,5.6rem);letter-spacing:.03em;line-height:.9;
+  background:linear-gradient(180deg,#f6fffb 0%,#a8ffd6 32%,#26d97f 60%,#00a052 84%,#00ff88 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  -webkit-text-stroke:.5px rgba(0,48,26,.4);
+  filter:drop-shadow(0 0 18px rgba(0,255,136,.55)) drop-shadow(0 0 46px rgba(0,255,136,.3));}
+.ab-rule{display:block;width:min(62vw,300px);height:2px;margin-top:.55rem;
+  background:linear-gradient(90deg,rgba(0,255,136,0),rgba(0,255,136,.95),rgba(0,255,136,0));
+  box-shadow:0 0 12px rgba(0,255,136,.8);}
+
+/* ─── save cards ─── */
+.home-slots{gap:.6rem;}
+.slot-card{
+  position:relative;display:flex;align-items:center;gap:.5rem;
+  padding:.55rem .65rem;border-radius:14px;
+  background:linear-gradient(160deg,rgba(9,26,19,.92),rgba(5,14,10,.96));
+  border:1px solid rgba(0,255,136,.24);
+  box-shadow:0 6px 18px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.06);
+  transition:border-color .18s,transform .14s,box-shadow .18s;
+}
+.slot-card:active{transform:scale(.975);}
+.slot-card.has-save{border-left:3px solid rgba(0,255,136,.75);}
+.slot-card.has-save:active{border-color:#00ff88;box-shadow:0 0 22px rgba(0,255,136,.35),0 6px 18px rgba(0,0,0,.5);}
+.slot-card.new-file{
+  border-style:dashed;border-color:rgba(0,255,136,.38);
+  background:linear-gradient(160deg,rgba(0,40,25,.34),rgba(4,12,9,.72));}
+.slot-card.new-file:active{background:rgba(0,255,136,.09);border-color:#00ff88;}
+.slot-main{display:flex;align-items:center;gap:.7rem;flex:1;min-width:0;cursor:pointer;}
+.slot-pic{width:54px;height:54px;flex:0 0 54px;display:flex;align-items:center;justify-content:center;border-radius:12px;
+  background:radial-gradient(circle at 50% 38%,rgba(0,255,136,.16),rgba(0,0,0,0) 72%);overflow:hidden;}
+.slot-pic canvas{display:block;}
+.slot-pic.new{font-family:'Bebas Neue',sans-serif;font-size:1.9rem;line-height:1;color:rgba(0,255,136,.6);
+  border:1px dashed rgba(0,255,136,.35);background:rgba(0,255,136,.05);}
+.slot-info{flex:1;min-width:0;}
+.slot-name{font-family:'Bebas Neue',sans-serif;font-size:1.05rem;letter-spacing:.09em;color:#eafff3;line-height:1;
+  text-shadow:0 0 12px rgba(0,255,136,.45);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.slot-name.new{color:rgba(0,255,136,.78);}
+.slot-stats{display:flex;flex-wrap:wrap;align-items:center;gap:.1rem .6rem;margin-top:.2rem;}
+.ss{display:inline-flex;align-items:center;gap:.22rem;font-family:'Bebas Neue',sans-serif;font-size:.66rem;
+  letter-spacing:.1em;line-height:1.15;color:#8fe3b0;}
+.ss-j{font-size:.78rem;letter-spacing:.05em;color:#eafff3;}
+.ss-a{color:#ffa8d2;}
+.ss-g{color:#8ff0c8;}
+.ss-dot{display:inline-block;width:4px;height:4px;border-radius:50%;background:#00ff88;
+  box-shadow:0 0 6px rgba(0,255,136,.9);}
+.ss-a .ss-dot{background:#ff6fb5;box-shadow:0 0 6px rgba(255,111,181,.9);}
+.slot-detail{font-family:'Bebas Neue',sans-serif;font-size:.56rem;letter-spacing:.14em;text-transform:uppercase;
+  color:#5d8f74;line-height:1.4;margin-top:.2rem;}
+.slot-detail.empty{color:#446655;}
+.slot-actions{display:flex;gap:.3rem;flex:0 0 auto;}
+
+@media (max-height:720px){
+  .ab-buddies{font-size:clamp(2.7rem,12.5vw,3.6rem);}
+  .ab-rule{margin-top:.35rem;}
+  .slot-pic{width:46px;height:46px;flex-basis:46px;}
+  .slot-detail{margin-top:.12rem;}
+}
+@media (min-width:900px){
+  #homeScreen{justify-content:center;}
+  .home-logo{margin-top:0;}
+  #homeScreen>.fs-footer{margin-top:0;padding-top:0;}
+  .ab-buddies{font-size:clamp(4rem,7.2vw,6.4rem);}
+  .home-slots{max-width:520px;}
+  body.desktop-mode .slot-pic{width:64px;height:64px;flex-basis:64px;}
+  body.desktop-mode .ss{font-size:.82rem;}
+  body.desktop-mode .ss-j{font-size:.95rem;}
+  body.desktop-mode .slot-detail{font-size:.66rem !important;letter-spacing:.12em !important;margin-top:.22rem !important;}
+  body.desktop-mode .slot-name{font-size:1.35rem !important;}
+  body.desktop-mode .slot-main{gap:.9rem;}
+  body.desktop-mode .slot-edit-btn,
+  body.desktop-mode .slot-del-btn{width:34px;height:34px;}
+}
+/* a phone held sideways: squeeze the whole screen so three files still fit */
+@media (max-height:520px){
+  #homeScreen{padding:.7rem 1rem .8rem;gap:.5rem;}
+  .ab-alien{font-size:.8rem;letter-spacing:.5em;text-indent:.5em;}
+  .ab-buddies{font-size:2.15rem;}
+  .ab-rule{margin-top:.25rem;width:min(40vw,200px);}
+  .home-logo{margin-top:0;gap:.15rem;}
+  .home-logo-sub{font-size:.52rem;line-height:1.3;}
+  .home-slots-label{margin-bottom:.35rem;font-size:.55rem;}
+  .home-slots{gap:.4rem;}
+  .slot-card{padding:.4rem .55rem;}
+  .slot-pic{width:42px;height:42px;flex-basis:42px;}
+  .slot-name{font-size:.95rem;}
+  .slot-stats{margin-top:.1rem;}
+  .slot-detail{margin-top:.1rem;font-size:.52rem;}
+  .slot-edit-btn,.slot-del-btn{width:26px;height:26px;}
+}
+@media (prefers-reduced-motion: reduce){
+  .fs-drift,.fs-bob{animation:none;}
+  .fs-drift-0{left:6vw;bottom:24vh;}
+  .fs-drift-1{left:62vw;bottom:11vh;}
+  .fs-drift-2{left:34vw;bottom:41vh;}
+  .ab-halo{animation:none;}
+}
+
+/* the two little buttons on a saved file: a real pencil, not the old smudge */
+.slot-actions{gap:.35rem;align-items:center;}
+.slot-edit-btn,.slot-del-btn{width:30px;height:30px;padding:0;display:flex;align-items:center;justify-content:center;
+  border-radius:9px;background:rgba(0,255,136,.05);border:1px solid rgba(0,255,136,.22);color:#9fe7bd;
+  cursor:pointer;touch-action:manipulation;-webkit-filter:none;filter:none;transition:border-color .15s,color .15s,background .15s;}
+.slot-edit-btn.big{margin-right:0;border-radius:9px;}
+.slot-edit-btn svg{display:block;}
+.slot-edit-btn:active,.slot-del-btn:active{background:rgba(0,255,136,.14);border-color:#00ff88;color:#eafff3;}
+.slot-del-btn:active{background:rgba(255,60,60,.14);border-color:#ff5c5c;color:#ff9a9a;}
+
+/* the line under everything: "progress saves automatically" */
+.fs-footer{color:#4e8f6b !important;letter-spacing:.3em !important;text-shadow:0 0 12px rgba(0,0,0,.9);}

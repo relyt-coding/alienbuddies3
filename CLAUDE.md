@@ -1,8 +1,8 @@
 # Alien Buddies: notes for building
 
 <!-- ship:auto:start -->
-- Version: 0.2.286 · shipped 2026-11-30
-- Last change: The Knowledge Vault's BACK button was sliding half off the left edge of…
+- Version: 0.2.287 · shipped 2026-11-30
+- Last change: The crystal room opens again when you finish a world's last level. It…
 <!-- ship:auto:end -->
 
 **In flight / next:** the Vault is EMPTY on purpose — Tyler is writing the entries and their recall questions himself in the

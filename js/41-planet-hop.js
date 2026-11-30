@@ -655,7 +655,7 @@ function phGemVal(b,L){return b&&b.cleared?(+L===1?1.5:((b.dust||0)>=.999?1:.5))
       const top=[];for(let i=1;i<24;i++){const q=P(b-(b-a)*i/24,.02);top.push([q[0],q[1]]);}
       const wallL=sL.map((x,i)=>P(x,-dd[i])),wallR=sR.map((x,i)=>P(x,-dd[i]));
       const out=wallL.concat([...wallR].reverse()).map(q=>[q[0],q[1]]).concat(top);
-      const wg=g.createRadialGradient(CX,CY,RP-D*UP,CX,CY,RP);wg.addColorStop(0,'#020208');wg.addColorStop(.6,pl===2?'#160604':'#0b0b18');wg.addColorStop(1,T.deep);
+      const wg=g.createRadialGradient(CX,CY,RP-D*UP,CX,CY,RP);wg.addColorStop(0,'#05050f');wg.addColorStop(.5,pl===2?'#1a0906':'#0d0d1c');wg.addColorStop(.86,T.deep);wg.addColorStop(1,T.crust);   // v0.2.287: a lit rim, so a crater read as a hole instead of a black slab
       g.fillStyle=wg;poly(out);g.fill();
       g.save();poly(out);g.clip();
       // shaded wall faces down both sides

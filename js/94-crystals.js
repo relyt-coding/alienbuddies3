@@ -119,7 +119,7 @@
   },1200);
 
   const css=document.createElement('style');css.textContent=`
-  #phCrystalRoom{position:fixed;inset:0;z-index:1300;display:none;flex-direction:column;align-items:center;justify-content:center;gap:.5rem;padding:18px;text-align:center;font-family:'Bebas Neue',sans-serif;
+  #phCrystalRoom{position:fixed;inset:0;z-index:9600;display:none;flex-direction:column;align-items:center;justify-content:center;gap:.5rem;padding:18px;text-align:center;font-family:'Bebas Neue',sans-serif;
     background:radial-gradient(ellipse at 50% 32%,#0a1830 0,#02040a 70%);opacity:0;transition:opacity .35s;}
   #phCrystalRoom.open{display:flex;opacity:1;}
   #phCrystalRoom[data-tier="0"]{--cc:#5a6270;--cg:rgba(90,98,112,.25);}

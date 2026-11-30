@@ -80,7 +80,9 @@ function mgLoad(data){
     <div class="ck-soon" id="ckSoon"></div>`;
   const host=$('gameScreen')||document.body;host.appendChild(ck);
   // the bunker's GAMES button (shown once the cockpit is unlocked)
-  const gb=document.createElement('button');gb.id='mgGamesBtn';gb.type='button';gb.innerHTML='🚀 GAMES <small>◀ COCKPIT</small>';gb.style.display='none';
+  const gb=document.createElement('button');gb.id='mgGamesBtn';gb.type='button';
+  gb.innerHTML='<span class="mgb-ico">🚀</span><span class="mgb-txt"><b>GAMES</b><small>COCKPIT · EVERY MINIGAME</small></span><span class="mgb-go">›</span>';
+  gb.style.display='none';
   const list=$('mgList');if(list)list.after(gb);
   gb.addEventListener('click',openCockpitPage);
   $('closeCockpitBtn').addEventListener('click',()=>{if(document.body.classList.contains('desktop-mode'))closeCockpit();else if(typeof swipeNavGo==='function')swipeNavGo(2,-1);else closeCockpit();});

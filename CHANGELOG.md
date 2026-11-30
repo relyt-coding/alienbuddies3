@@ -2,6 +2,12 @@
 
 Newest first. Maintained by sync-alienbuddies.ps1.
 
+## v0.2.287 - 2026-11-30 11:30
+- The crystal room opens again when you finish a world's last level. It was appearing behind the Planet Hop screen all along, so the level just sat there until you closed it.
+- The crater you dive into reads as a hole now: it has a lit rim and a purple glow at the bottom instead of a plain black slab.
+- Skill cards keep up with your gems. The buy button used to freeze at the count it opened with, so you had to close and reopen the card once the counter caught up — it now updates as the gems come in.
+- The GAMES button in the Bunker has been redrawn: a rocket badge, GAMES with COCKPIT under it, and a chevron.
+
 ## v0.2.286 - 2026-11-30 10:52
 - The Knowledge Vault's BACK button was sliding half off the left edge of the screen. It now sits at the top-right, where its arrow points.
 

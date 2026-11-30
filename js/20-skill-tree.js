@@ -626,6 +626,8 @@ function updateGemDisplays(){
   // Show gem counter in bunker once player has any aliens
   const bc = document.getElementById('gemCounterBunker');
   if(bc) bc.style.display = totalAliens > 0 ? 'flex' : 'none';
+  // v0.2.287: a skill card that is open keeps up with the gems (its buy button used to freeze at the old count)
+  if(typeof window.stRefreshDetail==='function')window.stRefreshDetail();
 }
 
 // ── Skill effects ──
@@ -960,32 +962,43 @@ function openStDetail(id, fromEl){
   }
   document.getElementById('stDetailCost').textContent = isUnlocked ? '✓ UNLOCKED' : `💎 ${fmtGems(price)} GEMS`;
 
-  const buyBtn = document.getElementById('stDetailBuyBtn');
-  if(isUnlocked && typeof hasUnlockCutscene==='function' && hasUnlockCutscene(id)){
-    buyBtn.textContent = '▶ WATCH AGAIN';   // replay its unlock cutscene
-    buyBtn.className = 'replay';
-    buyBtn.disabled = false;
-  } else if(isUnlocked){
-    buyBtn.textContent = '✓ UNLOCKED';
-    buyBtn.className = 'owned';
-    buyBtn.disabled = true;
-  } else if(isPlaceholder && id !== 'memory_boost'){
-    buyBtn.textContent = '🔒 COMING SOON';
-    buyBtn.className = '';
-    buyBtn.disabled = true;
-  } else if(!isAvailable){
-    buyBtn.textContent = '🔒 LOCKED';
-    buyBtn.className = '';
-    buyBtn.disabled = true;
-  } else if(!canAfford){
-    buyBtn.textContent = `NEED ${fmtGems(price - Math.floor(alienGems))} MORE GEMS`;
-    buyBtn.className = '';
-    buyBtn.disabled = true;
-  } else {
-    buyBtn.textContent = `UNLOCK — 💎 ${fmtGems(price)}`;
-    buyBtn.className = '';
-    buyBtn.disabled = false;
+  // v0.2.287: the buy button used to freeze at the gem count it opened with — the counter kept ticking but the
+  // card still said NEED N MORE GEMS, so you had to close and reopen it. This repaints the button on demand.
+  function stPaintDetailBuy(node, id){
+    const isUnlocked = !!unlockedSkills[id], price = skillCost(node);
+    const canAfford = Math.floor(alienGems) >= price;
+    const txt = (el, s) => { if(el && el.textContent !== s) el.textContent = s; };
+    const costEl = document.getElementById('stDetailCost');
+    txt(costEl, isUnlocked ? '✓ UNLOCKED' : `💎 ${fmtGems(price)} GEMS`);
+    const buyBtn = document.getElementById('stDetailBuyBtn');
+    if(!buyBtn) return;
+    let label = '', cls = '', off = false;
+    if(isUnlocked && typeof hasUnlockCutscene==='function' && hasUnlockCutscene(id)){
+      label = '▶ WATCH AGAIN'; cls = 'replay'; off = false;      // replay its unlock cutscene
+    } else if(isUnlocked){
+      label = '✓ UNLOCKED'; cls = 'owned'; off = true;
+    } else if(node.placeholder && id !== 'memory_boost'){
+      label = '🔒 COMING SOON'; cls = ''; off = true;
+    } else if(!skillAvailable(id)){
+      label = '🔒 LOCKED'; cls = ''; off = true;
+    } else if(!canAfford){
+      label = `NEED ${fmtGems(price - Math.floor(alienGems))} MORE GEMS`; cls = ''; off = true;
+    } else {
+      label = `UNLOCK — 💎 ${fmtGems(price)}`; cls = ''; off = false;
+    }
+    txt(buyBtn, label);
+    if(buyBtn.className !== cls) buyBtn.className = cls;
+    if(buyBtn.disabled !== off) buyBtn.disabled = off;
   }
+  window.stRefreshDetail = function(){
+    const id = _stDetailNode; if(!id) return;
+    const pop = document.getElementById('stDetailPop');
+    if(!pop || !pop.classList.contains('open')) return;
+    const node = SKILL_MAP[id]; if(node) stPaintDetailBuy(node, id);
+  };
+
+  const buyBtn = document.getElementById('stDetailBuyBtn');
+  stPaintDetailBuy(node, id);
 
   const pop = document.getElementById('stDetailPop');
   pop.classList.add('open');

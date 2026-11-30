@@ -76,6 +76,21 @@
         else{g.fillStyle='#232a44';g.fill();ink(g,1.6);}
       }},
 
+    // the disco ball: ALIEN PARTY
+    disco(g){glow(g,50,44,44,'rgba(255,120,220',.3);
+      g.fillStyle=rg(g,50,44,27,['#ffffff','#cdd4ff','#6a6fa8']);g.beginPath();g.arc(50,44,26,0,TAU);g.fill();ink(g,3);
+      g.strokeStyle='rgba(40,30,60,.5)';g.lineWidth=1.3;
+      for(let i=-2;i<=2;i++){g.beginPath();g.moveTo(50+i*8.5,19);g.lineTo(50+i*10.5,69);g.stroke();}
+      g.beginPath();g.moveTo(26,37);g.lineTo(74,37);g.stroke();
+      g.beginPath();g.moveTo(29,52);g.lineTo(71,52);g.stroke();
+      g.fillStyle='rgba(255,255,255,.9)';g.beginPath();g.arc(42,34,4.4,0,TAU);g.fill();
+      // the string and two sparkles
+      g.strokeStyle=INK;g.lineWidth=2;g.beginPath();g.moveTo(50,18);g.lineTo(50,8);g.stroke();
+      [[78,20],[18,64]].forEach(([x,y])=>{
+        g.fillStyle='#ffd6f6';
+        g.beginPath();g.moveTo(x,y-6);g.lineTo(x+2,y-2);g.lineTo(x+6,y);g.lineTo(x+2,y+2);g.lineTo(x,y+6);g.lineTo(x-2,y+2);g.lineTo(x-6,y);g.lineTo(x-2,y-2);g.closePath();g.fill();
+      });},
+
     bell(g){glow(g,50,48,44,'rgba(255,205,80',.3);
       g.beginPath();g.moveTo(50,18);g.bezierCurveTo(32,18,28,40,26,60);g.lineTo(74,60);g.bezierCurveTo(72,40,68,18,50,18);g.closePath();
       g.fillStyle=lg(g,26,18,74,62,['#fff6cf','#ffd24d','#c98a10']);g.fill();ink(g);
@@ -357,6 +372,8 @@
   for(let n=1;n<=6;n++)MAP['seq_lvl_'+n]='steps';
   // v0.2.293: buddy keys and its voices
   for(let n=1;n<=12;n++)MAP['key_lvl_'+n]='keys';
+  // v0.2.294: the alien party styles
+  for(let n=1;n<=7;n++)MAP['party_lvl_'+n]='disco';
   window.stIconURL=function(id){
     const key=MAP[id]||'i:star';
     if(cache[key])return cache[key];

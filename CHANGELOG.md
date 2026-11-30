@@ -2,9 +2,15 @@
 
 Newest first. Maintained by sync-alienbuddies.ps1.
 
+## v0.2.294 - 2026-11-30 23:27
+- ALIEN PARTY moved to the skill tree, on the alien branch: seven bubbles from ALIEN PARTY up to PLANET HOP style, paid in energy at the same prices. Each one buys the same style the Fusebox sold, so the party button and the styles behave exactly as before.
+- Hatching moved out of the Fusebox. There is now a small egg button in the top left corner of the screen, always there while you are playing, showing what the next buddy costs. Same price, same hatch screen.
+- The Fusebox no longer shows the hatch card or the party card.
+- Corrected the count in the last set of notes: Buddy Keys is eleven bubbles, not twelve.
+
 ## v0.2.293 - 2026-11-30 23:13
 - Buddy Keys moved onto the skill tree, and they are early in the north east: the first thing you meet after Quad Sun II, before the Tuning Fork path proper.
-- Twelve bubbles: BUDDY KEYS first, then one per voice (STARS through CHOIR). Each one buys the same ladder the Fusebox sold, at the same prices, in energy.
+- Eleven bubbles: BUDDY KEYS first, then one per voice (STARS comes with the keyboard, then OOH through CHOIR). Each one buys the same ladder the Fusebox sold, at the same prices, in energy.
 - Buying BUDDY KEYS on the branch plays the full unlock show, exactly like the shop card did. Each voice after it changes what your buddies sing and lifts the drum multiplier.
 - The Fusebox stops showing the Buddy Keys card once Quad Sun II is yours.
 - Voices you already own show as owned on the branch.

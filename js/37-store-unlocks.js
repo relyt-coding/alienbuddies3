@@ -30,6 +30,31 @@ function seqFeatHas(id){const i=SEQ_FEATS.findIndex(f=>f.id===id);return i>=0&&(
 function bpmLocked(){return !seqFeatHas('bpm');}
 function partyOwnedStyles(){return PARTY_LADDER.slice(0,Math.max(0,shop.partyLevel||0)).map(l=>l.style);}
 
+// ── v0.2.294: ALIEN PARTY on the skill tree ──
+//  The party ladder lives on the aliens branch now, seven bubbles paid in energy. Every purchase runs buyPartyNext()
+//  (defined below), which is the same code the Fusebox card runs, so the styles and the party button behave identically.
+(function(){
+  if(typeof SKILL_TREE_NODES==='undefined'||typeof SKILL_MAP==='undefined')return;
+  let x=350,y=118;
+  PARTY_LADDER.forEach((lvl,i)=>{
+    const n=i+1;
+    const node={
+      id:'party_lvl_'+n, icon:'🪩',
+      name:i===0?'Alien Party':lvl.main,
+      desc:lvl.sub,
+      cost:lvl.cost,
+      requires:[i===0?'sun_aliens':('party_lvl_'+i)],
+      x:x,y:y,branch:'aliens',mult:0,gemMult:0,pay:'j',gear:'party'
+    };
+    SKILL_TREE_NODES.push(node);SKILL_MAP[node.id]=node;
+    x+=108;y-=4;
+  });
+  if(typeof GEAR_TRAILS!=='undefined')GEAR_TRAILS.push({
+    kind:'party',pref:'party_lvl_',max:PARTY_LADDER.length,start:1,parent:'sun_aliens',card:'partyStoreCard',
+    have:()=>(typeof shop!=='undefined'&&shop.partyLevel)||0
+  });
+})();
+
 (function(){
   const $=id=>document.getElementById(id);
   function card(id,title,sub){
@@ -69,7 +94,9 @@ function partyOwnedStyles(){return PARTY_LADDER.slice(0,Math.max(0,shop.partyLev
     if(!shop.partySeen&&score>=PARTY_REVEAL_AT)shop.partySeen=true;
     const pl=shop.partyLevel||0;
     // v0.2.166: two ways in: the disco ball on the drum page, or this card (shown as soon as the sequencer is in)
-    partyCard.style.display=(shop.partySeen||pl>0||(typeof drum!=='undefined'&&drum.seqTracks>=1))?'':'none';
+    // v0.2.294: once the tree sells the party ladder the branch owns it (this runs every frame, so it has to agree)
+    const partyTreeTook=typeof skillTreeUnlocked!=='undefined'&&!!skillTreeUnlocked&&typeof unlockedSkills!=='undefined'&&!!unlockedSkills['sun_aliens'];
+    partyCard.style.display=(!partyTreeTook&&(shop.partySeen||pl>0||(typeof drum!=='undefined'&&drum.seqTracks>=1)))?'':'none';
     {const next=PARTY_LADDER[pl],can=!!next&&score>=next.cost;
       $('partyStoreCardNum').textContent=pl;
       $('partyStoreCardMain').textContent=!next?'EVERY STYLE':pl===0?'UNLOCK THE PARTY':'NEXT: '+next.main;

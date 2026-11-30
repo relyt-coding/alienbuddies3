@@ -760,6 +760,15 @@ function buySkill(id){
       if(have !== want-1) { showToast('Unlock the voice before it first.'); return; }
       if(typeof buyNextKeyVoice!=='function' || !buyNextKeyVoice()) { showToast('That voice is not ready yet.'); return; }
     }
+    if(node.gear==='party'){
+      const want = parseInt(String(id).replace('party_lvl_',''),10);   // styles owned after this purchase
+      const have = (typeof shop!=='undefined'&&shop.partyLevel)||0;
+      if(have >= want){ unlockedSkills[id]=true; renderSkillTree(); autoSave(); return; }
+      if(have !== want-1) { showToast('Unlock the style before it first.'); return; }
+      if(typeof buyPartyNext!=='function') { showToast('That party style is not ready yet.'); return; }
+      buyPartyNext();
+      if(((shop.partyLevel||0)) === have) { showToast('That party style is not ready yet.'); return; }
+    }
     unlockedSkills[id] = true;
     applySkillEffects();
     updateGemDisplays(); renderSkillTree(); updateSkillTreeBtn(); renderUI(); autoSave();

@@ -1,8 +1,8 @@
 # Alien Buddies: notes for building
 
 <!-- ship:auto:start -->
-- Version: 0.2.282 · shipped 2026-11-30
-- Last change: The Bunker is on the keyboard: the arrows walk the 99 cells (up and…
+- Version: 0.2.283 · shipped 2026-11-30
+- Last change: The "WELCOME TO THE OFFICIAL RUN!" note is gone from the file select…
 <!-- ship:auto:end -->
 
 **In flight / next:** the Vault is EMPTY on purpose — Tyler is writing the entries and their recall questions himself in the

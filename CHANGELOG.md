@@ -2,6 +2,9 @@
 
 Newest first. Maintained by sync-alienbuddies.ps1.
 
+## v0.2.283 - 2026-11-30 10:02
+- The "WELCOME TO THE OFFICIAL RUN!" note is gone from the file select screen.
+
 ## v0.2.282 - 2026-11-30 09:45
 - The Bunker is on the keyboard: the arrows walk the 99 cells (up and down a full row), SPACE or ENTER opens the buddy under the ring, SHIFT + LEFT/RIGHT switches to your previous or next bunker, and ESC lets go.
 - The Buddy Designer answers the keyboard too — arrows ring its tabs, swatches and options, SPACE picks one, LEFT/RIGHT moves a slider. The Cockpit already worked this way (arrows over its cards, SPACE opens one).

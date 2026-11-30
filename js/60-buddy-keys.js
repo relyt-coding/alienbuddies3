@@ -170,21 +170,28 @@ function keysVoiceOwned(i){return i<(shop.keysLevel||0);}
       :{cost:keysLadderCost(lv),main:'VOICE: '+KEYS_VOICES[lv].name,sub:'A new voice for your buddies to sing in · +×1.2 tap mult'};}
   function renderCard(){
     if(!shop.keysSeen&&score>=KEYS_REVEAL_AT)shop.keysSeen=true;
-    const lv=shop.keysLevel||0;cardEl.style.display=(shop.keysSeen||lv>0)?'':'none';
+    const lv=shop.keysLevel||0;
+    // v0.2.293: once the tree sells the ladder, the branch owns the card (this line runs on every refresh, so it has
+    // to agree with stRetireShopGear() in js/20 or the card would keep coming back)
+    const treeTook=typeof skillTreeUnlocked!=='undefined'&&!!skillTreeUnlocked&&typeof unlockedSkills!=='undefined'&&!!unlockedSkills['sun_points'];
+    cardEl.style.display=(!treeTook&&(shop.keysSeen||lv>0))?'':'none';
     $('keysCardNum').textContent=lv;const nx=nextStep(),btn=$('keysCardBtn'),pr=$('keysCardPrice');
     if(!nx){btn.className='drum-buy-btn maxed';$('keysCardMain').textContent='EVERY VOICE';$('keysCardSub2').textContent='All '+KEYS_VOICES.length+' voices · change voice with the arrows above the keys';pr.className='drum-price';pr.textContent='MAX';return;}
     const can=score>=nx.cost;btn.className='drum-buy-btn '+(can?'buyable':'locked');
     $('keysCardMain').textContent=nx.main;$('keysCardSub2').textContent=nx.sub;pr.className='drum-price'+(can?'':' cant-afford');pr.innerHTML=`${jHtml(nx.cost)}`;
   }
   function buy(){
-    const nx=nextStep();if(!nx||score<nx.cost)return;
+    const nx=nextStep();if(!nx||score<nx.cost)return false;
     score-=nx.cost;const lv=shop.keysLevel||0;shop.keysLevel=lv+1;
     if(typeof playSfxPurchase==='function')playSfxPurchase();if(typeof flashBuy==='function')flashBuy(KEYS_VOICES[lv].color);
     if(lv===0){if(!playKeysUnlockFx())showToast(viewMenuReady()?'BUDDY KEYS unlocked! Switch to them in the VIEW menu.':'BUDDY KEYS unlocked! Tap KEYS above your pads to play.');}
     else{shop.keysVoice=lv;showToast(KEYS_VOICES[lv].name+' voice unlocked! Your buddies sing in it now.');}
     refreshUI();if(typeof renderUI==='function')renderUI();else renderCard();
     if(typeof autoSave==='function')autoSave();
+    return true;
   }
+  // v0.2.293: the skill tree buys the same ladder through this, so the branch and the shop card can never disagree
+  window.buyNextKeyVoice=function(){const before=shop.keysLevel||0;buy();return (shop.keysLevel||0)>before;};
   // ── v0.2.162: the unlock gets its own little show ──
   // The screen dims, eight glowing keys rise one by one with a buddy popping onto each, and every key sings the next
   // note of the scale (default voice) up to a final chord. Then the shop closes and the keyboard is waiting. Tap to skip.
@@ -440,3 +447,34 @@ function keysVoiceOwned(i){return i<(shop.keysLevel||0);}
   setTimeout(refreshUI,0);
   (window._abLoadHooks=window._abLoadHooks||[]).push(()=>{sprites=null;spriteKey='';refreshUI();});
 })();
+
+// ══════════════════════════════════════════════
+//  BUDDY KEYS ON THE SKILL TREE (v0.2.293)
+//  The first thing you meet in the north east of the map after Quad Sun II: the keyboard, then one bubble per voice.
+//  The prices are the shop's own ladder (keysLadderCost), paid in energy, and every purchase runs buyNextKeyVoice()
+//  above, which is the same code the Fusebox card runs.
+//  (The nodes are built here rather than in js/20 because the voice names and the price ladder live in this file.)
+// ══════════════════════════════════════════════
+(function(){
+  if(typeof SKILL_TREE_NODES==='undefined'||typeof SKILL_MAP==='undefined'||typeof KEYS_VOICES==='undefined')return;
+  let x=430,y=-320;
+  for(let n=1;n<=KEYS_VOICES.length;n++){
+    const node={
+      id:'key_lvl_'+n,
+      icon:'🎹',
+      name:n===1?'Buddy Keys':('Voice: '+KEYS_VOICES[n-1].name),
+      desc:n===1?'Swaps your drum pads for a keyboard your buddies sing on, one key per note. ×1.2 drum multiplier. Paid in energy.'
+                :'Adds the '+KEYS_VOICES[n-1].name+' voice. Your buddies sing every note in it, and the drum multiplier climbs ×1.2. Paid in energy.',
+      cost:keysLadderCost(n-1),
+      requires:[n===1?'sun_points':('key_lvl_'+(n-1))],
+      x:x,y:y,branch:'points',mult:0,gemMult:0,pay:'j',gear:'key'
+    };
+    SKILL_TREE_NODES.push(node);SKILL_MAP[node.id]=node;
+    x+=108;y-=6;
+  }
+  if(typeof GEAR_TRAILS!=='undefined')GEAR_TRAILS.push({
+    kind:'key',pref:'key_lvl_',max:KEYS_VOICES.length,start:1,parent:'sun_points',card:'keysCard',
+    have:()=>(typeof shop!=='undefined'&&shop.keysLevel)||0
+  });
+})();
+

@@ -2,6 +2,13 @@
 
 Newest first. Maintained by sync-alienbuddies.ps1.
 
+## v0.2.293 - 2026-11-30 23:13
+- Buddy Keys moved onto the skill tree, and they are early in the north east: the first thing you meet after Quad Sun II, before the Tuning Fork path proper.
+- Twelve bubbles: BUDDY KEYS first, then one per voice (STARS through CHOIR). Each one buys the same ladder the Fusebox sold, at the same prices, in energy.
+- Buying BUDDY KEYS on the branch plays the full unlock show, exactly like the shop card did. Each voice after it changes what your buddies sing and lifts the drum multiplier.
+- The Fusebox stops showing the Buddy Keys card once Quad Sun II is yours.
+- Voices you already own show as owned on the branch.
+
 ## v0.2.292 - 2026-11-30 22:46
 - The sequencer moved onto the skill tree too. Six bubbles lead on from the drum pad cards: SEQUENCER, then Track 2 up to Track 6.
 - Track 1 boots the sequencer exactly the way the Fusebox did, starter beat and all. Every track after it joins the loop and lifts your drum multiplier.

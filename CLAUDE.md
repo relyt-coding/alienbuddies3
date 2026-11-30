@@ -1,8 +1,8 @@
 # Alien Buddies: notes for building
 
 <!-- ship:auto:start -->
-- Version: 0.2.292 · shipped 2026-11-30
-- Last change: The sequencer moved onto the skill tree too. Six bubbles lead on from…
+- Version: 0.2.293 · shipped 2026-11-30
+- Last change: Buddy Keys moved onto the skill tree, and they are early in the north…
 <!-- ship:auto:end -->
 
 **In flight / next:** the Vault is EMPTY on purpose — Tyler is writing the entries and their recall questions himself in the

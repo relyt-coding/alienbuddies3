@@ -623,8 +623,8 @@ function skillHaveJ(){return typeof score==='number'?Math.floor(score):0;}
 //  Every ladder the Fusebox used to sell is described once, here: the node prefix, how many levels, the node it hangs
 //  from, and the shop card that retires when the branch takes over. Adding the next ladder is one line.
 const GEAR_TRAILS=[
-  {kind:'pad', pref:'pad_lvl_', max:8, parent:'pad_kit', card:'padButtonsCard', have:()=>drum.pads},
-  {kind:'seq', pref:'seq_lvl_', max:MAX_SEQ_TRACKS, parent:'pad_kit', card:'seqCard', have:()=>drum.seqTracks}
+  {kind:'pad', pref:'pad_lvl_', max:8, start:2, parent:'pad_kit', card:'padButtonsCard', have:()=>drum.pads},
+  {kind:'seq', pref:'seq_lvl_', max:MAX_SEQ_TRACKS, start:1, parent:'pad_kit', card:'seqCard', have:()=>drum.seqTracks}
 ];
 // gear bought in the Fusebox before the tree opened already owns its node
 function stSyncGearNodes(){
@@ -632,7 +632,7 @@ function stSyncGearNodes(){
   let changed=false;
   GEAR_TRAILS.forEach(t=>{
     const have=t.have();
-    for(let n=2;n<=t.max;n++){const id=t.pref+n;if(n<=have&&!unlockedSkills[id]){unlockedSkills[id]=true;changed=true;}}
+    for(let n=(t.start||2);n<=t.max;n++){const id=t.pref+n;if(n<=have&&!unlockedSkills[id]){unlockedSkills[id]=true;changed=true;}}
   });
   return changed;
 }
@@ -752,6 +752,13 @@ function buySkill(id){
       const before = drum.seqTracks;
       buySeqTrack();                      // boots the sequencer on the first one, adds a track after that
       if(drum.seqTracks === before) { showToast('That track is not ready yet.'); return; }
+    }
+    if(node.gear==='key'){
+      const want = parseInt(String(id).replace('key_lvl_',''),10);   // voices owned after this purchase
+      const have = (typeof shop!=='undefined'&&shop.keysLevel)||0;
+      if(have >= want){ unlockedSkills[id]=true; renderSkillTree(); autoSave(); return; }
+      if(have !== want-1) { showToast('Unlock the voice before it first.'); return; }
+      if(typeof buyNextKeyVoice!=='function' || !buyNextKeyVoice()) { showToast('That voice is not ready yet.'); return; }
     }
     unlockedSkills[id] = true;
     applySkillEffects();

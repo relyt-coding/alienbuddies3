@@ -355,6 +355,8 @@
   // v0.2.292: the gear trails (pads, sequencer) reuse pictures that already exist
   for(let n=2;n<=8;n++)MAP['pad_lvl_'+n]='drum';
   for(let n=1;n<=6;n++)MAP['seq_lvl_'+n]='steps';
+  // v0.2.293: buddy keys and its voices
+  for(let n=1;n<=12;n++)MAP['key_lvl_'+n]='keys';
   window.stIconURL=function(id){
     const key=MAP[id]||'i:star';
     if(cache[key])return cache[key];

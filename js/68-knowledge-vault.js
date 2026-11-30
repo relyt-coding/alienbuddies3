@@ -367,6 +367,9 @@ body.vault-open #alienLayer{visibility:hidden;}   /* nothing floats over the rea
 body.desktop-mode #vaultView{display:none;}
 #vaultView #vaultBox{border:none;border-radius:0;max-width:none;height:100%;animation:none;padding-top:env(safe-area-inset-top,0px);}
 #vaultView #vaultBox>*{width:100%;max-width:640px;margin-left:auto;margin-right:auto;box-sizing:border-box;}
+/* v0.2.286: on the phone page the BACK button slid half off the LEFT edge (its absolute position was being
+   overridden, so it drifted with the header padding). Pinned to the top-right, which is where the arrow points. */
+#vaultView #vaultClose{position:absolute !important;left:auto !important;right:1.1rem !important;}
 body.vault-open #soundboardBtn,body.vault-open #padEditToggleBtn,body.vault-open #partyBtn,body.vault-open #socialsBtn,body.vault-open #settingsOpenBtn{display:none!important;}
 #tipsBtn{position:relative;}
 #tipsBtn .vault-dot{position:absolute;top:-3px;right:-3px;width:9px;height:9px;border-radius:50%;background:#ff4d6a;box-shadow:0 0 6px #ff4d6a;display:none;}

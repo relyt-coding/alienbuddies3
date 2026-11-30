@@ -2,6 +2,9 @@
 
 Newest first. Maintained by sync-alienbuddies.ps1.
 
+## v0.2.286 - 2026-11-30 10:52
+- The Knowledge Vault's BACK button was sliding half off the left edge of the screen. It now sits at the top-right, where its arrow points.
+
 ## v0.2.285 - 2026-11-30 10:28
 - The CRYSTALS page keeps its title and CLOSE button pinned at the top: only the trophy list scrolls now, so you can always get back out.
 - The floating SETTINGS pill no longer sits on top of the Fusebox cards while you are shopping.

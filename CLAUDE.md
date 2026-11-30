@@ -1,8 +1,8 @@
 # Alien Buddies: notes for building
 
 <!-- ship:auto:start -->
-- Version: 0.2.285 · shipped 2026-11-30
-- Last change: The CRYSTALS page keeps its title and CLOSE button pinned at the top…
+- Version: 0.2.286 · shipped 2026-11-30
+- Last change: The Knowledge Vault's BACK button was sliding half off the left edge of…
 <!-- ship:auto:end -->
 
 **In flight / next:** the Vault is EMPTY on purpose — Tyler is writing the entries and their recall questions himself in the

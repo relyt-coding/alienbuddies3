@@ -2,6 +2,9 @@
 
 Newest first. Maintained by sync-alienbuddies.ps1.
 
+## v0.2.277 - 2026-11-29 01:05
+- Effects work on the keyboard. In the EFFECTS window, the musical-key window, the VOX / AUTO / ROLL sequencer views and the chop editor: the arrow keys walk a glowing ring over whatever is on screen, SPACE or ENTER presses it (open a section, flip a switch, choose a value), LEFT / RIGHT moves a slider (SHIFT for a big step, CTRL for a fine one) and ESC closes the panel through its own close button.
+
 ## v0.2.276 - 2026-11-29 00:35
 - "WHAT'S YOUR NAME?" works on the keyboard and a controller: the arrows pick the name box, OK or LATER, SPACE starts typing, and SPACE again accepts the name — or, with nothing typed, lets the card slide away. ENTER does the same and ESC closes.
 - SPACE activates Planet Hop while it is still locked but you can afford it (it buys the unlock and opens the levels), as well as when a level is waiting.

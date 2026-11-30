@@ -1,8 +1,8 @@
 # Alien Buddies: notes for building
 
 <!-- ship:auto:start -->
-- Version: 0.2.288 · shipped 2026-11-30
-- Last change: Every bubble in the galaxy shows a drawn picture now instead of an…
+- Version: 0.2.289 · shipped 2026-11-30
+- Last change: SPACE and ENTER do their own job again on the pads screen: hatch the…
 <!-- ship:auto:end -->
 
 **In flight / next:** the Vault is EMPTY on purpose — Tyler is writing the entries and their recall questions himself in the

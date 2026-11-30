@@ -1,7 +1,9 @@
 // ══════════════════════════════════════════════
-//  THE PADS SCREEN ON THE KEYBOARD (v0.2.284)
-//  SPACE keeps its normal job (hatch, unlock, buy) until you press an ARROW. The arrows start "interface mode": a ring
-//  that hops between the real things on the screen, and SPACE presses whatever it is on.
+//  THE PADS SCREEN ON THE KEYBOARD (v0.2.284, fixed v0.2.289)
+//  SPACE and ENTER keep their normal job (hatch, unlock, buy, play the matching game or Planet Hop) until you press an
+//  ARROW. Only the arrows start "interface mode": a ring that hops between the real things on the screen, and SPACE then
+//  presses whatever it is on. (v0.2.289: the first SPACE used to be swallowed to arm the ring, so on this screen — where
+//  there is no sound pill to land on — nothing at all happened for six seconds.)
 //
 //    steps ⇄ HI-HAT pill      left from the first step lands on the lane (SPACE opens its sound picker)
 //    HI-HAT ↑ PLAY ↑ EGG      from the lane: UP is the loop button, UP again is the egg (SPACE hatches it)
@@ -94,7 +96,9 @@
     if(!/^(Arrow|Space|Enter|NumpadEnter|Escape)/.test(k))return;
     if(k==='Escape'){if(shown){e.preventDefault();e.stopImmediatePropagation();shown=false;paint();}return;}
     if(!shown){
-      // the first arrow switches the screen into interface mode
+      // v0.2.289: only an ARROW arms interface mode. SPACE / ENTER fall straight through to the game's own unlock layer
+      //   (js/91) until the arrows have picked something, which is what this screen was always meant to do.
+      if(!/^Arrow/.test(k))return;
       shown=true;lastNav=performance.now();
       if(grid()){zone='steps';clamp();}else{zone='ui';uiKey='lane';}
       paint();
@@ -103,6 +107,8 @@
     }
     const isSpace=(k==='Space'||k==='Enter'||k==='NumpadEnter'||e.key===' ');
     if(isSpace){
+      // nothing under the ring (that view has no such control): drop the ring and let SPACE be the game's again
+      if(zone==='ui'&&!(NODES[uiKey]&&NODES[uiKey]())){shown=false;paint();return;}
       e.preventDefault();e.stopImmediatePropagation();
       if(e.repeat)return;
       if(zone==='steps'){if(e.shiftKey)seqPreview();else seqToggle();paint();}

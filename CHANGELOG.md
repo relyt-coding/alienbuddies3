@@ -2,6 +2,10 @@
 
 Newest first. Maintained by sync-alienbuddies.ps1.
 
+## v0.2.289 - 2026-11-30 19:58
+- SPACE and ENTER do their own job again on the pads screen: hatch the egg, buy the next pad or upgrade, and play the matching game or Planet Hop. The first press used to be swallowed to ready the arrow ring, and with no sound pill on that screen nothing appeared to happen at all for six seconds.
+- The arrow ring is still there, it just waits for an actual arrow key now. The same goes for the VOX, AUTO and ROLL views, which sit on the same screen.
+
 ## v0.2.288 - 2026-11-30 18:58
 - Every bubble in the galaxy shows a drawn picture now instead of an emoji. Where the matching game already had the right picture it uses that one — rocket, flying saucer, gem, DNA, moon, star, galaxy, satellite, flask — and everything else has a new picture drawn in the same style: bells, drums, a singing bowl, shells, leaves, a wave, a log, a crown, a trophy, a snowflake, a volcano, the worm and the rest.
 - The card that opens when you tap a node shows the same picture at the top.

@@ -24,6 +24,10 @@
     return null;
   }
   const CTRL='button, input[type=range], input[type=checkbox], select';
+  // v0.2.289: the VOX / AUTO / ROLL views sit ON the playing screen, so an unarmed SPACE / ENTER there is still the
+  //   game's (hatch, unlock, play). Only an ARROW arms their ring. The more-menu modals cover the game, so they keep the
+  //   old rule: SPACE arms their ring.
+  const VIEWS=new Set(['voxView','autoView','seqRollGrid']);
   function controls(p){
     return [...p.querySelectorAll(CTRL)].filter(e=>e.offsetParent!==null&&!e.disabled&&e.type!=='hidden');
   }
@@ -82,6 +86,7 @@
       return;
     }
     if(k==='Space'||k==='Enter'||k==='NumpadEnter'||e.key===' '){
+      if(!shown&&VIEWS.has(p.id))return;       // v0.2.289: no ring armed yet on a playing-screen view: the game has SPACE
       if(!shown||!cur||!L.includes(cur)){e.preventDefault();e.stopImmediatePropagation();focus(firstControl(L),true);return;}
       if(isRange(cur))return;                    // leave the slider alone: SPACE stays the panel's own key if it needs it
       e.preventDefault();e.stopImmediatePropagation();

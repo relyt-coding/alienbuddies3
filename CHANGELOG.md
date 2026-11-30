@@ -2,6 +2,11 @@
 
 Newest first. Maintained by sync-alienbuddies.ps1.
 
+## v0.2.279 - 2026-11-29 20:04
+- Fixed the 3D skill tree going flat and then crashing Safari. Every node was running its own endless bobbing animation at the same time as being turned to face you, and Safari cannot do both: it dropped the whole galaxy flat and then the tab died. In 3D the bubbles now hold still — the flat map still bobs.
+- The rest of the 3D view got much cheaper too: the camera only turns the nodes a few times a second instead of every frame, the suns glide at a gentler update rate, and the big orbit ring no longer spins or glows its shadow.
+- On a phone the 3D view now opens a little closer in, so the names under the planets are readable instead of a grey smear.
+
 ## v0.2.278 - 2026-11-29 19:24
 - The file select is a real title screen now. Deep space behind a glowing ALIEN BUDDIES logo, with a slow curve of planet along the bottom and three buddies drifting past (a new trio every time you come back).
 - Each save file is a card with your best buddy standing on it, plus your energy, how many aliens you have hatched, your Alien Gems and when you last played. Files still start, rename and delete the same way, and the arrows and SPACE still work on them.

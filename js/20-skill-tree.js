@@ -711,7 +711,9 @@ function openSkillTree(){
     // desktop: start at a zoom that matches the window scale
     stScale = (typeof IS_DESKTOP!=='undefined'&&IS_DESKTOP)?Math.max(.8,Math.min(1.35,parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--ds'))||1)):1;
     // 3D solar system on a narrow screen: start zoomed out enough that the whole sun orbit fits across
-    if(typeof stIs3D==='function'&&stIs3D()) stScale = Math.min(stScale, Math.max(ST_MIN_SCALE, Math.min(canvas.clientWidth/720, canvas.clientHeight/520))); // (a sideways phone is short: fit the orbit's height too)
+    // (v0.2.279: floor raised from 0.30 to 0.66 — at 0.54 the node names were about 5px tall and the whole tree
+    //  read as a flat smear, which is what made the 3D view look broken on a phone)
+    if(typeof stIs3D==='function'&&stIs3D()) stScale = Math.min(stScale, Math.max(0.66, Math.min(canvas.clientWidth/720, canvas.clientHeight/520))); // (a sideways phone is short: fit the orbit's height too)
     applyStTransform();
     if(typeof stCamIntro==='function') stCamIntro(); // 3D: the camera swoops down into place
   }
@@ -1089,7 +1091,7 @@ function initSkillTreePan(){
     stLastX = e.clientX; stLastY = e.clientY;
     applyStTransform();
   });
-  window.addEventListener('mouseup', ()=>{ stDragging = false; canvas.classList.remove('dragging'); });
+  window.addEventListener('mouseup', ()=>{ stDragging = false; canvas.classList.remove('dragging'); if(typeof stBBForce==='function') stBBForce(); applyStTransform(); });
 
   // Touch drag (1 finger) and pinch (2 fingers)
   canvas.addEventListener('touchstart', e=>{
@@ -1132,7 +1134,7 @@ function initSkillTreePan(){
       stPinchDist = dist;
     }
   },{passive:true});
-  canvas.addEventListener('touchend', ()=>{ stDragging = false; stPinchDist = 0; stPinchAng = null; },{passive:true});
+  canvas.addEventListener('touchend', ()=>{ stDragging = false; stPinchDist = 0; stPinchAng = null; if(typeof stBBForce==='function') stBBForce(); applyStTransform(); },{passive:true});
 
   // Scroll wheel zoom (desktop)
   canvas.addEventListener('wheel', e=>{

@@ -1819,7 +1819,7 @@ body.phone-land .bunker-grid{max-width:480px;margin:0 auto;}
 /* ══════════════════════════════════════════════
    SOLAR-SYSTEM SKILL TREE — orbit ring, docks, 3D view
    ══════════════════════════════════════════════ */
-#skillTreeInner{transform-style:preserve-3d;}
+#skillTreeInner{transform-style:preserve-3d;-webkit-transform-style:preserve-3d;}
 #skillTreeGround{position:absolute;left:0;top:0;will-change:transform;pointer-events:none;}
 .st-orbit{position:absolute;border-radius:50%;border:2px dashed rgba(120,150,255,.28);box-shadow:0 0 30px -6px rgba(90,130,255,.35),inset 0 0 30px -6px rgba(90,130,255,.25);pointer-events:none;animation:stOrbitSpin 240s linear infinite;}
 @keyframes stOrbitSpin{to{transform:rotate(360deg);}}
@@ -1836,6 +1836,13 @@ body.phone-land .bunker-grid{max-width:480px;margin:0 auto;}
 .st-node-cost{white-space:nowrap;}
 /* 3D: nodes and labels stand up off the disc and face the camera (--st-bb = the camera's turn, undone; set by js/35) */
 #skillTreeModal.st-3d .st-node,#skillTreeModal.st-3d .st-branch-label{rotate:x -52deg;rotate:var(--st-bb,1 0 0 -52deg);}
+/* v0.2.279 — WHY THIS LINE EXISTS. Every node used to run its own endless float animation (transform) while ALSO
+   carrying the 3D rotate above, inside #skillTreeInner's preserve-3d perspective camera. Safari cannot compose an
+   animated transform with that rotate: it drops the node out of 3D (the whole tree draws flat on the disc) and then
+   the GPU gives up and the tab crashes. In 3D the bubbles stand still — the flat map keeps its float. */
+#skillTreeModal.st-3d .st-node{animation:none;}
+/* the orbit ring is a 1000px circle: spinning it and blurring its shadow is the other half of the 3D cost */
+#skillTreeModal.st-3d .st-orbit{animation:none;box-shadow:none;}
 #skillTreeModal.st-3d .st-node{transform-origin:50% 27px;}
 #skillTreeModal.st-3d .st-node.center{transform-origin:50% 36px;}
 #skillTreeModal.st-3d .st-node.hub{transform-origin:50% 42px;}

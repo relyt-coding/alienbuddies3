@@ -120,7 +120,8 @@ function stTurn(dYaw, dTilt){
   paintToggle();
 
   // ── the camera ──
-  let lastPersp = '', lastBB = '';
+  let lastPersp = '', lastBB = '', bbT = 0;
+  window.stBBForce = function(){ bbT = 0; };
   window.stApply3D = function(){
     if(!_st3d){
       if(lastPersp){ cv.style.perspective = ''; cv.style.perspectiveOrigin = ''; lastPersp = ''; }
@@ -142,7 +143,15 @@ function stTurn(dYaw, dTilt){
     const qw = Math.cos(hz) * Math.cos(hx), qx = Math.cos(hz) * Math.sin(hx), qy = Math.sin(hz) * Math.sin(hx), qz = Math.sin(hz) * Math.cos(hx);
     const sn = Math.sqrt(Math.max(0, 1 - qw * qw));
     const bb = sn < 1e-4 ? '0 0 1 0deg' : (qx / sn).toFixed(4) + ' ' + (qy / sn).toFixed(4) + ' ' + (qz / sn).toFixed(4) + ' ' + (2 * Math.acos(Math.max(-1, Math.min(1, qw))) * 180 / Math.PI).toFixed(2) + 'deg';
-    if(bb !== lastBB){ lastBB = bb; modal.style.setProperty('--st-bb', bb); comp.firstChild.style.transform = 'rotate(' + stYaw.toFixed(1) + 'deg)'; comp.classList.toggle('off', Math.abs(stYaw) < .5 && Math.abs(stTilt - ST_TILT) < .5); }
+    if(bb !== lastBB){
+      // v0.2.279: turning the camera used to re-face every single node on every frame; on a phone that is 30 layers
+      // thrown at the GPU per frame while the ground is being rotated too. One update every 80 ms is invisible.
+      const now = performance.now();
+      if(now - bbT >= 80){ bbT = now; lastBB = bb; modal.style.setProperty('--st-bb', bb); }
+    }
+    // the compass is cheap: it follows every camera move exactly
+    comp.firstChild.style.transform = 'rotate(' + stYaw.toFixed(1) + 'deg)';
+    comp.classList.toggle('off', Math.abs(stYaw) < .5 && Math.abs(stTilt - ST_TILT) < .5);
     // stars: nearer layers slide further
     const wrap = v => ((v % 256) + 256) % 256;
     for(let i = 0; i < layers.length; i++){
@@ -164,7 +173,7 @@ function stTurn(dYaw, dTilt){
       if(to.scale){ stScale = from.scale + (to.scale - from.scale) * e; stPanX = a.x - tx * stScale; stPanY = a.y - ty * stScale; }
       applyStTransform();
       if(k < 1 && modal.classList.contains('open')) camRaf = requestAnimationFrame(step);
-      else { stYaw = to.yaw; stTilt = to.tilt; applyStTransform(); if(done) done(); }
+      else { stYaw = to.yaw; stTilt = to.tilt; bbT = 0; applyStTransform(); if(done) done(); }   // bbT: land on the exact angle
     })(t0);
   }
   window.stCamStop = () => cancelAnimationFrame(camRaf);
@@ -263,7 +272,7 @@ function stTurn(dYaw, dTilt){
   };
 
   // ── animation: suns glide round the ring (paused while a sun's info bubble is open, so it stays put) ──
-  let raf = 0, offset = 0, last = performance.now();
+  let raf = 0, offset = 0, last = performance.now(), _orbitAt = 0;
   function place(t){
     const dt = Math.min(100, t - last); last = t;
     const pop = document.getElementById('stDetailPop');
@@ -278,7 +287,12 @@ function stTurn(dYaw, dTilt){
   function loop(t){
     raf = 0;
     if(!modal.classList.contains('open') || document.hidden){ return; }
-    try{ place(t); }catch(e){}   // v0.2.245: one bad frame must never stop the orbit or throw every frame
+    // v0.2.279: the suns used to be re-placed every animation frame; 20 fps is identical to the eye on a 120 s orbit
+    // and a quarter of the work on a phone (each sun is a 3D layer inside the camera).
+    if(t - _orbitAt >= 50){
+      _orbitAt = t;
+      try{ place(t); }catch(e){}   // v0.2.245: one bad frame must never stop the orbit or throw every frame
+    }
     raf = requestAnimationFrame(loop);
   }
   function kick(){ if(!raf && modal.classList.contains('open')){ last = performance.now(); raf = requestAnimationFrame(loop); } }

@@ -2,6 +2,14 @@
 
 Newest first. Maintained by sync-alienbuddies.ps1.
 
+## v0.2.291 - 2026-11-30 22:42
+- The skill tree now sells the pads themselves. Seven new bubbles lead off the end of the drum pad cards: 2nd Pad up to 8th Pad.
+- Those seven are paid in ENERGY, not gems. Same prices the Fusebox charged, so nothing got more expensive. Tap, then build.
+- A pad built on the branch is the same pad: same drum multiplier, same starter sound, same spot on the pad grid.
+- Once you own the Tuning Fork, the Fusebox stops selling pads and the branch does it instead. Before that the Fusebox keeps selling them, so nobody gets stuck with no way to buy one.
+- Pads you already bought show up on the branch already owned.
+- Three dots: the drum pad cards lost their long dashes, and so did the Vault wording around them. Same words, cleaner punctuation.
+
 ## v0.2.290 - 2026-11-30 20:55
 - DRUM PADS in the Vault opens on a new reading chapter: DRUM PADS 101, three cards you swipe through (or use the arrows). What a drum pad is, how it knows how hard you hit it, and why real pad controllers are a square of four by four. No quiz — reading is the reward.
 - Every card you read for the first time is a permanent ×1.02 tap boost, and the tabs keep count (0 / 3 READ).

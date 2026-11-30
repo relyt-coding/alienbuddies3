@@ -1,5 +1,5 @@
 // ══════════════════════════════════════════════
-//  THE CARD DECK (v0.2.290) — the Vault's first reading chapter
+//  THE CARD DECK (v0.2.290): the Vault's first reading chapter
 //  Three cards about the thing you are already touching: the drum pad. A little carousel, not a quiz.
 //
 //  HOW IT FITS TOGETHER
@@ -17,9 +17,9 @@
     id:'pads101', tab:'pads', col:'#a0a8ff', name:'DRUM PADS 101',
     cards:[
       {id:'cd_what', node:'pad_what', title:'WHAT IS A DRUM PAD?',
-        text:'A drum pad is a square of rubber you hit with your finger, and a drum sound comes out. There is no drum skin and no stick — just a pad that listens for your tap and answers with a sound. Every beat in this game starts with one little hit.'},
+        text:'A drum pad is a square of rubber you hit with your finger, and a drum sound comes out. There is no drum skin and no stick, just a pad that listens for your tap and answers with a sound. Every beat in this game starts with one little hit.'},
       {id:'cd_hard', node:'pad_hard', title:'HOW IT KNOWS HOW HARD YOU HIT',
-        text:'Under every pad sits a thin disc of brass with a layer of crystal-like ceramic on it. Squeeze the ceramic and it makes a tiny spark of electricity — tap lightly and the spark is small, hit hard and it is big. The machine measures the spark and plays the sound at that strength.'},
+        text:'Under every pad sits a thin disc of brass with a layer of crystal-like ceramic on it. Squeeze the ceramic and it makes a tiny spark of electricity. Tap lightly and the spark is small, hit hard and it is big. The machine measures the spark and plays the sound at that strength.'},
       {id:'cd_kit', node:'pad_kit', title:'ONE SQUARE, A WHOLE KIT',
         text:'Real pad controllers put their pads in a square of four by four, because that is how many sounds two hands can reach without looking. Kick under one thumb, snare under the other, hi-hat up top. One small square holds a whole drum kit.'}
     ]

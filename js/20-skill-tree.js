@@ -51,7 +51,7 @@ const MUSIC_TREE_NODES=(function(){
 
   // ── DRUM PADS 101 (v0.2.290) ──
   //  The first reading chapter, hung as a short trail above the Tuning Fork. Each node carries one of the three cards
-  //  (js/68b) — same title, same text, same picture — because a fact is only written once. Reading the card in the Vault
+  //  (js/68b): same title, same text, same picture, because a fact is only written once. Reading the card in the Vault
   //  is what pays the little boost; the node is the branch's copy of it.
   br('pad_what','🟪','Drum Pad','What a drum pad actually is: a rubber square that answers your tap with a sound. ×1.2 Alien Gems.',140,'neural_tap_1',rel(fork,180,220),
     {card:'cd_what',fact:'A drum pad is a square of rubber you hit with your finger, and a drum sound comes out. There is no drum skin and no stick: just a pad that listens for your tap and answers with a sound.'});
@@ -59,6 +59,19 @@ const MUSIC_TREE_NODES=(function(){
     {card:'cd_hard',fact:'Under every pad sits a thin disc of brass with a layer of crystal-like ceramic on it. Squeeze the ceramic and it makes a tiny spark of electricity, and the harder the tap the bigger the spark. The machine measures the spark and plays the sound at that strength.'});
   br('pad_kit','🔲','The 4×4 Square','Why real pad controllers are a square of four by four: sixteen sounds, two hands, no sticks. ×1.2 Alien Gems.',300,'pad_hard',rel(fork,150,410),
     {card:'cd_kit',fact:'Real pad controllers put their pads in a square of four by four, because that is how many different sounds two hands can reach without looking. One small square holds a whole drum kit.'});
+
+  // ── THE PADS THEMSELVES (v0.2.291) ──
+  //  The first GEAR on the tree. Seven nodes, one per pad, a short trail off the end of the reading cards. Same prices the
+  //  Fusebox card used (PAD_COSTS), but paid in ENERGY: read what a pad is, then build the pad. Each one runs buyNextPad(),
+  //  so the drum multiplier, the default sound and the pad grid all behave exactly as they did in the shop.
+  const PAD_NODE_NAMES=['','','2nd Pad','3rd Pad','4th Pad','5th Pad','6th Pad','7th Pad','8th Pad'];
+  let padPos=side(pad_kit,128);
+  for(let n=2;n<=8;n++){
+    const id='pad_lvl_'+n;
+    br(id,'🥁',PAD_NODE_NAMES[n],'Builds '+PAD_NODE_NAMES[n].toLowerCase()+' on your drum: one more sound you can hit. Each pad adds ×1.2 to your drum multiplier. Paid in energy.',PAD_COSTS[n-1],n===2?'pad_kit':('pad_lvl_'+(n-1)),padPos,
+      {pay:'j',gear:'pad',gemMult:0});
+    padPos=side(padPos,104);
+  }
 
   // EFFECTS — Reverb / Echo (+ Ping-Pong) on one side, a chain of sound-shaping effects on the other
   const fx=hub('mt_effects','🌀','Effects','Opens the world of audio effects. Unlock Reverb, Echo and a whole chain of sound-shaping effects from here. Effects work on sequencer tracks and piano roll layers. ×1.5 Alien Gems, ×1.5 points.',
@@ -583,6 +596,38 @@ function skillCost(node){
 }
 function fmtGems(v){return v<100000?Math.round(v).toLocaleString():formatStore(v);}
 
+// ── v0.2.291: GEAR nodes ──
+//  The tree now holds two kinds of node. Idea nodes (the history and music cards) are paid for in Alien Gems, the way
+//  everything here always was. Gear nodes are the things the Fusebox used to sell (a pad, then sounds, sequencer
+//  tracks, keys) and are paid for in ENERGY, so joules still have somewhere to go every time you tap.
+//  A gear node never applies its own effect: it runs the same purchase code the shop card ran, so the two can never
+//  disagree about what you own.
+function skillPayJ(node){return !!node&&node.pay==='j';}
+function skillPriceHtml(node,n){return skillPayJ(node)?fmtJh(n):'💎 '+fmtGems(n);}
+function skillHaveJ(){return typeof score==='number'?Math.floor(score):0;}
+// gear bought in the Fusebox before the tree opened already owns its node
+function stSyncGearNodes(){
+  if(typeof drum==='undefined'||typeof skillTreeUnlocked==='undefined'||!skillTreeUnlocked)return false;
+  let changed=false;
+  for(let n=2;n<=8;n++){const id='pad_lvl_'+n;if(n<=drum.pads&&!unlockedSkills[id]){unlockedSkills[id]=true;changed=true;}}
+  return changed;
+}
+// once the galaxies are open, the pads card in the Fusebox retires: those pads live on the branch now
+// The pads card retires only once the branch can actually sell the pads: the player owns the Tuning Fork, which is the
+// parent of the pad trail. Until then the Fusebox keeps selling them, so nobody is ever stuck with no way to buy a pad.
+function stRetireShopGear(){
+  const card=document.getElementById('padButtonsCard');
+  if(!card)return;
+  const gone=typeof skillTreeUnlocked!=='undefined'&&skillTreeUnlocked&&!!unlockedSkills['neural_tap_1'];
+  if(gone&&card.style.display!=='none')card.style.display='none';
+  else if(!gone&&card.style.display==='none')card.style.display='';
+}
+// opening the Fusebox checks both, so the swap happens the first time you look after unlocking the galaxies
+if(typeof openStore==='function'){
+  const _osOpen=openStore;
+  window.openStore=function(){stSyncGearNodes();stRetireShopGear();return _osOpen.apply(this,arguments);};
+}
+
 // ── Gem rate calculation ──
 function gemsPerMinute(){
   let rate = totalAliens * BASE_GEMS_PER_ALIEN_PER_MIN;
@@ -664,6 +709,23 @@ function buySkill(id){
   if(!node || unlockedSkills[id]) return;
   if(!skillAvailable(id)) { showToast('Unlock the required skills first!'); return; }
   const price = skillCost(node);
+  // v0.2.291: GEAR is paid for in energy and buys the real thing through its own purchase code
+  if(skillPayJ(node)){
+    if(skillHaveJ() < price) { showToast('Not enough energy!'); return; }
+    if(node.gear==='pad'){
+      const want = parseInt(String(id).replace('pad_lvl_',''),10);   // the pad number this node builds
+      if(drum.pads >= want){ unlockedSkills[id]=true; renderSkillTree(); autoSave(); return; }
+      if(drum.pads !== want-1) { showToast('Build the pad before it first.'); return; }
+      const before = drum.pads;
+      buyNextPad();                       // this is the only place that knows how a pad is added
+      if(drum.pads === before) { showToast('That pad is not ready yet.'); return; }
+    }
+    unlockedSkills[id] = true;
+    applySkillEffects();
+    updateGemDisplays(); renderSkillTree(); updateSkillTreeBtn(); renderUI(); autoSave();
+    showToast(`✨ ${node.name} built!`);
+    return;
+  }
   if(Math.floor(alienGems) < price) { showToast('Not enough Alien Gems!'); return; }
   if(node.placeholder && id !== 'memory_boost') { showToast('🔒 Coming in a future update!'); return; }
   alienGems -= price;
@@ -833,6 +895,9 @@ function drawLinks(inner, stateOf){
 function renderSkillTree(){
   const inner = document.getElementById('skillTreeInner');
   if(!inner) return;
+  // v0.2.291: gear bought in the Fusebox before the galaxies opened already owns its node, and the shop retires them
+  if(stSyncGearNodes()){if(typeof autoSave==='function')try{autoSave();}catch(e){}}
+  stRetireShopGear();
   inner.innerHTML = '';
   if(typeof stLayoutEnsure==='function') stLayoutEnsure(); // js/62-tree-layout.js grows the organic map (once)
 
@@ -929,7 +994,8 @@ function renderSkillTree(){
 
     const costEl = document.createElement('div');
     costEl.className = 'st-node-cost';
-    costEl.innerHTML = `💎 ${fmtGems(skillCost(node))}`;
+    // v0.2.291: gear nodes show their energy price instead of gems
+    costEl.innerHTML = skillPayJ(node) ? fmtJh(skillCost(node)) : `💎 ${fmtGems(skillCost(node))}`;
 
     el.appendChild(circle);
     el.appendChild(label);
@@ -961,7 +1027,9 @@ function openStDetail(id, fromEl){
   if(!isUnlocked && !isAvailable) return;
   _stDetailNode = id;
   const price = skillCost(node);
-  const canAfford = Math.floor(alienGems) >= price;
+  const payJ = skillPayJ(node);
+  const have = payJ ? skillHaveJ() : Math.floor(alienGems);
+  const canAfford = have >= price;
   const isPlaceholder = node.placeholder;
 
   const _icEl = document.getElementById('stDetailIcon');
@@ -982,18 +1050,22 @@ function openStDetail(id, fromEl){
       factEl.appendChild(h); factEl.appendChild(t);
     }
   }
-  document.getElementById('stDetailCost').textContent = isUnlocked ? '✓ UNLOCKED' : `💎 ${fmtGems(price)} GEMS`;
+  document.getElementById('stDetailCost').innerHTML = isUnlocked ? '✓ UNLOCKED' : (payJ ? fmtJh(price) + ' ENERGY' : `💎 ${fmtGems(price)} GEMS`);
 
   // v0.2.287: the buy button used to freeze at the gem count it opened with — the counter kept ticking but the
   // card still said NEED N MORE GEMS, so you had to close and reopen it. This repaints the button on demand.
   function stPaintDetailBuy(node, id){
     const isUnlocked = !!unlockedSkills[id], price = skillCost(node);
-    const canAfford = Math.floor(alienGems) >= price;
+    const payJ = skillPayJ(node);
+    const have = payJ ? skillHaveJ() : Math.floor(alienGems);
+    const canAfford = have >= price;
     const txt = (el, s) => { if(el && el.textContent !== s) el.textContent = s; };
     const costEl = document.getElementById('stDetailCost');
-    txt(costEl, isUnlocked ? '✓ UNLOCKED' : `💎 ${fmtGems(price)} GEMS`);
+    if(costEl){const s = isUnlocked ? '✓ UNLOCKED' : (payJ ? fmtJh(price) + ' ENERGY' : `💎 ${fmtGems(price)} GEMS`); if(costEl.innerHTML !== s) costEl.innerHTML = s;}
     const buyBtn = document.getElementById('stDetailBuyBtn');
     if(!buyBtn) return;
+    const money = payJ ? fmtJ(price) : '💎 ' + fmtGems(price);
+    const short = payJ ? fmtJ(price - have) : fmtGems(price - have) + ' GEMS';
     let label = '', cls = '', off = false;
     if(isUnlocked && typeof hasUnlockCutscene==='function' && hasUnlockCutscene(id)){
       label = '▶ WATCH AGAIN'; cls = 'replay'; off = false;      // replay its unlock cutscene
@@ -1004,9 +1076,9 @@ function openStDetail(id, fromEl){
     } else if(!skillAvailable(id)){
       label = '🔒 LOCKED'; cls = ''; off = true;
     } else if(!canAfford){
-      label = `NEED ${fmtGems(price - Math.floor(alienGems))} MORE GEMS`; cls = ''; off = true;
+      label = `NEED ${short} MORE`; cls = ''; off = true;
     } else {
-      label = `UNLOCK — 💎 ${fmtGems(price)}`; cls = ''; off = false;
+      label = `UNLOCK - ${money}`; cls = ''; off = false;
     }
     txt(buyBtn, label);
     if(buyBtn.className !== cls) buyBtn.className = cls;

@@ -1,8 +1,8 @@
 # Alien Buddies: notes for building
 
 <!-- ship:auto:start -->
-- Version: 0.2.290 · shipped 2026-11-30
-- Last change: DRUM PADS in the Vault opens on a new reading chapter: DRUM PADS 101…
+- Version: 0.2.291 · shipped 2026-11-30
+- Last change: The skill tree now sells the pads themselves. Seven new bubbles lead…
 <!-- ship:auto:end -->
 
 **In flight / next:** the Vault is EMPTY on purpose — Tyler is writing the entries and their recall questions himself in the

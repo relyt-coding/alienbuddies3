@@ -18,7 +18,7 @@ body.store-open #storeView{transform:translateX(0);}
 body.bunker-open #gameView{transform:translateX(-100%);}
 body.bunker-open #bunkerView{transform:translateX(0);}
 body.bunker-open #soundboardBtn,body.bunker-open #padEditToggleBtn,body.bunker-open #partyBtn,body.bunker-open #socialsBtn{display:none!important;}
-body.store-open #soundboardBtn,body.store-open #padEditToggleBtn,body.store-open #partyBtn,body.store-open #socialsBtn{display:none!important;}
+body.store-open #soundboardBtn,body.store-open #settingsOpenBtn,body.store-open #padEditToggleBtn,body.store-open #partyBtn,body.store-open #socialsBtn{display:none!important;}
 
 /* ─── HOME ─── */
 #homeScreen{align-items:center;justify-content:space-between;padding:3rem 2rem 3.5rem;}

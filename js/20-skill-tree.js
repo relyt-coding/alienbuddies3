@@ -621,7 +621,7 @@ function updateGemDisplays(){
   const sc=document.getElementById('gemCountShop'),sr=document.getElementById('gemRateShop'),sw=document.getElementById('gemInfoShop');
   if(sc)sc.textContent=disp.toLocaleString();
   if(sr&&totalAliens>0)sr.textContent=`(${totalAliens} aliens × ${fmtGemRate(rate/totalAliens)}💎/min = ${fmtGemRate(rate)}/min${mgTxt})`;
-  if(sw)sw.style.display=totalAliens>0?'flex':'none';
+  if(sw)sw.style.display=totalAliens>0?'block':'none';   // v0.2.283: block, so the "tap for gem stats" arrow sits after the text instead of on its own line
   if(typeof updateSkillTreeBtn==='function')updateSkillTreeBtn();
   // Show gem counter in bunker once player has any aliens
   const bc = document.getElementById('gemCounterBunker');

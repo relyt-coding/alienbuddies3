@@ -1,8 +1,8 @@
 # Alien Buddies: notes for building
 
 <!-- ship:auto:start -->
-- Version: 0.2.283 · shipped 2026-11-30
-- Last change: The "WELCOME TO THE OFFICIAL RUN!" note is gone from the file select…
+- Version: 0.2.284 · shipped 2026-11-30
+- Last change: The drum pad screen has an interface mode. Until you press an arrow…
 <!-- ship:auto:end -->
 
 **In flight / next:** the Vault is EMPTY on purpose — Tyler is writing the entries and their recall questions himself in the

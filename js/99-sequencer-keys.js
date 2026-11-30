@@ -1,11 +1,16 @@
 // ══════════════════════════════════════════════
-//  SEQUENCER + PADS ON THE KEYBOARD (v0.2.278)
-//  • CTRL (a quick tap of either Ctrl, on its own) switches the instrument: DRUMS ↔ KEYS. That is the same switch the
-//    DRUMS | KEYS buttons use, so the sound, the labels and the save state all go with it.
-//  • In the sequencer the arrow keys walk a glowing ring over the step grid: LEFT / RIGHT a step, UP / DOWN a track.
-//    SPACE (or ENTER) lights or clears that step, SHIFT + SPACE plays that track's sound so you can hear what you are
-//    placing, SHIFT + LEFT/RIGHT jumps a beat, CTRL + LEFT/RIGHT jumps a bar, and P starts or stops the loop.
-//    ESC lets go of the grid. It all runs off the same elements the mouse uses, so nothing can drift out of sync.
+//  THE PADS SCREEN ON THE KEYBOARD (v0.2.284)
+//  SPACE keeps its normal job (hatch, unlock, buy) until you press an ARROW. The arrows start "interface mode": a ring
+//  that hops between the real things on the screen, and SPACE presses whatever it is on.
+//
+//    steps ⇄ HI-HAT pill      left from the first step lands on the lane (SPACE opens its sound picker)
+//    HI-HAT ↑ PLAY ↑ EGG      from the lane: UP is the loop button, UP again is the egg (SPACE hatches it)
+//    HI-HAT ↓ VIEW ↓ SAVE     down from the lane is VIEW, down again is SAVE/LOAD PATTERN, then → CLEAR and → EXPORT
+//    HI-HAT ← BUNKER  → FUSEBOX
+//    PLAY →  back into the step grid
+//
+//  Inside the steps: arrows walk the grid, SPACE lights a step, SHIFT + SPACE plays that track, SHIFT + ←/→ jumps a beat,
+//  CTRL + ←/→ jumps a bar, P starts or stops the loop, ESC lets go (which also hands SPACE back to the game).
 // ══════════════════════════════════════════════
 (function(){
   const $=id=>document.getElementById(id);
@@ -13,41 +18,10 @@
   const game=()=>document.body.classList.contains('game-active');
   function modalUp(){
     if(typeof overlayUp==='function'&&overlayUp())return true;
-    const ids=['alienNameModal','padAssignModal','seqFullModal','skillTreeModal','phOverlay','raceOverlay'];
-    return ids.some(id=>{const el=$(id);return el&&(el.classList.contains('open')||el.classList.contains('on'))&&vis(el);});
+    return ['alienNameModal','padAssignModal','seqFullModal','skillTreeModal'].some(id=>{const el=$(id);return el&&vis(el)&&(el.classList.contains('open')||el.classList.contains('on'));});
   }
-  // ── CTRL: DRUMS ↔ KEYS ──
-  function toggleInstrument(){
-    // click the switch the player would click — visible one first, then whichever exists (a hidden button still works,
-    // and the buddy-keys card only appears once a save has buddies, so a strict "visible" test would block it for ages)
-    const groups=[$('keysSwitch'),$('keysSwitchSeq')].filter(Boolean);
-    groups.sort((a,b)=>(vis(b)?1:0)-(vis(a)?1:0));
-    for(const g of groups){
-      const btns=[...g.querySelectorAll('button')];
-      const keys=btns.find(b=>/keys/i.test(b.textContent||'')),drums=btns.find(b=>/drum|pads/i.test(b.textContent||''));
-      const keysOn=keys&&(keys.classList.contains('on')||keys.classList.contains('active'));
-      const target=keysOn?drums:keys;
-      if(target){target.click();return true;}
-    }
-    return false;
-  }
-  let ctrlAt=0,ctrlUsed=false;
-  addEventListener('keydown',e=>{
-    if(e.code==='ControlLeft'||e.code==='ControlRight'){if(!e.repeat){ctrlAt=performance.now();ctrlUsed=false;}return;}
-    if(e.ctrlKey)ctrlUsed=true;
-  },true);
-  addEventListener('keyup',e=>{
-    if(e.code!=='ControlLeft'&&e.code!=='ControlRight')return;
-    if(!ctrlAt||ctrlUsed)return;
-    if(performance.now()-ctrlAt>650)return;
-    ctrlAt=0;
-    if(!game())return;
-    if(document.activeElement&&/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName))return;   // never while typing
-    toggleInstrument();
-  },true);
-
   // ── the step grid ──
-  let row=0,col=0,shown=false,curEl=null;
+  let row=0,col=0,zone='steps',uiKey='lane',shown=false,curEl=null,lastNav=0;
   function grid(){
     if(typeof seqLayers==='undefined'||!seqLayers||!seqLayers.length)return null;
     const full=seqLayers.filter(l=>l.fullStepEls&&l.fullStepEls.some(e=>e&&e.offsetParent!==null));
@@ -56,10 +30,44 @@
     if(small.length)return small.map(l=>l.stepEls.slice(0,typeof STEPS==='number'?STEPS:16));
     return null;
   }
+  // ── the screen itself: the things the ring can stand on outside the grid ──
+  const NODES={
+    lane:()=>[...document.querySelectorAll('.seq-snd-pill')].find(vis),
+    play:()=>$('seqPlayPauseBtn'),
+    egg:()=>{const c=document.querySelector('.cornerEgg');if(vis(c))return c;const p=$('padEgg');return vis(p)?p:null;},
+    view:()=>$('vtbViewBtn'),
+    save:()=>[$('seqSavePatBtn'),$('seqSaveArrBtn')].find(vis),
+    clear:()=>$('seqClearBtn'),
+    export:()=>[$('seqExportPatBtn'),$('seqExportArrBtn'),$('seqExportSongBtn')].find(vis),
+    bunker:()=>[$('openBunkerBtn'),$('collapseBunkerBtn')].find(vis),
+    fusebox:()=>[$('openStoreBtn'),$('collapseShopBtn')].find(vis)
+  };
+  // where each arrow leads from each node (his layout: lane is the middle; up is play, up-up is the egg)
+  const MAP={
+    lane:{up:'play',down:'view',left:'bunker',right:'fusebox'},
+    play:{up:'egg',down:'lane',right:'steps'},
+    egg:{down:'play'},
+    view:{up:'lane',down:'save'},
+    save:{up:'view',right:'clear',left:'lane'},
+    clear:{left:'save',right:'export',up:'view'},
+    export:{left:'clear',up:'view'},
+    bunker:{right:'lane'},
+    fusebox:{left:'lane'}
+  };
   function paint(){
-    const G=grid();if(!G){curEl=null;return;}
-    G.forEach((r,ri)=>r.forEach((el,ci)=>el&&el.classList.toggle('seq-cur',shown&&ri===row&&ci===col)));
-    curEl=G[row]&&G[row][col];
+    if(zone==='steps'){
+      const G=grid();
+      if(G)G.forEach((r,ri)=>r.forEach((el,ci)=>el&&el.classList.toggle('seq-cur',shown&&ri===row&&ci===col)));
+      curEl=G&&G[row]&&G[row][col];
+      document.querySelectorAll('.pad-ui-cur').forEach(e=>e.classList.remove('pad-ui-cur'));
+    }else{
+      const G=grid();
+      if(G)G.forEach(r=>r.forEach(el=>el&&el.classList.remove('seq-cur')));
+      curEl=null;
+      const el=NODES[uiKey]&&NODES[uiKey]();
+      document.querySelectorAll('.pad-ui-cur').forEach(e=>e.classList.remove('pad-ui-cur'));
+      if(el&&shown)el.classList.add('pad-ui-cur');
+    }
   }
   function clamp(){
     const G=grid();if(!G)return false;
@@ -73,9 +81,8 @@
     el.dispatchEvent(new PointerEvent('pointerdown',{bubbles:true,cancelable:true,pointerType:'mouse',button:0}));
     return true;
   }
-  function seqPreview(){
-    try{const L=seqLayers[row];if(L&&L.soundId&&typeof playSound==='function')playSound(L.soundId,1,undefined,row);}catch(e){}
-  }
+  function seqPreview(){try{const L=seqLayers[row];if(L&&L.soundId&&typeof playSound==='function')playSound(L.soundId,1,undefined,row);}catch(e){}}
+  function pressNode(){const el=NODES[uiKey]&&NODES[uiKey]();if(!el)return false;el.click();return true;}
   addEventListener('keydown',e=>{
     if(!game()||modalUp())return;
     if(e.metaKey||e.altKey)return;
@@ -85,33 +92,51 @@
       if(b&&vis(b)&&grid()){e.preventDefault();e.stopImmediatePropagation();b.click();return;}
     }
     if(!/^(Arrow|Space|Enter|NumpadEnter|Escape)/.test(k))return;
-    const G=grid();if(!G)return;
     if(k==='Escape'){if(shown){e.preventDefault();e.stopImmediatePropagation();shown=false;paint();}return;}
-    if(!shown){shown=true;clamp();paint();e.preventDefault();e.stopImmediatePropagation();return;}
-    if(k==='Space'||k==='Enter'||k==='NumpadEnter'||e.key===' '){
-      e.preventDefault();e.stopImmediatePropagation();
-      if(e.repeat)return;
-      if(e.shiftKey)seqPreview();else seqToggle();
+    if(!shown){
+      // the first arrow switches the screen into interface mode
+      shown=true;lastNav=performance.now();
+      if(grid()){zone='steps';clamp();}else{zone='ui';uiKey='lane';}
       paint();
+      e.preventDefault();e.stopImmediatePropagation();
       return;
     }
-    let dc=0,dr=0;
-    if(k==='ArrowLeft')dc=-1;else if(k==='ArrowRight')dc=1;else if(k==='ArrowUp')dr=-1;else if(k==='ArrowDown')dr=1;
-    if(!dc&&!dr)return;
-    e.preventDefault();e.stopImmediatePropagation();
-    if(dc){
-      const jump=e.ctrlKey?16:e.shiftKey?4:1;
-      col+=dc*jump;
-      const G2=grid();if(col<0)col=0;if(G2&&col>G2[row].length-1)col=G2[row].length-1;
+    const isSpace=(k==='Space'||k==='Enter'||k==='NumpadEnter'||e.key===' ');
+    if(isSpace){
+      e.preventDefault();e.stopImmediatePropagation();
+      if(e.repeat)return;
+      if(zone==='steps'){if(e.shiftKey)seqPreview();else seqToggle();paint();}
+      else pressNode();
+      return;
     }
-    if(dr){row+=dr;clamp();}
-    clamp();paint();
-    const el=curEl;if(el&&el.scrollIntoView)try{el.scrollIntoView({block:'nearest',inline:'nearest'});}catch(err){}
+    if(!/^Arrow/.test(k))return;
+    e.preventDefault();e.stopImmediatePropagation();
+    lastNav=performance.now();
+    if(zone==='steps'){
+      // step grid: left off the first column hands you to the lane
+      if(k==='ArrowLeft'&&col===0){zone='ui';uiKey='lane';paint();return;}
+      if(k==='ArrowRight')col+=e.ctrlKey?16:e.shiftKey?4:1;
+      else if(k==='ArrowLeft')col-=e.ctrlKey?16:e.shiftKey?4:1;
+      else if(k==='ArrowUp')row-=1;else if(k==='ArrowDown')row+=1;
+      clamp();paint();
+      if(curEl&&curEl.scrollIntoView)try{curEl.scrollIntoView({block:'nearest',inline:'nearest'});}catch(err){}
+      return;
+    }
+    // interface mode: the hop map
+    const dir={ArrowUp:'up',ArrowDown:'down',ArrowLeft:'left',ArrowRight:'right'}[k];
+    const next=MAP[uiKey]&&MAP[uiKey][dir];
+    if(!next)return;
+    if(next==='steps'){
+      const G=grid();
+      if(!G){uiKey='lane';paint();return;}
+      zone='steps';row=0;col=0;clamp();
+    }else uiKey=next;
+    paint();
   },true);
   document.addEventListener('pointerdown',e=>{if(e.pointerType&&shown){shown=false;paint();}},true);
   const css=document.createElement('style');css.textContent=`
-.seq-step.seq-cur{outline:2px solid #ffffff !important;outline-offset:-2px;box-shadow:0 0 12px 2px rgba(255,255,255,.7) !important;z-index:4;position:relative;}`;
+.seq-step.seq-cur{outline:2px solid #ffffff !important;outline-offset:-2px;box-shadow:0 0 12px 2px rgba(255,255,255,.7) !important;z-index:4;position:relative;}
+.pad-ui-cur{outline:2px solid #ffffff !important;outline-offset:2px;box-shadow:0 0 14px 2px rgba(255,255,255,.65) !important;border-radius:10px;position:relative;z-index:6;}`;
   document.head.appendChild(css);
-  // keep the ring flush when the grid is rebuilt (tracks added, steps changed)
-  setInterval(()=>{if(shown)paint();},400);
+  setInterval(()=>{if(!shown)return;if(performance.now()-lastNav>6000){shown=false;paint();return;}paint();},400);
 })();

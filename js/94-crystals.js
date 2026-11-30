@@ -156,8 +156,10 @@
   #crystalHallBtn{width:100%;margin:.4rem 0 .2rem;font-family:'Bebas Neue',sans-serif;font-size:.95rem;letter-spacing:.14em;padding:.55rem .8rem;border-radius:12px;border:1px solid #2a4a6a;background:#04101c;color:#8fd9ff;cursor:pointer;touch-action:manipulation;}
   #crystalHall{position:fixed;inset:0;z-index:1200;display:none;align-items:center;justify-content:center;background:rgba(1,4,10,.86);padding:14px;}
   #crystalHall.open{display:flex;}
-  #crystalHall .ch-box{width:100%;max-width:640px;max-height:88vh;overflow:auto;border-radius:16px;border:1px solid #24425f;background:linear-gradient(160deg,#04101c,#02070f);padding:14px;}
-  #crystalHall .ch-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;margin-bottom:8px;}
+  #crystalHall .ch-box{width:100%;max-width:640px;max-height:88vh;display:flex;flex-direction:column;overflow:hidden;border-radius:16px;border:1px solid #24425f;background:linear-gradient(160deg,#04101c,#02070f);padding:0;}
+  #crystalHall .ch-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;flex:0 0 auto;padding:14px 14px 8px;border-bottom:1px solid rgba(36,66,95,.55);background:rgba(4,16,28,.98);}
+  /* v0.2.283: only the trophy list scrolls - the CRYSTALS title and CLOSE used to scroll away with it */
+  #crystalHall #chBody{flex:1 1 auto;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;padding:8px 14px 14px;}
   #crystalHall .ch-title{font-family:'Bebas Neue',sans-serif;font-size:1.6rem;letter-spacing:.18em;color:#8fd9ff;}
   #crystalHall .ch-sub{font-family:'Bebas Neue',sans-serif;font-size:.82rem;letter-spacing:.08em;color:#4a7a9a;max-width:36ch;}
   #crystalHall .ch-close{font-family:'Bebas Neue',sans-serif;font-size:1rem;letter-spacing:.1em;padding:.45rem .8rem;border-radius:10px;border:1px solid #24425f;background:transparent;color:#4a8ab0;cursor:pointer;}

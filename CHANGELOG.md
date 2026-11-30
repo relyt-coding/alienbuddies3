@@ -2,6 +2,9 @@
 
 Newest first. Maintained by sync-alienbuddies.ps1.
 
+## v0.2.284 - 2026-11-30 10:20
+- The drum pad screen has an interface mode. Until you press an arrow, SPACE still hatches, unlocks and buys as before. Press an arrow and a white ring appears on the screen: LEFT off the first step lands on the HI-HAT lane (SPACE opens its sounds), UP from there is the loop button and UP again is the egg, DOWN goes to VIEW and DOWN again to SAVE/LOAD PATTERN (then right for CLEAR and EXPORT), LEFT is the Bunker and RIGHT the Fusebox. Stop pressing arrows for six seconds and the ring steps aside, so SPACE is the game's again.
+
 ## v0.2.283 - 2026-11-30 10:02
 - The "WELCOME TO THE OFFICIAL RUN!" note is gone from the file select screen.
 

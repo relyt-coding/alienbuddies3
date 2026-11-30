@@ -2,6 +2,11 @@
 
 Newest first. Maintained by sync-alienbuddies.ps1.
 
+## v0.2.285 - 2026-11-30 10:28
+- The CRYSTALS page keeps its title and CLOSE button pinned at the top: only the trophy list scrolls now, so you can always get back out.
+- The floating SETTINGS pill no longer sits on top of the Fusebox cards while you are shopping.
+- The little arrow that means "tap the gems for your stats" sits at the end of the line instead of dropping onto a line of its own.
+
 ## v0.2.284 - 2026-11-30 10:20
 - The drum pad screen has an interface mode. Until you press an arrow, SPACE still hatches, unlocks and buys as before. Press an arrow and a white ring appears on the screen: LEFT off the first step lands on the HI-HAT lane (SPACE opens its sounds), UP from there is the loop button and UP again is the egg, DOWN goes to VIEW and DOWN again to SAVE/LOAD PATTERN (then right for CLEAR and EXPORT), LEFT is the Bunker and RIGHT the Fusebox. Stop pressing arrows for six seconds and the ring steps aside, so SPACE is the game's again.
 

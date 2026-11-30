@@ -42,8 +42,11 @@
   let eggTapAt=-1e9;
   // v0.2.271: "Planet Hop has new levels" — a level it lets you play that has not been cleared (the same test js/44 uses to
   //   make the card flash), so Space only offers it when there is actually something new to play.
+  // v0.2.276: it also counts while the game is still LOCKED but affordable — the button's own click buys it and opens it,
+  //   which is exactly what "activate Planet Hop" means when the card reads UNLOCK 5/5.
   function phFresh(){
     const b=$('planetHopBtn');if(!b||!vis(b)||!b.classList.contains('ph-glow'))return false;
+    if(typeof mgPhOn==='function'&&!mgPhOn())return true;
     if(typeof phLevelOpen!=='function'||typeof phProgress==='undefined')return false;
     for(let L=1;L<=11;L++)if(phLevelOpen(L)&&!(phProgress.best[L]||{}).cleared)return true;
     return false;
@@ -89,7 +92,14 @@
     //   buddy waiting to hatch, and never on the same press that closed the hatch screen.
     const quiet=!afford&&!buddyCan&&performance.now()-hatchClosedAt>700&&!document.querySelector('.cornerEgg.lit');
     if(quiet){
-      if(phFresh()&&typeof openPlanetHop==='function'){e.preventDefault();openPlanetHop();return;}
+      if(phFresh()){
+        e.preventDefault();
+        const owned=typeof mgPhOn==='function'&&mgPhOn(),b=$('planetHopBtn');
+        // owned: open the levels straight away. locked but affordable: press the card, which buys it and opens it.
+        if(owned&&typeof openPlanetHop==='function')openPlanetHop();
+        else if(b)b.click();
+        return;
+      }
       if(mgReady&&mg.classList.contains('match-glow')&&typeof openMatchingGame==='function'){e.preventDefault();openMatchingGame();return;}
     }
     if(!L.length)return;

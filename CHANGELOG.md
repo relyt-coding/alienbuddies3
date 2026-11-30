@@ -2,6 +2,11 @@
 
 Newest first. Maintained by sync-alienbuddies.ps1.
 
+## v0.2.276 - 2026-11-29 00:35
+- "WHAT'S YOUR NAME?" works on the keyboard and a controller: the arrows pick the name box, OK or LATER, SPACE starts typing, and SPACE again accepts the name — or, with nothing typed, lets the card slide away. ENTER does the same and ESC closes.
+- SPACE activates Planet Hop while it is still locked but you can afford it (it buys the unlock and opens the levels), as well as when a level is waiting.
+- A pause card can no longer be left sitting over the next Planet Hop run.
+
 ## v0.2.275 - 2026-11-29 00:12
 - The cave mouth's daylight is soft now: the four hard-edged light wedges are a single soft wash, the bright edge where the sky met the cave is feathered, and the white trim on the mouth's rim is a faint line instead of a neon strip.
 - The checkpoint crystal's light is a soft glow instead of a tall beam that read as a bright column.

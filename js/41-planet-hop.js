@@ -61,7 +61,7 @@ function phGemVal(b,L){return b&&b.cleared?(+L===1?1.5:((b.dust||0)>=.999?1:.5))
     // v0.2.225: the very first time, straight into level 1 (no level select yet)
     if(typeof phProgress!=='undefined'&&!phProgress.seen&&!Object.keys(phProgress.best||{}).length&&!(typeof TEST_MODE!=='undefined'&&TEST_MODE)){phProgress.seen=1;sel=1;start(1);}
   }
-  function close(){stop();ov.classList.remove('open');document.body.classList.remove('ww-open');if(typeof autoSave==='function')autoSave();}
+  function close(){stop();ov.classList.remove('open');document.body.classList.remove('ww-open');const pc=$('phPause');if(pc)pc.classList.remove('open');if(typeof autoSave==='function')autoSave();}
   window.openPlanetHop=open;window.closePlanetHop=close;
   window.__phStart=start;window.__phR=()=>R;   // test hooks
   $('phClose').addEventListener('click',close);
@@ -181,7 +181,9 @@ function phGemVal(b,L){return b&&b.cleared?(+L===1?1.5:((b.dust||0)>=.999?1:.5))
     return{stop(){const t=c.currentTime;out.gain.cancelScheduledValues(t);out.gain.setValueAtTime(out.gain.value,t);out.gain.linearRampToValueAtTime(0,t+.6);try{n.stop(t+.7);lfo.stop(t+.7);}catch(e){}}};}
   function phLoopsOff(){if(!R)return;if(R.hum){R.hum.stop();R.hum=null;}if(R.wind){R.wind.stop();R.wind=null;}}
   function phRoll(id,midi,at,dur,vel,layer){const B=phBus(),d=drumMasterGain,r=rvbNode;drumMasterGain=B.in;rvbNode=B.rvIn;try{playRollNote(id,midi,at,dur,vel,layer);}finally{drumMasterGain=d;rvbNode=r;}}
-  function stop(){if(!R)return;clearInterval(R.sched);cancelAnimationFrame(R.raf);clearTimeout(R.rt);try{phLoopsOff();}catch(e){}try{if(R.paused&&audioCtx&&audioCtx.state==='suspended')audioCtx.resume();}catch(e){}R.state='stopped';R=null;try{phFx(false,false);}catch(e){}}
+  function stop(){if(!R)return;clearInterval(R.sched);cancelAnimationFrame(R.raf);clearTimeout(R.rt);try{phLoopsOff();}catch(e){}try{if(R.paused&&audioCtx&&audioCtx.state==='suspended')audioCtx.resume();}catch(e){}
+    const pc=$('phPause');if(pc)pc.classList.remove('open');   // v0.2.276: never leave the pause card up behind the next run
+    R.state='stopped';R=null;try{phFx(false,false);}catch(e){}}
   // ── PAUSE (v0.2.271): P or ESC freezes a run in place. The audio clock is suspended, so the music, the beat and every
   //   scheduled sound just stop where they are — on resume nothing has drifted. The menu offers the two ways out.
   function pause(){

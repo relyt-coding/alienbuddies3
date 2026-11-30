@@ -1,8 +1,8 @@
 # Alien Buddies: notes for building
 
 <!-- ship:auto:start -->
-- Version: 0.2.275 · shipped 2026-11-29
-- Last change: The cave mouth's daylight is soft now: the four hard-edged light wedges…
+- Version: 0.2.276 · shipped 2026-11-29
+- Last change: "WHAT'S YOUR NAME?" works on the keyboard and a controller: the arrows…
 <!-- ship:auto:end -->
 
 **In flight / next:** the Vault is EMPTY on purpose — Tyler is writing the entries and their recall questions himself in the

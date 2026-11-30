@@ -21,6 +21,42 @@
   card.querySelector('#naOk').addEventListener('click',done);
   inp.addEventListener('keydown',e=>{if(e.key==='Enter')done();});
   card.querySelector('.na-x').addEventListener('click',close);card.querySelector('.na-later').addEventListener('click',close);
+  // ── keyboard / controller (v0.2.276) ──
+  //  Arrows pick the three things on the card (the name box · OK · LATER). SPACE starts typing in the box; once you are
+  //  typing, SPACE again accepts the name — or, when nothing has been typed, lets the card slide away. ENTER does the same,
+  //  ESC closes. The card is only 16 characters of name, so LEFT / RIGHT inside the box stay with the caret.
+  {const st=document.createElement('style');
+   st.textContent='#nameAsk .na-cur{outline:2px solid #00ff88;outline-offset:3px;border-radius:10px;}#nameAsk button.na-cur{box-shadow:0 0 14px -2px #00ff88;}';
+   document.head.appendChild(st);}
+  let naSel=0;
+  const naItems=()=>[inp,card.querySelector('#naOk'),card.querySelector('.na-later')];
+  function naPaint(){const A=naItems();A.forEach((el,i)=>el&&el.classList.toggle('na-cur',card.classList.contains('on')&&i===naSel));}
+  function naFocusInput(){naSel=0;try{inp.focus({preventScroll:true});}catch(e){try{inp.focus();}catch(e2){}}naPaint();}
+  function naLeaveInput(d){naSel=Math.max(0,Math.min(2,naSel+d));try{inp.blur();}catch(e){}naPaint();}
+  function naPress(){const el=naItems()[naSel];if(!el)return;if(el===inp)naFocusInput();else if(el.id==='naOk')done();else close();}
+  document.addEventListener('keydown',e=>{
+    if(!card.classList.contains('on'))return;
+    if(e.ctrlKey||e.metaKey||e.altKey)return;
+    const k=e.code||e.key,typing=document.activeElement===inp;
+    if(typing){
+      if(k==='ArrowLeft'||k==='ArrowRight')return;                                        // the caret
+      if(k==='ArrowUp'||k==='ArrowDown'){e.preventDefault();e.stopImmediatePropagation();naLeaveInput(k==='ArrowDown'?1:-1);return;}
+      if(k==='Space'||k==='Enter'||k==='NumpadEnter'||e.key===' '){
+        e.preventDefault();e.stopImmediatePropagation();
+        if(inp.value.trim())done();else close();                                          // typed → accept; empty → slide away
+        return;
+      }
+      if(k==='Escape'){e.preventDefault();e.stopImmediatePropagation();close();return;}
+      return;
+    }
+    if(k==='Space'||k==='Enter'||k==='NumpadEnter'||e.key===' '){e.preventDefault();e.stopImmediatePropagation();if(!e.repeat)naPress();return;}
+    if(k==='ArrowUp'||k==='ArrowDown'||k==='ArrowLeft'||k==='ArrowRight'){
+      e.preventDefault();e.stopImmediatePropagation();
+      const d=(k==='ArrowDown'||k==='ArrowRight')?1:-1;naSel=(naSel+d+3)%3;naPaint();return;
+    }
+    if(k==='Escape'){e.preventDefault();e.stopImmediatePropagation();close();return;}
+  },true);
+  new MutationObserver(()=>{if(card.classList.contains('on')){naSel=0;naPaint();setTimeout(naPaint,0);}else naPaint();}).observe(card,{attributes:true,attributeFilter:['class']});
   setInterval(()=>{
     if(card.classList.contains('on')||typeof activeSlot==='undefined'||activeSlot<0||!document.body.classList.contains('game-active'))return;
     if(typeof score!=='number'||score<AT||document.body.classList.contains('intro-run'))return;

@@ -2,6 +2,11 @@
 
 Newest first. Maintained by sync-alienbuddies.ps1.
 
+## v0.2.274 - 2026-11-28 23:55
+- Stalactites hang straight down from the cave roof and are actually joined to it now (they used to lean with the curve of the planet and could float a little under the roof).
+- More varied skylines: background landmarks mix from the whole set instead of the same three per level, some are mirrored, slightly different sizes, pushed further back and spaced out more, plus a new boulder cluster — so the arch is no longer everywhere.
+- The crystal vault is a room now: you teleport into a vault full of giant crystals in your crystal's colour, and take a shard of it for yourself. "TOO HARD TO BREAK · TAKE A SHARD".
+
 ## v0.2.273 - 2026-11-28 23:31
 - The crystal room opens the moment a world's portal or cave exit finishes (it used to arrive after a long pause), and the crystal is not banked until you TAKE it — walk in, take the crystal, then the level results.
 - Crystals you have won now sit right under PLANET HOP in the Bunker (◆ LUNA ×1.5 …), until the crystal hall takes over later.

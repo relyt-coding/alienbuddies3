@@ -1,8 +1,8 @@
 # Alien Buddies: notes for building
 
 <!-- ship:auto:start -->
-- Version: 0.2.273 · shipped 2026-11-29
-- Last change: The crystal room opens the moment a world's portal or cave exit…
+- Version: 0.2.274 · shipped 2026-11-29
+- Last change: Stalactites hang straight down from the cave roof and are actually…
 <!-- ship:auto:end -->
 
 **In flight / next:** the Vault is EMPTY on purpose — Tyler is writing the entries and their recall questions himself in the

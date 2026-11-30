@@ -42,7 +42,7 @@
   let room=null,roomDone=null,roomPending=null;
   function buildRoom(){
     room=document.createElement('div');room.id='phCrystalRoom';
-    room.innerHTML='<div class="pcr-glow"></div><div class="pcr-rig"><div class="pcr-base"></div><div class="pcr-crystal"><i class="pcr-f1"></i><i class="pcr-f2"></i><i class="pcr-f3"></i></div></div>'+
+    room.innerHTML='<div class="pcr-hall"><i></i><i></i><i></i></div><div class="pcr-glow"></div><div class="pcr-rig"><div class="pcr-base"></div><div class="pcr-crystal"><i class="pcr-f1"></i><i class="pcr-f2"></i><i class="pcr-f3"></i></div></div>'+
       '<div class="pcr-kicker" id="pcrKicker"></div><div class="pcr-title" id="pcrTitle"></div><div class="pcr-mult" id="pcrMult"></div><div class="pcr-sub" id="pcrSub"></div>'+
       '<button class="pcr-go" id="pcrGo" type="button">CONTINUE</button>';
     document.body.appendChild(room);
@@ -57,12 +57,13 @@
     roomDone=onDone;roomPending=c?null:w;
     const info=c||phCrystalInfo(w),tier=info.tier,avg=info.avg;
     room.dataset.tier=String(tier);
-    $('pcrKicker').textContent=info.world+' CRYSTAL';
+    $('pcrKicker').textContent='TELEPORTED INTO THE '+info.world+' VAULT';
     $('pcrTitle').textContent=info.name;
     const m=phValue(w,tier);
     $('pcrMult').textContent='×'+(+m.toFixed(2))+' Alien Gems · ×'+(+m.toFixed(2))+' energy';
-    $('pcrSub').textContent=Math.round(avg*100)+'% stardust'+(tier===3?' · every drop collected':'');
-    $('pcrGo').textContent=roomPending!=null?'TAKE THE CRYSTAL':'CONTINUE';
+    // v0.2.274: the vault crystal is far too hard to break, so you teleport in and take a shard of it
+    $('pcrSub').textContent='TOO HARD TO BREAK · TAKE A SHARD · '+Math.round(avg*100)+'% stardust'+(tier===3?' · every drop collected':'');
+    $('pcrGo').textContent=roomPending!=null?'TAKE A SHARD':'CONTINUE';
     room.classList.add('open');
     try{const k=window.US_KIT;if(k&&k.mixer){const S=k.mixer(.6);if(S)[0,4,7,12].forEach((s,i)=>k.tone(S,S.t+i*.09,261.63*Math.pow(2,s/12),{type:'triangle',a:.02,d:.7,rv:.6}));}}catch(e){}
   };
@@ -126,7 +127,15 @@
   #phCrystalRoom[data-tier="2"]{--cc:#4aa8ff;--cg:rgba(74,168,255,.34);}
   #phCrystalRoom[data-tier="3"]{--cc:#eef7ff;--cg:rgba(190,235,255,.45);}
   #phCrystalRoom .pcr-glow{position:absolute;left:50%;top:36%;width:64vmin;height:64vmin;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle,var(--cg),transparent 62%);filter:blur(12px);pointer-events:none;animation:pcrPulse 2.6s ease-in-out infinite;}
-  #phCrystalRoom .pcr-rig{position:relative;width:24vmin;height:32vmin;animation:pcrRise 1s cubic-bezier(.2,1.2,.3,1) both;}
+  /* v0.2.274: the room itself — a few enormous crystals growing out of the floor behind the one you take a shard from */
+  #phCrystalRoom .pcr-hall{position:absolute;inset:0;pointer-events:none;overflow:hidden;}
+  #phCrystalRoom .pcr-hall i{position:absolute;bottom:-6vmin;display:block;background:linear-gradient(170deg,rgba(255,255,255,.35),var(--cc) 45%,rgba(2,6,14,.9));
+    clip-path:polygon(50% 0,88% 22%,100% 74%,64% 100%,26% 96%,0 62%,12% 20%);filter:blur(.6px);opacity:.5;box-shadow:0 0 60px var(--cg);}
+  #phCrystalRoom .pcr-hall i:nth-child(1){left:-6vmin;width:44vmin;height:82vmin;opacity:.42;transform:rotate(-7deg);}
+  #phCrystalRoom .pcr-hall i:nth-child(2){right:-8vmin;width:52vmin;height:96vmin;opacity:.36;transform:rotate(8deg);}
+  #phCrystalRoom .pcr-hall i:nth-child(3){left:24vmin;width:26vmin;height:54vmin;opacity:.24;transform:rotate(3deg);}
+  @media (max-width:520px){#phCrystalRoom .pcr-hall i:nth-child(3){display:none;}}
+  #phCrystalRoom .pcr-rig{position:relative;width:24vmin;height:32vmin;animation:pcrRise 1s cubic-bezier(.2,1.2,.3,1) both;z-index:2;}
   #phCrystalRoom .pcr-base{position:absolute;left:50%;bottom:-2.2vmin;width:30vmin;height:4vmin;transform:translateX(-50%);border-radius:50%;background:radial-gradient(ellipse,var(--cc),transparent 70%);opacity:.35;filter:blur(3px);}
   #phCrystalRoom .pcr-crystal{position:absolute;inset:0;clip-path:polygon(50% 0,100% 28%,82% 100%,18% 100%,0 28%);
     background:linear-gradient(160deg,rgba(255,255,255,.85),rgba(255,255,255,0) 34%),linear-gradient(200deg,rgba(255,255,255,.35),rgba(255,255,255,0) 55%),linear-gradient(180deg,var(--cc) 0,#0a1830 100%);

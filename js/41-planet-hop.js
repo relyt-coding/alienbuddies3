@@ -610,15 +610,16 @@ function phGemVal(b,L){return b&&b.cleared?(+L===1?1.5:((b.dust||0)>=.999?1:.5))
     g.strokeStyle=C.glow+'55';g.lineWidth=2;g.beginPath();edge.forEach((q,i)=>i?g.lineTo(q[0],q[1]):g.moveTo(q[0],q[1]));g.stroke();
     for(let k=Math.floor((s0-1)/.9);k<=(s1+1)/.9;k++){const ss=k*.9+hsh(k,11)*.4;if(ss>stopAt-.2)continue;
       if((lv.falls||[]).some(sp=>sp.icicle&&Math.abs(sp.s-ss)<.5))continue;   // leave room for the icicles that will fall
-      if(hsh(k,16)<.22)continue;                                               // v0.2.273: fewer of them, so each one reads
-      const CH=phCaveH(lv,ss),len=(.5+hsh(k,12)*1.1)*Math.min(1.5,.7+(CH-3.3)*.16),w=.12+hsh(k,13)*.12;
-      const [ax,ay]=P(ss-w,CH+.02),[bx,by]=P(ss+w,CH+.02),[cx,cy]=P(ss-.02,CH-len);
-      // v0.2.273: a tapered, softly shaded stalactite instead of a flat triangle
-      const lg2=g.createLinearGradient(ax,ay,cx,cy);lg2.addColorStop(0,C.ceil[0]);lg2.addColorStop(.7,C.ceil[1]);lg2.addColorStop(1,C.tip);
-      g.fillStyle=lg2;g.beginPath();g.moveTo(ax,ay);
-      g.quadraticCurveTo(ax+(cx-ax)*.3,ay+(cy-ay)*.72,cx,cy);
-      g.quadraticCurveTo(bx+(cx-bx)*.3,by+(cy-by)*.72,bx,by);g.closePath();g.fill();
-      g.strokeStyle='rgba(255,255,255,.16)';g.lineWidth=1.1;g.beginPath();g.moveTo(ax+(bx-ax)*.18,ay+(by-ay)*.18);g.quadraticCurveTo(ax+(cx-ax)*.35,ay+(cy-ay)*.75,cx,cy);g.stroke();
+      if(hsh(k,16)<.3)continue;                                               // v0.2.274: fewer of them, so each one reads
+      // v0.2.274: hang them STRAIGHT DOWN from the roof in screen space, with the base 2 px above the roof line so the two
+      //   are fused — before this the tip followed the planet's radial line, so they leaned, and the curved base could float
+      const CH=phCaveH(lv,ss),[bx,by]=P(ss,CH);
+      const hw=Math.max(1.8,BP*.05*(.7+hsh(k,13)*.8)),len=UP*(.4+hsh(k,12)*.8),tipx=bx+(hsh(k,17)-.5)*hw*.35,byy=by+len;
+      const lg2=g.createLinearGradient(bx,by,bx,byy);lg2.addColorStop(0,C.ceil[0]);lg2.addColorStop(.72,C.ceil[1]);lg2.addColorStop(1,C.tip);
+      g.fillStyle=lg2;g.beginPath();g.moveTo(bx-hw,by-2);
+      g.quadraticCurveTo(bx-hw*.52,by+len*.58,tipx,byy);
+      g.quadraticCurveTo(bx+hw*.52,by+len*.58,bx+hw,by-2);g.closePath();g.fill();
+      g.strokeStyle='rgba(255,255,255,.14)';g.lineWidth=1.1;g.beginPath();g.moveTo(bx-hw*.55,by);g.quadraticCurveTo(bx-hw*.3,by+len*.55,tipx,byy);g.stroke();
       if(hsh(k,14)<.3){const gl=.5+.5*Math.sin(t*2+k),[gx,gy]=P(ss+.25,CH-.15),gg=g.createRadialGradient(gx,gy,0,gx,gy,UP*.6);gg.addColorStop(0,C.glow+'88');gg.addColorStop(1,C.glow+'00');
         g.globalAlpha=.5+.5*gl;g.fillStyle=gg;g.beginPath();g.arc(gx,gy,UP*.6,0,Math.PI*2);g.fill();g.fillStyle=C.glow;g.beginPath();g.moveTo(gx-3,gy-2);g.lineTo(gx,gy+UP*.28);g.lineTo(gx+3,gy-2);g.fill();g.globalAlpha=1;}}
   }
@@ -748,17 +749,16 @@ function phGemVal(b,L){return b&&b.cleared?(+L===1?1.5:((b.dust||0)>=.999?1:.5))
   }
   // ── the midground: landmarks between the far ridge and the ground, turning at ⅔ of the planet's speed ──
   // each world has its own set and each level picks three of them, so every course has its own skyline
-  const PH_MID={0:['lander','dish','arch','crys','mast'],1:['spire','pine','geyser','dome','iarch'],2:['volc','basalt','deadtree','lavafall','vent'],
-    c0:['mite','shroom','crys'],c1:['icecol','crys','mite'],c2:['mite','lpool','obsid']};
+  const PH_MID={0:['lander','dish','arch','crys','mast','rocks'],1:['spire','pine','geyser','dome','iarch','rocks'],2:['volc','basalt','deadtree','lavafall','vent','rocks'],
+    c0:['mite','shroom','crys','rocks'],c1:['icecol','crys','mite','rocks'],c2:['mite','lpool','obsid','rocks']};
   function drawMid(lv,S,CX,CY,t){
-    const pl=lv.P.planet,cave=lv.P.cave,set=PH_MID[cave?'c'+pl:pl],Lk=lv.P.lvl||lv.P.seed||1,K=.66,SP=2.3;
-    const kinds=[0,1,2].map(i=>set[Math.floor(hsh(Lk*3+i,41)*set.length)]);
+    const pl=lv.P.planet,cave=lv.P.cave,set=PH_MID[cave?'c'+pl:pl],Lk=lv.P.lvl||lv.P.seed||1,K=.66,SP=3.1;
     const T=PH_THEME[pl],C=PH_CAVE[pl],pp=PH_PLANETS[pl],f0=-(AX+120)/RP,f1=(W-AX+120)/RP,q0=f0*RP/BP+S.s*K,q1=f1*RP/BP+S.s*K;
     for(let k=Math.floor(q0/SP)-1;k<=q1/SP+1;k++){
-      if(hsh(k+Lk*17,43)<.3)continue;
-      const q=k*SP+hsh(k,44)*SP*.6,f=(q-S.s*K)*BP/RP,r=RP-UP*.2,sc=(1+hsh(k,45)*.6)*UP*(lv.P.cave?.85:1),kind=kinds[Math.floor(hsh(k,46)*3)];
-      g.save();g.translate(CX+r*Math.sin(f),CY-r*Math.cos(f));g.rotate(f);g.globalAlpha=.75;
-      midPaint(kind,sc,t,k,pl,T,C,pp);g.restore();
+      if(hsh(k+Lk*17,43)<.42)continue;
+      const q=k*SP+hsh(k,44)*SP*.6,f=(q-S.s*K)*BP/RP,r=RP-UP*.2,sc=(1+hsh(k,45)*.6)*UP*(lv.P.cave?.85:1),kind=set[Math.floor(hsh(k,46)*set.length)];
+      g.save();g.translate(CX+r*Math.sin(f),CY-r*Math.cos(f));g.rotate(f);if(hsh(k,48)<.5)g.scale(-1,1);g.globalAlpha=.55;
+      midPaint(kind,sc*(.85+hsh(k,49)*.3),t,k,pl,T,C,pp);g.restore();
     }
     g.globalAlpha=1;
   }
@@ -776,6 +776,8 @@ function phGemVal(b,L){return b&&b.cleared?(+L===1?1.5:((b.dust||0)>=.999?1:.5))
         g.strokeStyle=dark;g.lineWidth=U*.03;g.beginPath();g.moveTo(0,0);g.lineTo(0,-U*.55);g.stroke();g.fillStyle=`rgba(127,232,255,${blink})`;g.beginPath();g.arc(0,-U*.58,U*.05,0,Math.PI*2);g.fill();g.restore();break;}
       case 'arch':case 'iarch':{const c1=kind==='iarch'?'#2f6a92':dark,c2=kind==='iarch'?'#bfe9ff':'#3d3a60';g.fillStyle=c1;g.beginPath();g.moveTo(-U*1.1,0);g.quadraticCurveTo(-U*1.2,-U*1.6,-U*.2,-U*1.9);g.quadraticCurveTo(U*1.1,-U*2,U*1.15,0);g.lineTo(U*.7,0);g.quadraticCurveTo(U*.6,-U*1.25,0,-U*1.35);g.quadraticCurveTo(-U*.62,-U*1.2,-U*.65,0);g.closePath();g.fill();
         g.strokeStyle=c2;g.globalAlpha=.5;g.lineWidth=U*.05;g.beginPath();g.moveTo(-U*1.1,-U*.2);g.quadraticCurveTo(-U*1.2,-U*1.6,-U*.2,-U*1.9);g.quadraticCurveTo(U*.8,-U*1.98,U*1.0,-U*1.2);g.stroke();g.globalAlpha=.75;break;}
+      case 'rocks':{g.fillStyle=dark;[[-.85,.55,.7],[-.15,.9,.85],[.6,.45,.6]].forEach(([x,s,w])=>{g.beginPath();g.ellipse(x*U,-U*s*.5,U*w*.6,U*s*.5,0,0,Math.PI*2);g.fill();});
+        g.fillStyle=dk2;g.globalAlpha=.6;g.beginPath();g.ellipse(-U*.15,-U*.12,U*.95,U*.28,0,0,Math.PI*2);g.fill();g.globalAlpha=.55;break;}
       case 'crys':{const cc=C.glow;const gg=g.createRadialGradient(0,-U*.4,0,0,-U*.4,U*1.3);gg.addColorStop(0,cc+'44');gg.addColorStop(1,cc+'00');g.fillStyle=gg;g.beginPath();g.arc(0,-U*.4,U*1.3,0,Math.PI*2);g.fill();
         [[-.35,1,-.25],[0,1.5,0],[.32,1.1,.22],[.6,.6,.45]].forEach(([x,hh,a])=>{g.save();g.translate(x*U,0);g.rotate(a);g.fillStyle=cc;g.globalAlpha=.55+.25*Math.sin(t*2+k+x*5);tri(-U*.14,0,0,-U*hh,U*.14,0);g.fillStyle='rgba(255,255,255,.5)';tri(-U*.03,0,0,-U*hh*.9,U*.05,0);g.restore();});g.globalAlpha=.75;break;}
       case 'mast':{g.strokeStyle=dark;g.lineWidth=U*.05;g.beginPath();g.moveTo(-U*.25,0);g.lineTo(0,-U*2.4);g.lineTo(U*.25,0);g.stroke();for(let i=1;i<5;i++){const y=-U*.48*i,w=U*.25*(1-i/5.2);g.beginPath();g.moveTo(-w,y);g.lineTo(w,y-U*.24);g.stroke();}

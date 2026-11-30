@@ -1,8 +1,8 @@
 # Alien Buddies: notes for building
 
 <!-- ship:auto:start -->
-- Version: 0.2.280 · shipped 2026-11-29
-- Last change: The four Quad Suns sit still on their docking rings until you own all…
+- Version: 0.2.281 · shipped 2026-11-30
+- Last change: CTRL (a quick tap of either one) switches the instrument between DRUMS…
 <!-- ship:auto:end -->
 
 **In flight / next:** the Vault is EMPTY on purpose — Tyler is writing the entries and their recall questions himself in the

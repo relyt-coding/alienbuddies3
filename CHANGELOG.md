@@ -2,6 +2,10 @@
 
 Newest first. Maintained by sync-alienbuddies.ps1.
 
+## v0.2.281 - 2026-11-30 09:20
+- CTRL (a quick tap of either one) switches the instrument between DRUMS and KEYS — the same switch the DRUMS | KEYS buttons use, so your sound and labels follow.
+- The sequencer works on the keyboard: arrows walk a glowing ring over the steps, SPACE (or ENTER) lights or clears a step, SHIFT + SPACE plays that track's sound, SHIFT + LEFT/RIGHT jumps a beat and CTRL + LEFT/RIGHT a bar, P starts or stops the loop, and ESC lets go.
+
 ## v0.2.280 - 2026-11-29 23:23
 - The four Quad Suns sit still on their docking rings until you own all four. Buy the last one and they begin their slow glide around the core.
 

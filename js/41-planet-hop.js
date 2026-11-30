@@ -529,20 +529,23 @@ function phGemVal(b,L){return b&&b.cleared?(+L===1?1.5:((b.dust||0)>=.999?1:.5))
   //  world (they are closer to the camera), and they are deliberately rare: one on screen is depth, five is wallpaper.
   function drawFore(lv,S,CX,CY,t,s0,s1){
     const pl=lv.P.planet;
-    for(let k=Math.floor((s0-2)/12);k<=Math.ceil((s1+2)/12);k++){
-      if(hsh(k,41)>.5)continue;                                  // most slots stay empty
-      const ss=k*12+2+hsh(k,42)*6,side=hsh(k,43)<.5?-1:1;
+    for(let k=Math.floor((s0-2)/9);k<=Math.ceil((s1+2)/9);k++){
+      if(hsh(k,41)>.55)continue;                                 // still sparse, but not invisible
+      const ss=k*9+2+hsh(k,42)*5,side=hsh(k,43)<.5?-1:1;
       const [x,fy]=[P(ss,0)[0],P(ss,0)[1]];
       if(x<W*.06||x>W*.94)continue;
-      const bx=side<0?Math.min(x,W*.2):Math.max(x,W*.8);
-      const sz=UP*(1.0+hsh(k,44)*.8);
-      g.save();g.translate(bx+side*UP*.5,fy+UP*.55);g.rotate(side*(.1+hsh(k,45)*.14));
-      g.globalAlpha=.55;g.fillStyle=pl===2?'#070302':pl===1?'#050c16':'#05050b';
+      const bx=side<0?Math.min(x,W*.22):Math.max(x,W*.78);
+      const sz=UP*(1.4+hsh(k,44)*1.0);
+      g.save();g.translate(bx+side*UP*.5,fy+UP*.6);g.rotate(side*(.1+hsh(k,45)*.14));
+      g.globalAlpha=.62;g.fillStyle=pl===2?'#070302':pl===1?'#050c16':'#05050b';
       g.beginPath();g.moveTo(-sz*.55,sz*.25);
       g.quadraticCurveTo(-sz*.44,-sz*.42,-sz*.1,-sz*.95);
       g.quadraticCurveTo(sz*.14,-sz*.5,sz*.5,sz*.25);
       g.closePath();g.fill();
-      g.globalAlpha=.22;g.beginPath();g.ellipse(0,sz*.2,sz*.62,sz*.17,0,0,Math.PI*2);g.fill();
+      // a thin rim of the sky's light along the top so it reads as a shape in front of the camera, not a smudge
+      g.globalAlpha=.28;g.strokeStyle=pl===2?'#ff8a4a':pl===1?'#9fd8ff':'#b9b0ff';g.lineWidth=1.4;
+      g.beginPath();g.moveTo(-sz*.46,sz*.12);g.quadraticCurveTo(-sz*.4,-sz*.4,-sz*.1,-sz*.9);g.quadraticCurveTo(sz*.12,-sz*.48,sz*.42,sz*.12);g.stroke();
+      g.globalAlpha=.22;g.fillStyle='#000';g.beginPath();g.ellipse(0,sz*.2,sz*.62,sz*.17,0,0,Math.PI*2);g.fill();
       g.globalAlpha=1;g.restore();
     }
   }
@@ -679,7 +682,9 @@ function phGemVal(b,L){return b&&b.cleared?(+L===1?1.5:((b.dust||0)>=.999?1:.5))
     }else if(f==='exit'){
       // the world outside the cave mouth: sky, a sun low on the horizon, and lit hills
       const pp=PH_PLANETS[pl],T=PH_THEME[pl],A0=ang(e+1),A1=ang(s1+8);if(A1>A0){
-        const sg=g.createRadialGradient(CX,CY,RP,CX,CY,RP+14*UP);sg.addColorStop(0,`rgb(${PH_DAY[pl]})`);sg.addColorStop(.16,pp.glow);sg.addColorStop(.55,pp.sky[1]);sg.addColorStop(1,pp.sky[0]);
+        const sgx=P(e+1,0)[0];
+        const sg=g.createLinearGradient(sgx-2,0,sgx+UP*2.4,0);
+        sg.addColorStop(0,'rgba(10,14,24,0)');sg.addColorStop(.3,`rgba(${PH_DAY[pl]},.35)`);sg.addColorStop(.62,pp.glow);sg.addColorStop(1,pp.sky[1]);
         g.fillStyle=sg;g.beginPath();g.arc(CX,CY,RP-2,A0,A1);g.arc(CX,CY,RP+40*UP,A1,A0,true);g.closePath();g.fill();
         g.save();g.beginPath();g.arc(CX,CY,RP-2,A0,A1);g.arc(CX,CY,RP+40*UP,A1,A0,true);g.closePath();g.clip();
         const [sx,sy]=P(e+2.6,1.7),sr=UP*.7,sun=g.createRadialGradient(sx,sy,0,sx,sy,sr*3.2);sun.addColorStop(0,'#ffffff');sun.addColorStop(.28,'rgba(255,248,220,.95)');sun.addColorStop(.32,'rgba(255,236,190,.45)');sun.addColorStop(1,'rgba(255,236,190,0)');
@@ -687,6 +692,12 @@ function phGemVal(b,L){return b&&b.cleared?(+L===1?1.5:((b.dust||0)>=.999?1:.5))
         [[.55,1.1,'ridge',.55],[.2,.7,'near',.8]].forEach(([base,amp,_,al],j)=>{g.beginPath();for(let i=0;i<=30;i++){const ss=e+1+i*.4,hh=base+amp*(.5+.5*Math.sin(ss*(.9+j*.7)+j*2))*(.6+.4*Math.sin(ss*2.3+j));const [x,y]=P(ss,hh);i?g.lineTo(x,y):g.moveTo(x,y);}
           for(let i=30;i>=0;i--){const [x,y]=P(e+1+i*.4,-.2);g.lineTo(x,y);}g.closePath();g.globalAlpha=al;g.fillStyle=j?T.ridge[0]:pp.glow+'66';g.fill();g.globalAlpha=1;});
         g.restore();}
+      // v0.2.275: feather the day into the cave at the mouth edge — the sky's arc started at full brightness there, which
+      //   drew a hard bright line where the opening is
+      {const ex0=P(e+1,0)[0];
+       const fg3=g.createLinearGradient(ex0-2,0,ex0+UP*1.9,0);
+       fg3.addColorStop(0,'rgba(6,10,20,.9)');fg3.addColorStop(.35,'rgba(6,10,20,.55)');fg3.addColorStop(1,'rgba(6,10,20,0)');
+       g.fillStyle=fg3;g.fillRect(ex0-2,0,UP*1.9,GY);}
       const [mx,my]=P(e+1.2,2.2),lg=g.createRadialGradient(mx,my,0,mx,my,UP*4.5);lg.addColorStop(0,'rgba(255,250,225,.75)');lg.addColorStop(1,'rgba(255,250,225,0)');g.fillStyle=lg;g.beginPath();g.arc(mx,my,UP*4.5,0,Math.PI*2);g.fill();
     }else{
       const nxt=pl===0?'#7fe8ff':pl===1?'#ff7a33':'#ffd166',[px,py,pf]=P(e+1.6,1.4),rr=UP*1.25;g.save();g.translate(px,py);g.rotate(pf);
@@ -704,8 +715,11 @@ function phGemVal(b,L){return b&&b.cleared?(+L===1?1.5:((b.dust||0)>=.999?1:.5))
     g.fillStyle=fg;g.beginPath();g.arc(CX,CY,RP+2,ang(m-3),ang(s1+3));g.arc(CX,CY,RP-.8*UP,ang(s1+3),ang(m-3),true);g.closePath();g.fill();
     // god rays slanting in from the opening
     const [ox,oy]=P(m+.7,CH*.8);g.save();g.beginPath();g.arc(CX,CY,RP,ang(s0-3),ang(m+.15));g.arc(CX,CY,RP+CH*UP,ang(m+.15),ang(s0-3),true);g.closePath();g.clip();g.globalCompositeOperation='lighter';
-    for(let i=0;i<4;i++){const u=m-.3-i*.75,w=.3+hsh(i,3)*.25,al=(.12+.06*Math.sin(t*.9+i*1.7))*(1-i*.18),[p1x,p1y]=P(u-w,0),[p2x,p2y]=P(u+w,0),rg=g.createLinearGradient(ox,oy,(p1x+p2x)/2,(p1y+p2y)/2);
-      rg.addColorStop(0,`rgba(${L},${al*1.6})`);rg.addColorStop(1,`rgba(${L},0)`);g.fillStyle=rg;g.beginPath();g.moveTo(ox,oy);g.lineTo(p1x,p1y);g.lineTo(p2x,p2y);g.closePath();g.fill();}
+    // v0.2.275: the light is a soft wash now. The old four hard-edged wedges read as a bright slab with straight sides.
+    const wash=g.createRadialGradient(ox,oy,UP*.15,ox,oy,CH*UP*1.7);
+    wash.addColorStop(0,`rgba(${L},.46)`);wash.addColorStop(.3,`rgba(${L},.22)`);wash.addColorStop(.65,`rgba(${L},.07)`);wash.addColorStop(1,`rgba(${L},0)`);
+    g.fillStyle=wash;g.fill();
+    // v0.2.275: one soft wash, nothing with a straight or narrow edge (tall thin "shafts" read as a glowing bar)
     for(let k=0;k<16;k++){const u=(t*.05+hsh(k,1))%1,[x,y]=P(m-.4-hsh(k,2)*3.6,.3+u*3.4+Math.sin(t+k)*.1);g.fillStyle=`rgba(${L},${.5*Math.sin(u*Math.PI)})`;g.beginPath();g.arc(x,y,1+hsh(k,4)*1.5,0,Math.PI*2);g.fill();}
     g.restore();
     // the craggy rock lip where the roof ends
@@ -715,15 +729,16 @@ function phGemVal(b,L){return b&&b.cleared?(+L===1?1.5:((b.dust||0)>=.999?1:.5))
     g.save();poly(pts.map(q=>[q[0],q[1]]));g.clip();g.strokeStyle='rgba(0,0,0,.25)';g.lineWidth=2;
     for(let k=0;k<4;k++){g.beginPath();for(let i=0;i<=6;i++){const [x,y]=P(m-.9+i*.3-k*.25,CH+.2+k*.9+(hsh(i+k*7,3)-.5)*.25);i?g.lineTo(x,y):g.moveTo(x,y);}g.stroke();}g.restore();
     // daylight rim on the outer edge, cave glow on the inner one
-    g.lineWidth=2.5;g.strokeStyle=`rgba(${L},.85)`;g.beginPath();pts.slice(5,17).forEach((q,i)=>i?g.lineTo(q[0],q[1]):g.moveTo(q[0],q[1]));g.stroke();
-    g.strokeStyle=C.glow+'77';g.lineWidth=1.5;g.beginPath();pts.slice(0,6).forEach((q,i)=>i?g.lineTo(q[0],q[1]):g.moveTo(q[0],q[1]));g.stroke();
+    // v0.2.275: three passes instead of one hard stroke, so the edge glows instead of reading as a neon strip
+    // v0.2.275: no hard rim highlight on the mouth's edge — the daylight wash above does the work now
+    g.strokeStyle=C.glow+'55';g.lineWidth=1.4;g.beginPath();pts.slice(0,6).forEach((q,i)=>i?g.lineTo(q[0],q[1]):g.moveTo(q[0],q[1]));g.stroke();
     // each world dresses its doorway: glowing moonstone crystals, icicles + snow, or dripping lava
     if(pl===0){[[-.3,-.55,-.2],[.26,-1.25,.15],[.6,-.8,.4]].forEach(([ds,h,tl],k)=>{const gl=.6+.4*Math.sin(t*2+k*2),[x,y,f]=P(m+ds,CH+h);g.save();g.translate(x,y);g.rotate(f+Math.PI+tl);
         const r=UP*(.32+k*.06),hg=g.createRadialGradient(0,-r*.5,0,0,-r*.5,r*1.8);hg.addColorStop(0,C.glow+'88');hg.addColorStop(1,C.glow+'00');g.globalAlpha=gl;g.fillStyle=hg;g.beginPath();g.arc(0,-r*.5,r*1.8,0,Math.PI*2);g.fill();g.globalAlpha=1;
         [[-r*.35,.7],[0,1],[r*.35,.6]].forEach(([dx,sc])=>{g.fillStyle=C.glow;g.beginPath();g.moveTo(dx-r*.14,0);g.lineTo(dx,-r*sc);g.lineTo(dx+r*.14,0);g.fill();g.fillStyle='rgba(255,255,255,.6)';g.beginPath();g.moveTo(dx-r*.05,0);g.lineTo(dx,-r*sc*.9);g.lineTo(dx+r*.02,0);g.fill();});g.restore();});}
     if(pl===1){for(let k=0;k<11;k++){const ds=-.55+k*.15,h0=lipH(lip,ds)-.02,len=.18+hsh(k,9)*.45,[x1,y1]=P(m+ds-.035,h0),[x2,y2]=P(m+ds+.035,h0),[x3,y3]=P(m+ds,h0-len);
         g.fillStyle='rgba(230,250,255,.92)';g.beginPath();g.moveTo(x1,y1);g.lineTo(x3,y3);g.lineTo(x2,y2);g.fill();if(hsh(k,10)<.35){const tw=.5+.5*Math.sin(t*5+k);g.fillStyle=`rgba(255,255,255,${tw})`;g.beginPath();g.arc(x3,y3,1.5+tw,0,Math.PI*2);g.fill();}}
-      g.strokeStyle='#ffffff';g.lineWidth=UP*.12;g.lineCap='round';g.beginPath();pts.slice(8,11).forEach((q,i)=>i?g.lineTo(q[0],q[1]):g.moveTo(q[0],q[1]));g.stroke();g.lineCap='butt';}
+      g.strokeStyle='rgba(230,250,255,.45)';g.lineWidth=Math.max(1.6,UP*.05);g.lineCap='round';g.beginPath();pts.slice(8,11).forEach((q,i)=>i?g.lineTo(q[0],q[1]):g.moveTo(q[0],q[1]));g.stroke();g.lineCap='butt';}
     if(pl===2){[-.12,.26,.62].forEach((ds,k)=>{const h0=lipH(lip,ds),[x,y]=P(m+ds,h0),gl=.6+.4*Math.sin(t*3+k);const dg=g.createRadialGradient(x,y,0,x,y,UP*.45);dg.addColorStop(0,`rgba(255,170,60,${.7*gl})`);dg.addColorStop(1,'rgba(255,80,20,0)');g.fillStyle=dg;g.beginPath();g.arc(x,y,UP*.45,0,Math.PI*2);g.fill();
         const u=(t*.7+k*.37)%1,[dx,dy]=P(m+ds,h0-.1-u*u*CH*.9);g.fillStyle=`rgba(255,${150+60*(1-u)|0},40,${1-u*.6})`;g.beginPath();g.ellipse(dx,dy,2.2,3.4,0,0,Math.PI*2);g.fill();});
       g.strokeStyle='rgba(255,120,40,.75)';g.lineWidth=2;g.beginPath();pts.slice(1,9).forEach((q,i)=>i?g.lineTo(q[0],q[1]):g.moveTo(q[0],q[1]));g.stroke();}
@@ -1328,7 +1343,10 @@ function phGemVal(b,L){return b&&b.cleared?(+L===1?1.5:((b.dust||0)>=.999?1:.5))
     if(lv.cp!=null&&lv.cp>s0-1&&lv.cp<s1+1){const [x,y,f]=P(lv.cp,0),on=R.cpHit,pu=.5+.5*Math.sin(t*3);g.save();g.translate(x,y);g.rotate(f);
       const hU=UP*1.1,base=UP*.34,gc=on?'150,220,255':'90,230,140';
       // glow: gentle while green, big and bright once lit (plus a beam of light)
-      if(on){const bg3=g.createLinearGradient(0,0,0,-hU*4);bg3.addColorStop(0,'rgba(190,235,255,.5)');bg3.addColorStop(1,'rgba(190,235,255,0)');g.fillStyle=bg3;g.beginPath();g.moveTo(-base*1.1,0);g.lineTo(-base*.4,-hU*4);g.lineTo(base*.4,-hU*4);g.lineTo(base*1.1,0);g.fill();}
+      if(on){const bg3=g.createLinearGradient(0,0,0,-hU*3.2);bg3.addColorStop(0,'rgba(190,235,255,.3)');bg3.addColorStop(.5,'rgba(190,235,255,.1)');bg3.addColorStop(1,'rgba(190,235,255,0)');
+        // v0.2.275: a soft, short glow instead of a tall beam (the beam read as a bright column through the cave mouth)
+        const beam=g.createRadialGradient(0,-hU*.35,0,0,-hU*.35,hU*1.9);beam.addColorStop(0,'rgba(190,235,255,.42)');beam.addColorStop(.55,'rgba(190,235,255,.12)');beam.addColorStop(1,'rgba(190,235,255,0)');
+        g.fillStyle=beam;g.beginPath();g.ellipse(0,-hU*.5,base*2.6,hU*1.9,0,0,Math.PI*2);g.fill();}
       const gr2=on?hU*2.1:hU*.9,hg=g.createRadialGradient(0,-hU*.45,0,0,-hU*.45,gr2);hg.addColorStop(0,`rgba(${gc},${on?.55+.25*pu:.22+.1*pu})`);hg.addColorStop(1,`rgba(${gc},0)`);g.fillStyle=hg;g.beginPath();g.arc(0,-hU*.45,gr2,0,Math.PI*2);g.fill();
       g.fillStyle=PH_THEME[lv.P.planet].crust;g.beginPath();g.ellipse(0,-UP*.04,base*1.6,UP*.17,0,Math.PI,Math.PI*2);g.fill();
       // three rounded gems: a big one in the middle, two smaller ones leaning out a little

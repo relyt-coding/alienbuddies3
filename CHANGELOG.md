@@ -2,6 +2,11 @@
 
 Newest first. Maintained by sync-alienbuddies.ps1.
 
+## v0.2.275 - 2026-11-29 00:12
+- The cave mouth's daylight is soft now: the four hard-edged light wedges are a single soft wash, the bright edge where the sky met the cave is feathered, and the white trim on the mouth's rim is a faint line instead of a neon strip.
+- The checkpoint crystal's light is a soft glow instead of a tall beam that read as a bright column.
+- Foreground shapes are a little more present: slightly bigger, a touch more often, with a thin rim of sky light so they read as shapes in front of the camera.
+
 ## v0.2.274 - 2026-11-28 23:55
 - Stalactites hang straight down from the cave roof and are actually joined to it now (they used to lean with the curve of the planet and could float a little under the roof).
 - More varied skylines: background landmarks mix from the whole set instead of the same three per level, some are mirrored, slightly different sizes, pushed further back and spaced out more, plus a new boulder cluster — so the arch is no longer everywhere.

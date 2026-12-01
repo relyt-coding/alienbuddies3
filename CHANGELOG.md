@@ -2,6 +2,13 @@
 
 Newest first. Maintained by sync-alienbuddies.ps1.
 
+## v0.2.315 - 2026-12-01 08:47
+- The Luna Moth is a proper boss now, not the world 2 fight with a new name. It is drawn as a moth with moon spots on its wings and glowing eyes, and it has its own fight.
+- It uses TWO attacks that alternate every three beats. SWOOP: it skims the ground, so you jump over it. STOOP: it drops straight down on you, so you have to STAY on the ground. A pale column and a falling chevron tells you a stoop is coming.
+- That is what low gravity is for: a jump lasts two beats here, so the hang time is the thing you have to judge. Jump too late for a swoop and you are still floating when the stoop lands.
+- Five waves, and the first one is always a swoop, so the fight opens with the move you already know.
+- The dark shapes at the edges of the screen were pointed near-black wedges with a bright rim, which is the black pizza slice you kept seeing. They are rounded, soft foreground hills now.
+
 ## v0.2.314 - 2026-12-01 08:36
 - Moonbeam Bounce (level 1-3) gets going much faster. It is about a third shorter, and low gravity turns up in the first half instead of near the end.
 - It has a boss now: the Luna Moth. The whole fight happens in low gravity, so the floaty moon leaps from the first half are the thing that carries you over its strikes.

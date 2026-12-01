@@ -245,9 +245,11 @@ function phGemVal(b,L){return b&&b.cleared?(+L===1?1.5:((b.dust||0)>=.999?1:.5))
     const c=getCtx(),cp=fromCp?R.lv.cp:0;
     clearInterval(R.sched);
     R.attempt++;R.S=phNewState();R.idleS=null;R.ei=0;R.inputs=[];R.dead=null;R.won=0;R.trail=[];R.rings=[];
+    // v0.2.315: the level 3 fight runs in three-beat waves, because every jump lasts two beats in low gravity
+    const step3=R.lv.P.lvl===3?3:2;
     R.arena=R.lv.arena!=null?{at:R.lv.arena,energy:0,hp:R.lv.P.lvl===11?3:null,attacks:[],shots:[],nextAt:4,lastClick:-9,hitT:0,won:false,
       // v0.2.261: a fight now has a shape: waves count up, the boss winds up before every strike, and the last stretch sends pairs
-      dodged:0,total:Math.max(1,Math.floor((R.lv.end-R.lv.arena-4)/2)+1),wind:0,recoil:0,downT:0}:null;
+      dodged:0,total:Math.max(1,Math.floor((R.lv.end-R.lv.arena-4)/step3)+1),step:step3,wind:0,recoil:0,downT:0}:null;
     if(fromCp){const k=R.cpSnap;R.S.s=cp;R.got=new Set(k.got);R.graded=new Set(k.graded);R.combo=0;R.maxCombo=k.maxCombo;R.timing=R.timing.slice(0,k.timing);R.onBeat=Object.assign({},k.onBeat);
       // restart the music from the checkpoint crystal, with a two-click count-in
       R.T0=c.currentTime+.25+2*R.beat-cp*R.beat;const at=cp*R.beat-1e-6;while(R.ei<R.lv.song.events.length&&R.lv.song.events[R.ei].t<at)R.ei++;
@@ -464,18 +466,31 @@ function phGemVal(b,L){return b&&b.cleared?(+L===1?1.5:((b.dust||0)>=.999?1:.5))
       R.texts.push({s:A.at+1.2,h:3.9,txt:lv.P.lvl===7?'FROST SCORPION':lv.P.lvl===3?'LUNA MOTH':'MAGMA BLOOM',col:'#ffd166',life:2.2,sz:1.5});
       try{phSnd('special',.7);}catch(e){}}
     // ── waves: one every 2 beats; from the halfway point every third wave is a PAIR (a second strike 1.25 beats later) ──
+    // ── waves ─────────────────────────────────────────────────────────────────────────────
+    //  v0.2.315: THE LUNA MOTH (level 3) fights in three-beat waves that ALTERNATE two attacks:
+    //    SWOOP - it skims the ground, so you dodge by being in the air (the usual rule)
+    //    STOOP - it drops on your head, so you dodge by being on the ground. Jump into it and it lands.
+    //  With every jump lasting two beats in low gravity, the hang time is the thing you have to judge: one
+    //  jump covers a swoop but leaves you floating for the next stoop if you take it too late.
+    const moth=A.step===3;
     while(A.nextAt<=ab+1){
       const t=A.at+A.nextAt;
-      A.attacks.push({t,hit:t+.5,res:false,idx:Math.round(A.nextAt/2)});
-      const half=Math.ceil(A.total/2)+1;
-      if(Math.round(A.nextAt/2)>=half&&Math.round(A.nextAt/2)%3===0)A.attacks.push({t:t+1.25,hit:t+1.25+.5,res:false,idx:Math.round(A.nextAt/2),pair:true});
-      A.nextAt+=2;
+      const idx=Math.round(A.nextAt/A.step);
+      if(moth){
+        // the first wave is always a SWOOP (jump), then they alternate
+        A.attacks.push({t,hit:t+.5,res:false,idx,high:(idx%2===0)});
+      }else{
+        A.attacks.push({t,hit:t+.5,res:false,idx});
+        const half=Math.ceil(A.total/2)+1;
+        if(idx>=half&&idx%3===0)A.attacks.push({t:t+1.25,hit:t+1.25+.5,res:false,idx,pair:true});
+      }
+      A.nextAt+=A.step;
     }
-    // ── resolution: airborne = a clean dodge (bank energy), grounded = back to the crystal ──
+    // ── resolution: airborne dodges a swoop; grounded dodges a stoop (v0.2.315) ──
     A.attacks.forEach(a=>{if(a.res||tau()<a.hit)return;a.res=true;
-      const ok=S.h>.22;a.dodged=ok;
+      const ok=a.high?(S.h<=.30):(S.h>.22);a.dodged=ok;
       if(ok){A.energy=Math.min(1,A.energy+.34);A.dodged++;
-        burst(S.s,S.h+.2,'#9ff6ff',12,.9);try{phSnd('hihat',.35);}catch(e){}}
+        burst(S.s,S.h+.2,a.high?'#cdbcff':'#9ff6ff',12,.9);try{phSnd('hihat',.35);}catch(e){}}
       else arenaHit();});
     A.shots.forEach(sh=>{if(sh.res||tau()<sh.hit)return;sh.res=true;
       if(A.hp!=null){A.hp--;A.recoil=1;R.shake=10;burst(A.at+2.4,1.6,'#bff6ff',22,1.3);
@@ -540,16 +555,25 @@ function phGemVal(b,L){return b&&b.cleared?(+L===1?1.5:((b.dust||0)>=.999?1:.5))
       if(x<W*.06||x>W*.94)continue;
       const bx=side<0?Math.min(x,W*.22):Math.max(x,W*.78);
       const sz=UP*(1.4+hsh(k,44)*1.0);
-      g.save();g.translate(bx+side*UP*.5,fy+UP*.6);g.rotate(side*(.1+hsh(k,45)*.14));
-      g.globalAlpha=.62;g.fillStyle=pl===2?'#070302':pl===1?'#050c16':'#05050b';
-      g.beginPath();g.moveTo(-sz*.55,sz*.25);
-      g.quadraticCurveTo(-sz*.44,-sz*.42,-sz*.1,-sz*.95);
-      g.quadraticCurveTo(sz*.14,-sz*.5,sz*.5,sz*.25);
+      // v0.2.315: these used to be pointed near-black wedges with a bright rim, which read as a slice of
+      // pizza stuck to the camera. Now they are soft, rounded foreground hills: no outline, a little
+      // transparent, and the shape comes from three overlapping humps.
+      g.save();g.translate(bx+side*UP*.5,fy+UP*.62);g.rotate(side*(.04+hsh(k,45)*.05));
+      g.globalAlpha=.5;g.fillStyle=pl===2?'#0a0504':pl===1?'#07101b':'#08080f';
+      g.beginPath();g.moveTo(-sz*.72,sz*.3);
+      g.quadraticCurveTo(-sz*.66,-sz*.18,-sz*.34,-sz*.4);
+      g.quadraticCurveTo(-sz*.14,-sz*.56,-sz*.02,-sz*.72);
+      g.quadraticCurveTo(sz*.12,-sz*.5,sz*.3,-sz*.34);
+      g.quadraticCurveTo(sz*.58,-sz*.12,sz*.72,sz*.3);
       g.closePath();g.fill();
-      // a thin rim of the sky's light along the top so it reads as a shape in front of the camera, not a smudge
-      g.globalAlpha=.28;g.strokeStyle=pl===2?'#ff8a4a':pl===1?'#9fd8ff':'#b9b0ff';g.lineWidth=1.4;
-      g.beginPath();g.moveTo(-sz*.46,sz*.12);g.quadraticCurveTo(-sz*.4,-sz*.4,-sz*.1,-sz*.9);g.quadraticCurveTo(sz*.12,-sz*.48,sz*.42,sz*.12);g.stroke();
-      g.globalAlpha=.22;g.fillStyle='#000';g.beginPath();g.ellipse(0,sz*.2,sz*.62,sz*.17,0,0,Math.PI*2);g.fill();
+      // a whisper of the sky's light along the top, no hard line
+      const hg=g.createLinearGradient(0,-sz*.72,0,sz*.1);
+      hg.addColorStop(0,pl===2?'rgba(255,150,90,.22)':pl===1?'rgba(160,215,255,.18)':'rgba(180,170,255,.16)');
+      hg.addColorStop(1,'rgba(0,0,0,0)');
+      g.globalAlpha=.5;g.fillStyle=hg;
+      g.beginPath();g.moveTo(-sz*.72,sz*.3);g.quadraticCurveTo(-sz*.66,-sz*.18,-sz*.34,-sz*.4);
+      g.quadraticCurveTo(-sz*.14,-sz*.56,-sz*.02,-sz*.72);g.quadraticCurveTo(sz*.12,-sz*.5,sz*.3,-sz*.34);
+      g.quadraticCurveTo(sz*.58,-sz*.12,sz*.72,sz*.3);g.closePath();g.fill();
       g.globalAlpha=1;g.restore();
     }
   }
@@ -1131,6 +1155,60 @@ function phGemVal(b,L){return b&&b.cleared?(+L===1?1.5:((b.dust||0)>=.999?1:.5))
     g.restore();
     g.restore();
   }
+  // v0.2.315: THE LUNA MOTH - world 1's boss. Moth wings with a moon spot, a fluffy collar, feathery antennae
+  //   and glowing eyes. It reads the same wind-up as the other bosses, so the pose tells you a strike is coming.
+  function drawLunaMoth(sc,t,pulse){
+    const A=R.arena||{},wind=A.wind||0,flap=Math.sin(t*7.5+wind*1.6);
+    g.save();g.lineJoin='round';g.lineCap='round';
+    // wings, behind the body, beating
+    [-1,1].forEach(side=>{
+      g.save();g.translate(side*sc*.16,-sc*.12);g.rotate(side*(.10+.36*flap));
+      const wg=g.createLinearGradient(0,0,side*sc*1.1,sc*.6);
+      wg.addColorStop(0,'#f6efff');wg.addColorStop(.5,'#cdbcff');wg.addColorStop(1,'#7f6cc0');
+      g.fillStyle=wg;g.strokeStyle='#241a3a';g.lineWidth=Math.max(2,sc*.05);
+      g.beginPath();g.ellipse(side*sc*.55,-sc*.1,sc*.6,sc*.42,side*.18,0,Math.PI*2);g.fill();g.stroke();
+      g.beginPath();g.ellipse(side*sc*.42,sc*.34,sc*.4,sc*.28,side*-.12,0,Math.PI*2);g.fill();g.stroke();
+      // the moon spot that gives it its name
+      g.fillStyle='rgba(255,255,255,.8)';g.beginPath();g.arc(side*sc*.6,-sc*.16,sc*.13,0,Math.PI*2);g.fill();
+      g.fillStyle='rgba(120,110,190,.5)';g.beginPath();g.arc(side*sc*.6,-sc*.16,sc*.07,0,Math.PI*2);g.fill();
+      g.restore();
+    });
+    // body
+    const bg=g.createLinearGradient(0,-sc*.55,0,sc*.5);
+    bg.addColorStop(0,'#f1e9ff');bg.addColorStop(1,'#8d7bc4');
+    g.fillStyle=bg;g.strokeStyle='#241a3a';g.lineWidth=Math.max(2,sc*.05);
+    g.beginPath();g.ellipse(0,0,sc*.2,sc*.48,0,0,Math.PI*2);g.fill();g.stroke();
+    // fluffy collar
+    for(let i=0;i<5;i++){const a=Math.PI*(.2+i*.15);
+      g.beginPath();g.arc(Math.cos(a)*sc*.16,-sc*.3-Math.sin(a)*sc*.07,sc*.1,0,Math.PI*2);g.fillStyle='#e4dbff';g.fill();}
+    // antennae with bright tips
+    g.strokeStyle='#241a3a';g.lineWidth=Math.max(1.6,sc*.032);
+    [-1,1].forEach(side=>{
+      g.beginPath();g.moveTo(side*sc*.07,-sc*.44);g.quadraticCurveTo(side*sc*.26,-sc*.84,side*sc*.44,-sc*.9);g.stroke();
+      g.fillStyle='#ffe9a8';g.beginPath();g.arc(side*sc*.45,-sc*.91,sc*.055,0,Math.PI*2);g.fill();});
+    // head and eyes
+    g.fillStyle='#f8f2ff';g.strokeStyle='#241a3a';g.lineWidth=Math.max(2,sc*.05);
+    g.beginPath();g.arc(0,-sc*.42,sc*.19,0,Math.PI*2);g.fill();g.stroke();
+    [-1,1].forEach(side=>{
+      const eg=g.createRadialGradient(side*sc*.07,-sc*.44,0,side*sc*.07,-sc*.44,sc*.1);
+      eg.addColorStop(0,'#ffffff');eg.addColorStop(.45,'#b7f7ff');eg.addColorStop(1,'#2f6a96');
+      g.fillStyle=eg;g.beginPath();g.arc(side*sc*.07,-sc*.44,sc*.085,0,Math.PI*2);g.fill();});
+    // a pale halo while it winds up
+    if(pulse>0){g.globalAlpha=Math.min(.55,pulse*.45);g.fillStyle='#cdbcff';
+      g.beginPath();g.arc(0,0,sc*1.15,0,Math.PI*2);g.fill();g.globalAlpha=1;}
+    g.restore();
+  }
+  // test mode only: paint the moth onto the game canvas and hand back a PNG of it, so the art can be checked
+  // without playing a whole fight (it is the same drawing call the arena uses)
+  if(typeof TEST_MODE!=='undefined'&&TEST_MODE)window.__phMothPreview=function(t,pu){
+    try{
+      g.save();g.setTransform(1,0,0,1,0,0);
+      g.fillStyle='#0a0a18';g.fillRect(0,0,cv.width,cv.height);
+      g.translate(cv.width/2,cv.height/2);
+      drawLunaMoth(cv.height*.26,t==null?1.2:t,pu==null?.45:pu);
+      const url=cv.toDataURL('image/png');g.restore();return url;
+    }catch(e){return 'ERR '+e.message;}
+  };
   function drawLavaPlant(sc,t,pulse){
     const A=R.arena||{},wind=A.wind||0,open=.5+.5*wind,live=1+.05*Math.sin(t*2.4);
     g.save();g.scale(sc,sc*live);g.lineCap='round';g.lineJoin='round';
@@ -1198,6 +1276,16 @@ function phGemVal(b,L){return b&&b.cleared?(+L===1?1.5:((b.dust||0)>=.999?1:.5))
       if(u<a.t-1.6||u>a.hit+.42)return;
       if(u<a.hit){
         const k=Math.max(0,Math.min(1,(u-(a.t-1.6))/1.6));
+        if(a.high){
+          // v0.2.315: STOOP - a pale column over you with a chevron falling down it. Stay on the ground.
+          const cg=g.createLinearGradient(px,py-UP*3.2,px,py);
+          cg.addColorStop(0,'rgba(205,188,255,0)');cg.addColorStop(1,`rgba(205,188,255,${.12+.42*k})`);
+          g.save();g.fillStyle=cg;g.fillRect(px-BP*.3,py-UP*3.2,BP*.6,UP*3.2);
+          g.strokeStyle=`rgba(240,232,255,${.45+.5*k})`;g.lineWidth=Math.max(2,BP*.045);g.lineJoin='round';
+          const cy=py-UP*(3.0-2.1*k),cw=BP*(.2+.1*k);
+          g.beginPath();g.moveTo(px-cw,cy);g.lineTo(px+cw,cy);g.lineTo(px,cy+UP*.32);g.closePath();g.stroke();
+          g.restore();
+        }else{
         const rx=BP*(1.05*(1-k)+.28),ry=rx*.34;
         g.save();
         g.strokeStyle=`rgba(255,${Math.round(226-90*k)},${Math.round(140-90*k)},${.3+.6*k})`;
@@ -1207,14 +1295,16 @@ function phGemVal(b,L){return b&&b.cleared?(+L===1?1.5:((b.dust||0)>=.999?1:.5))
         g.restore();
         // the attack itself, travelling in from the boss with a shadow under it
         const p=Math.max(0,Math.min(1,(u-a.t)/.5));
+        const mothA=lv.P.lvl===3;
         const s=A.at+2.5-2.5*p;
         const [ax,ay]=P(s,.15+Math.sin(p*Math.PI)*.6);
         const [sx2,sy2]=P(s,0);
         g.save();g.fillStyle=`rgba(0,0,0,${.28*p})`;g.beginPath();g.ellipse(sx2,sy2,BP*.24*p,BP*.09*p,0,0,Math.PI*2);g.fill();g.restore();
         g.save();g.translate(ax,ay);g.rotate(bf*.3);
-        g.shadowColor=lv.P.planet===1?'#7fe8ff':'#ff6a1a';g.shadowBlur=16;
-        g.fillStyle=lv.P.planet===1?'rgba(150,235,255,.95)':'rgba(255,150,60,.95)';
+        g.shadowColor=mothA?'#cdbcff':lv.P.planet===1?'#7fe8ff':'#ff6a1a';g.shadowBlur=16;
+        g.fillStyle=mothA?'rgba(225,215,255,.95)':lv.P.planet===1?'rgba(150,235,255,.95)':'rgba(255,150,60,.95)';
         g.beginPath();g.ellipse(0,0,BP*(.18+.07*p),BP*.11,0,0,Math.PI*2);g.fill();g.restore();
+        }
       }else{
         const k=Math.min(1,(u-a.hit)/.42);
         const r=BP*(.3+.9*k);
@@ -1234,7 +1324,7 @@ function phGemVal(b,L){return b&&b.cleared?(+L===1?1.5:((b.dust||0)>=.999?1:.5))
     const jit=A.wind>.8?(Math.random()-.5)*sc*.05:0;
     g.translate(jit,0);
     const s1=sc*(1+A.wind*.07-A.recoil*.1);
-    if(lv.P.planet===1)drawScorpion(s1,t,pulse+A.wind*.45);else drawLavaPlant(s1,t,pulse+A.wind*.45);
+    if(lv.P.lvl===3)drawLunaMoth(s1,t,pulse+A.wind*.45);else if(lv.P.planet===1)drawScorpion(s1,t,pulse+A.wind*.45);else drawLavaPlant(s1,t,pulse+A.wind*.45);
     g.restore();
     // ── its hits left, right over its head, and a white pop when one lands ──
     if(A.hp!=null){

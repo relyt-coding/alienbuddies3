@@ -1,8 +1,8 @@
 # Alien Buddies: notes for building
 
 <!-- ship:auto:start -->
-- Version: 0.2.314 · shipped 2026-12-01
-- Last change: Moonbeam Bounce (level 1-3) gets going much faster. It is about a third…
+- Version: 0.2.315 · shipped 2026-12-01
+- Last change: The Luna Moth is a proper boss now, not the world 2 fight with a new…
 <!-- ship:auto:end -->
 
 **In flight / next:** the Vault is EMPTY on purpose — Tyler is writing the entries and their recall questions himself in the

@@ -40,6 +40,22 @@ body.desktop-mode #accountBtn{top:14px;}
   border:1px solid #1b2733;border-radius:12px;background:#0b1218;margin-bottom:.45rem;}
 #accountModal .am-row b{font-family:'Bebas Neue',sans-serif;font-weight:400;font-size:1.05rem;letter-spacing:.1em;color:#cfe6f5;}
 #accountModal .am-row span{font-family:'Bebas Neue',sans-serif;font-size:.8rem;letter-spacing:.14em;color:#4f7f9a;}
+#accountModal .am-row[type=button]{cursor:pointer;text-align:left;width:100%;color:inherit;}
+#accountModal .am-row[type=button]:hover{border-color:#2a4a5e;background:#0d1922;}
+#accountModal .am-row[type=button] span{color:#7fe3c0;}
+#acctSheet{position:fixed;inset:0;z-index:430;display:none;align-items:center;justify-content:center;padding:1.1rem;background:rgba(0,0,0,.85);}
+#acctSheet.on{display:flex;}
+#acctSheet .as{width:100%;max-width:420px;max-height:88vh;overflow-y:auto;border-radius:18px;padding:1rem;
+  background:#0b1218;border:1px solid #2a4a5e;}
+#acctSheet .as-t{font-family:'Bebas Neue',sans-serif;font-size:1.25rem;letter-spacing:.12em;color:#9fe4ff;margin-bottom:.35rem;}
+#acctSheet p{font-family:system-ui,-apple-system,'Segoe UI',sans-serif;font-size:.92rem;line-height:1.45;color:#9aa8b4;margin:.2rem 0 .6rem;}
+#acctSheet textarea{width:100%;min-height:120px;font-family:ui-monospace,Consolas,monospace;font-size:.72rem;line-height:1.35;
+  background:#060a0e;color:#bfe6ff;border:1px solid #1b2733;border-radius:10px;padding:.5rem;resize:vertical;}
+#acctSheet .as-row{display:flex;gap:.4rem;margin-top:.55rem;}
+#acctSheet .as-btn{flex:1;font-family:'Bebas Neue',sans-serif;font-size:1rem;letter-spacing:.12em;border-radius:10px;padding:.45rem .6rem;
+  border:1px solid #26343f;background:#0d141b;color:#9fb4c2;cursor:pointer;}
+#acctSheet .as-btn.go{border-color:#7fe3c0;background:#7fe3c0;color:#08110d;}
+#acctSheet .as-msg{font-family:'Bebas Neue',sans-serif;font-size:.85rem;letter-spacing:.1em;color:#ff9a6b;min-height:1rem;margin-top:.4rem;}
 #accountModal .am-foot{display:flex;align-items:center;justify-content:space-between;gap:.5rem;margin-top:.8rem;
   font-family:'Bebas Neue',sans-serif;font-size:.8rem;letter-spacing:.12em;color:#3f5d70;}`;
   document.head.appendChild(css);
@@ -56,9 +72,9 @@ body.desktop-mode #accountBtn{top:14px;}
     panel.innerHTML=
       '<div class="am"><div class="am-head"><span class="am-t">MY ACCOUNT</span>'+
       '<button class="am-x" type="button">CLOSE</button></div>'+
-      '<p class="am-sub">Four Quad Suns lit, four paths open. This is where your file will live once it can leave your own device.</p>'+
-      '<div class="am-row"><b>SAVE CODE</b><span>SOON</span></div>'+
-      '<div class="am-row"><b>RESTORE A SAVE</b><span>SOON</span></div>'+
+      '<p class="am-sub">Four Quad Suns lit, four paths open. Carry your file to another device with a save code.</p>'+
+      '<button class="am-row" type="button" id="amSaveCode"><b>SAVE CODE</b><span>COPY →</span></button>'+
+      '<button class="am-row" type="button" id="amRestore"><b>RESTORE A SAVE</b><span>PASTE →</span></button>'+
       '<div class="am-row"><b>LEADERBOARDS</b><span>SOON</span></div>'+
       '<div class="am-row"><b>FRIENDS &amp; DAILY BEAT</b><span>SOON</span></div>'+
       '<div class="am-foot"><span class="am-ver"></span><span>PLACEHOLDER</span></div></div>';
@@ -86,4 +102,76 @@ body.desktop-mode #accountBtn{top:14px;}
   setInterval(paint,700);
   setTimeout(paint,300);
   window.accountOpen=open;
+
+  // ── save codes: the whole file as one copyable string, no server needed ──
+  const PREFIX='AB3-';
+  const enc=s=>btoa(unescape(encodeURIComponent(s)));
+  const dec=s=>decodeURIComponent(escape(atob(s)));
+  function codeOf(){
+    try{
+      if(typeof activeSlot==='undefined'||activeSlot<0)return '';
+      if(typeof autoSave==='function')autoSave();     // make sure the slot on disk is this moment
+      const raw=localStorage.getItem(SAVE_KEYS[activeSlot]);
+      return raw?PREFIX+enc(raw):'';
+    }catch(e){return '';}
+  }
+  let sheet=null;
+  function buildSheet(){
+    if(sheet)return;
+    sheet=document.createElement('div');sheet.id='acctSheet';
+    sheet.innerHTML='<div class="as"><div class="as-t"></div><p class="as-p"></p>'+
+      '<textarea spellcheck="false"></textarea><div class="as-msg"></div>'+
+      '<div class="as-row"><button class="as-btn" type="button" data-x="close">CLOSE</button>'+
+      '<button class="as-btn go" type="button" data-x="go"></button></div></div>';
+    document.body.appendChild(sheet);
+    sheet.addEventListener('click',e=>{if(e.target===sheet)sheet.classList.remove('on');});
+    sheet.querySelector('[data-x=close]').addEventListener('click',()=>sheet.classList.remove('on'));
+  }
+  function openExport(){
+    buildSheet();
+    const code=codeOf();
+    sheet.querySelector('.as-t').textContent='SAVE CODE';
+    sheet.querySelector('.as-p').textContent='This is your whole file as text. Copy all of it and keep it somewhere private. Anyone holding it can play your file.';
+    const ta=sheet.querySelector('textarea');ta.value=code;ta.readOnly=true;
+    const msg=sheet.querySelector('.as-msg');msg.textContent=code?'':'Open a save file first.';
+    const go=sheet.querySelector('[data-x=go]');go.textContent='COPY';
+    go.onclick=async()=>{
+      try{await navigator.clipboard.writeText(code);msg.style.color='#7fe3c0';msg.textContent='COPIED · '+(code.length/1024).toFixed(1)+' KB';}
+      catch(e){ta.focus();ta.select();msg.style.color='#ffd23f';msg.textContent='Press Ctrl+C to copy the selected text.';}
+    };
+    sheet.classList.add('on');
+  }
+  function openRestore(){
+    buildSheet();
+    sheet.querySelector('.as-t').textContent='RESTORE A SAVE';
+    sheet.querySelector('.as-p').textContent='Paste a save code and press RESTORE. Your current file is kept as a backup first, and the game reloads.';
+    const ta=sheet.querySelector('textarea');ta.value='';ta.readOnly=false;
+    const msg=sheet.querySelector('.as-msg');msg.textContent='';msg.style.color='#ff9a6b';
+    const go=sheet.querySelector('[data-x=go]');go.textContent='RESTORE';
+    go.onclick=()=>{
+      if(go.dataset.armed!=='1'){go.dataset.armed='1';go.textContent='REPLACE MY FILE?';msg.textContent='Press again to replace the file you are playing.';return;}
+      applyCode(ta.value,msg);
+    };
+    sheet.classList.add('on');
+  }
+  function applyCode(code,msg){
+    code=String(code||'').replace(/\s+/g,'');
+    if(code.indexOf(PREFIX)!==0){msg.textContent='That is not a save code.';return false;}
+    let data=null;
+    try{data=JSON.parse(dec(code.slice(PREFIX.length)));}catch(e){msg.textContent='That code is damaged.';return false;}
+    if(!data||typeof data.score!=='number'||!data.drum||typeof data.totalAliens!=='number'){msg.textContent='That code is not one of our files.';return false;}
+    if(typeof activeSlot==='undefined'||activeSlot<0){msg.textContent='Open a save file first.';return false;}
+    try{
+      const cur=localStorage.getItem(SAVE_KEYS[activeSlot]);
+      if(cur)localStorage.setItem('ab2_restoreBackup_'+activeSlot,cur);
+      localStorage.setItem(SAVE_KEYS[activeSlot],JSON.stringify(Object.assign({},data,{ts:Date.now()})));
+    }catch(e){msg.textContent='Could not write the save.';return false;}
+    msg.style.color='#7fe3c0';msg.textContent='RESTORED · reloading';
+    setTimeout(()=>location.reload(),500);
+    return true;
+  }
+  document.addEventListener('click',e=>{
+    if(e.target&&e.target.id==='amSaveCode')openExport();
+    if(e.target&&e.target.id==='amRestore')openRestore();
+  });
 })();

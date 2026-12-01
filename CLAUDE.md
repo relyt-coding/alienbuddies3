@@ -1,8 +1,8 @@
 # Alien Buddies: notes for building
 
 <!-- ship:auto:start -->
-- Version: 0.2.300 · shipped 2026-11-30
-- Last change: Lighting all four Quad Suns now opens the ACCOUNT button in the top…
+- Version: 0.2.301 · shipped 2026-11-30
+- Last change: SAVE CODE is real. MY ACCOUNT turns your whole file into one long bit…
 <!-- ship:auto:end -->
 
 **In flight / next:** the Vault is EMPTY on purpose — Tyler is writing the entries and their recall questions himself in the

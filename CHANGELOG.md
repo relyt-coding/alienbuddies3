@@ -2,6 +2,12 @@
 
 Newest first. Maintained by sync-alienbuddies.ps1.
 
+## v0.2.301 - 2026-12-01 01:49
+- SAVE CODE is real. MY ACCOUNT turns your whole file into one long bit of text with a COPY button. Keep it somewhere private: anyone holding it can play your file.
+- RESTORE A SAVE is real too. Paste a code, press RESTORE, and press once more to confirm. Your current file is copied to a backup slot before anything is replaced, then the game reloads straight into the restored file.
+- Both live behind the ACCOUNT button, which opens once all four Quad Suns are lit.
+- Leaderboards and friends stay marked SOON. They need a server; save codes do not.
+
 ## v0.2.300 - 2026-12-01 00:53
 - Lighting all four Quad Suns now opens the ACCOUNT button in the top right corner. Four suns, four paths, and the account is the reward for having the whole toolkit.
 - It carries a dot until you open it once, so it still works as the "something new" corner.

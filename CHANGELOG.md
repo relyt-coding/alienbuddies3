@@ -2,6 +2,11 @@
 
 Newest first. Maintained by sync-alienbuddies.ps1.
 
+## v0.2.298 - 2026-12-01 00:33
+- On a phone the Explore tab now goes straight to the tree. It used to open the old Fusebox page first, which only held the "Explore the galaxies" button, so it was two taps for one thing.
+- Before the galaxies are open the page still exists, because that is where the button lives.
+- The docking is desktop only, as you said. Phone keeps the two bottom tabs: Bunker on the left, Explore on the right.
+
 ## v0.2.297 - 2026-12-01 00:24
 - The Fusebox sidebar is gone on a computer. Its one gutter on the right is now EXPLORE: the skill tree docked there, about a third of the screen, so you can buy without leaving the drum page.
 - It is the same tree. FULL SCREEN in its corner puts it back in the big view; closing that docks it again.

@@ -85,10 +85,16 @@ body.explore-docked #exploreDock{display:flex;}
     const _c=closeSkillTree;
     window.closeSkillTree=function(){const r=_c.apply(this,arguments);setTimeout(dockNow,60);return r;};
   }
-  // the EXPLORE tab (the old Fusebox button): when the gutter is docked it opens the tree full screen instead
+  // the EXPLORE tab (the old Fusebox button):
+  //   computer, docked   -> open the tree full screen
+  //   phone, tree open   -> straight to the full screen tree, there is no shop page worth a stop any more
   if(typeof openStore==='function'){
     const _s=openStore;
-    window.openStore=function(){if(mounted){expand();return;}return _s.apply(this,arguments);};
+    window.openStore=function(){
+      if(mounted){expand();return;}
+      if(!desk()&&treeOn()&&typeof openSkillTree==='function'){openSkillTree();return;}
+      return _s.apply(this,arguments);
+    };
   }
 
   // the labels: this page is the door to the tree now, not a shop

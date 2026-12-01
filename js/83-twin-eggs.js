@@ -132,6 +132,9 @@
   }
   function tap(){
     if(!egg||egg._lit)return;
+    // v0.2.313: not while the egg is still rolling in (about 1.3 s). Tapping mid-roll made it vanish for a
+    // beat and the hatch started from nowhere. Wait for it to land.
+    if(egg.classList.contains('rolling'))return;
     if(totalAliens>=LAST){openBunkerNow();return;}   // first 99 hatched: the next eggs come from the incubator in the Bunker
     if(score<cost()){egg._shake=1;const tg=egg.querySelector('.pe-tag');tg.classList.remove('bump');void tg.offsetWidth;tg.classList.add('bump');return;}
     // v0.2.209: the lamp clicks on and warms the egg first, so the hatch screen opens with its lamp already on (tap to hatch right away)

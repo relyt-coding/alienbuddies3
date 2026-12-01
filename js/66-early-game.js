@@ -166,6 +166,9 @@
   let eggFrames=0;
   function tapEgg(){
     if(!eggOn||eggFlying)return;
+    // v0.2.313: not while it is still rolling in. Hatching mid-roll made the egg vanish for a beat and the
+    // sparkle started from nowhere. Wait for it to land (about a second).
+    if(egg.classList.contains('rolling'))return;
     if(score<eggCost()){
       // not yet: a nudge, a knock, and the price tag pops
       eggShake=1;const tg=egg.querySelector('.pe-tag');tg.classList.remove('bump');void tg.offsetWidth;tg.classList.add('bump');

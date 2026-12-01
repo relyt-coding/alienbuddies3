@@ -154,16 +154,20 @@
     asteroid(g){glow(g,50,52,42,'rgb(255,170,110)',.2);
       g.beginPath();[[50,18],[72,24],[84,46],[78,70],[56,84],[30,80],[16,58],[22,32]].forEach(([x,y],i)=>i?g.lineTo(x,y):g.moveTo(x,y));g.closePath();g.fillStyle=rg(g,46,46,38,['#d8b9a0','#9a6a4a','#4f3020']);g.fill();ink(g);
       [[40,40,7],[62,58,9],[36,66,5],[66,34,4]].forEach(([x,y,r])=>{g.fillStyle='rgba(60,30,20,.5)';g.beginPath();g.arc(x,y,r,0,TAU);g.fill();g.fillStyle='rgba(255,230,210,.35)';g.beginPath();g.arc(x-1.5,y-1.5,r*.55,0,TAU);g.fill();});shine(g,34,30,4);},
-    bolt(g){   // v0.2.201: a chunkier, cleaner bolt: one bold shape, a lighter left facet, a darker right facet, no thin lines
-      glow(g,50,50,46,'rgb(255,230,80)',.4);
-      const P=[[42,6],[72,6],[58,38],[78,38],[34,95],[45,55],[24,55]];
-      const path=()=>{g.beginPath();P.forEach(([x,y],i)=>i?g.lineTo(x,y):g.moveTo(x,y));g.closePath();};
-      g.save();g.translate(3,3);path();g.fillStyle='rgba(60,20,40,.45)';g.fill();g.restore();
-      path();g.fillStyle='#ffd21f';g.fill();
-      g.save();path();g.clip();
-      g.fillStyle='#fff3a6';g.beginPath();g.moveTo(42,6);g.lineTo(55,6);g.lineTo(37,55);g.lineTo(24,55);g.closePath();g.fill();     // lit left edge
-      g.fillStyle='#f39a12';g.beginPath();g.moveTo(58,38);g.lineTo(78,38);g.lineTo(34,95);g.lineTo(52,50);g.closePath();g.fill();  // shaded lower right
-      g.restore();path();ink(g,4);},
+    bolt(g){   // v0.2.313: rebuilt for the card, where it is shown big.
+      //   The outline is a FILLED shape behind the bolt, not a 4px stroke (a stroke on these diagonals came
+      //   out as a jagged band that ate the light edge), and the shading follows the bolt's own contour with
+      //   two thin strokes instead of straight colour blocks, which read as seams once pixelate() banded them.
+      glow(g,50,50,46,'rgb(255,230,80)',.34);
+      const P=[[40,8],[68,8],[56,40],[76,40],[36,92],[48,56],[24,56]];
+      const trace=(pts)=>{g.beginPath();pts.forEach(([x,y],i)=>i?g.lineTo(x,y):g.moveTo(x,y));g.closePath();};
+      trace(P.map(([x,y])=>[50+(x-50)*1.16,50+(y-49)*1.16]));g.fillStyle=INK;g.fill();   // outline
+      trace(P);g.fillStyle='#ffd21f';g.fill();                                            // one flat yellow
+      g.save();trace(P);g.clip();
+      g.lineJoin='miter';
+      g.strokeStyle='#fff6c0';g.lineWidth=5;g.beginPath();g.moveTo(40,8);g.lineTo(24,56);g.lineTo(48,56);g.stroke();   // lit left edge
+      g.strokeStyle='#e08800';g.lineWidth=4;g.beginPath();g.moveTo(68,8);g.lineTo(56,40);g.lineTo(76,40);g.stroke();   // shaded top right
+      g.restore();},
     compass(g){glow(g,50,50,44,'rgb(255,210,90)',.3);ball(g,50,50,34,['#fff1a8','#e8c25a','#8a6418']);
       g.beginPath();g.arc(50,50,26,0,TAU);g.fillStyle=rg(g,50,50,26,['#ffffff','#f2f2f7','#c0c8d8']);g.fill();ink(g,2.6);
       g.save();g.translate(50,50);g.rotate(.6);g.beginPath();g.moveTo(0,-22);g.lineTo(6,0);g.lineTo(-6,0);g.closePath();g.fillStyle='#ff2b2b';g.fill();ink(g,2.2);

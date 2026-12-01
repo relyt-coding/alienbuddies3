@@ -2,6 +2,11 @@
 
 Newest first. Maintained by sync-alienbuddies.ps1.
 
+## v0.2.313 - 2026-12-01 08:23
+- The lightning picture on the matching card is redrawn. It is one flat yellow bolt with a clean dark edge now, instead of the chunky colour bands it had, where the outline was eating the light side. The card's pixel pass was wrecking a thin drawn outline, so the outline is now part of the shape.
+- Eggs cannot be tapped while they are still rolling in. Starting a hatch mid-roll could make the egg vanish for a beat and the hatch seemed to come from nowhere. Now you wait the second it takes for the egg to land, then it works as before.
+- That applies to the first egg on the drum pads and to the corner egg after it.
+
 ## v0.2.312 - 2026-12-01 06:43
 - One gem counter, in the top right corner, the same spot on every screen. The two old ones inside the Fusebox and Bunker headers are gone, which is what made it wander into the middle of the panel on a computer.
 - The corner now reads, top to bottom, in the order things arrive: gems, then the Vault book, then the account.

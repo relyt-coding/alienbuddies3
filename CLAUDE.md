@@ -1,8 +1,8 @@
 # Alien Buddies: notes for building
 
 <!-- ship:auto:start -->
-- Version: 0.2.312 · shipped 2026-12-01
-- Last change: One gem counter, in the top right corner, the same spot on every…
+- Version: 0.2.313 · shipped 2026-12-01
+- Last change: The lightning picture on the matching card is redrawn. It is one flat…
 <!-- ship:auto:end -->
 
 **In flight / next:** the Vault is EMPTY on purpose — Tyler is writing the entries and their recall questions himself in the

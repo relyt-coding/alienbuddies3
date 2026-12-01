@@ -261,33 +261,30 @@ body.phone-land #partyTeaser .pt-string,body.phone-land #fuseTeaser .ft-wire{dis
     else{tz.classList.remove('on','ready');cancelAnimationFrame(raf);raf=0;if(typeof tzRelease==='function')tzRelease('R');}
   }
   function tick(){
-    const active=B.contains('game-active'),seq=typeof drum!=='undefined'&&drum.seqTracks>=1,owned=typeof fuseboxOwned!=='undefined'&&fuseboxOwned;
-    if(!active||!seq||(owned&&!flip)){seqAt=0;if(!flip)show(false);return;}
-    if(flip)return;
+    const active=B.contains('game-active'),seq=typeof drum!=='undefined'&&drum.seqTracks>=1;
+    // v0.2.324: the corner fusebox is the activator now. It shows while there is a next thing to tune, and
+    // it carries THAT price and fill, not its own 15-joule breaker (that step bought nothing once the shop
+    // page went away).
+    const job=(typeof window.tuneNextJob==='function')?window.tuneNextJob():null;
+    if(!active||!seq||!job||flip){if(!flip)show(false);seqAt=0;return;}
     if(!seqAt)seqAt=performance.now()-(seqLoaded?60000:0);seqLoaded=false;
     // wait for the sequencer's own unlock flourish to finish
     const want=performance.now()-seqAt>=4000&&!(typeof overlayUp==='function'&&overlayUp())&&!B.contains('intro-run')&&!(typeof unlockCutsceneRunning==='function'&&unlockCutsceneRunning());
     show(want);if(!want)return;
-    const ready=score>=FUSE_COST;tz.classList.toggle('ready',ready);
+    const cost=job.cost||0;
+    const ready=cost>0?score>=cost:true;tz.classList.toggle('ready',ready);
     if(ready&&!wasReady){try{const k=window.US_KIT;if(k&&k.mixer&&!(typeof sfxOn!=='undefined'&&!sfxOn)){const S=k.mixer(.45);if(S){k.noise(S,S.t,{f0:700,f1:1500,q:6,a:.025,d:.35});k.noise(S,S.t+.3,{type:'lowpass',f0:400,a:.04,d:.05});}}}catch(e){}}
     wasReady=ready;
-    const h=fmtJh(FUSE_COST);if(tag._h!==h){tag._h=h;tag.innerHTML=h;}fill.style.width=(Math.min(1,score/FUSE_COST)*100).toFixed(1)+'%';
+    const h=cost?fmtJh(cost):'FREE';if(tag._h!==h){tag._h=h;tag.innerHTML=h;}
+    fill.style.width=(cost?Math.min(1,score/cost):1)*100+'%';
     if((++tf)%4===0)place();
   }
   tz.addEventListener('click',e=>{e.stopPropagation();
-    if(flip||typeof fuseboxOwned==='undefined'||fuseboxOwned)return;
-    if(score<FUSE_COST){tz.classList.remove('nope');void tz.offsetWidth;tz.classList.add('nope');setTimeout(()=>tz.classList.remove('nope'),500);return;}
-    score-=FUSE_COST;flip=.01;tz.classList.add('flipped');
-    // the breaker clunks up and the power hums on
-    try{const k=window.US_KIT;if(k&&k.mixer&&!(typeof sfxOn!=='undefined'&&!sfxOn)){const S=k.mixer(.6);if(S){
-      k.noise(S,S.t,{type:'lowpass',f0:1400,f1:200,a:.12,d:.08});k.tone(S,S.t,95,{f1:60,gl:.08,a:.12,d:.12});
-      k.tone(S,S.t+.12,60,{a:.03,k:.25,hold:.5,d:.4});k.tone(S,S.t+.12,120,{a:.02,k:.25,hold:.5,d:.4});
-      [523.25,783.99,1046.5].forEach((f,i)=>k.tone(S,S.t+.35+i*.08,f,{type:'triangle',a:.04,d:.6,rv:.6}));}}}catch(e){}
-    if(typeof renderUI==='function')renderUI();
-    // v0.2.222: the cutscene follows almost straight away (was ~2 s)
-    setTimeout(()=>{tz.classList.add('gone');
-      setTimeout(()=>{fuseboxOwned=true;flip=0;tz.classList.remove('flipped','gone');show(false);if(typeof autoSave==='function')autoSave();
-        try{fuseUnlockNow();}catch(e){}},200);},280);
+    const job=(typeof window.tuneNextJob==='function')?window.tuneNextJob():null;
+    if(!job)return;
+    if((job.cost||0)>0&&score<job.cost){tz.classList.remove('nope');void tz.offsetWidth;tz.classList.add('nope');setTimeout(()=>tz.classList.remove('nope'),500);return;}
+    // the same press the card does: charge, spark to the card, switch the thing on, explain it
+    if(typeof window.tunePress==='function')window.tunePress();
   });
   if(typeof startGame==='function'){const sg=window.startGame;window.startGame=function(){const r=sg.apply(this,arguments);seqAt=0;flip=0;seqLoaded=typeof drum!=='undefined'&&drum.seqTracks>=1;show(false);return r;};}
   setInterval(()=>{try{tick();}catch(e){console.warn('fuse teaser',e);}},250);

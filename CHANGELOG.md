@@ -2,6 +2,12 @@
 
 Newest first. Maintained by sync-alienbuddies.ps1.
 
+## v0.2.324 - 2026-12-01 12:42
+- The corner fusebox is the activator now. Its old 15-joule breaker step is gone: it used to buy the Fusebox page, and that page no longer exists, so it was asking for 15 J to open nothing.
+- It shows the price of the next thing in the line and fills as you save, and it follows the line along as you buy.
+- Pressing it does exactly what pressing the card does: it takes the joules, sends the spark to the card, switches the thing on and explains it.
+- The card inside the sequencer still works the same way, so you can use whichever is nearer.
+
 ## v0.2.323 - 2026-12-01 12:32
 - The Fusebox is gone as a panel. There is nothing to unlock and nothing to shop in: the only panel on the right is the skill tree, and it appears once you launch the galaxies.
 - Before that, the right panel holds one thing: EXPLORE THE GALAXIES with its gem bar, in the middle of the panel. Hold it, at 25 gems, and the galaxies launch. It shows up the first time you hold a gem.

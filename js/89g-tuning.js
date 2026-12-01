@@ -191,6 +191,7 @@
   setTimeout(paint,0);
   window.tuneRefresh=paint;
   window.tuneNextJob=nextJob;
+  window.tunePress=press;          // v0.2.324: the corner fusebox presses the same button the card does
 
   // ── RETIRED FROM THE SKILL TREE (v0.2.309) ───────────────────────────────
   //  The tuning script hands these out now, so the tree stops selling them: no bubbles, no silhouettes,

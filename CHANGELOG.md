@@ -2,6 +2,12 @@
 
 Newest first. Maintained by sync-alienbuddies.ps1.
 
+## v0.2.314 - 2026-12-01 08:36
+- Moonbeam Bounce (level 1-3) gets going much faster. It is about a third shorter, and low gravity turns up in the first half instead of near the end.
+- It has a boss now: the Luna Moth. The whole fight happens in low gravity, so the floaty moon leaps from the first half are the thing that carries you over its strikes.
+- The fight's health bar has no ZAP button, since the antenna shot is not unlocked until world 2. Jumping is the whole fight.
+- Levels 1 to 11 all still pass the game's own solvability check after the change.
+
 ## v0.2.313 - 2026-12-01 08:23
 - The lightning picture on the matching card is redrawn. It is one flat yellow bolt with a clean dark edge now, instead of the chunky colour bands it had, where the outline was eating the light side. The card's pixel pass was wrecking a thin drawn outline, so the outline is now part of the shape.
 - Eggs cannot be tapped while they are still rolling in. Starting a hatch mid-roll could make the egg vanish for a beat and the hatch seemed to come from nowhere. Now you wait the second it takes for the egg to land, then it works as before.

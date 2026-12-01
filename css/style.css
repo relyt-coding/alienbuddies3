@@ -3105,6 +3105,8 @@ body.stats-open #gemRing{display:none !important;}
 #phBossHud .pbh-energy b{position:absolute;right:6px;top:0;line-height:15px;font-family:'Bebas Neue',sans-serif;font-size:.62rem;letter-spacing:.1em;color:#bfe9ff;opacity:.85;}
 #phBossHud .pbh-zap{flex-shrink:0;font-size:1rem;padding:.45rem .9rem;border-color:#4ae0ff;color:#bff6ff;}
 #phBossHud .pbh-zap.lit{background:#0a2a3a;box-shadow:0 0 14px #4ae0ff;animation:pbhZap .9s ease-in-out infinite;}
+/* v0.2.314: the level 3 fight comes before the antenna shot, so its HUD has no ZAP button */
+#phBossHud.nozap .pbh-zap{display:none;}
 @keyframes pbhZap{50%{box-shadow:0 0 22px 4px #4ae0ff;}}
 #phBossHud .pbh-hp{font-family:'Bebas Neue',sans-serif;color:#ff9a8a;font-size:1.15rem;letter-spacing:.08em;min-width:3ch;text-align:center;}
 

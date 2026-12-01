@@ -69,7 +69,7 @@ function phGemVal(b,L){return b&&b.cleared?(+L===1?1.5:((b.dust||0)>=.999?1:.5))
   $('phSync').addEventListener('click',()=>{if(typeof mgOpenSync==='function')mgOpenSync(()=>{});});
   $('phQuit').addEventListener('click',()=>{if(R&&R.state!=='done'){stop();showSelect();}else close();});
 
-  const NEWS={1:'Jump on the beat — follow the glowing markers · then dive into the crater!',2:'Underground! NEW: rocks — land on top, then find the way out',3:'NEW: double jump and low gravity — practise, then fly over the craters',4:'NEW BUTTON: BOUNCE — press it as you land on each glowing pad',5:'NEW: falling icicles · crystal bells you ring with BOUNCE',6:'NEW: floating ice platforms · spike runs — jump on every beat',7:'BOSS: a frozen comet chases you round Glacia — the portal waits at the end',8:'NEW: triple spikes — jump, then double jump on the "and"',9:'NEW: off-beat spikes and low gravity',10:'NEW: tall rocks — double jump up onto them',11:'FINAL BOSS: the volcano itself — survive the chase and reach the portal'};
+  const NEWS={1:'Jump on the beat — follow the glowing markers · then dive into the crater!',2:'Underground! NEW: rocks — land on top, then find the way out',3:'NEW: double jump, low gravity and a BOSS — beat the Luna Moth in the floaty fight',4:'NEW BUTTON: BOUNCE — press it as you land on each glowing pad',5:'NEW: falling icicles · crystal bells you ring with BOUNCE',6:'NEW: floating ice platforms · spike runs — jump on every beat',7:'BOSS: a frozen comet chases you round Glacia — the portal waits at the end',8:'NEW: triple spikes — jump, then double jump on the "and"',9:'NEW: off-beat spikes and low gravity',10:'NEW: tall rocks — double jump up onto them',11:'FINAL BOSS: the volcano itself — survive the chase and reach the portal'};
   let tab='lv';const PH_DIFF_L={easy:3,normal:8,hard:13};
   const mineOpts={id:'phMine',note:'obstacles land on your beat',playStyle:'border-color:#7fe8ff;color:#7fe8ff;background:#071420',onPlay:song=>{const d=Object.keys(MG_DIFFS).find(k=>song.P.custom.endsWith('|'+k))||'normal';song.P.planet=MG_DIFFS[d].planet;start({song,L:PH_DIFF_L[d]});}};
   function showTab(t){tab=t;$('phTabLv').classList.toggle('sel',t==='lv');$('phTabMine').classList.toggle('sel',t==='mine');$('phLvPane').style.display=t==='lv'?'':'none';$('phMinePane').style.display=t==='mine'?'':'none';
@@ -348,6 +348,8 @@ function phGemVal(b,L){return b&&b.cleared?(+L===1?1.5:((b.dust||0)>=.999?1:.5))
     if(R.state==='play'&&!R.dead&&!R.won){
       try{padHud(tau());}catch(e){}
       bossHud.classList.toggle('on',!!(R.arena&&!R.dead&&!R.won&&tau()>=R.arena.at-.001));
+      // v0.2.314: the level 3 boss is fought before the antenna shot exists, so no dead ZAP button
+      bossHud.classList.toggle('nozap',!!(R.arena&&!(R.lv.P.lvl===11||(R.lv.P.lvl===7&&bossShot))));
       // count-in hops (with double jump) run on their own little physics; if you're still in the air when the
       // music starts, the real run carries on from that height instead of snapping you to the ground
       if(R.idleS){const I=R.idleS;if(tau()<S.s){const db=dt/R.beat;I.vy-=PH_G*db;I.h+=I.vy*db;if(I.h<=0){R.idleS=null;S.landT=S.s;}}
@@ -459,7 +461,7 @@ function phGemVal(b,L){return b&&b.cleared?(+L===1?1.5:((b.dust||0)>=.999?1:.5))
     const ab=tau()-A.at;
     // ── the boss arrives once: its name, a shake and its roar ──
     if(!A.announced&&ab>=0){A.announced=true;R.shake=14;
-      R.texts.push({s:A.at+1.2,h:3.9,txt:lv.P.lvl===7?'FROST SCORPION':'MAGMA BLOOM',col:'#ffd166',life:2.2,sz:1.5});
+      R.texts.push({s:A.at+1.2,h:3.9,txt:lv.P.lvl===7?'FROST SCORPION':lv.P.lvl===3?'LUNA MOTH':'MAGMA BLOOM',col:'#ffd166',life:2.2,sz:1.5});
       try{phSnd('special',.7);}catch(e){}}
     // ── waves: one every 2 beats; from the halfway point every third wave is a PAIR (a second strike 1.25 beats later) ──
     while(A.nextAt<=ab+1){

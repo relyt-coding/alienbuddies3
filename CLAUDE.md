@@ -1,8 +1,8 @@
 # Alien Buddies: notes for building
 
 <!-- ship:auto:start -->
-- Version: 0.2.313 · shipped 2026-12-01
-- Last change: The lightning picture on the matching card is redrawn. It is one flat…
+- Version: 0.2.314 · shipped 2026-12-01
+- Last change: Moonbeam Bounce (level 1-3) gets going much faster. It is about a third…
 <!-- ship:auto:end -->
 
 **In flight / next:** the Vault is EMPTY on purpose — Tyler is writing the entries and their recall questions himself in the

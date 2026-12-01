@@ -19,11 +19,12 @@ const PH_PLANETS=[{name:'LUNA',ground:['#9a9aa8','#5b5b68'],pit:'#07070c',spike:
 
 // the journey: each surface level ends by diving into a crater (the next level is underground),
 // each cave level ends at a cave mouth back out into daylight, and the last level of each world ends at a warp portal.
-// v0.2.238: 11 levels — Luna 1-3, Glacia 4-7, Magmora 8-11 (3 + 4 + 4). World 1 has no boss; worlds 2 and 3 do.
+// v0.2.238: 11 levels - Luna 1-3, Glacia 4-7, Magmora 8-11 (3 + 4 + 4).
+// v0.2.314: world 1 has a boss too, on 1-3, and it is fought in low gravity so the moon leaps are the tool you use.
 const PH_SCENE=[0,1,0, 0,1,0,0, 0,1,0,0];
 const PH_BPM=[80,94,106, 112,120,128,136, 142,148,153,158];
 function phFinish(L){return (L===3||L===7||L===11)?'portal':PH_SCENE[L-1]?'exit':'dive';}
-function phBoss(L){return L===7||L===11;}
+function phBoss(L){return L===3||L===7||L===11;}
 function phLevel(L){
   L=Math.max(1,Math.min(11,L));
   return{lvl:L,seed:500+L*13,name:PH_NAMES[L-1],style:PH_STYLES[L-1],
@@ -122,7 +123,7 @@ const PH_DEBUT={s:[1,''],p:[1,''],st:[1,''],k:[2,''],rE:[1,''],P:[2,''],
 const PH_COURSE=[
   /* 1 First Steps   */ 'rA rE s rE | C p st',
   /* 2 Under the Crater*/ 'rE k s2 k | C p2 k rE',
-  /* 3 Moonbeam Bounce*/ 'rA rE rA P rF P D2 rE | C P k Lr D2 Lg rF D2 rA',
+  /* 3 Moonbeam Bounce*/ 'rA s Lr P D2 | C rF D2 rA',
   /* 4 Glacia Glide  */ 'rA s Bf rF p2 B2 | C D2 B2 k Lg rA',
   /* 5 Frostbite Funk*/ 'rB i2 B2 rD P B1 | Bb C k i B1 D2 Lg | rE P i2 rA',
   /* 6 Ice Spire Hop */ 'rA k f DD f s3 B2 | C f kk s3 Bb P f | D2 f p2 s3 rA',
@@ -168,6 +169,9 @@ function phBuild(L,songIn){
   if(P.boss&&!songIn){   // v0.2.241: the boss fight happens where the checkpoint crystal is
     lv.arena=lv.cp!=null?lv.cp:Math.max(8,end-48);
     lv.falls=[];   // no meteor / icicle cues during the arena
+    // v0.2.314: the level 3 boss is fought in LOW GRAVITY, so the moon leaps you learned earlier are the way
+    // through its strikes. The zone is added before the zone list is collected below.
+    if(P.lvl===3)objs.push({k:'zone',a:Math.max(2,lv.arena-2),b:lv.end+6,g:4});
   }
   lv.pits=objs.filter(o=>o.k==='pit');lv.blocks=objs.filter(o=>o.k==='block');lv.spikes=objs.filter(o=>o.k==='spike');
   lv.pads=objs.filter(o=>o.k==='pad');lv.zones=objs.filter(o=>o.k==='zone');

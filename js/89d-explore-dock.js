@@ -12,7 +12,7 @@
   const treeOn=()=>typeof skillTreeUnlocked!=='undefined'&&!!skillTreeUnlocked;
   const desk=()=>document.body.classList.contains('desktop-mode');
   const modalOpen=()=>{const m=$('skillTreeModal');return !!m&&m.classList.contains('open');};
-  const wantDock=()=>desk()&&treeOn();
+  const wantDock=()=>desk()&&treeOn()&&(!(typeof tabFaces!=='undefined'&&tabFaces&&tabFaces.right)||tabFaces.right==='explore');
 
   let dock=null,body=null,mounted=false,busy=false;
 

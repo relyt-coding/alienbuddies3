@@ -2,6 +2,12 @@
 
 Newest first. Maintained by sync-alienbuddies.ps1.
 
+## v0.2.299 - 2026-12-01 00:45
+- The two desktop tabs are yours to point. Right-click either of them and a small menu lists what it can open: BUNKER, EXPLORE, COCKPIT or VAULT. Pick one and that tab becomes it, label included.
+- The same two rows are in the VIEW page, under SIDE TABS, for anyone who never thinks to right-click.
+- Your choice is saved, so the tabs stay where you put them. A tab left on its own room behaves exactly as before: the Bunker still collapses and Explore still docks.
+- Phones are untouched: Bunker bottom left, Explore bottom right, always.
+
 ## v0.2.298 - 2026-12-01 00:33
 - On a phone the Explore tab now goes straight to the tree. It used to open the old Fusebox page first, which only held the "Explore the galaxies" button, so it was two taps for one thing.
 - Before the galaxies are open the page still exists, because that is where the button lives.

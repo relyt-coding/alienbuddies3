@@ -1,8 +1,8 @@
 # Alien Buddies: notes for building
 
 <!-- ship:auto:start -->
-- Version: 0.2.298 · shipped 2026-11-30
-- Last change: On a phone the Explore tab now goes straight to the tree. It used to…
+- Version: 0.2.299 · shipped 2026-11-30
+- Last change: The two desktop tabs are yours to point. Right-click either of them and…
 <!-- ship:auto:end -->
 
 **In flight / next:** the Vault is EMPTY on purpose — Tyler is writing the entries and their recall questions himself in the

@@ -51,21 +51,21 @@ body.desktop-mode #gemRing.gr-h .gr-n{font-size:1.3rem;}body.desktop-mode #gemRi
 @keyframes grNope{0%,100%{transform:translateX(0);}25%{transform:translateX(-5px);}60%{transform:translateX(5px);}}
 .gem-fly{position:fixed;left:0;top:0;z-index:470;pointer-events:none;width:22px;height:22px;margin:-11px 0 0 -11px;will-change:transform;}
 .gem-fly .agem{width:100%;height:100%;vertical-align:0;display:block;filter:drop-shadow(0 0 4px rgba(80,255,190,.8));}
-body:not(.game-active) #gemRing,body:not(.game-active) #accountBtn{display:none!important;}
+body:not(.game-active) #gemRing,body:not(.game-active) #accountBtnOld{display:none!important;}
 body.store-open #gemRing,body.bunker-open #gemRing,body.cockpit-open #gemRing,body.bestbuddy-open #gemRing,body.vault-open #gemRing,body.intro-run #gemRing,body.roll-full #gemRing,body.vox-full #gemRing{display:none!important;}
 /* ── MY ACCOUNT ── */
-#accountBtn{position:fixed;z-index:50;display:none;align-items:center;gap:.4rem;font-family:'Bebas Neue',sans-serif;font-size:.95rem;letter-spacing:.09em;
+#accountBtnOld{position:fixed;z-index:50;display:none;align-items:center;gap:.4rem;font-family:'Bebas Neue',sans-serif;font-size:.95rem;letter-spacing:.09em;
   padding:.32rem .75rem .32rem .36rem;border-radius:999px;border:1px solid #2a3350;background:#0b0f1e;color:#8ea2e8;cursor:pointer;touch-action:manipulation;white-space:nowrap;}
-#accountBtn.on{display:inline-flex;}
-#accountBtn .ab-av{width:1.45rem;height:1.45rem;border-radius:50%;background:#16203e;border:1px solid #3a4a80;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
-#accountBtn .ab-av svg{width:70%;height:70%;}
-#accountBtn:active{background:#131a33;border-color:#5a6ab0;}
-#accountBtn.ab-mini{font-size:0;gap:0;padding:.3rem;}
+#accountBtnOld.on{display:inline-flex;}
+#accountBtnOld .ab-av{width:1.45rem;height:1.45rem;border-radius:50%;background:#16203e;border:1px solid #3a4a80;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+#accountBtnOld .ab-av svg{width:70%;height:70%;}
+#accountBtnOld:active{background:#131a33;border-color:#5a6ab0;}
+#accountBtnOld.ab-mini{font-size:0;gap:0;padding:.3rem;}
 #settingsAccountRow .as-open-btn{font-family:'Bebas Neue',sans-serif;font-size:1rem;letter-spacing:.1em;padding:.35rem .9rem;border-radius:8px;border:1px solid #2a3350;background:#0b0f1e;color:#8ea2e8;cursor:pointer;}
-#accountBtn.ab-mini .ab-av{width:1.75rem;height:1.75rem;}
-body.store-open #accountBtn,body.bunker-open #accountBtn,body.cockpit-open #accountBtn,body.bestbuddy-open #accountBtn,body.vault-open #accountBtn,body.intro-run #accountBtn,body.roll-full #accountBtn,body.vox-full #accountBtn,body.nav-locked #accountBtn{display:none!important;}
-body.phone-land #accountBtn{display:none!important;}
-body.phone-land #accountBtn .ab-av{width:1.05rem;height:1.05rem;}
+#accountBtnOld.ab-mini .ab-av{width:1.75rem;height:1.75rem;}
+body.store-open #accountBtnOld,body.bunker-open #accountBtnOld,body.cockpit-open #accountBtnOld,body.bestbuddy-open #accountBtnOld,body.vault-open #accountBtnOld,body.intro-run #accountBtnOld,body.roll-full #accountBtnOld,body.vox-full #accountBtnOld,body.nav-locked #accountBtnOld{display:none!important;}
+body.phone-land #accountBtnOld{display:none!important;}
+body.phone-land #accountBtnOld .ab-av{width:1.05rem;height:1.05rem;}
 #accountSheet{position:fixed;inset:0;z-index:480;background:rgba(0,0,0,.82);display:none;align-items:flex-end;justify-content:center;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);}
 #accountSheet.open{display:flex;}
 body.desktop-mode #accountSheet{align-items:center;}
@@ -172,7 +172,7 @@ body.desktop-mode #accountBox{border-radius:20px;}
   }
 
   // ══════════ MY ACCOUNT ══════════
-  const ab=document.createElement('button');ab.id='accountBtn';ab.type='button';
+  const ab=document.createElement('button');ab.id='accountBtnOld';ab.type='button';
   ab.innerHTML='<span class="ab-av"><svg viewBox="0 0 24 24" fill="none" stroke="#8ea2e8" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8.5" r="4"/><path d="M4.5 20c1.4-3.6 4.2-5.2 7.5-5.2s6.1 1.6 7.5 5.2"/></svg></span>MY ACCOUNT';
   document.body.appendChild(ab);
   const sh=document.createElement('div');sh.id='accountSheet';
@@ -193,7 +193,9 @@ body.desktop-mode #accountBox{border-radius:20px;}
   (function(){const box=$('settingsBox'),title=box&&box.querySelector('.settings-title');if(!title)return;
     const row=document.createElement('div');row.className='settings-row';row.id='settingsAccountRow';
     row.innerHTML='<div><div class="settings-label">MY ACCOUNT</div></div><button type="button" class="as-open-btn">OPEN</button>';
-    title.after(row);row.querySelector('button').addEventListener('click',e=>{e.stopPropagation();if(typeof closeSettings==='function')closeSettings();openAccount();});})();
+    title.after(row);row.querySelector('button').addEventListener('click',e=>{e.stopPropagation();if(typeof closeSettings==='function')closeSettings();
+      // v0.2.312: Settings opens the real account panel now, not the old offline placeholder
+      if(typeof window.accountOpen==='function')window.accountOpen();else openAccount();});})();
   function placeAccount(){
     const on=B.contains('game-active');ab.classList.toggle('on',on);if(!on)return;
     if(B.contains('phone-land')){ab.classList.add('ab-mini');ab.classList.remove('on');return;}   // sideways: the header row is full; MY ACCOUNT is in Settings

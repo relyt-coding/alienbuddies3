@@ -13,7 +13,7 @@
   };
 
   const css=document.createElement('style');css.textContent=`
-#accountBtn{position:fixed;top:10px;right:12px;z-index:66;display:none;align-items:center;gap:.35rem;
+#accountBtn{position:fixed;top:94px;right:12px;z-index:66;display:none;align-items:center;gap:.35rem;
   padding:.3rem .6rem .3rem .45rem;border-radius:12px;border:1px solid #2a4a5e;background:rgba(6,14,20,.82);
   color:#9fe4ff;cursor:pointer;font-family:'Bebas Neue',sans-serif;letter-spacing:.1em;line-height:1;
   -webkit-tap-highlight-color:transparent;touch-action:manipulation;backdrop-filter:blur(4px);}
@@ -25,7 +25,7 @@
   box-shadow:0 0 6px #ff4d6a;display:none;}
 #accountBtn.new .ab-dot{display:block;}
 body.explore-docked #accountBtn{right:calc(min(34vw,470px) + 12px);}
-body.desktop-mode #accountBtn{top:14px;}
+body.desktop-mode #accountBtn{top:98px;}
 #accountModal{position:fixed;inset:0;z-index:420;display:none;align-items:center;justify-content:center;padding:1.1rem;
   background:rgba(0,0,0,.82);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);}
 #accountModal.on{display:flex;}
@@ -72,9 +72,10 @@ body.desktop-mode #accountBtn{top:14px;}
     panel.innerHTML=
       '<div class="am"><div class="am-head"><span class="am-t">MY ACCOUNT</span>'+
       '<button class="am-x" type="button">CLOSE</button></div>'+
-      '<p class="am-sub">Four Quad Suns lit, four paths open. Carry your file to another device with a save code.</p>'+
+      '<p class="am-sub">Your file, your name and your Vault, all in one place. Carry the file to another device with a save code.</p>'+
       '<button class="am-row" type="button" id="amSaveCode"><b>SAVE CODE</b><span>COPY →</span></button>'+
       '<button class="am-row" type="button" id="amRestore"><b>RESTORE A SAVE</b><span>PASTE →</span></button>'+
+      '<button class="am-row" type="button" id="amVault"><b>THE VAULT</b><span>OPEN →</span></button>'+
       '<div class="am-row"><b>LEADERBOARDS</b><span>SOON</span></div>'+
       '<div class="am-row"><b>FRIENDS &amp; DAILY BEAT</b><span>SOON</span></div>'+
       '<div class="am-foot"><span class="am-ver"></span><span>PLACEHOLDER</span></div></div>';
@@ -173,5 +174,7 @@ body.desktop-mode #accountBtn{top:14px;}
   document.addEventListener('click',e=>{
     if(e.target&&e.target.id==='amSaveCode')openExport();
     if(e.target&&e.target.id==='amRestore')openRestore();
+    // v0.2.312: the Vault lives in here now (it keeps its corner book until the account exists)
+    if(e.target&&e.target.id==='amVault'){close();if(typeof openVault==='function')openVault();}
   });
 })();

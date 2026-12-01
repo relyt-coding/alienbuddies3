@@ -191,7 +191,7 @@
   //  icon is its home until the ACCOUNT panel exists (the wifi step), and then the Vault lives in
   //  there too and can be put on a side tab with the usual right-click menu.
   const vcss=document.createElement('style');vcss.textContent=`
-#vaultBtn{position:fixed;top:10px;right:12px;z-index:66;display:none;align-items:center;justify-content:center;
+#vaultBtn{position:fixed;top:52px;right:12px;z-index:66;display:none;align-items:center;justify-content:center;
   width:34px;height:30px;border-radius:11px;border:1px solid #3a3a1a;background:rgba(18,15,6,.86);
   color:#ffe9a8;font-size:1rem;line-height:1;cursor:pointer;backdrop-filter:blur(4px);
   -webkit-tap-highlight-color:transparent;touch-action:manipulation;transition:top .25s,border-color .2s;}
@@ -200,10 +200,9 @@
 #vaultBtn .vb-dot{position:absolute;top:-3px;right:-3px;width:8px;height:8px;border-radius:50%;
   background:#ffd23f;box-shadow:0 0 6px #ffd23f;display:none;}
 #vaultBtn.new .vb-dot{display:block;}
-body.desktop-mode #vaultBtn{top:14px;width:38px;height:33px;}
-/* the ACCOUNT button owns the corner once the wifi is on, so the Vault sits under it */
-body.tune-wifi #vaultBtn{top:52px;}
-body.desktop-mode.tune-wifi #vaultBtn{top:56px;}
+body.desktop-mode #vaultBtn{top:56px;width:38px;height:33px;}
+/* the corner reads top to bottom in the order things arrive: gems, Vault, account.
+   Once the account is up the Vault lives inside it, so the book puts itself away. */
 body.explore-docked #vaultBtn{right:calc(min(34vw,470px) + 12px);}`;
   document.head.appendChild(vcss);
 
@@ -218,7 +217,8 @@ body.explore-docked #vaultBtn{right:calc(min(34vw,470px) + 12px);}`;
     if(typeof vaultUnlocked==='undefined')return;
     if(!vaultUnlocked){vb.classList.remove('on','new');return;}
     const playing=B.contains('game-active');
-    vb.classList.toggle('on',playing);
+    // v0.2.312: once the account exists the Vault lives inside it, so the corner book goes away
+    vb.classList.toggle('on',playing&&!(typeof tuneWifi!=='undefined'&&tuneWifi));
     B.toggle('tune-wifi',!!(typeof tuneWifi!=='undefined'&&tuneWifi));
     try{vb.classList.toggle('new',playing&&typeof vaultAnyNew==='function'&&vaultAnyNew());}catch(e){}
   }

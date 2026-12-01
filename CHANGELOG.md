@@ -2,6 +2,13 @@
 
 Newest first. Maintained by sync-alienbuddies.ps1.
 
+## v0.2.312 - 2026-12-01 06:43
+- One gem counter, in the top right corner, the same spot on every screen. The two old ones inside the Fusebox and Bunker headers are gone, which is what made it wander into the middle of the panel on a computer.
+- The corner now reads, top to bottom, in the order things arrive: gems, then the Vault book, then the account.
+- The Vault has moved inside the account. There is a THE VAULT row in there now. The book in the corner stays until the account appears, then the book puts itself away.
+- Colour styles: each Quad Sun opens one, and the VIEW menu has a THEME row that cycles through the ones you own. Green is always there. Gold, violet, ember and ice come from the four suns. It recolours the accents, never the art.
+- Fixed something that has been wrong since v0.2.300: the ACCOUNT button was invisible the whole time. An old rule from when the account lived in Settings was hiding it, and there were two buttons with the same name in the page. One of them now, and it shows up when the wifi signal is switched on.
+
 ## v0.2.311 - 2026-12-01 06:36
 - When a job lands that is not obvious just by looking at it, a small card explains it in one sentence with a little picture: a second track, BPM, 32 and 64 steps, arrangement, song, the Vault and the wifi.
 - One tap closes it. It only appears at the moment you unlock that thing, and never again.

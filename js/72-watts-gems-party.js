@@ -75,8 +75,8 @@ body.phone-land .score .w-unit{font-size:.48em;margin-left:.08em;letter-spacing:
 body:not(.game-active) #partyBtn.pb-corner,body.nav-locked #partyBtn.pb-corner,body.intro-run #partyBtn.pb-corner,body.cockpit-open #partyBtn.pb-corner,
 body.bestbuddy-open #partyBtn.pb-corner,body.vault-open #partyBtn.pb-corner,body.stats-open #partyBtn.pb-corner{display:none!important;}
 body:not(.desktop-mode).store-open #partyBtn.pb-corner,body:not(.desktop-mode).bunker-open #partyBtn.pb-corner{display:none!important;}
-/* MY ACCOUNT: Settings only */
-#accountBtn{display:none!important;}
+/* MY ACCOUNT: Settings only (the old placeholder button; the real one is js/89f) */
+#accountBtnOld{display:none!important;}
 /* DRUMS | KEYS: same size as VIEW / SAVE / CLEAR next to it */
 body:not(.desktop-mode) #seqPatternView .seq-bottom-row .keys-switch-seq{padding:1px;gap:1px;border-radius:6px;}
 body:not(.desktop-mode) #seqPatternView .seq-bottom-row .keys-switch-seq button{font-size:.58rem;letter-spacing:.04em;padding:.2rem .42rem;border-radius:4px;}

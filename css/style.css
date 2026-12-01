@@ -3139,11 +3139,14 @@ body.stats-open #gemRing{display:none !important;}
 .fs-drift{position:absolute;left:0;will-change:transform;animation-name:fsDriftX;animation-timing-function:linear;animation-iteration-count:infinite;}
 .fs-bob{animation-name:fsBob;animation-timing-function:ease-in-out;animation-iteration-count:infinite;will-change:transform;}
 .fs-drift canvas{display:block;filter:drop-shadow(0 0 12px rgba(0,255,136,.25));}
-.fs-drift-0{bottom:24vh;opacity:.62;animation-duration:76s;animation-delay:-9s;}
+/* v0.2.321: the three drifting buddies are fully solid now. Their old 62/44/30% let the stars and the
+   planet line show straight through them, which Tyler read as a smudge rather than depth. Size does the
+   depth now: the near one is biggest, and they still pass at different speeds. */
+.fs-drift-0{bottom:24vh;opacity:1;animation-duration:76s;animation-delay:-9s;}
 .fs-drift-0 .fs-bob{animation-duration:7.5s;}
-.fs-drift-1{bottom:11vh;opacity:.44;animation-duration:104s;animation-delay:-64s;}
+.fs-drift-1{bottom:11vh;opacity:1;animation-duration:104s;animation-delay:-64s;}
 .fs-drift-1 .fs-bob{animation-duration:9.2s;animation-delay:-3s;}
-.fs-drift-2{bottom:41vh;opacity:.30;animation-duration:134s;animation-delay:-101s;}
+.fs-drift-2{bottom:41vh;opacity:1;animation-duration:134s;animation-delay:-101s;}
 .fs-drift-2 .fs-bob{animation-duration:11s;animation-delay:-6s;}
 @keyframes fsDriftX{from{transform:translate3d(-22vw,0,0)}to{transform:translate3d(122vw,0,0)}}
 @keyframes fsBob{0%,100%{transform:translate3d(0,0,0)}50%{transform:translate3d(0,-9px,0)}}

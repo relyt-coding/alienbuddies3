@@ -2,6 +2,10 @@
 
 Newest first. Maintained by sync-alienbuddies.ps1.
 
+## v0.2.321 - 2026-12-01 12:12
+- The three buddies drifting past the title screen are fully solid now. They used to be 62%, 44% and 30% see-through, so the stars and the planet's line showed straight through them.
+- Their size still tells you which is nearest, and they still pass at different speeds, so the depth is still there without the smudge.
+
 ## v0.2.320 - 2026-12-01 11:41
 - The Explore panel has its own zoom now: a − and a + next to FULL SCREEN. Before this the zoom controls stayed behind in the full-screen tree, so the only way to see more of the map was to leave the panel.
 - The panel opens about a fifth closer than it used to, so the bubbles are big enough to read and tap without going full screen first.

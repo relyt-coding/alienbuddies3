@@ -14,7 +14,38 @@
   const modalOpen=()=>{const m=$('skillTreeModal');return !!m&&m.classList.contains('open');};
   const wantDock=()=>desk()&&treeOn()&&(!(typeof tabFaces!=='undefined'&&tabFaces&&tabFaces.right)||tabFaces.right==='explore');
 
-  let dock=null,body=null,mounted=false,busy=false;
+  let dock=null,body=null,mounted=false,busy=false,gate=null;
+
+  // v0.2.323: the Fusebox page is gone, so these live here rather than in build(), which only runs once the
+  // tree is unlocked. The panel's old content is switched off rather than deleted, because the layout code
+  // still measures the sidebar.
+  const baseCss=document.createElement('style');baseCss.textContent=`
+#storeView .page-header,#storeView .store-scroll{display:none!important;}
+body #collapseShopBtn{display:none!important;}
+body.desktop-mode #openStoreBtn{display:none!important;}
+body:not(.desktop-mode) #openStoreBtn.gem-ready{border-color:#44eebb!important;color:#44eebb!important;}
+/* the right panel holds one thing before the tree exists: the gem launch. Pinned to the right of the screen,
+   because the sidebar collapses until the old Fusebox flag is set and the launch must stay reachable. */
+#gemGate{position:fixed;right:0;top:50%;transform:translateY(-50%);width:min(34vw,470px);
+  display:none;align-items:center;justify-content:center;padding:1rem;z-index:64;pointer-events:auto;}
+body.gem-gate #gemGate{display:flex;}
+body:not(.desktop-mode) #gemGate{display:none!important;}
+#gemGate .gg-in{width:100%;max-width:300px;}`;
+  document.head.appendChild(baseCss);
+
+  // v0.2.323: before the tree exists, the right panel holds ONE thing: the gem launch. The button that
+  // used to live in the shop page ("EXPLORE THE GALAXIES - hold to launch") is moved in here, so the hold
+  // js/59 wired to it keeps working untouched.
+  function buildGate(){
+    if(gate)return;
+    const sv=$('storeView');if(!sv)return;
+    gate=document.createElement('div');gate.id='gemGate';
+    gate.innerHTML='<div class="gg-in"></div>';
+    const btn=$('skillTreeUnlockBtn');
+    if(btn)gate.querySelector('.gg-in').appendChild(btn);
+    // on the body, NOT inside #storeView: that panel has a transform, which traps position:fixed children
+    document.body.appendChild(gate);
+  }
 
   // v0.2.316: on a phone, HOLD the EXPLORE tab (bottom right) to unlock the galaxies once you have the 25 gems.
   // The big HOLD TO LAUNCH card in the shop page still works; this is the shortcut Tyler asked for, so the
@@ -130,7 +161,15 @@ body.explore-docked #exploreDock{display:flex;}
     const _s=openStore;
     window.openStore=function(){
       if(mounted){expand();return;}
-      if(!desk()&&treeOn()&&typeof openSkillTree==='function'){openSkillTree();return;}
+      if(treeOn()){
+        if(!desk()&&typeof openSkillTree==='function'){openSkillTree();return;}
+      }else{
+        // v0.2.323: no shop page any more. Before the tree, this button IS the gem launch: hold it.
+        const g=(typeof alienGems==='number')?Math.floor(alienGems):0;
+        if(typeof showToast==='function')showToast(g>=25?'Hold this button to launch the galaxies!':'Earn 25 alien gems, then hold this button to launch the galaxies.');
+        if(typeof window.stHoldNudge==='function')try{window.stHoldNudge();}catch(e){}
+        return;
+      }
       return _s.apply(this,arguments);
     };
   }
@@ -144,7 +183,7 @@ body.explore-docked #exploreDock{display:flex;}
       // v0.2.317: before the unlock this is still the FUSEBOX. Nothing is called EXPLORE until a tree exists.
       if(t&&t.textContent!=='FUSEBOX')t.textContent='FUSEBOX';
       if(cb&&cb.textContent.indexOf('EXPLORE')>=0)cb.textContent=cb.textContent.replace('EXPLORE','FUSEBOX');
-      if(ol){const lb=ol.querySelector('.nb-lbl');if(lb&&lb.textContent!=='FUSEBOX')lb.textContent='FUSEBOX';}
+      if(ol){const lb=ol.querySelector('.nb-lbl');if(lb&&lb.textContent!=='GALAXIES')lb.textContent='GALAXIES';}
     }else{
       if(t&&t.textContent!=='EXPLORE')t.textContent='EXPLORE';
       if(cb&&cb.textContent.indexOf('FUSEBOX')>=0)cb.textContent=cb.textContent.replace('FUSEBOX','EXPLORE');
@@ -155,6 +194,13 @@ body.explore-docked #exploreDock{display:flex;}
   }
   function tick(){
     relabel();
+    // the gem launch is the panel's only inhabitant until the tree is unlocked, and it appears the first
+    // time you hold a gem
+    const gems=(typeof alienGems==='number')?Math.floor(alienGems):0;
+    if(!treeOn())buildGate();
+    const showGate=!treeOn()&&gems>0;
+    document.body.classList.toggle('gem-gate',showGate);
+    {const ob=$('openStoreBtn');if(ob)ob.classList.toggle('gem-ready',!treeOn()&&gems>=25);}
     if(wantDock()){if(!mounted&&!modalOpen())dockNow();}
     else if(mounted)undock();
   }

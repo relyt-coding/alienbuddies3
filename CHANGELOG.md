@@ -2,6 +2,13 @@
 
 Newest first. Maintained by sync-alienbuddies.ps1.
 
+## v0.2.323 - 2026-12-01 12:32
+- The Fusebox is gone as a panel. There is nothing to unlock and nothing to shop in: the only panel on the right is the skill tree, and it appears once you launch the galaxies.
+- Before that, the right panel holds one thing: EXPLORE THE GALAXIES with its gem bar, in the middle of the panel. Hold it, at 25 gems, and the galaxies launch. It shows up the first time you hold a gem.
+- The FUSEBOX button top right is gone, and so is its collapse tab.
+- On a phone there is no panel at all before the launch: the bottom right button is the gem launch. Hold it at 25 gems, same as before.
+- The extra sounds still come from hatching alien buddies, one per buddy, exactly as they have since the buddy sounds went in. The old SOUND LIBRARY card was already retired.
+
 ## v0.2.322 - 2026-12-01 12:14
 - The TRACK 2 job card sits where it belongs now: inside the sequencer, directly under the last track row and above the SAVE / LOAD PATTERN, CLEAR and EXPORT WAV row. It reads as the next row you will get instead of floating above the sequencer.
 - It follows the tracks: hide the sequencer from the VIEW menu and the card steps back out so you can still reach it, and it drops back in when the sequencer returns.

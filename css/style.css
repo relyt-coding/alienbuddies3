@@ -3275,3 +3275,52 @@ body.stats-open #gemRing{display:none !important;}
 .st-node.st-sun .st-ico,.st-node.st-star .st-ico,.st-node.st-planet .st-ico{display:none;}
 .st-node.st-world .st-ico{opacity:.94;}
 .st-ico-big{display:block;width:46px;height:46px;margin:0 auto;background-repeat:no-repeat;background-position:center;background-size:contain;image-rendering:pixelated;}
+
+/* ══════════════════════════════════════════════════════════════════════════════
+   BOOT / LOADING SCREEN (v0.2.303)
+   The layer is the first thing in <body> and is pure HTML + CSS, so it paints
+   before any of the 108 scripts run: neither the game behind it nor the old title
+   markup can flash first. It hands over in three steps, cheapest first:
+     1. the sky (gradients + planet arc + a few stars) - immediately, no JS;
+     2. the loading buddy, faded in by CSS after 0.45 s, so a fast load never shows it;
+     3. the real title screen, then the drifting buddies fade in (see .fs-drifters).
+   js/99-file-select.js adds .boot-done when the real screen is built.
+   ══════════════════════════════════════════════════════════════════════════════ */
+#bootScreen{position:fixed;left:0;top:0;right:0;bottom:0;z-index:9000;overflow:hidden;
+  background:#04070c;
+  background-image:
+    radial-gradient(120% 70% at 50% -14%, rgba(0,255,136,.17), rgba(0,255,136,0) 60%),
+    radial-gradient(85% 55% at 10% 24%, rgba(96,74,255,.20), rgba(96,74,255,0) 68%),
+    radial-gradient(85% 60% at 92% 36%, rgba(255,74,160,.13), rgba(255,74,160,0) 70%),
+    linear-gradient(180deg,#05080e 0%,#061019 44%,#04120c 100%);
+  transition:opacity .5s ease;}
+#bootScreen.boot-done{opacity:0;pointer-events:none;}
+#bootScreen .boot-stars{position:absolute;left:0;top:0;right:0;bottom:0;opacity:.5;
+  background-image:
+    radial-gradient(1.2px 1.2px at 24px 36px, rgba(255,255,255,.9), rgba(0,0,0,0)),
+    radial-gradient(1px 1px at 130px 92px, rgba(168,236,255,.85), rgba(0,0,0,0)),
+    radial-gradient(1.4px 1.4px at 208px 158px, rgba(255,255,255,.75), rgba(0,0,0,0)),
+    radial-gradient(1px 1px at 76px 186px, rgba(255,217,168,.8), rgba(0,0,0,0));
+  background-size:280px 250px,340px 310px,430px 390px,250px 270px;}
+#bootScreen .boot-planet{position:absolute;left:50%;top:78%;width:200vmax;height:200vmax;margin-left:-100vmax;border-radius:50%;
+  background:
+    radial-gradient(circle at 50% 6%, rgba(0,255,136,.22), rgba(0,255,136,0) 26%),
+    linear-gradient(180deg,#0a2a1c 0%,#07190f 22%,#040f0a 60%,#030b07 100%);
+  box-shadow:0 -1px 0 rgba(0,255,136,.45),0 -16px 60px rgba(0,255,136,.22);}
+#bootScreen .boot-mid{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);
+  display:flex;flex-direction:column;align-items:center;gap:.5rem;
+  opacity:0;animation:bootIn .4s ease .45s forwards;}
+#bootScreen .boot-buddy{width:64px;height:64px;filter:drop-shadow(0 0 14px rgba(0,255,136,.55));
+  animation:bootBob 2.2s ease-in-out infinite;}
+#bootScreen .boot-label{font-family:'Bebas Neue',sans-serif;font-size:.78rem;letter-spacing:.42em;text-indent:.42em;
+  color:#8affc9;text-shadow:0 0 14px rgba(0,255,136,.8);animation:bootBlink 1.9s ease-in-out infinite;}
+@keyframes bootIn{to{opacity:1}}
+@keyframes bootBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+@keyframes bootBlink{0%,100%{opacity:.55}50%{opacity:1}}
+/* the three drifting buddies arrive after the title screen, never through the loading layer */
+#homeScreen .fs-drifters{opacity:0;transition:opacity 1.6s ease .35s;}
+#homeScreen.fs-ready .fs-drifters{opacity:1;}
+@media (prefers-reduced-motion:reduce){
+  #bootScreen .boot-mid{opacity:1;animation:none;}
+  #bootScreen .boot-buddy,#bootScreen .boot-label{animation:none;}
+}

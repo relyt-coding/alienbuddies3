@@ -1,8 +1,8 @@
 # Alien Buddies: notes for building
 
 <!-- ship:auto:start -->
-- Version: 0.2.302 · shipped 2026-12-01
-- Last change: NEW GAME works again, and so does everything past the title screen. A…
+- Version: 0.2.303 · shipped 2026-12-01
+- Last change: There is a loading screen now, and nothing else can flash ahead of it…
 <!-- ship:auto:end -->
 
 **In flight / next:** the Vault is EMPTY on purpose — Tyler is writing the entries and their recall questions himself in the

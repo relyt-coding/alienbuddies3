@@ -29,13 +29,36 @@
 <link rel="stylesheet" href="css/polish.css">
 <style>
 /* The title screen is built by js/99-file-select.js, which loads last. Until it has run, the plain
-   markup below is still the old, grey save screen, so keep it hidden rather than flash it first.
-   js/99 adds .fs-ready the moment the real screen is built; the timer under #homeScreen is the
-   fallback for a script error (an empty black screen is worse than a plain one). */
+   markup below is still the old, grey save screen, so keep it hidden behind the boot layer in
+   <body> rather than let it flash. js/99 adds .fs-ready the moment the real screen is built. */
 #homeScreen:not(.fs-ready){visibility:hidden}
 </style>
 </head>
 <body>
+<!-- ═══════ BOOT / LOADING SCREEN ═══════
+     Plain HTML and CSS on purpose: it is the first thing in <body>, so it is painted before any
+     script runs. Nothing from the game layer or the old title markup can flash ahead of it. -->
+<div id="bootScreen">
+  <div class="boot-stars" aria-hidden="true"></div>
+  <div class="boot-planet" aria-hidden="true"></div>
+  <div class="boot-mid">
+    <svg class="boot-buddy" viewBox="0 0 64 64" aria-hidden="true">
+      <path d="M25 23c-2-6-3.4-9-5.4-11.2M39 23c2-6 3.4-9 5.4-11.2" fill="none" stroke="#00ff88" stroke-width="2.2" stroke-linecap="round"/>
+      <circle cx="18.6" cy="9.6" r="3.1" fill="#ff9ccf"/>
+      <circle cx="45.4" cy="9.6" r="3.1" fill="#ff9ccf"/>
+      <ellipse cx="32" cy="38" rx="17" ry="16.5" fill="#08281a" stroke="#00ff88" stroke-width="2.2"/>
+      <circle cx="25.8" cy="35" r="3.5" fill="#d8ffe9"/>
+      <circle cx="38.2" cy="35" r="3.5" fill="#d8ffe9"/>
+      <path d="M27 45q5 4.2 10 0" fill="none" stroke="#00ff88" stroke-width="2.2" stroke-linecap="round"/>
+    </svg>
+    <div class="boot-label">LOADING</div>
+  </div>
+</div>
+<script>/* safety net: if js/99-file-select.js never gets to run, show the plain title screen and drop the boot layer */
+setTimeout(function(){
+  var h=document.getElementById('homeScreen');if(h)h.classList.add('fs-ready');
+  var b=document.getElementById('bootScreen');if(b&&b.parentNode)b.parentNode.removeChild(b);
+},4000);</script>
 <div class="grid-bg"></div>
 <div id="alienLayer"></div>
 <div id="partyOverlay"></div>
@@ -148,8 +171,6 @@
   </div>
   <div style="font-size:.52rem;color:#222;letter-spacing:.2em;text-transform:uppercase;">progress saves automatically</div>
 </div>
-<script>/* fallback: if js/99-file-select.js never gets to run, show the plain screen instead of nothing */
-setTimeout(function(){var h=document.getElementById('homeScreen');if(h)h.classList.add('fs-ready');},3000);</script>
 <div id="deleteConfirm">
   <div class="confirm-box">
     <div class="confirm-title">DELETE SAVE?</div>

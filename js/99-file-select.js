@@ -237,8 +237,17 @@
     const wrap=slotsContainer.parentNode;
     if(wrap&&wrap!==homeScreen)wrap.style.maxWidth=(window.innerWidth>=900?'520px':'340px');
     slotsContainer.classList.add('fs-content');
-    // the screen is complete: this is what reveals it (index.html keeps #homeScreen hidden until now)
+    // the screen is complete: reveal it, then lift the loading layer that covered everything
     homeScreen.classList.add('fs-ready');
+    bootDone();
+  }
+
+  // the boot screen in index.html hands over here and removes itself half a second later
+  function bootDone(){
+    const b=document.getElementById('bootScreen');
+    if(!b)return;
+    b.classList.add('boot-done');
+    setTimeout(function(){if(b.parentNode)b.parentNode.removeChild(b);},700);
   }
 
   window.buildHomeScreen=buildFileSelect;

@@ -2,6 +2,11 @@
 
 Newest first. Maintained by sync-alienbuddies.ps1.
 
+## v0.2.303 - 2026-12-01 04:52
+- There is a loading screen now, and nothing else can flash ahead of it. The space sky and the planet come up straight away, because they are just shapes. If it is taking a moment, a little alien fades in under the word LOADING. The title screen comes next, and then the three drifting buddies float in.
+- On a quick load you will not see the alien at all. It only appears if the game needs the time.
+- Before this, the game screen (or the old grey save screen) sometimes showed for a moment first. That is gone: the loading screen covers everything from the very first frame.
+
 ## v0.2.302 - 2026-12-01 04:47
 - NEW GAME works again, and so does everything past the title screen. A slip in the code behind the skill tree stopped most of the game from loading, so pressing a file did nothing at all. That has been broken since v0.2.291, which is why the last few builds felt dead.
 - The title screen no longer shows the old grey save screen for a moment first. You get the space one straight away.

@@ -153,7 +153,9 @@
   function paint(){
     const s=nextJob();
     const playing=B.contains('game-active');
-    if(!mount()||!s||!playing){card.classList.remove('on','ready');return;}
+    // the script starts once the sequencer exists: track 1 is still the old seqTeaser's job (js/66)
+    const started=typeof drum!=='undefined'&&drum.seqTracks>=1;
+    if(!mount()||!s||!playing||!started){card.classList.remove('on','ready');return;}
     card.classList.add('on');
     card.querySelector('.tn-name').textContent=s.name;
     card.querySelector('.tn-sub').textContent=s.sub;

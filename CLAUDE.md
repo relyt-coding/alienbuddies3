@@ -1,8 +1,8 @@
 # Alien Buddies: notes for building
 
 <!-- ship:auto:start -->
-- Version: 0.2.305 · shipped 2026-12-01
-- Last change: The ship is being tuned up. One job at a time, in a fixed order, on a…
+- Version: 0.2.306 · shipped 2026-12-01
+- Last change: Small fix to the tuning card: it now waits until you actually have a…
 <!-- ship:auto:end -->
 
 **In flight / next:** the Vault is EMPTY on purpose — Tyler is writing the entries and their recall questions himself in the

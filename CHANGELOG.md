@@ -2,6 +2,9 @@
 
 Newest first. Maintained by sync-alienbuddies.ps1.
 
+## v0.2.306 - 2026-12-01 05:34
+- Small fix to the tuning card: it now waits until you actually have a sequencer. Before this a brand new file showed "TRACK 2" before track 1 was even bought. Track 1 is still the old dotted outline's job.
+
 ## v0.2.305 - 2026-12-01 05:33
 - The ship is being tuned up. One job at a time, in a fixed order, on a dotted card above the sequencer. It names the next thing, shows the price and fills up as you save. Press it and energy runs from the fusebox to that spot, and that thing switches on.
 - The order: track 2, track 3, alien party, track 4, track 5, BPM, arrangement, song, buddy keys, 32 steps, disco orbit, 64 steps, tracks 6 to 8, conga line, tracks 9 and 10.

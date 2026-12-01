@@ -120,9 +120,19 @@ body.explore-docked #exploreDock{display:flex;}
 
   // the labels: this page is the door to the tree now, not a shop
   function relabel(){
-    const t=document.querySelector('#storeView .page-title');if(t&&t.textContent!=='EXPLORE')t.textContent='EXPLORE';
-    const cb=$('collapseShopBtn');if(cb&&cb.textContent.indexOf('FUSEBOX')>=0)cb.textContent=cb.textContent.replace('FUSEBOX','EXPLORE');
-    const ol=$('openStoreBtn');if(ol){const lb=ol.querySelector('.nb-lbl');if(lb&&lb.textContent!=='EXPLORE')lb.textContent='EXPLORE';}
+    const t=document.querySelector('#storeView .page-title');
+    const cb=$('collapseShopBtn');
+    const ol=$('openStoreBtn');
+    if(!treeOn()){
+      // v0.2.317: before the unlock this is still the FUSEBOX. Nothing is called EXPLORE until a tree exists.
+      if(t&&t.textContent!=='FUSEBOX')t.textContent='FUSEBOX';
+      if(cb&&cb.textContent.indexOf('EXPLORE')>=0)cb.textContent=cb.textContent.replace('EXPLORE','FUSEBOX');
+      if(ol){const lb=ol.querySelector('.nb-lbl');if(lb&&lb.textContent!=='FUSEBOX')lb.textContent='FUSEBOX';}
+    }else{
+      if(t&&t.textContent!=='EXPLORE')t.textContent='EXPLORE';
+      if(cb&&cb.textContent.indexOf('FUSEBOX')>=0)cb.textContent=cb.textContent.replace('FUSEBOX','EXPLORE');
+      if(ol){const lb=ol.querySelector('.nb-lbl');if(lb&&lb.textContent!=='EXPLORE')lb.textContent='EXPLORE';}
+    }
     const g=$('exploreDock')&&$('exploreDock').querySelector('.exd-gems');
     if(g){const n=(typeof alienGems==='number')?Math.floor(alienGems):0;const s='💎 '+n;if(g.textContent!==s)g.textContent=s;}
   }

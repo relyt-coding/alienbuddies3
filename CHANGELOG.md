@@ -2,6 +2,11 @@
 
 Newest first. Maintained by sync-alienbuddies.ps1.
 
+## v0.2.317 - 2026-12-01 09:45
+- Nothing is called EXPLORE until the galaxies are actually unlocked. Before that the panel and its tab say FUSEBOX, as they always did, and there is no Explore panel at all.
+- The moment the tree unlocks, the tab, the panel and the page title turn into EXPLORE and the tree takes the panel over.
+- No half-state: no Explore label sitting on top of shop cards.
+
 ## v0.2.316 - 2026-12-01 09:38
 - On a phone, hold the EXPLORE tab in the bottom right corner and the galaxies unlock, once you have the 25 gems. The tab glows while you hold it.
 - A quick tap still opens the panel as before, and the HOLD TO LAUNCH card is still there if that is the way you prefer.

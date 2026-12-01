@@ -31,14 +31,18 @@
   // each planet system: where it sits, the arc its continents are spread over (fan, degrees: 0 = right, -90 = up),
   // moon distance, step between sounds, which way its arms swirl (+1 clockwise) and how sharply (pitch).
   // The arcs are picked so the arms sweep out into open space, away from the neighbouring planets and branches.
+  // v0.2.318: the seven planets now march down the up-left diagonal in one line, each with a TIGHT fan and
+  // straight sound arms. Before this they sat wherever, fanning their continents over 130-180 degrees, and the
+  // arms curled another 180, so a third of the whole planet branch hung outside its own quarter of the map.
+  // (Distances are measured along the diagonal: x and y are both -d/sqrt2.)
   const PLANETS={
-    planet_mantra:{x:-140,y:-900,fan:[-185,-55],rc:220,step:104,swirl:1,pitch:38},
-    planet_hyphae:{x:-1020,y:-430,fan:[-220,-30],rc:230,step:100,swirl:-1,pitch:40},
-    planet_timbra:{x:-1880,y:-1180,fan:[-280,-100],rc:235,step:106,swirl:1,pitch:32},
-    planet_alloy:{x:-900,y:-2080,fan:[-165,25],rc:235,step:104,swirl:-1,pitch:38},
-    planet_808:{x:-60,y:-2980,fan:[-150,-20],rc:230,step:104,swirl:1,pitch:36},
-    planet_zephyr:{x:-1300,y:-3560,fan:[-235,-95],rc:235,step:106,swirl:-1,pitch:36},
-    planet_next:{x:-2150,y:-3000},
+    planet_mantra:{x:-460, y:-460, fan:[-158,-112],rc:150,step:78,swirl:1,pitch:0},
+    planet_hyphae:{x:-970, y:-970, fan:[-158,-112],rc:150,step:78,swirl:-1,pitch:0},
+    planet_timbra:{x:-1480,y:-1480,fan:[-158,-112],rc:150,step:78,swirl:1,pitch:0},
+    planet_alloy: {x:-1990,y:-1990,fan:[-158,-112],rc:150,step:78,swirl:-1,pitch:0},
+    planet_808:   {x:-2500,y:-2500,fan:[-158,-112],rc:150,step:78,swirl:1,pitch:0},
+    planet_zephyr:{x:-3010,y:-3010,fan:[-158,-112],rc:150,step:78,swirl:-1,pitch:0},
+    planet_next:  {x:-3480,y:-3480},
   };
 
   // a few trails are turned a little (degrees, + = clockwise) so neighbouring branches don't tangle
@@ -80,11 +84,14 @@
         // the continent's sounds: a spiral arm. It keeps a steady angle (its pitch) to the line from the planet,
         // so it sweeps outward and round like an arm of a spiral galaxy. Every arm has its own temper: some run
         // nearly straight out, some curl round tight, and a few sway like a vine.
-        const pitch=(cfg.pitch+(rnd(cid,'k')-.5)*30)*D,wav=rnd(cid,'w')<.35?8:0,ph=rnd(cid,'p')*6.3;
+        // v0.2.318: the arm runs STRAIGHT out from the planet now, with only a 4-degree sway and a small
+        // per-node nudge. It used to turn by cfg.pitch (about 36 degrees) every step, so five sounds curled
+        // right round and left the branch's quarter of the map.
+        const wav=rnd(cid,'w')<.35?4:0,ph=rnd(cid,'p')*6.3;
         let prev=cid,cur=cont[cid],j=0;
         while(cur){
           const th=Math.atan2(P[prev].y-cfg.y,P[prev].x-cfg.x);
-          const h=th+cfg.swirl*pitch+(sgn(cur,'h')*5+wav*Math.sin(j*1.4+ph))*D;j++;
+          const h=th+(sgn(cur,'h')*4+wav*Math.sin(j*1.4+ph))*D;j++;
           const L=cfg.step*(1+.07*sgn(cur,'len'))*tall(h,cfg.step);
           P[cur]={x:P[prev].x+Math.cos(h)*L,y:P[prev].y+Math.sin(h)*L};H[cur]=h;planetDone[cur]=1;
           prev=cur;cur=cont[cur];
@@ -93,17 +100,26 @@
     });
 
     // ── everything else grows out from the suns, one trail at a time ──
+    // v0.2.318: keep every trail within 40 degrees of its branch diagonal, so the four paths stay in their own quarter
+    const HOME={planets:-135,points:-45,minigames:135,aliens:45};
     function trail(c){const t=[c];let x=cont[c];while(x){t.push(x);x=cont[x];}return t;}
     function layTrail(p,t){
       const last=t[t.length-1],n=t.length;
+      const br1=(SKILL_MAP[p]||{}).branch;
+      const br2=(br1&&br1!=='center')?br1:((SKILL_MAP[t[0]]||{}).branch);
+      const home=(HOME[br2]!=null)?HOME[br2]*D:null;
       const rel0=wrap(ang(O[p],O[last])-oHead(p));     // the trail's overall angle to the path it grows from
-      if(n>=15)return coil(p,t,H[p]+wrap(ang(O[p],O[t[0]])-oHead(p))+sgn(t[0],'j')*6*D);
-      const Hd=H[p]+rel0+sgn(t[0],'j')*(n>1?7:10)*D+(TURN[t[0]]||0)*D;
+      // v0.2.318: only very long trails coil now. The 19-node Alien Awakening trail lane was coiling, which
+      // scattered its bubbles all round the map; it is a path down the aliens diagonal, so it gets laid straight.
+      if(n>=24)return coil(p,t,H[p]+wrap(ang(O[p],O[t[0]])-oHead(p))+sgn(t[0],'j')*6*D);
+      let Hd=H[p]+rel0+sgn(t[0],'j')*(n>1?7:10)*D+(TURN[t[0]]||0)*D;
+      if(home!=null){const d0=wrap(Hd-home);Hd=home+Math.max(-40*D,Math.min(40*D,d0));}
       const arc=(n>1?(16+22*rnd(t[0],'arc')):0)*(rnd(t[0],'side')<.5?-1:1)*D;   // a gentle overall bend…
       const A=(n<=3?0:n<=7?9:20)*D,per=6+4*rnd(t[0],'per'),ph=rnd(t[0],'ph')*Math.PI*2;   // …plus a sway on longer trails
       let prev=p;
       t.forEach((id,i)=>{
-        const h=Hd+arc*((n>1?i/(n-1):.5)-.5)+A*Math.sin(Math.PI*2*i/per+ph);
+        let h=Hd+arc*((n>1?i/(n-1):.5)-.5)+A*Math.sin(Math.PI*2*i/per+ph);
+        if(home!=null){const d1=wrap(h-home);h=home+Math.max(-40*D,Math.min(40*D,d1));}
         const L0=Math.hypot(O[id].x-O[prev].x,O[id].y-O[prev].y),L=L0*(1+.07*sgn(id,'len'))*tall(h,L0);
         P[id]={x:P[prev].x+Math.cos(h)*L,y:P[prev].y+Math.sin(h)*L};H[id]=h;prev=id;
       });

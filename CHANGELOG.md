@@ -2,6 +2,17 @@
 
 Newest first. Maintained by sync-alienbuddies.ps1.
 
+## v0.2.318 - 2026-12-01 10:38
+- The skill tree has four clean paths now, one down each diagonal, and each one stays in its own quarter of the map:
+  - up-left: the planets and the sounds they sell
+  - up-right: the musical toolkit, ending in the effects
+  - down-left: minigames
+  - down-right: alien buddies
+- The planets were the mess. Each one fanned its continents over 180 degrees and then curled its sound arms right round, so a third of that whole branch wandered across the map. They now march down one line with tight fans and straight sound arms.
+- Long trails, and the Alien Awakening trail lane in particular, follow their own diagonal instead of coiling around the middle.
+- Nothing overlaps: every bubble was checked against every other one, 357 of them.
+- The four directions are unchanged. It is still diagonals, not up and down and left and right.
+
 ## v0.2.317 - 2026-12-01 09:45
 - Nothing is called EXPLORE until the galaxies are actually unlocked. Before that the panel and its tab say FUSEBOX, as they always did, and there is no Explore panel at all.
 - The moment the tree unlocks, the tab, the panel and the page title turn into EXPLORE and the tree takes the panel over.

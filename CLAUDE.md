@@ -1,8 +1,8 @@
 # Alien Buddies: notes for building
 
 <!-- ship:auto:start -->
-- Version: 0.2.317 · shipped 2026-12-01
-- Last change: Nothing is called EXPLORE until the galaxies are actually unlocked…
+- Version: 0.2.318 · shipped 2026-12-01
+- Last change: The skill tree has four clean paths now, one down each diagonal, and…
 <!-- ship:auto:end -->
 
 **In flight / next:** the Vault is EMPTY on purpose — Tyler is writing the entries and their recall questions himself in the

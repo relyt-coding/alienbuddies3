@@ -1,8 +1,8 @@
 # Alien Buddies: notes for building
 
 <!-- ship:auto:start -->
-- Version: 0.2.309 · shipped 2026-12-01
-- Last change: The skill tree has stopped selling what the tuning list hands out: the…
+- Version: 0.2.310 · shipped 2026-12-01
+- Last change: TALL VIEW. It is in the VIEW menu by the sequencer, and in Settings ▸…
 <!-- ship:auto:end -->
 
 **In flight / next:** the Vault is EMPTY on purpose — Tyler is writing the entries and their recall questions himself in the

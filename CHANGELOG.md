@@ -2,6 +2,12 @@
 
 Newest first. Maintained by sync-alienbuddies.ps1.
 
+## v0.2.310 - 2026-12-01 06:17
+- TALL VIEW. It is in the VIEW menu by the sequencer, and in Settings ▸ VIEW, and it only appears once you have 6 tracks.
+- Switch it on and the sequencer takes the height: all ten tracks fit on screen at once, the drum pads shrink to one row of four, and the score and dot trackers go compact.
+- Switch it off and everything is exactly as it was. It remembers which you picked.
+- The old rule that only shows three and a half tracks and hides the rest behind a scroll steps aside while TALL VIEW is on.
+
 ## v0.2.309 - 2026-12-01 06:04
 - The skill tree has stopped selling what the tuning list hands out: the sequencer tracks, the five sequencer upgrades, buddy keys and the alien party styles. Those bubbles are gone, along with their faint outlines.
 - The old Fusebox cards for those same ladders stay retired too, so nothing is sold in two places any more.

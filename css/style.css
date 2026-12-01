@@ -3324,3 +3324,39 @@ body.stats-open #gemRing{display:none !important;}
   #bootScreen .boot-mid{opacity:1;animation:none;}
   #bootScreen .boot-buddy,#bootScreen .boot-label{animation:none;}
 }
+
+/* ══════════════════════════════════════════════════════════════════════════════
+   TALL VIEW (v0.2.310) - the sequencer-first layout for the long track list
+   Offered in the VIEW menu once there are 6 tracks. The pads shrink to one row of
+   four (Tyler: usable, not big), the score and dot trackers go compact, and the
+   sequencer takes the height that frees up. fitSeqScroll() in js/06 stops capping
+   the list to 3.5 rows while this is on, so all ten tracks show at once.
+   ══════════════════════════════════════════════════════════════════════════════ */
+body.seq-tall .app{padding-top:max(.35rem,env(safe-area-inset-top,0px));padding-bottom:.35rem;}
+body.seq-tall .score{font-size:clamp(1.4rem,5vw,2rem);}
+body.seq-tall .score-sub,
+body.seq-tall .multiplier,
+body.seq-tall .auto-info,
+body.seq-tall .alien-mult-info,
+body.seq-tall .energy-meter{display:none!important;}
+body.seq-tall #scoreRow .tiers-container{max-height:none;}
+body.seq-tall .tiers-dual-wrap{gap:10px;}
+body.seq-tall .tier-row{opacity:1;transform:none;animation:none;}
+body.seq-tall .seq-area.visible{flex:1 1 auto;display:flex;flex-direction:column;min-height:0;}
+body.seq-tall #seqPatternView{flex:1 1 auto;display:flex;flex-direction:column;min-height:0;}
+body.seq-tall #seqHScroll{flex:1 1 auto;min-height:0;max-height:none!important;overflow-y:auto;}
+body.seq-tall #seqLayersContainer.seq-scroll{overflow:visible;max-height:none!important;}
+body.seq-tall .seq-layer-row{padding:1px 0;}
+body.seq-tall .seq-step{height:clamp(13px,2.1vh,22px);}
+/* one row of four pads: enough to play along, not enough to steal the view */
+body.seq-tall .pad-area{flex:0 0 auto;max-width:420px;width:100%;margin:0 auto;padding-bottom:0;}
+body.seq-tall .pad-grid{grid-template-columns:repeat(4,1fr)!important;grid-template-rows:auto!important;}
+body.seq-tall .pad-grid>*{grid-row:auto!important;grid-column:auto!important;order:initial!important;}
+body.seq-tall .pad-grid>*:nth-child(n+5){display:none!important;}
+body.seq-tall .pad{aspect-ratio:auto!important;height:46px;min-height:0;padding:.2rem .4rem;}
+body.seq-tall .pad-sub{display:none;}
+body.seq-tall .pad-name{font-size:.72rem;}
+@media (max-height:560px){
+  body.seq-tall .pad{height:38px;}
+  body.seq-tall .score{font-size:1.2rem;}
+}

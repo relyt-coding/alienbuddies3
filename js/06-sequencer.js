@@ -12,6 +12,9 @@ let seqHasAutoMutedAmbience=false;
 // The sequencer and the trackers are shown together; each has a hide/show button (remembered per browser)
 let seqHidden=false,trackersHidden=false;
 try{seqHidden=localStorage.getItem('ab2_hideSeq')==='1';trackersHidden=localStorage.getItem('ab2_hideTrackers')==='1';}catch(e){}
+// v0.2.310: TALL VIEW. A sequencer-first layout for the long track list: the pads shrink to one row of
+// four and the score / trackers go compact, so all ten tracks fit. Only offered once there are 6 tracks.
+let seqTall=false;try{seqTall=localStorage.getItem('ab2_seqTall')==='1';}catch(e){}
 const seqPhBar=document.getElementById('seqPhBar');
 const seqLayersContainer=document.getElementById('seqLayersContainer');
 const seqAddBtn=document.getElementById('seqAddBtn');
@@ -98,6 +101,15 @@ function refreshViewMenu(){
     const r=viewMenu.querySelector('[data-vm="'+p[0]+'"]');
     if(r){r.classList.toggle('on',p[1]);r.firstChild.textContent=p[1]?'✓':'';}
   });
+  // v0.2.310: TALL VIEW only exists once there are 6 tracks to need it
+  {const tr=viewMenu.querySelector('[data-vm="tall"]');
+   if(tr){
+     const can=typeof drum!=='undefined'&&drum.seqTracks>=6;
+     if(!can&&seqTall)seqTall=false;
+     tr.style.display=can?'':'none';
+     tr.classList.toggle('on',can&&seqTall);
+     tr.firstChild.textContent=(can&&seqTall)?'✓':'';
+   }}
 }
 function closeViewMenu(){if(viewMenu)viewMenu.style.display='none';}
 function openViewMenu(){
@@ -161,6 +173,9 @@ stepsMenu&&stepsMenu.addEventListener('click',e=>{
 });
 document.addEventListener('click',()=>closeStepsMenu());
 function applySeqView(){
+  // v0.2.310: the tall layout needs 6 tracks to be worth having, so it stands down below that
+  const tallOK=!!(typeof drum!=='undefined'&&drum.seqTracks>=6&&seqTall);
+  document.body.classList.toggle('seq-tall',tallOK);
   document.body.classList.toggle('pads-hidden',padsHidden);
   if(!drum.seqTracks){
     tiersWrap.style.display='';
@@ -171,9 +186,10 @@ function applySeqView(){
   seqArea.classList.toggle('visible',!seqHidden);
   tiersWrap.style.display=trackersHidden?'none':'';
   placeViewButtons();
+  if(typeof fitSeqScroll==='function')setTimeout(fitSeqScroll,60);
 }
 
-function _saveViewPrefs(){try{localStorage.setItem('ab2_hideSeq',seqHidden?'1':'0');localStorage.setItem('ab2_hideTrackers',trackersHidden?'1':'0');localStorage.setItem('ab2_hidePads',padsHidden?'1':'0');}catch(e){}}
+function _saveViewPrefs(){try{localStorage.setItem('ab2_hideSeq',seqHidden?'1':'0');localStorage.setItem('ab2_hideTrackers',trackersHidden?'1':'0');localStorage.setItem('ab2_hidePads',padsHidden?'1':'0');localStorage.setItem('ab2_seqTall',seqTall?'1':'0');}catch(e){}}
 vtbViewBtn&&vtbViewBtn.addEventListener('click',(e)=>{e.stopPropagation();viewMenu.style.display==='flex'?closeViewMenu():openViewMenu();});
 viewMenu&&viewMenu.addEventListener('click',(e)=>{
   e.stopPropagation();
@@ -187,6 +203,7 @@ viewMenu&&viewMenu.addEventListener('click',(e)=>{
   const k=r.getAttribute('data-vm');
   if(k==='tiers')trackersHidden=!trackersHidden;
   else if(k==='seq')seqHidden=!seqHidden;
+  else if(k==='tall')seqTall=!seqTall;
   else padsHidden=!padsHidden;
   _saveViewPrefs();applySeqView();refreshViewMenu();
   if(viewMenu.style.display==='flex')openViewMenu(); // re-anchor: the button may have moved
@@ -1187,6 +1204,8 @@ arrBarPickerModal&&arrBarPickerModal.addEventListener('click',e=>{if(e.target===
 function fitSeqScroll(){
   const c=seqLayersContainer;if(!c)return;
   const sc=document.getElementById('seqHScroll');if(!sc)return;   // the scroller around playhead bar + track rows
+  // v0.2.310: TALL VIEW is the player asking for the whole list, so nothing is capped: every row shows
+  if(document.body.classList.contains('seq-tall')){if(sc.classList.contains('seq-scroll')){sc.classList.remove('seq-scroll');sc.style.maxHeight='';}return;}
   const rows=c.querySelectorAll('.seq-layer-row');
   const hdr=seqPhBar?seqPhBar.offsetHeight+3:0;
   const off=()=>{if(sc.classList.contains('seq-scroll')){sc.classList.remove('seq-scroll');sc.style.maxHeight='';}};

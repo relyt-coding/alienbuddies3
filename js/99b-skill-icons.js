@@ -374,6 +374,8 @@
   for(let n=1;n<=12;n++)MAP['key_lvl_'+n]='keys';
   // v0.2.294: the alien party styles
   for(let n=1;n<=7;n++)MAP['party_lvl_'+n]='disco';
+  // v0.2.296: the sequencer upgrades
+  for(let n=1;n<=5;n++)MAP['sf_lvl_'+n]='steps';
   window.stIconURL=function(id){
     const key=MAP[id]||'i:star';
     if(cache[key])return cache[key];

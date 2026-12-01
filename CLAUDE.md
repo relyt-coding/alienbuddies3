@@ -1,8 +1,8 @@
 # Alien Buddies: notes for building
 
 <!-- ship:auto:start -->
-- Version: 0.2.295 · shipped 2026-11-30
-- Last change: The last five Fusebox cards are on the tree: MULTI-CLICK, ALIEN POWER…
+- Version: 0.2.296 · shipped 2026-11-30
+- Last change: The SEQUENCER UPGRADES card moved to the tree, continuing the sequencer…
 <!-- ship:auto:end -->
 
 **In flight / next:** the Vault is EMPTY on purpose — Tyler is writing the entries and their recall questions himself in the

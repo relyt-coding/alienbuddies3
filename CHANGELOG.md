@@ -2,6 +2,12 @@
 
 Newest first. Maintained by sync-alienbuddies.ps1.
 
+## v0.2.296 - 2026-12-01 00:02
+- The SEQUENCER UPGRADES card moved to the tree, continuing the sequencer bubbles: BPM CONTROL, 32 STEPS, 64 STEPS, ARRANGEMENT TAB and SONG TAB. Energy prices unchanged.
+- Each one buys the same upgrade the card sold, so the STEPS button, the BPM control and the two new tabs behave exactly as before.
+- The Fusebox no longer shows that card.
+- That empties the shop. The only things left in it are the EXPLORE THE GALAXIES button and its headings, which is the next job: turning that page into Explore, the docked third of the tree.
+
 ## v0.2.295 - 2026-11-30 23:53
 - The last five Fusebox cards are on the tree: MULTI-CLICK, ALIEN POWER, DRUM DOTS, STEP DOTS and STEP MULTI-CLICK. They fan out south of the Tucana Core, so they are there as soon as the galaxies open rather than hiding behind a deep hub.
 - Each one is an unlock bubble plus its levels, all paid in energy at the shop's own prices. Buying one runs the same code the Fusebox card ran, so the counters, the effects and your save all behave exactly as before.

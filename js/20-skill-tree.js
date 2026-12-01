@@ -771,6 +771,15 @@ function buySkill(id){
       buyPartyNext();
       if(((shop.partyLevel||0)) === have) { showToast('That party style is not ready yet.'); return; }
     }
+    if(node.gear==='seqfeat'){
+      const want = parseInt(String(id).replace('sf_lvl_',''),10);   // upgrades owned after this purchase
+      const have = (typeof shop!=='undefined'&&shop.seqFeat)||0;
+      if(have >= want){ unlockedSkills[id]=true; renderSkillTree(); autoSave(); return; }
+      if(have !== want-1) { showToast('Unlock the upgrade before it first.'); return; }
+      if(typeof buySeqFeatNext!=='function') { showToast('That upgrade is not ready yet.'); return; }
+      buySeqFeatNext();
+      if(((shop.seqFeat||0)) === have) { showToast('That upgrade is not ready yet.'); return; }
+    }
     // v0.2.295: the five power trails own their own buy logic (js/47b), so the tree stays generic here
     if(node.mulGear&&typeof stBuyMultGear==='function'){ stBuyMultGear(id); return; }
     unlockedSkills[id] = true;

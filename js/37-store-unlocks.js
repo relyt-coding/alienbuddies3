@@ -53,6 +53,25 @@ function partyOwnedStyles(){return PARTY_LADDER.slice(0,Math.max(0,shop.partyLev
     kind:'party',pref:'party_lvl_',max:PARTY_LADDER.length,start:1,parent:'sun_aliens',card:'partyStoreCard',
     have:()=>(typeof shop!=='undefined'&&shop.partyLevel)||0
   });
+
+  // ── v0.2.296: SEQUENCER UPGRADES on the tree ──
+  //  BPM control, 32 steps, 64 steps, then the Arrangement and Song tabs, continuing the sequencer trail.
+  //  Every purchase runs buySeqFeatNext(), the same code the shop card runs.
+  const tail=SKILL_MAP['seq_lvl_6']||{x:0,y:0};
+  let px=tail.x,py=tail.y;
+  SEQ_FEATS.forEach((f,i)=>{
+    px+=79;py-=79;
+    const node={
+      id:'sf_lvl_'+(i+1), icon:'🎚', name:f.main, desc:f.sub, cost:f.cost,
+      requires:[i===0?'seq_lvl_1':('sf_lvl_'+i)],
+      x:px,y:py,branch:'points',mult:0,gemMult:0,pay:'j',fixedCost:true,gear:'seqfeat'
+    };
+    SKILL_TREE_NODES.push(node);SKILL_MAP[node.id]=node;
+  });
+  if(typeof GEAR_TRAILS!=='undefined')GEAR_TRAILS.push({
+    kind:'seqfeat',pref:'sf_lvl_',max:SEQ_FEATS.length,start:1,parent:'seq_lvl_1',card:'seqUpCard',
+    have:()=>(typeof shop!=='undefined'&&shop.seqFeat)||0
+  });
 })();
 
 (function(){
@@ -106,7 +125,9 @@ function partyOwnedStyles(){return PARTY_LADDER.slice(0,Math.max(0,shop.partyLev
       pr.innerHTML=next?`${jHtml(next.cost)}`:'MAX';}
     // ── sequencer ──
     const sf=shop.seqFeat||0;
-    seqUpCard.style.display=(typeof drum!=='undefined'&&drum.seqTracks>0)?'':'none';
+    // v0.2.296: once the tree sells the sequencer upgrades the branch owns them (this runs every frame)
+    const sfTreeTook=typeof skillTreeUnlocked!=='undefined'&&!!skillTreeUnlocked&&typeof unlockedSkills!=='undefined'&&!!unlockedSkills['seq_lvl_1'];
+    seqUpCard.style.display=(!sfTreeTook&&typeof drum!=='undefined'&&drum.seqTracks>0)?'':'none';
     paint('seqUpCard',sf,SEQ_FEATS.length,'UPGRADES',SEQ_FEATS[sf],'ALL UPGRADES','BPM, 32 / 64 steps, Arrangement and Song tabs');
   };
 
@@ -123,6 +144,7 @@ function partyOwnedStyles(){return PARTY_LADDER.slice(0,Math.max(0,shop.partyLev
     if(typeof autoSave==='function')autoSave();
   }
   window.buyPartyNext=buyParty;   // (the level 3 teaser on the drum pads screen buys through this too)
+  window.buySeqFeatNext=buySeqFeat;   // v0.2.296: the skill tree buys the same ladder through this
   function buySeqFeat(){
     const sf=shop.seqFeat||0,next=SEQ_FEATS[sf];if(!next||score<next.cost)return;
     score-=next.cost;shop.seqFeat=sf+1;

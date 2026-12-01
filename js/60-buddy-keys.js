@@ -180,9 +180,9 @@ function keysVoiceOwned(i){return i<(shop.keysLevel||0);}
     const can=score>=nx.cost;btn.className='drum-buy-btn '+(can?'buyable':'locked');
     $('keysCardMain').textContent=nx.main;$('keysCardSub2').textContent=nx.sub;pr.className='drum-price'+(can?'':' cant-afford');pr.innerHTML=`${jHtml(nx.cost)}`;
   }
-  function buy(){
-    const nx=nextStep();if(!nx||score<nx.cost)return false;
-    score-=nx.cost;const lv=shop.keysLevel||0;shop.keysLevel=lv+1;
+  function buy(free){
+    const nx=nextStep();if(!nx)return false;
+    if(!free){if(score<nx.cost)return false;score-=nx.cost;}const lv=shop.keysLevel||0;shop.keysLevel=lv+1;
     if(typeof playSfxPurchase==='function')playSfxPurchase();if(typeof flashBuy==='function')flashBuy(KEYS_VOICES[lv].color);
     if(lv===0){if(!playKeysUnlockFx())showToast(viewMenuReady()?'BUDDY KEYS unlocked! Switch to them in the VIEW menu.':'BUDDY KEYS unlocked! Tap KEYS above your pads to play.');}
     else{shop.keysVoice=lv;showToast(KEYS_VOICES[lv].name+' voice unlocked! Your buddies sing in it now.');}
@@ -191,7 +191,7 @@ function keysVoiceOwned(i){return i<(shop.keysLevel||0);}
     return true;
   }
   // v0.2.293: the skill tree buys the same ladder through this, so the branch and the shop card can never disagree
-  window.buyNextKeyVoice=function(){const before=shop.keysLevel||0;buy();return (shop.keysLevel||0)>before;};
+  window.buyNextKeyVoice=function(free){const before=shop.keysLevel||0;buy(free);return (shop.keysLevel||0)>before;};
   // ── v0.2.162: the unlock gets its own little show ──
   // The screen dims, eight glowing keys rise one by one with a buddy popping onto each, and every key sings the next
   // note of the scale (default voice) up to a final chord. Then the shop closes and the keyboard is waiting. Tap to skip.

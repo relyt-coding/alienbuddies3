@@ -95,7 +95,7 @@ body.desktop-mode #accountBtn{top:14px;}
   b.addEventListener('click',()=>{if(panel&&panel.classList.contains('on'))close();else open();});
 
   function paint(){
-    const show=allSuns()&&document.body.classList.contains('game-active');
+    const show=tuneWifi&&document.body.classList.contains('game-active');
     b.classList.toggle('on',!!show);
     b.classList.toggle('new',!!show&&!accountSeen);
   }

@@ -2,6 +2,14 @@
 
 Newest first. Maintained by sync-alienbuddies.ps1.
 
+## v0.2.305 - 2026-12-01 05:33
+- The ship is being tuned up. One job at a time, in a fixed order, on a dotted card above the sequencer. It names the next thing, shows the price and fills up as you save. Press it and energy runs from the fusebox to that spot, and that thing switches on.
+- The order: track 2, track 3, alien party, track 4, track 5, BPM, arrangement, song, buddy keys, 32 steps, disco orbit, 64 steps, tracks 6 to 8, conga line, tracks 9 and 10.
+- The prices are one smooth curve now, about four times the last job each time. Before this a sequencer track jumped from 25 J to 25 kJ to 2.5 TJ while a party style sat at 250 J, so the order could never feel good.
+- The sequencer holds 10 tracks now, up from 6.
+- After the last job a wifi signal appears. Switching it on is what brings up the ACCOUNT button, which used to need all four Quad Suns.
+- The skill tree still sells these for now. Taking them off it is the next job.
+
 ## v0.2.304 - 2026-12-01 05:00
 - The HATCH button in the top left corner is gone. It was doing the same job as the egg standing next to it, at the same price, and the two were drawn on top of each other. The egg is the hatch button again, as it was before.
 - The first egg now rolls in the moment the game starts, instead of waiting for your first few taps. Your goal is on screen while the opening plays, so you can see what you are saving for from the first second.

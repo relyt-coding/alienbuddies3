@@ -26,8 +26,29 @@ const SEQ_FEATS=[
 ];
 // v0.2.194 STORE SALE: the party levels and sequencer features cost half too (SHOP_SALE, js/01)
 PARTY_LADDER.forEach(x=>x.cost=Math.round(x.cost*SHOP_SALE));SEQ_FEATS.forEach(x=>x.cost=Math.round(x.cost*SHOP_SALE));
-function seqFeatHas(id){const i=SEQ_FEATS.findIndex(f=>f.id===id);return i>=0&&(shop.seqFeat||0)>i;}
+// v0.2.305: sequencer features are bought ONE AT A TIME by the tuning script (js/89g), in an order that is
+// not the ladder order (BPM, then ARRANGEMENT, then SONG, and only later 32 and 64 steps). So each feature
+// gets its own flag instead of "how many have you bought". Old saves convert from the counter on first read.
+function seqFeatOn(){
+  if(!shop.seqFeatOn||typeof shop.seqFeatOn!=='object'){
+    const on={};(SEQ_FEATS||[]).forEach((f,i)=>{on[f.id]=(shop.seqFeat||0)>i;});
+    shop.seqFeatOn=on;
+  }
+  return shop.seqFeatOn;
+}
+function seqFeatHas(id){return seqFeatOn()[id]===true;}
 function bpmLocked(){return !seqFeatHas('bpm');}
+// the tuning script pays for the unlock itself, so this only switches the feature on
+function tuneGrantFeat(id){
+  const on=seqFeatOn();on[id]=true;
+  shop.seqFeat=Math.max(shop.seqFeat||0,(SEQ_FEATS||[]).filter(f=>on[f.id]).length);
+  const toasts={bpm:'⚡ BPM control on: use − / + next to play.',steps32:'⚡ 32 steps on: switch with the STEPS button.',steps64:'⚡ 64 steps on: a full 4-bar loop.',arrange:'⚡ Arrangement tab on: PAT / ARR at the top of the sequencer.',song:'⚡ SONG tab on, next to PAT / ARR.'};
+  if(typeof applyMusicUnlocks==='function')applyMusicUnlocks();
+  if(typeof renderUI==='function')renderUI();
+  if(typeof autoSave==='function')autoSave();
+  return true;
+}
+window.seqFeatHas=seqFeatHas;window.seqFeatOn=seqFeatOn;window.tuneGrantFeat=tuneGrantFeat;
 function partyOwnedStyles(){return PARTY_LADDER.slice(0,Math.max(0,shop.partyLevel||0)).map(l=>l.style);}
 
 // ── v0.2.294: ALIEN PARTY on the skill tree ──
@@ -131,9 +152,10 @@ function partyOwnedStyles(){return PARTY_LADDER.slice(0,Math.max(0,shop.partyLev
     paint('seqUpCard',sf,SEQ_FEATS.length,'UPGRADES',SEQ_FEATS[sf],'ALL UPGRADES','BPM, 32 / 64 steps, Arrangement and Song tabs');
   };
 
-  function buyParty(){
-    const pl=shop.partyLevel||0,next=PARTY_LADDER[pl];if(!next||score<next.cost)return;
-    score-=next.cost;shop.partyLevel=pl+1;
+  function buyParty(free){
+    const pl=shop.partyLevel||0,next=PARTY_LADDER[pl];if(!next)return;
+    if(!free){if(score<next.cost)return;score-=next.cost;}
+    shop.partyLevel=pl+1;
     if(typeof playSfxPurchase==='function')playSfxPurchase();if(typeof flashBuy==='function')flashBuy('#ff00cc');
     // v0.2.174: unlocking the party starts it right away in the GLOW style (the party button is how you change or stop it)
     if(pl===0){const go=()=>{try{if(typeof setPartyStyle==='function')setPartyStyle('glow');if(!partyMode&&typeof startParty==='function')startParty();if(typeof paintPartyBtn==='function')paintPartyBtn();}catch(e){}};

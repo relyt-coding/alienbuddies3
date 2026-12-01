@@ -76,11 +76,11 @@ function autoSave(){
   const seqLayersSnap=seqLayers.map(l=>({soundId:l.soundId,steps:[...l.steps],vols:[...l.vols],muted:l.muted}));
   writeSlot(activeSlot,{
     score,tiers,autoTiers,
-    shop:{seqMultLevel:shop.seqMultLevel,multLevel:shop.multLevel,alienBoostLevel:shop.alienBoostLevel,multiClickLevel:shop.multiClickLevel,seqMultiClickLevel:shop.seqMultiClickLevel,seqMultiClickUnlocked:shop.seqMultiClickUnlocked,dismissed:shop.dismissed||[],alienBoostUnlocked:shop.alienBoostUnlocked,multiClickUnlocked:shop.multiClickUnlocked,drumDotsUnlocked:shop.drumDotsUnlocked,seqDotsUnlocked:shop.seqDotsUnlocked,seqStepsLevel:shop.seqStepsLevel||0,partyLevel:shop.partyLevel||0,partySeen:!!shop.partySeen,seqFeat:shop.seqFeat||0,keysLevel:shop.keysLevel||0,keysSeen:!!shop.keysSeen,keysOn:!!shop.keysOn,keysVoice:shop.keysVoice||0,keysOct:shop.keysOct||0,keysV2:true},
+    shop:{seqMultLevel:shop.seqMultLevel,multLevel:shop.multLevel,alienBoostLevel:shop.alienBoostLevel,multiClickLevel:shop.multiClickLevel,seqMultiClickLevel:shop.seqMultiClickLevel,seqMultiClickUnlocked:shop.seqMultiClickUnlocked,dismissed:shop.dismissed||[],alienBoostUnlocked:shop.alienBoostUnlocked,multiClickUnlocked:shop.multiClickUnlocked,drumDotsUnlocked:shop.drumDotsUnlocked,seqDotsUnlocked:shop.seqDotsUnlocked,seqStepsLevel:shop.seqStepsLevel||0,partyLevel:shop.partyLevel||0,partySeen:!!shop.partySeen,seqFeat:shop.seqFeat||0,seqFeatOn:shop.seqFeatOn||null,keysLevel:shop.keysLevel||0,keysSeen:!!shop.keysSeen,keysOn:!!shop.keysOn,keysVoice:shop.keysVoice||0,keysOct:shop.keysOct||0,keysV2:true},
     totalAliens,alienData,
     drum:{pads:drum.pads,extraSounds:drum.extraSounds,seqTracks:drum.seqTracks},
     matchLevelsCompleted,matchingMultiplier,matchSavedState,matchCrystals,wormMultiplier,wormProgress,phMultiplier,phProgress,phCrystals,bossShot,
-    mgBought:(typeof mgBought!=='undefined')?mgBought:undefined,bdProgress:(typeof bdProgress!=='undefined')?bdProgress:undefined,tipsOwned,tipsSet,tipsMult,vaultSeen,vaultOwned,vaultKnown,vaultBadges,deckRead,tabFaces,accountSeen,drumTrackerActive,seqTrackerActive,shopOpenCount,hasSeenSeqHint,
+    mgBought:(typeof mgBought!=='undefined')?mgBought:undefined,bdProgress:(typeof bdProgress!=='undefined')?bdProgress:undefined,tipsOwned,tipsSet,tipsMult,vaultSeen,vaultOwned,vaultKnown,vaultBadges,deckRead,tabFaces,accountSeen,tuneWifi,drumTrackerActive,seqTrackerActive,shopOpenCount,hasSeenSeqHint,
     savedPatterns,savedArrangements,songSlots,
     padSounds:[...padSounds],
     soundVols:{...soundVols},soundVolsV:2,
@@ -135,6 +135,9 @@ let deckRead=[];     // v0.2.290: Vault reading cards opened at least once (×1.
 let tabFaces={left:'bunker',right:'explore'};
 // v0.2.300: the ACCOUNT button appears once all four Quad Suns are lit; the dot clears the first time it is opened
 let accountSeen=false;
+// v0.2.305: the tuning script (js/89g) hands out the music features one at a time. The wifi signal is the
+// last step, and switching it on is what brings up the ACCOUNT button.
+let tuneWifi=false;
 let vaultMult=1;
 let trailsOn=true;      // v0.2.183 Alien Awakening: all buddy trails on/off (Alien Party menu, js/76)
 let alienSpeedMult=1;
@@ -267,7 +270,7 @@ function loadFromSave(data){
   // Tucana Core used to be free: anyone who already unlocked skills keeps the core
   if(Object.keys(unlockedSkills).length&&!unlockedSkills.core)unlockedSkills.core=true;
   // Store ladders (v0.2.92): Alien Party + Sequencer Upgrades
-  shop.partyLevel=data.shop?.partyLevel||0;shop.partySeen=!!data.shop?.partySeen;shop.seqFeat=data.shop?.seqFeat||0;
+  shop.partyLevel=data.shop?.partyLevel||0;shop.partySeen=!!data.shop?.partySeen;shop.seqFeat=data.shop?.seqFeat||0;shop.seqFeatOn=data.shop?.seqFeatOn||null;
   shop.keysLevel=data.shop?.keysLevel||0;shop.keysSeen=!!data.shop?.keysSeen;shop.keysOn=!!data.shop?.keysOn;shop.keysVoice=data.shop?.keysVoice||0;shop.keysOct=data.shop?.keysOct||0;
   // v0.2.177: STARS became Buddy Keys' first voice; older saves keep every voice they had and get STARS on top
   if(shop.keysLevel>0&&!data.shop?.keysV2){shop.keysLevel++;shop.keysVoice++;}
@@ -308,6 +311,7 @@ function loadFromSave(data){
   // v0.2.299: the two desktop tab faces
   tabFaces={left:(data.tabFaces&&data.tabFaces.left)||'bunker',right:(data.tabFaces&&data.tabFaces.right)||'explore'};
   accountSeen=!!data.accountSeen;
+  tuneWifi=!!data.tuneWifi;
   vaultMult=Math.pow(1.05,vaultOwned.length)*Math.pow(1.02,deckRead.length)*Math.pow(VAULT_BADGE_MULT,vaultBadges.length);
   incEggs=Array.isArray(data.incEggs)?data.incEggs.filter(e=>e&&typeof e==='object'):[];incRacers=Array.isArray(data.incRacers)?data.incRacers.filter(e=>e&&typeof e==='object'):[];
   incLampsBought=Math.max(0,Math.min(6,+data.incLampsBought||0));incAllow=Math.max(0,Math.min(3,+data.incAllow||0));founderEggGiven=!!data.founderEggGiven;spliceCount=Math.max(0,+data.spliceCount||0);goldRecords=Math.max(0,Math.floor(+data.goldRecords||0));vaultUnlocked=!!data.vaultUnlocked;fuseboxOwned=data.fuseboxOwned!==undefined?!!data.fuseboxOwned:!!(data.drum&&data.drum.seqTracks>=1);bunkersOwned=Math.max(1,Math.min(10,Math.floor(+data.bunkersOwned||1)));bunkerMeta=Array.isArray(data.bunkerMeta)?data.bunkerMeta.slice(0,10).map(m=>m&&typeof m==='object'?{name:String(m.name||'').slice(0,14),theme:String(m.theme||'')}:{}):[];raceStats=data.raceStats&&typeof data.raceStats==='object'?{races:+data.raceStats.races||0,wins:+data.raceStats.wins||0}:{races:0,wins:0};

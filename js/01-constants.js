@@ -107,7 +107,7 @@ function alienDiscount(n){
 const _disc=c=>{const d=progressDiscount();return d>1?Math.max(1,Math.round(c/d)):c;};
 // Knowledge Vault (js/68): each finished tab pays one permanent ×1.25 tap multiplier, on top of the ×1.05 per entry
 const VAULT_BADGE_MULT=1.25;
-const GAME_VERSION='0.2.304'; // bump on every delivered build (shown in Settings and on the home screen)
+const GAME_VERSION='0.2.305'; // bump on every delivered build (shown in Settings and on the home screen)
 const BASE_CPS=5;
 const UNLOCK_COST=Math.round((bump30(60000000))*SHOP_SALE);
 const ALIEN_POWER_UNLOCK_COST=Math.round((bump30(600000000))*SHOP_SALE);
@@ -194,11 +194,13 @@ function soundLibCost(idx){
 }
 
 // Sequencer tracks: track 1 = 100K, track 2 = 25M, track 3 = 250M, tracks 4-6 keep the old (very large) curve
+// v0.2.305: 10 tracks. The tuning script (js/89g) sets the real prices now; this table only feeds the old
+// paths and the price labels, so it just needs ten rungs.
 function seqTrackCostOld(tracks){
-  const mults=[10,10,10,20,30,40];
+  const mults=[10,10,10,20,30,40,50,60,70,80];
   let c=25000000;
   for(let i=0;i<tracks;i++){
-    c=Math.round(c*(mults[i]||40));
+    c=Math.round(c*(mults[i]||80));
     if(i>=1)c=Math.round(c*1000); // 1000x more expensive after 2 tracks
   }
   return c;
@@ -209,7 +211,7 @@ function seqTrackCost(tracks){
   if(tracks===2)return _disc(bump30(250000000));
   return _disc(bump30(seqTrackCostOld(tracks)));
 }
-const MAX_SEQ_TRACKS=6;
+const MAX_SEQ_TRACKS=10;   // v0.2.305: was 6; the tuning script hands out tracks 7-10, and the compact view shows them
 
 // v0.2.194 STORE SALE (see SHOP_SALE above): every store price function costs half. alienCost keeps the hand-set first three
 // buddies; buddies past 99 are priced from alienCost(98), which is already on sale, so they aren't halved twice.

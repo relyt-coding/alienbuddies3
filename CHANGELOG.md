@@ -2,6 +2,12 @@
 
 Newest first. Maintained by sync-alienbuddies.ps1.
 
+## v0.2.309 - 2026-12-01 06:04
+- The skill tree has stopped selling what the tuning list hands out: the sequencer tracks, the five sequencer upgrades, buddy keys and the alien party styles. Those bubbles are gone, along with their faint outlines.
+- The old Fusebox cards for those same ladders stay retired too, so nothing is sold in two places any more.
+- Everything the tree is good at is untouched: the planets, the gems, the drum pad ladder, the boosts, and the reading cards.
+- Nothing you already own has changed. Your tracks, voices and party styles are all still there, the tree just does not sell them.
+
 ## v0.2.308 - 2026-12-01 05:56
 - The Vault is its own job on the tuning list now, sitting right after 32 steps. It is free: press it and the book appears in the corner.
 - It used to open the moment you had 32 steps, and that was not what was asked for. Having 32 steps now just makes "THE VAULT" the next job.

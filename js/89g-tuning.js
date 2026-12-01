@@ -175,6 +175,14 @@
   window.tuneRefresh=paint;
   window.tuneNextJob=nextJob;
 
+  // ── RETIRED FROM THE SKILL TREE (v0.2.309) ───────────────────────────────
+  //  The tuning script hands these out now, so the tree stops selling them: no bubbles, no silhouettes,
+  //  no way to buy. The nodes stay in SKILL_TREE_NODES on purpose, because the old Fusebox cards are
+  //  retired by asking which tree node owned their ladder (GEAR_TRAILS in js/20). Deleting the nodes
+  //  would make those cards come back, which is exactly what happened when the shop moved to the tree.
+  const RETIRED_TREE=/^(seq_lvl_|sf_lvl_|key_lvl_|party_lvl_)/;
+  if(typeof SKILL_TREE_NODES!=='undefined')SKILL_TREE_NODES.forEach(n=>{if(RETIRED_TREE.test(n.id))n.retired=true;});
+
   // ── THE VAULT: its own job, right after 32 STEPS (v0.2.308) ───────────────
   //  It used to be a 450 J card in the Fusebox. Now it is one of the tuning jobs (free, in the script
   //  just after 32 STEPS), and a little book appears in the top right the moment it is pressed. That

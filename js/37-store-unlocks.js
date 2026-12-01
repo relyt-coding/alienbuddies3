@@ -71,7 +71,7 @@ function partyOwnedStyles(){return PARTY_LADDER.slice(0,Math.max(0,shop.partyLev
     x+=108;y-=4;
   });
   if(typeof GEAR_TRAILS!=='undefined')GEAR_TRAILS.push({
-    kind:'party',pref:'party_lvl_',max:PARTY_LADDER.length,start:1,parent:'sun_aliens',card:'partyStoreCard',
+    kind:'party',pref:'party_lvl_',max:PARTY_LADDER.length,start:1,parent:'sun_aliens',card:'partyStoreCard',always:true,
     have:()=>(typeof shop!=='undefined'&&shop.partyLevel)||0
   });
 
@@ -90,7 +90,7 @@ function partyOwnedStyles(){return PARTY_LADDER.slice(0,Math.max(0,shop.partyLev
     SKILL_TREE_NODES.push(node);SKILL_MAP[node.id]=node;
   });
   if(typeof GEAR_TRAILS!=='undefined')GEAR_TRAILS.push({
-    kind:'seqfeat',pref:'sf_lvl_',max:SEQ_FEATS.length,start:1,parent:'seq_lvl_1',card:'seqUpCard',
+    kind:'seqfeat',pref:'sf_lvl_',max:SEQ_FEATS.length,start:1,parent:'seq_lvl_1',card:'seqUpCard',always:true,
     have:()=>(typeof shop!=='undefined'&&shop.seqFeat)||0
   });
 })();
@@ -134,8 +134,8 @@ function partyOwnedStyles(){return PARTY_LADDER.slice(0,Math.max(0,shop.partyLev
     if(!shop.partySeen&&score>=PARTY_REVEAL_AT)shop.partySeen=true;
     const pl=shop.partyLevel||0;
     // v0.2.166: two ways in: the disco ball on the drum page, or this card (shown as soon as the sequencer is in)
-    // v0.2.294: once the tree sells the party ladder the branch owns it (this runs every frame, so it has to agree)
-    const partyTreeTook=typeof skillTreeUnlocked!=='undefined'&&!!skillTreeUnlocked&&typeof unlockedSkills!=='undefined'&&!!unlockedSkills['sun_aliens'];
+    // v0.2.309: the tuning script (js/89g) sells the party ladder now, so this old card is retired for good
+    const partyTreeTook=true;
     partyCard.style.display=(!partyTreeTook&&(shop.partySeen||pl>0||(typeof drum!=='undefined'&&drum.seqTracks>=1)))?'':'none';
     {const next=PARTY_LADDER[pl],can=!!next&&score>=next.cost;
       $('partyStoreCardNum').textContent=pl;
@@ -146,8 +146,8 @@ function partyOwnedStyles(){return PARTY_LADDER.slice(0,Math.max(0,shop.partyLev
       pr.innerHTML=next?`${jHtml(next.cost)}`:'MAX';}
     // ── sequencer ──
     const sf=shop.seqFeat||0;
-    // v0.2.296: once the tree sells the sequencer upgrades the branch owns them (this runs every frame)
-    const sfTreeTook=typeof skillTreeUnlocked!=='undefined'&&!!skillTreeUnlocked&&typeof unlockedSkills!=='undefined'&&!!unlockedSkills['seq_lvl_1'];
+    // v0.2.309: the tuning script hands these out now, so this old card stays retired
+    const sfTreeTook=true;
     seqUpCard.style.display=(!sfTreeTook&&typeof drum!=='undefined'&&drum.seqTracks>0)?'':'none';
     paint('seqUpCard',sf,SEQ_FEATS.length,'UPGRADES',SEQ_FEATS[sf],'ALL UPGRADES','BPM, 32 / 64 steps, Arrangement and Song tabs');
   };

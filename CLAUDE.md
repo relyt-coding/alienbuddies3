@@ -1,8 +1,8 @@
 # Alien Buddies: notes for building
 
 <!-- ship:auto:start -->
-- Version: 0.2.308 · shipped 2026-12-01
-- Last change: The Vault is its own job on the tuning list now, sitting right after 32…
+- Version: 0.2.309 · shipped 2026-12-01
+- Last change: The skill tree has stopped selling what the tuning list hands out: the…
 <!-- ship:auto:end -->
 
 **In flight / next:** the Vault is EMPTY on purpose — Tyler is writing the entries and their recall questions himself in the

@@ -624,7 +624,9 @@ function skillHaveJ(){return typeof score==='number'?Math.floor(score):0;}
 //  from, and the shop card that retires when the branch takes over. Adding the next ladder is one line.
 const GEAR_TRAILS=[
   {kind:'pad', pref:'pad_lvl_', max:8, start:2, parent:'pad_kit', card:'padButtonsCard', have:()=>drum.pads},
-  {kind:'seq', pref:'seq_lvl_', max:MAX_SEQ_TRACKS, start:1, parent:'pad_kit', card:'seqCard', have:()=>drum.seqTracks}
+  // v0.2.309: the tuning script (js/89g) hands the sequencer tracks out now, so this ladder's Fusebox card
+  // is retired for good: `always` means "hide it whether or not the tree node was ever bought".
+  {kind:'seq', pref:'seq_lvl_', max:MAX_SEQ_TRACKS, start:1, parent:'pad_kit', card:'seqCard', always:true, have:()=>drum.seqTracks}
 ];
 // gear bought in the Fusebox before the tree opened already owns its node
 function stSyncGearNodes(){
@@ -644,7 +646,7 @@ function stRetireShopGear(){
     let card=t.card?document.getElementById(t.card):null;
     if(!card&&t.cardBtn){const btn=document.getElementById(t.cardBtn);card=btn&&btn.closest?btn.closest('.upgrade-card'):null;}
     if(!card)return;
-    const gone=typeof skillTreeUnlocked!=='undefined'&&skillTreeUnlocked&&!!unlockedSkills[t.parent];
+    const gone=t.always||(typeof skillTreeUnlocked!=='undefined'&&skillTreeUnlocked&&!!unlockedSkills[t.parent]);
     if(gone&&card.style.display!=='none')card.style.display='none';
     else if(!gone&&card.style.display==='none')card.style.display='';
   });
@@ -938,12 +940,12 @@ function drawLinks(inner, stateOf){
   svg.style.cssText=`left:${x0}px;top:${y0}px;width:${x1-x0}px;height:${y1-y0}px;`;
   if(typeof stDrawGround==='function') stDrawGround(svg);
   const groups={ghost:[],dim:[],lit:[],next:[]};
-  SKILL_TREE_NODES.forEach(node=>node.requires.forEach(reqId=>{
+  SKILL_TREE_NODES.forEach(node=>{if(node.retired)return;node.requires.forEach(reqId=>{
     if(!SKILL_MAP[reqId]) return;
     if(reqId==='core' && /^sun_/.test(node.id)) return; // the orbit ring replaces core → sun spokes
     const st=stateOf(node.id);
     groups[st==='unlocked'?'lit':st==='available'?'next':st==='silhouette'?'dim':'ghost'].push([reqId,node]);
-  }));
+  });});
   ['ghost','dim','lit','next'].forEach(kind=>groups[kind].forEach(([reqId,node])=>{
     const path=document.createElementNS(NS,'path');
     path.setAttribute('d',stLinkPath(reqId,node.id));path.setAttribute('class','st-link '+kind);
@@ -963,13 +965,14 @@ function renderSkillTree(){
   inner.innerHTML = '';
   if(typeof stLayoutEnsure==='function') stLayoutEnsure(); // js/62-tree-layout.js grows the organic map (once)
 
-  // Visibility state for each node: unlocked → available → silhouette (1 step past available) → hidden
+  // Visibility state for each node: unlocked -> available -> silhouette (1 step past available) -> hidden
+  // v0.2.309: nodes the tuning script hands out (js/89g) are `retired`, so they never show and never sell.
   const availableIds = new Set(
-    SKILL_TREE_NODES.filter(n => !unlockedSkills[n.id] && skillAvailable(n.id)).map(n=>n.id)
+    SKILL_TREE_NODES.filter(n => !n.retired && !unlockedSkills[n.id] && skillAvailable(n.id)).map(n=>n.id)
   );
   const silhouetteIds = new Set(
     SKILL_TREE_NODES.filter(n =>
-      !unlockedSkills[n.id] && !availableIds.has(n.id) && n.id!=='core' &&
+      !n.retired && !unlockedSkills[n.id] && !availableIds.has(n.id) && n.id!=='core' &&
       n.requires.some(r => availableIds.has(r) || unlockedSkills[r])
     ).map(n=>n.id)
   );
@@ -1010,6 +1013,7 @@ function renderSkillTree(){
 
   // Draw nodes
   SKILL_TREE_NODES.forEach(node=>{
+    if(node.retired) return;   // the tuning script sells this now
     const isCenter = node.id === 'core';
     const isUnlocked = !!unlockedSkills[node.id];
     const isAvailable = availableIds.has(node.id);

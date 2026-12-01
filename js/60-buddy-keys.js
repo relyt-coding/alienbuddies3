@@ -171,9 +171,8 @@ function keysVoiceOwned(i){return i<(shop.keysLevel||0);}
   function renderCard(){
     if(!shop.keysSeen&&score>=KEYS_REVEAL_AT)shop.keysSeen=true;
     const lv=shop.keysLevel||0;
-    // v0.2.293: once the tree sells the ladder, the branch owns the card (this line runs on every refresh, so it has
-    // to agree with stRetireShopGear() in js/20 or the card would keep coming back)
-    const treeTook=typeof skillTreeUnlocked!=='undefined'&&!!skillTreeUnlocked&&typeof unlockedSkills!=='undefined'&&!!unlockedSkills['sun_points'];
+    // v0.2.309: the tuning script (js/89g) sells the voices now, so this old card is retired for good
+    const treeTook=true;
     cardEl.style.display=(!treeTook&&(shop.keysSeen||lv>0))?'':'none';
     $('keysCardNum').textContent=lv;const nx=nextStep(),btn=$('keysCardBtn'),pr=$('keysCardPrice');
     if(!nx){btn.className='drum-buy-btn maxed';$('keysCardMain').textContent='EVERY VOICE';$('keysCardSub2').textContent='All '+KEYS_VOICES.length+' voices · change voice with the arrows above the keys';pr.className='drum-price';pr.textContent='MAX';return;}
@@ -473,7 +472,7 @@ function keysVoiceOwned(i){return i<(shop.keysLevel||0);}
     x+=108;y-=6;
   }
   if(typeof GEAR_TRAILS!=='undefined')GEAR_TRAILS.push({
-    kind:'key',pref:'key_lvl_',max:KEYS_VOICES.length,start:1,parent:'sun_points',card:'keysCard',
+    kind:'key',pref:'key_lvl_',max:KEYS_VOICES.length,start:1,parent:'sun_points',card:'keysCard',always:true,
     have:()=>(typeof shop!=='undefined'&&shop.keysLevel)||0
   });
 })();

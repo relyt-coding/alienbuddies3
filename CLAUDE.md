@@ -1,8 +1,8 @@
 # Alien Buddies: notes for building
 
 <!-- ship:auto:start -->
-- Version: 0.2.321 · shipped 2026-12-01
-- Last change: The three buddies drifting past the title screen are fully solid now…
+- Version: 0.2.322 · shipped 2026-12-01
+- Last change: The TRACK 2 job card sits where it belongs now: inside the sequencer…
 <!-- ship:auto:end -->
 
 **In flight / next:** the Vault is EMPTY on purpose — Tyler is writing the entries and their recall questions himself in the

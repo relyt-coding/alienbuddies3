@@ -70,6 +70,8 @@
   font-family:'Bebas Neue',sans-serif;letter-spacing:.1em;line-height:1;
   -webkit-tap-highlight-color:transparent;transition:border-color .2s,box-shadow .2s,background .2s;}
 #tuneNext.on{display:block;}
+/* v0.2.322: sitting inside the sequencer, between the last track and the SAVE / CLEAR / EXPORT row */
+#tuneNext.in-seq{max-width:none;margin:3px 0 4px;}
 #tuneNext .tn-row{display:flex;align-items:center;gap:.5rem;}
 #tuneNext .tn-ico{font-size:1rem;line-height:1;filter:drop-shadow(0 0 6px rgba(0,255,136,.6));}
 #tuneNext .tn-name{font-size:.95rem;color:#d8ffe9;}
@@ -93,13 +95,26 @@
     +'<span class="tn-price"></span></div><span class="tn-bar"><i></i></span>';
 
   function host(){
+    // v0.2.322: the card belongs INSIDE the sequencer, between the last track row and the SAVE / CLEAR /
+    // EXPORT row, so it reads as "the next row you will get". Falls back to under the sequencer teaser if
+    // the sequencer is not on screen.
+    const pv=$('seqPatternView');
+    const row=pv&&pv.querySelector('.seq-bottom-row');
+    const sa=$('seqArea');
+    const seqOn=!!(sa&&sa.classList.contains('visible'));
+    if(seqOn&&row&&row.parentNode===pv)return{parent:pv,before:row};
     const tz=$('seqTeaser');if(tz&&tz.parentNode)return{parent:tz.parentNode,after:tz};
     const ap=document.querySelector('#gameView .app');if(ap)return{parent:ap,after:null};
     return null;
   }
   function mount(){
     const h=host();if(!h)return false;
-    if(card.parentNode!==h.parent){if(h.after&&h.after.nextSibling)h.parent.insertBefore(card,h.after.nextSibling);else h.parent.appendChild(card);}
+    if(h.before){
+      if(card.parentNode!==h.parent||card.nextSibling!==h.before)h.parent.insertBefore(card,h.before);
+    }else if(card.parentNode!==h.parent){
+      if(h.after&&h.after.nextSibling)h.parent.insertBefore(card,h.after.nextSibling);else h.parent.appendChild(card);
+    }
+    card.classList.toggle('in-seq',!!h.before);
     return true;
   }
 

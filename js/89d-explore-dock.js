@@ -44,28 +44,45 @@
 #exploreDock{position:fixed;top:0;right:0;bottom:0;width:min(34vw,470px);z-index:300;display:none;flex-direction:column;
   background:#040612;border-left:1px solid #0a0a2a;box-shadow:-18px 0 40px -30px #000;}
 body.explore-docked #exploreDock{display:flex;}
-#exploreDock .exd-head{display:flex;align-items:center;justify-content:space-between;gap:.5rem;padding:.5rem .7rem;
+#exploreDock .exd-head{display:flex;align-items:center;gap:.4rem;padding:.5rem .7rem;
   border-bottom:1px solid #0a0a2a;flex-shrink:0;background:#03050f;}
 #exploreDock .exd-t{font-family:'Bebas Neue',sans-serif;font-size:1rem;letter-spacing:.16em;color:#44aaff;}
 #exploreDock .exd-gems{font-family:'Bebas Neue',sans-serif;font-size:.95rem;letter-spacing:.08em;color:#44eebb;}
+#exploreDock .exd-sp{flex:1;}
+#exploreDock .exd-z{font-family:'Bebas Neue',sans-serif;font-size:1rem;line-height:1;color:#9fffd8;background:#0a1520;
+  border:1px solid #1f3d55;border-radius:8px;width:26px;height:24px;display:flex;align-items:center;justify-content:center;
+  cursor:pointer;touch-action:manipulation;padding:0;}
+#exploreDock .exd-z:active{background:#12303f;}
 #exploreDock .exd-x{font-family:'Bebas Neue',sans-serif;font-size:.9rem;letter-spacing:.1em;color:#9fffd8;background:#0a1520;
   border:1px solid #1f3d55;border-radius:8px;padding:.2rem .5rem;cursor:pointer;}
 #exploreDock .exd-body{flex:1;display:flex;flex-direction:column;min-height:0;}
 #exploreDock #skillTreeCanvas{flex:1 1 auto;min-height:0;}`;    document.head.appendChild(css);
     dock=document.createElement('div');dock.id='exploreDock';
     dock.innerHTML='<div class="exd-head"><span class="exd-t">EXPLORE</span><span class="exd-gems"></span>'+
+      '<span class="exd-sp"></span>'+
+      '<button class="exd-z" type="button" data-z="out" aria-label="Zoom out">−</button>'+
+      '<button class="exd-z" type="button" data-z="in" aria-label="Zoom in">+</button>'+
       '<button class="exd-x" type="button">FULL SCREEN</button></div><div class="exd-body"></div>';
     document.body.appendChild(dock);
     body=dock.querySelector('.exd-body');
     dock.querySelector('.exd-x').addEventListener('click',expand);
+    // v0.2.320: the dock had no zoom at all - the slider and +/- stayed behind in the full-screen modal, so
+    // the only way to see more of the map was to go full screen. These drive the same stZoomTo().
+    dock.querySelectorAll('.exd-z').forEach(b=>b.addEventListener('click',e=>{
+      e.stopPropagation();
+      const dir=b.getAttribute('data-z')==='in'?1.25:0.8;
+      if(typeof stZoomTo==='function')stZoomTo(stScale*dir);
+    }));
   }
   function centre(){
     const cv=$('skillTreeCanvas');if(!cv)return;
     if(typeof stPanX!=='number')return;
     stPanX=cv.clientWidth/2;
     stPanY=cv.clientHeight*((typeof stIs3D==='function'&&stIs3D())?ST_ANCHOR_Y:0.52);
-    const fit=Math.min(cv.clientWidth/760,cv.clientHeight/620);
-    stScale=Math.max(0.34,Math.min(1.1,fit));
+    // v0.2.320: a tighter frame than before (760x620 -> 620x520), so the bubbles in the gutter are big enough
+    // to read and tap instead of little dots. Full screen is still there for the whole map.
+    const fit=Math.min(cv.clientWidth/620,cv.clientHeight/520);
+    stScale=Math.max(0.42,Math.min(1.1,fit));
     if(typeof applyStTransform==='function')applyStTransform();
     if(typeof stBBForce==='function')stBBForce();
   }

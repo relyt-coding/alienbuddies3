@@ -1,8 +1,8 @@
 # Alien Buddies: notes for building
 
 <!-- ship:auto:start -->
-- Version: 0.2.319 · shipped 2026-12-01
-- Last change: The one skill bubble that sat outside its path is back where it…
+- Version: 0.2.320 · shipped 2026-12-01
+- Last change: The Explore panel has its own zoom now: a − and a + next to FULL…
 <!-- ship:auto:end -->
 
 **In flight / next:** the Vault is EMPTY on purpose — Tyler is writing the entries and their recall questions himself in the

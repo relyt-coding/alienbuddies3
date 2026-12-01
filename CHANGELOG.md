@@ -2,6 +2,11 @@
 
 Newest first. Maintained by sync-alienbuddies.ps1.
 
+## v0.2.320 - 2026-12-01 11:41
+- The Explore panel has its own zoom now: a − and a + next to FULL SCREEN. Before this the zoom controls stayed behind in the full-screen tree, so the only way to see more of the map was to leave the panel.
+- The panel opens about a fifth closer than it used to, so the bubbles are big enough to read and tap without going full screen first.
+- Panning and buying work the same as always in the panel: drag to move around, tap a bubble for its card.
+
 ## v0.2.319 - 2026-12-01 10:47
 - The one skill bubble that sat outside its path is back where it belongs, so all four paths are clean now: every bubble inside its own quarter of the map, and nothing overlapping. 357 bubbles checked.
 - Nothing else changed.

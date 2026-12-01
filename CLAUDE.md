@@ -1,8 +1,8 @@
 # Alien Buddies: notes for building
 
 <!-- ship:auto:start -->
-- Version: 0.2.299 · shipped 2026-11-30
-- Last change: The two desktop tabs are yours to point. Right-click either of them and…
+- Version: 0.2.300 · shipped 2026-11-30
+- Last change: Lighting all four Quad Suns now opens the ACCOUNT button in the top…
 <!-- ship:auto:end -->
 
 **In flight / next:** the Vault is EMPTY on purpose — Tyler is writing the entries and their recall questions himself in the

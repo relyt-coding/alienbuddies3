@@ -2,6 +2,12 @@
 
 Newest first. Maintained by sync-alienbuddies.ps1.
 
+## v0.2.300 - 2026-12-01 00:53
+- Lighting all four Quad Suns now opens the ACCOUNT button in the top right corner. Four suns, four paths, and the account is the reward for having the whole toolkit.
+- It carries a dot until you open it once, so it still works as the "something new" corner.
+- Right now it is a placeholder: MY ACCOUNT with rows for SAVE CODE, RESTORE A SAVE, LEADERBOARDS, and FRIENDS & DAILY BEAT, all marked SOON, plus the build you are on. The shape is there to react to before any of it is real.
+- On a computer it steps aside when the Explore gutter is docked, so it never sits under it.
+
 ## v0.2.299 - 2026-12-01 00:45
 - The two desktop tabs are yours to point. Right-click either of them and a small menu lists what it can open: BUNKER, EXPLORE, COCKPIT or VAULT. Pick one and that tab becomes it, label included.
 - The same two rows are in the VIEW page, under SIDE TABS, for anyone who never thinks to right-click.

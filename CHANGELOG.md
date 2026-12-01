@@ -2,6 +2,14 @@
 
 Newest first. Maintained by sync-alienbuddies.ps1.
 
+## v0.2.297 - 2026-12-01 00:24
+- The Fusebox sidebar is gone on a computer. Its one gutter on the right is now EXPLORE: the skill tree docked there, about a third of the screen, so you can buy without leaving the drum page.
+- It is the same tree. FULL SCREEN in its corner puts it back in the big view; closing that docks it again.
+- On the Explore tab: while the tree is docked, clicking that tab opens the tree full screen instead of a hidden shop.
+- The tab and page labels now say EXPLORE instead of FUSEBOX.
+- Phones are unchanged for now: full screen tree only, no third of the screen to give away.
+- This is the first time the tree lives in two places, so it is the one build tonight I could not check by eye. Worth a look on your screen.
+
 ## v0.2.296 - 2026-12-01 00:02
 - The SEQUENCER UPGRADES card moved to the tree, continuing the sequencer bubbles: BPM CONTROL, 32 STEPS, 64 STEPS, ARRANGEMENT TAB and SONG TAB. Energy prices unchanged.
 - Each one buys the same upgrade the card sold, so the STEPS button, the BPM control and the two new tabs behave exactly as before.

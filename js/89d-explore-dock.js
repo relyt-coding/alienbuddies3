@@ -1,0 +1,109 @@
+// ══════════════════════════════════════════════
+//  EXPLORE IN THE RIGHT GUTTER (v0.2.297)
+//  The Fusebox sold everything it had, so on a computer its sidebar becomes EXPLORE: the skill tree docked in the one
+//  gutter on the right, about a third of the screen. Buy from it without leaving the drum page.
+//
+//  The tree is still the same element (one tree, one set of nodes), it just lives in two places: docked in the gutter,
+//  or full screen. Expanding moves it back into its modal and opens it; closing docks it again.
+//  Phones keep the full screen tree only, there is no third of a screen to give away.
+// ══════════════════════════════════════════════
+(function(){
+  const $=id=>document.getElementById(id);
+  const treeOn=()=>typeof skillTreeUnlocked!=='undefined'&&!!skillTreeUnlocked;
+  const desk=()=>document.body.classList.contains('desktop-mode');
+  const modalOpen=()=>{const m=$('skillTreeModal');return !!m&&m.classList.contains('open');};
+  const wantDock=()=>desk()&&treeOn();
+
+  let dock=null,body=null,mounted=false,busy=false;
+
+  function build(){
+    if(dock)return;
+    const css=document.createElement('style');css.textContent=`
+#exploreDock{position:fixed;top:0;right:0;bottom:0;width:min(34vw,470px);z-index:300;display:none;flex-direction:column;
+  background:#040612;border-left:1px solid #0a0a2a;box-shadow:-18px 0 40px -30px #000;}
+body.explore-docked #exploreDock{display:flex;}
+#exploreDock .exd-head{display:flex;align-items:center;justify-content:space-between;gap:.5rem;padding:.5rem .7rem;
+  border-bottom:1px solid #0a0a2a;flex-shrink:0;background:#03050f;}
+#exploreDock .exd-t{font-family:'Bebas Neue',sans-serif;font-size:1rem;letter-spacing:.16em;color:#44aaff;}
+#exploreDock .exd-gems{font-family:'Bebas Neue',sans-serif;font-size:.95rem;letter-spacing:.08em;color:#44eebb;}
+#exploreDock .exd-x{font-family:'Bebas Neue',sans-serif;font-size:.9rem;letter-spacing:.1em;color:#9fffd8;background:#0a1520;
+  border:1px solid #1f3d55;border-radius:8px;padding:.2rem .5rem;cursor:pointer;}
+#exploreDock .exd-body{flex:1;display:flex;flex-direction:column;min-height:0;}
+#exploreDock #skillTreeCanvas{flex:1 1 auto;min-height:0;}`;
+    document.head.appendChild(css);
+    dock=document.createElement('div');dock.id='exploreDock';
+    dock.innerHTML='<div class="exd-head"><span class="exd-t">EXPLORE</span><span class="exd-gems"></span>'+
+      '<button class="exd-x" type="button">FULL SCREEN</button></div><div class="exd-body"></div>';
+    document.body.appendChild(dock);
+    body=dock.querySelector('.exd-body');
+    dock.querySelector('.exd-x').addEventListener('click',expand);
+  }
+  function centre(){
+    const cv=$('skillTreeCanvas');if(!cv)return;
+    if(typeof stPanX!=='number')return;
+    stPanX=cv.clientWidth/2;
+    stPanY=cv.clientHeight*((typeof stIs3D==='function'&&stIs3D())?ST_ANCHOR_Y:0.52);
+    const fit=Math.min(cv.clientWidth/760,cv.clientHeight/620);
+    stScale=Math.max(0.34,Math.min(1.1,fit));
+    if(typeof applyStTransform==='function')applyStTransform();
+    if(typeof stBBForce==='function')stBBForce();
+  }
+  function dockNow(){
+    if(busy||mounted||!wantDock()||modalOpen())return;
+    build();
+    busy=true;
+    const cv=$('skillTreeCanvas');if(!cv){busy=false;return;}
+    body.appendChild(cv);
+    const sv=$('storeView');if(sv)sv.style.display='none';
+    document.body.classList.add('explore-docked');
+    mounted=true;busy=false;
+    if(typeof stLayoutEnsure==='function')stLayoutEnsure();
+    if(typeof renderSkillTree==='function')renderSkillTree();
+    centre();
+  }
+  function undock(){
+    if(!mounted)return;
+    const cv=$('skillTreeCanvas'),m=$('skillTreeModal');
+    if(cv&&m){const z=$('stZoomCtl');if(z)m.insertBefore(cv,z);else m.appendChild(cv);}
+    const sv=$('storeView');if(sv)sv.style.display='';
+    document.body.classList.remove('explore-docked');
+    mounted=false;
+  }
+  function expand(){
+    undock();
+    if(typeof openSkillTree==='function')openSkillTree();
+  }
+  window.stExploreExpand=expand;
+  window.stExploreDock=dockNow;
+
+  // the tree's own open/close: expanding is temporary, closing docks it again
+  if(typeof openSkillTree==='function'){
+    const _o=openSkillTree;
+    window.openSkillTree=function(){undock();const r=_o.apply(this,arguments);return r;};
+  }
+  if(typeof closeSkillTree==='function'){
+    const _c=closeSkillTree;
+    window.closeSkillTree=function(){const r=_c.apply(this,arguments);setTimeout(dockNow,60);return r;};
+  }
+  // the EXPLORE tab (the old Fusebox button): when the gutter is docked it opens the tree full screen instead
+  if(typeof openStore==='function'){
+    const _s=openStore;
+    window.openStore=function(){if(mounted){expand();return;}return _s.apply(this,arguments);};
+  }
+
+  // the labels: this page is the door to the tree now, not a shop
+  function relabel(){
+    const t=document.querySelector('#storeView .page-title');if(t&&t.textContent!=='EXPLORE')t.textContent='EXPLORE';
+    const cb=$('collapseShopBtn');if(cb&&cb.textContent.indexOf('FUSEBOX')>=0)cb.textContent=cb.textContent.replace('FUSEBOX','EXPLORE');
+    const ol=$('openStoreBtn');if(ol){const lb=ol.querySelector('.nb-lbl');if(lb&&lb.textContent!=='EXPLORE')lb.textContent='EXPLORE';}
+    const g=$('exploreDock')&&$('exploreDock').querySelector('.exd-gems');
+    if(g){const n=(typeof alienGems==='number')?Math.floor(alienGems):0;const s='💎 '+n;if(g.textContent!==s)g.textContent=s;}
+  }
+  function tick(){
+    relabel();
+    if(wantDock()){if(!mounted&&!modalOpen())dockNow();}
+    else if(mounted)undock();
+  }
+  setInterval(tick,700);
+  setTimeout(tick,300);
+})();

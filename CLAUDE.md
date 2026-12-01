@@ -1,8 +1,8 @@
 # Alien Buddies: notes for building
 
 <!-- ship:auto:start -->
-- Version: 0.2.296 · shipped 2026-11-30
-- Last change: The SEQUENCER UPGRADES card moved to the tree, continuing the sequencer…
+- Version: 0.2.297 · shipped 2026-11-30
+- Last change: The Fusebox sidebar is gone on a computer. Its one gutter on the right…
 <!-- ship:auto:end -->
 
 **In flight / next:** the Vault is EMPTY on purpose — Tyler is writing the entries and their recall questions himself in the

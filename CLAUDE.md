@@ -1,8 +1,8 @@
 # Alien Buddies: notes for building
 
 <!-- ship:auto:start -->
-- Version: 0.2.324 · shipped 2026-12-01
-- Last change: The corner fusebox is the activator now. Its old 15-joule breaker step…
+- Version: 0.2.325 · shipped 2026-12-01
+- Last change: The Vault and the wifi signal cost energy now, like every other step…
 <!-- ship:auto:end -->
 
 **In flight / next:** the Vault is EMPTY on purpose — Tyler is writing the entries and their recall questions himself in the

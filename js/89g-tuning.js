@@ -43,9 +43,9 @@
     {id:'song',  name:'SONG TAB',     sub:'Line arrangements up into a song',have:()=>seqFeatHas('song'),    buy:()=>tuneGrantFeat('song')},
     {id:'keys',  name:'BUDDY KEYS',   sub:'Your buddies sing the notes',     have:()=>(shop.keysLevel||0)>=1, buy:()=>window.buyNextKeyVoice(true)},
     {id:'s32',   name:'32 STEPS',     sub:'A two-bar loop',                  have:()=>seqFeatHas('steps32'), buy:()=>tuneGrantFeat('steps32')},
-    // v0.2.308: the Vault is its own job, right after 32 STEPS (Tyler). Free: it is the reward step,
-    // and the little book appears in the corner the moment it is pressed.
-    {id:'vault', name:'THE VAULT',    sub:'Lessons, words and boosts',       free:true,
+    // v0.2.325: the Vault costs joules like every other job now (Tyler). It sits between 32 STEPS and
+    // DISCO ORBIT on the same x4 curve.
+    {id:'vault', name:'THE VAULT',    sub:'Lessons, words and boosts',
      have:()=>typeof vaultUnlocked!=='undefined'&&!!vaultUnlocked,
      buy:()=>{vaultUnlocked=true;if(typeof syncVault==='function')syncVault();}},
     {id:'party2',name:PARTY_NAMES[1], sub:'A new party style',               have:()=>(shop.partyLevel||0)>=2, buy:()=>window.buyPartyNext(true)},
@@ -59,8 +59,8 @@
   ];
   STEPS.forEach((s,i)=>{s.cost=s.free?0:price(i);});
 
-  // the last job: the wifi signal. Free, and it is what brings the ACCOUNT button up.
-  const WIFI={id:'wifi',name:'WIFI SIGNAL',sub:'Sign in and keep your files',cost:0};
+  // the last job: the wifi signal. v0.2.325: it costs joules too, one more step on the same x4 curve.
+  const WIFI={id:'wifi',name:'WIFI SIGNAL',sub:'Sign in and keep your files',cost:price(STEPS.length)};
 
   // ── look ─────────────────────────────────────────────────────────────────
   const css=document.createElement('style');css.textContent=`

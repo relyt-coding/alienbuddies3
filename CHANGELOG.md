@@ -2,6 +2,10 @@
 
 Newest first. Maintained by sync-alienbuddies.ps1.
 
+## v0.2.325 - 2026-12-01 12:47
+- The Vault and the wifi signal cost energy now, like every other step. The Vault is 26.21 MJ, sitting between 32 steps and disco orbit, and the wifi signal is 6.87 TJ at the very end of the line.
+- Both still do exactly what they did: the Vault opens and puts its book in the corner, and the wifi brings up the account.
+
 ## v0.2.324 - 2026-12-01 12:42
 - The corner fusebox is the activator now. Its old 15-joule breaker step is gone: it used to buy the Fusebox page, and that page no longer exists, so it was asking for 15 J to open nothing.
 - It shows the price of the next thing in the line and fills as you save, and it follows the line along as you buy.

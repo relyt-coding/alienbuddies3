@@ -149,6 +149,19 @@
       });
     }
     NODES.forEach(n=>{if(!P[n.id])P[n.id]={x:n.x,y:n.y};});   // anything unreachable keeps its spot
+    // v0.2.319: whatever a long trail drifted to, no bubble is left outside its branch's quarter. Only nodes
+    // already past 42 degrees get moved (one accessory bubble at the end of the chain), so nothing else shifts.
+    Object.keys(HOME).forEach(b=>{
+      const h=HOME[b]*D;
+      NODES.forEach(n=>{
+        if(n.retired)return;
+        const br=(SKILL_MAP[n.id]||{}).branch;if(br!==b)return;
+        const p=P[n.id];if(!p)return;
+        const r=Math.hypot(p.x,p.y);if(r<1)return;
+        const a=Math.atan2(p.y,p.x),d=wrap(a-h);
+        if(Math.abs(d)>42*D){const na=h+(d>0?1:-1)*42*D;P[n.id]={x:Math.cos(na)*r,y:Math.sin(na)*r};}
+      });
+    });
     relax(P);
     NODES.forEach(n=>{n.x=Math.round(P[n.id].x);n.y=Math.round(P[n.id].y);});
   }

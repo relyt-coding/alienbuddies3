@@ -2,6 +2,10 @@
 
 Newest first. Maintained by sync-alienbuddies.ps1.
 
+## v0.2.319 - 2026-12-01 10:47
+- The one skill bubble that sat outside its path is back where it belongs, so all four paths are clean now: every bubble inside its own quarter of the map, and nothing overlapping. 357 bubbles checked.
+- Nothing else changed.
+
 ## v0.2.318 - 2026-12-01 10:38
 - The skill tree has four clean paths now, one down each diagonal, and each one stays in its own quarter of the map:
   - up-left: the planets and the sounds they sell

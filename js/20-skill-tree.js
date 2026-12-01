@@ -57,7 +57,7 @@ const MUSIC_TREE_NODES=(function(){
     {card:'cd_what',fact:'A drum pad is a square of rubber you hit with your finger, and a drum sound comes out. There is no drum skin and no stick: just a pad that listens for your tap and answers with a sound.'});
   br('pad_hard','✨','The Spark Inside','How a pad knows how hard you hit it: a thin disc that turns a tap into a tiny spark of electricity. ×1.2 Alien Gems.',220,'pad_what',rel(fork,165,320),
     {card:'cd_hard',fact:'Under every pad sits a thin disc of brass with a layer of crystal-like ceramic on it. Squeeze the ceramic and it makes a tiny spark of electricity, and the harder the tap the bigger the spark. The machine measures the spark and plays the sound at that strength.'});
-  br('pad_kit','🔲','The 4×4 Square','Why real pad controllers are a square of four by four: sixteen sounds, two hands, no sticks. ×1.2 Alien Gems.',300,'pad_hard',rel(fork,150,410),
+  const pad_kit=br('pad_kit','🔲','The 4×4 Square','Why real pad controllers are a square of four by four: sixteen sounds, two hands, no sticks. ×1.2 Alien Gems.',300,'pad_hard',rel(fork,150,410),
     {card:'cd_kit',fact:'Real pad controllers put their pads in a square of four by four, because that is how many different sounds two hands can reach without looking. One small square holds a whole drum kit.'});
 
   // ── THE PADS THEMSELVES (v0.2.291) ──

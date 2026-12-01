@@ -27,6 +27,13 @@
 <link rel="preload" href="fonts/bebas-neue-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/style.css">
 <link rel="stylesheet" href="css/polish.css">
+<style>
+/* The title screen is built by js/99-file-select.js, which loads last. Until it has run, the plain
+   markup below is still the old, grey save screen, so keep it hidden rather than flash it first.
+   js/99 adds .fs-ready the moment the real screen is built; the timer under #homeScreen is the
+   fallback for a script error (an empty black screen is worse than a plain one). */
+#homeScreen:not(.fs-ready){visibility:hidden}
+</style>
 </head>
 <body>
 <div class="grid-bg"></div>
@@ -141,6 +148,8 @@
   </div>
   <div style="font-size:.52rem;color:#222;letter-spacing:.2em;text-transform:uppercase;">progress saves automatically</div>
 </div>
+<script>/* fallback: if js/99-file-select.js never gets to run, show the plain screen instead of nothing */
+setTimeout(function(){var h=document.getElementById('homeScreen');if(h)h.classList.add('fs-ready');},3000);</script>
 <div id="deleteConfirm">
   <div class="confirm-box">
     <div class="confirm-title">DELETE SAVE?</div>

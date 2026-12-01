@@ -2,6 +2,11 @@
 
 Newest first. Maintained by sync-alienbuddies.ps1.
 
+## v0.2.302 - 2026-12-01 04:47
+- NEW GAME works again, and so does everything past the title screen. A slip in the code behind the skill tree stopped most of the game from loading, so pressing a file did nothing at all. That has been broken since v0.2.291, which is why the last few builds felt dead.
+- The title screen no longer shows the old grey save screen for a moment first. You get the space one straight away.
+- Arrow keys and SPACE / ENTER pick a file again, so a controller works from the very first screen.
+
 ## v0.2.301 - 2026-12-01 01:49
 - SAVE CODE is real. MY ACCOUNT turns your whole file into one long bit of text with a COPY button. Keep it somewhere private: anyone holding it can play your file.
 - RESTORE A SAVE is real too. Paste a code, press RESTORE, and press once more to confirm. Your current file is copied to a backup slot before anything is replaced, then the game reloads straight into the restored file.

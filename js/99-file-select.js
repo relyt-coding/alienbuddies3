@@ -237,6 +237,8 @@
     const wrap=slotsContainer.parentNode;
     if(wrap&&wrap!==homeScreen)wrap.style.maxWidth=(window.innerWidth>=900?'520px':'340px');
     slotsContainer.classList.add('fs-content');
+    // the screen is complete: this is what reveals it (index.html keeps #homeScreen hidden until now)
+    homeScreen.classList.add('fs-ready');
   }
 
   window.buildHomeScreen=buildFileSelect;

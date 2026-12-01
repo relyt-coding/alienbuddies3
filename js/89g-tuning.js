@@ -43,6 +43,11 @@
     {id:'song',  name:'SONG TAB',     sub:'Line arrangements up into a song',have:()=>seqFeatHas('song'),    buy:()=>tuneGrantFeat('song')},
     {id:'keys',  name:'BUDDY KEYS',   sub:'Your buddies sing the notes',     have:()=>(shop.keysLevel||0)>=1, buy:()=>window.buyNextKeyVoice(true)},
     {id:'s32',   name:'32 STEPS',     sub:'A two-bar loop',                  have:()=>seqFeatHas('steps32'), buy:()=>tuneGrantFeat('steps32')},
+    // v0.2.308: the Vault is its own job, right after 32 STEPS (Tyler). Free: it is the reward step,
+    // and the little book appears in the corner the moment it is pressed.
+    {id:'vault', name:'THE VAULT',    sub:'Lessons, words and boosts',       free:true,
+     have:()=>typeof vaultUnlocked!=='undefined'&&!!vaultUnlocked,
+     buy:()=>{vaultUnlocked=true;if(typeof syncVault==='function')syncVault();}},
     {id:'party2',name:PARTY_NAMES[1], sub:'A new party style',               have:()=>(shop.partyLevel||0)>=2, buy:()=>window.buyPartyNext(true)},
     {id:'s64',   name:'64 STEPS',     sub:'A full four-bar loop',            have:()=>seqFeatHas('steps64'), buy:()=>tuneGrantFeat('steps64')},
     {id:'trk6',  name:'TRACK 6',      sub:'A sixth sequencer track',         have:()=>drum.seqTracks>=6,  buy:()=>buySeqTrack(true)},
@@ -52,7 +57,7 @@
     {id:'trk9',  name:'TRACK 9',      sub:'A ninth sequencer track',         have:()=>drum.seqTracks>=9,  buy:()=>buySeqTrack(true)},
     {id:'trk10', name:'TRACK 10',     sub:'The tenth and last track',        have:()=>drum.seqTracks>=10, buy:()=>buySeqTrack(true)},
   ];
-  STEPS.forEach((s,i)=>s.cost=price(i));
+  STEPS.forEach((s,i)=>{s.cost=s.free?0:price(i);});
 
   // the last job: the wifi signal. Free, and it is what brings the ACCOUNT button up.
   const WIFI={id:'wifi',name:'WIFI SIGNAL',sub:'Sign in and keep your files',cost:0};
@@ -170,11 +175,11 @@
   window.tuneRefresh=paint;
   window.tuneNextJob=nextJob;
 
-  // ── THE VAULT: it opens with 32 STEPS (v0.2.307) ──────────────────────────
-  //  It used to be a 450 J card in the Fusebox. Now it is a job you get: the moment 32 STEPS is
-  //  switched on, the Vault opens for free and a little icon appears in the top right. That icon is
-  //  its home until the ACCOUNT panel exists (the wifi step), and then the Vault lives in there too
-  //  and can be put on a side tab with the usual right-click menu.
+  // ── THE VAULT: its own job, right after 32 STEPS (v0.2.308) ───────────────
+  //  It used to be a 450 J card in the Fusebox. Now it is one of the tuning jobs (free, in the script
+  //  just after 32 STEPS), and a little book appears in the top right the moment it is pressed. That
+  //  icon is its home until the ACCOUNT panel exists (the wifi step), and then the Vault lives in
+  //  there too and can be put on a side tab with the usual right-click menu.
   const vcss=document.createElement('style');vcss.textContent=`
 #vaultBtn{position:fixed;top:10px;right:12px;z-index:66;display:none;align-items:center;justify-content:center;
   width:34px;height:30px;border-radius:11px;border:1px solid #3a3a1a;background:rgba(18,15,6,.86);
@@ -200,14 +205,8 @@ body.explore-docked #vaultBtn{right:calc(min(34vw,470px) + 12px);}`;
   vb.addEventListener('click',e=>{e.stopPropagation();if(typeof openVault==='function')openVault();});
 
   function vaultTick(){
-    if(typeof seqFeatHas!=='function'||typeof vaultUnlocked==='undefined')return;
-    if(!seqFeatHas('steps32'))return;
-    if(!vaultUnlocked){
-      vaultUnlocked=true;
-      if(typeof syncVault==='function')syncVault();
-      if(typeof autoSave==='function')autoSave();
-      if(typeof showToast==='function')showToast('📖 The Knowledge Vault is open. Tap the book in the corner.');
-    }
+    if(typeof vaultUnlocked==='undefined')return;
+    if(!vaultUnlocked){vb.classList.remove('on','new');return;}
     const playing=B.contains('game-active');
     vb.classList.toggle('on',playing);
     B.toggle('tune-wifi',!!(typeof tuneWifi!=='undefined'&&tuneWifi));

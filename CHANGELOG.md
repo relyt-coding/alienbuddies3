@@ -2,6 +2,11 @@
 
 Newest first. Maintained by sync-alienbuddies.ps1.
 
+## v0.2.308 - 2026-12-01 05:56
+- The Vault is its own job on the tuning list now, sitting right after 32 steps. It is free: press it and the book appears in the corner.
+- It used to open the moment you had 32 steps, and that was not what was asked for. Having 32 steps now just makes "THE VAULT" the next job.
+- That makes 20 jobs in the list: 18 music ones, the Vault, and the wifi signal at the end.
+
 ## v0.2.307 - 2026-12-01 05:51
 - The Knowledge Vault opens with 32 STEPS now, and it costs nothing. A little book appears in the top right corner the moment the 32 steps job is done.
 - The old 450 J Vault card in the Fusebox is gone. Nothing to buy, nothing to miss.

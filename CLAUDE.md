@@ -1,8 +1,8 @@
 # Alien Buddies: notes for building
 
 <!-- ship:auto:start -->
-- Version: 0.2.307 · shipped 2026-12-01
-- Last change: The Knowledge Vault opens with 32 STEPS now, and it costs nothing. A…
+- Version: 0.2.308 · shipped 2026-12-01
+- Last change: The Vault is its own job on the tuning list now, sitting right after 32…
 <!-- ship:auto:end -->
 
 **In flight / next:** the Vault is EMPTY on purpose — Tyler is writing the entries and their recall questions himself in the

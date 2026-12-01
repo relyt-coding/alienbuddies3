@@ -1,8 +1,8 @@
 # Alien Buddies: notes for building
 
 <!-- ship:auto:start -->
-- Version: 0.2.303 · shipped 2026-12-01
-- Last change: There is a loading screen now, and nothing else can flash ahead of it…
+- Version: 0.2.304 · shipped 2026-12-01
+- Last change: The HATCH button in the top left corner is gone. It was doing the same…
 <!-- ship:auto:end -->
 
 **In flight / next:** the Vault is EMPTY on purpose — Tyler is writing the entries and their recall questions himself in the

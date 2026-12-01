@@ -96,7 +96,10 @@
   }
 
   // ══════════ THE FIRST EGG, ON THE DRUM PADS SCREEN ══════════
-  const EGG_AT=100;   // v0.2.193: the egg rolls in at 10 mJ and hatches at 25 mJ (alienCost(0))
+  // v0.2.304: the egg is the goal, so it rolls in the moment the opening hands you the pads. It used to
+  //   wait for 10 mJ of tapping (about ten taps of an almost empty screen) before it appeared at all.
+  //   It still hatches at 25 mJ, which is alienCost(0).
+  const EGG_AT=0;
   let egg=null,eggOn=false,eggPick=null,eggRaf=0,eggCrack=-1,eggReady=false,eggShake=0,eggT0=0,eggFlying=false;
   function eggCost(){return typeof alienCost==='function'?alienCost(0):1000;}
   function eggPal(){

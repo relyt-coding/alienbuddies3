@@ -2,6 +2,11 @@
 
 Newest first. Maintained by sync-alienbuddies.ps1.
 
+## v0.2.304 - 2026-12-01 05:00
+- The HATCH button in the top left corner is gone. It was doing the same job as the egg standing next to it, at the same price, and the two were drawn on top of each other. The egg is the hatch button again, as it was before.
+- The first egg now rolls in the moment the game starts, instead of waiting for your first few taps. Your goal is on screen while the opening plays, so you can see what you are saving for from the first second.
+- Nothing else about hatching changed: the egg still wobbles and cracks more the closer you get, and it still hatches at 25 mJ.
+
 ## v0.2.303 - 2026-12-01 04:52
 - There is a loading screen now, and nothing else can flash ahead of it. The space sky and the planet come up straight away, because they are just shapes. If it is taking a moment, a little alien fades in under the word LOADING. The title screen comes next, and then the three drifting buddies float in.
 - On a quick load you will not see the alien at all. It only appears if the game needs the time.

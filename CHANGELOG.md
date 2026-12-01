@@ -2,6 +2,11 @@
 
 Newest first. Maintained by sync-alienbuddies.ps1.
 
+## v0.2.316 - 2026-12-01 09:38
+- On a phone, hold the EXPLORE tab in the bottom right corner and the galaxies unlock, once you have the 25 gems. The tab glows while you hold it.
+- A quick tap still opens the panel as before, and the HOLD TO LAUNCH card is still there if that is the way you prefer.
+- Holding it does not spend gems if you let go too early.
+
 ## v0.2.315 - 2026-12-01 08:47
 - The Luna Moth is a proper boss now, not the world 2 fight with a new name. It is drawn as a moth with moon spots on its wings and glowing eyes, and it has its own fight.
 - It uses TWO attacks that alternate every three beats. SWOOP: it skims the ground, so you jump over it. STOOP: it drops straight down on you, so you have to STAY on the ground. A pale column and a falling chevron tells you a stoop is coming.

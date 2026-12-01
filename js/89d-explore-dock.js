@@ -16,6 +16,28 @@
 
   let dock=null,body=null,mounted=false,busy=false;
 
+  // v0.2.316: on a phone, HOLD the EXPLORE tab (bottom right) to unlock the galaxies once you have the 25 gems.
+  // The big HOLD TO LAUNCH card in the shop page still works; this is the shortcut Tyler asked for, so the
+  // tab itself is the unlock.
+  (function(){
+    const btn=$('openStoreBtn');if(!btn)return;
+    const st=document.createElement('style');
+    st.textContent='body.thumb-nav #openStoreBtn.exd-hold{border-color:#44eebb!important;color:#44eebb!important;box-shadow:0 0 16px -2px #44eebb;}';
+    document.head.appendChild(st);
+    let timer=0,did=false;
+    const can=()=>!desk()&&!treeOn()&&typeof alienGems!=='undefined'&&
+      Math.floor(alienGems)>=(typeof GEM_UNLOCK_COST!=='undefined'?GEM_UNLOCK_COST:25);
+    const stop=()=>{if(timer){clearTimeout(timer);timer=0;}btn.classList.remove('exd-hold');};
+    btn.addEventListener('pointerdown',()=>{
+      if(!can())return;
+      btn.classList.add('exd-hold');did=false;
+      timer=setTimeout(()=>{timer=0;did=true;btn.classList.remove('exd-hold');
+        if(typeof window.doSkillTreeUnlock==='function')window.doSkillTreeUnlock();},650);
+    },true);
+    ['pointerup','pointercancel','pointerleave'].forEach(ev=>btn.addEventListener(ev,stop,true));
+    btn.addEventListener('click',e=>{if(did){did=false;e.stopPropagation();e.preventDefault();}},true);
+  })();
+
   function build(){
     if(dock)return;
     const css=document.createElement('style');css.textContent=`
@@ -29,8 +51,7 @@ body.explore-docked #exploreDock{display:flex;}
 #exploreDock .exd-x{font-family:'Bebas Neue',sans-serif;font-size:.9rem;letter-spacing:.1em;color:#9fffd8;background:#0a1520;
   border:1px solid #1f3d55;border-radius:8px;padding:.2rem .5rem;cursor:pointer;}
 #exploreDock .exd-body{flex:1;display:flex;flex-direction:column;min-height:0;}
-#exploreDock #skillTreeCanvas{flex:1 1 auto;min-height:0;}`;
-    document.head.appendChild(css);
+#exploreDock #skillTreeCanvas{flex:1 1 auto;min-height:0;}`;    document.head.appendChild(css);
     dock=document.createElement('div');dock.id='exploreDock';
     dock.innerHTML='<div class="exd-head"><span class="exd-t">EXPLORE</span><span class="exd-gems"></span>'+
       '<button class="exd-x" type="button">FULL SCREEN</button></div><div class="exd-body"></div>';

@@ -1,8 +1,8 @@
 # Alien Buddies: notes for building
 
 <!-- ship:auto:start -->
-- Version: 0.2.315 · shipped 2026-12-01
-- Last change: The Luna Moth is a proper boss now, not the world 2 fight with a new…
+- Version: 0.2.316 · shipped 2026-12-01
+- Last change: On a phone, hold the EXPLORE tab in the bottom right corner and the…
 <!-- ship:auto:end -->
 
 **In flight / next:** the Vault is EMPTY on purpose — Tyler is writing the entries and their recall questions himself in the

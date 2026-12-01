@@ -1,8 +1,8 @@
 # Alien Buddies: notes for building
 
 <!-- ship:auto:start -->
-- Version: 0.2.310 · shipped 2026-12-01
-- Last change: TALL VIEW. It is in the VIEW menu by the sequencer, and in Settings ▸…
+- Version: 0.2.311 · shipped 2026-12-01
+- Last change: When a job lands that is not obvious just by looking at it, a small…
 <!-- ship:auto:end -->
 
 **In flight / next:** the Vault is EMPTY on purpose — Tyler is writing the entries and their recall questions himself in the

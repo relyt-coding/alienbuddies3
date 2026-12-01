@@ -147,6 +147,8 @@
         if(s===WIFI){tuneWifi=true;if(typeof autoSave==='function')autoSave();
           if(typeof showToast==='function')showToast('📶 Wifi signal on. Your account is in the top right.');}
         else if(typeof s.buy==='function')s.buy();
+        // v0.2.311: the jobs that are not obvious get one sentence with a picture, once, right here
+        if(typeof window.tuneCard==='function')setTimeout(()=>window.tuneCard(s.id),260);
       }catch(e){}
       busy=false;paint();
       if(typeof autoSave==='function')autoSave();

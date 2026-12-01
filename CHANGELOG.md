@@ -2,6 +2,11 @@
 
 Newest first. Maintained by sync-alienbuddies.ps1.
 
+## v0.2.311 - 2026-12-01 06:36
+- When a job lands that is not obvious just by looking at it, a small card explains it in one sentence with a little picture: a second track, BPM, 32 and 64 steps, arrangement, song, the Vault and the wifi.
+- One tap closes it. It only appears at the moment you unlock that thing, and never again.
+- The alien party and buddy keys do not get a card. They already have their own show when they arrive, and a card on top would just be in the way.
+
 ## v0.2.310 - 2026-12-01 06:17
 - TALL VIEW. It is in the VIEW menu by the sequencer, and in Settings ▸ VIEW, and it only appears once you have 6 tracks.
 - Switch it on and the sequencer takes the height: all ten tracks fit on screen at once, the drum pads shrink to one row of four, and the score and dot trackers go compact.

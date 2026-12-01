@@ -169,4 +169,50 @@
   setTimeout(paint,0);
   window.tuneRefresh=paint;
   window.tuneNextJob=nextJob;
+
+  // ── THE VAULT: it opens with 32 STEPS (v0.2.307) ──────────────────────────
+  //  It used to be a 450 J card in the Fusebox. Now it is a job you get: the moment 32 STEPS is
+  //  switched on, the Vault opens for free and a little icon appears in the top right. That icon is
+  //  its home until the ACCOUNT panel exists (the wifi step), and then the Vault lives in there too
+  //  and can be put on a side tab with the usual right-click menu.
+  const vcss=document.createElement('style');vcss.textContent=`
+#vaultBtn{position:fixed;top:10px;right:12px;z-index:66;display:none;align-items:center;justify-content:center;
+  width:34px;height:30px;border-radius:11px;border:1px solid #3a3a1a;background:rgba(18,15,6,.86);
+  color:#ffe9a8;font-size:1rem;line-height:1;cursor:pointer;backdrop-filter:blur(4px);
+  -webkit-tap-highlight-color:transparent;touch-action:manipulation;transition:top .25s,border-color .2s;}
+#vaultBtn.on{display:inline-flex;}
+#vaultBtn:active{transform:scale(.95);}
+#vaultBtn .vb-dot{position:absolute;top:-3px;right:-3px;width:8px;height:8px;border-radius:50%;
+  background:#ffd23f;box-shadow:0 0 6px #ffd23f;display:none;}
+#vaultBtn.new .vb-dot{display:block;}
+body.desktop-mode #vaultBtn{top:14px;width:38px;height:33px;}
+/* the ACCOUNT button owns the corner once the wifi is on, so the Vault sits under it */
+body.tune-wifi #vaultBtn{top:52px;}
+body.desktop-mode.tune-wifi #vaultBtn{top:56px;}
+body.explore-docked #vaultBtn{right:calc(min(34vw,470px) + 12px);}`;
+  document.head.appendChild(vcss);
+
+  const vb=document.createElement('button');
+  vb.id='vaultBtn';vb.type='button';vb.title='Knowledge Vault';
+  vb.setAttribute('aria-label','Knowledge Vault');
+  vb.innerHTML='📖<span class="vb-dot"></span>';
+  document.body.appendChild(vb);
+  vb.addEventListener('click',e=>{e.stopPropagation();if(typeof openVault==='function')openVault();});
+
+  function vaultTick(){
+    if(typeof seqFeatHas!=='function'||typeof vaultUnlocked==='undefined')return;
+    if(!seqFeatHas('steps32'))return;
+    if(!vaultUnlocked){
+      vaultUnlocked=true;
+      if(typeof syncVault==='function')syncVault();
+      if(typeof autoSave==='function')autoSave();
+      if(typeof showToast==='function')showToast('📖 The Knowledge Vault is open. Tap the book in the corner.');
+    }
+    const playing=B.contains('game-active');
+    vb.classList.toggle('on',playing);
+    B.toggle('tune-wifi',!!(typeof tuneWifi!=='undefined'&&tuneWifi));
+    try{vb.classList.toggle('new',playing&&typeof vaultAnyNew==='function'&&vaultAnyNew());}catch(e){}
+  }
+  setInterval(vaultTick,500);
+  setTimeout(vaultTick,0);
 })();

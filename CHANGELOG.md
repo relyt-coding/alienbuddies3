@@ -2,6 +2,12 @@
 
 Newest first. Maintained by sync-alienbuddies.ps1.
 
+## v0.2.307 - 2026-12-01 05:51
+- The Knowledge Vault opens with 32 STEPS now, and it costs nothing. A little book appears in the top right corner the moment the 32 steps job is done.
+- The old 450 J Vault card in the Fusebox is gone. Nothing to buy, nothing to miss.
+- When the ACCOUNT button turns up later, it takes that corner and the book tucks in underneath it.
+- Everything inside the Vault works exactly as before: reading cards, lessons, music words, and the boosts they pay.
+
 ## v0.2.306 - 2026-12-01 05:34
 - Small fix to the tuning card: it now waits until you actually have a sequencer. Before this a brand new file showed "TRACK 2" before track 1 was even bought. Track 1 is still the old dotted outline's job.
 

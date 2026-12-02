@@ -17,6 +17,10 @@
     root.querySelector('#erOk').onclick=close;
     // opened inside the tap (no delay) so iPhone lets the name box bring the keyboard straight up
     root.querySelector('#erName').onclick=()=>{const i=st&&st.idx;queue.length=0;close();if(i!=null&&typeof openAlienNameModal==='function')openAlienNameModal(i,{quick:true});};
+    // v0.2.331 (Tyler): while this screen is up the drum pads belong to the buddy being hatched, so a pad press can
+    //   tap him (crack the egg, then make him sing). js/05 asks for this before it plays a drum.
+    window.eggRevealTap=()=>tap();
+    window.eggRevealOn=()=>!!root&&root.classList.contains('on');
   }
   // ── sounds (tiny synth, through the game's master volume) ──
   function sfx(kind){
@@ -261,6 +265,7 @@
   }
   function hatch(){
     st.phase='open';st.hatchT=performance.now();sfx(st.special?'special':'hatch');
+    window.__hatchBuddy=st.idx;   // (v0.2.331: the pads sing this one while he is being named)
     const W=S,cx=W/2,cy=W*1.12*.5;
     burst(st.special?70:40,cx,cy,st.special?['#ffd23f','#ff4fa8','#3fe6ff','#9dff3f','#ffffff','#b06bff']:['#00ff88','#ff9ccf','#9fc5ff','#ffd27a','#ffffff'],st.special?420:320,2.2);
     root.classList.add('open-burst');if(st.special)root.classList.add('special-burst');

@@ -2,6 +2,10 @@
 
 Newest first. Maintained by sync-alienbuddies.ps1.
 
+## v0.2.331 - 2026-12-01 17:40
+- While a buddy is hatching, and while you are naming him, the drum pads belong to HIM: every pad (key or tap) plays the sound he just brought and sets him off, instead of hitting a drum. The drums come straight back once naming is finished.
+- Space and Enter now do exactly ONE thing per press. If a keyboard ring is showing (you picked something with the arrows), that ring gets the press; otherwise the unlock layer takes it, and nothing underneath can also fire on the same press (no more hatching an egg and starting a minigame together).
+
 ## v0.2.330 - 2026-12-01 16:52
 - Zooming the skill tree right out no longer turns it into a grey smudge. The little names and prices fade away once they are too small to read, so a wide view shows the bubbles and their links, clean.
 - The landmarks keep their names at any zoom: the Core, the four Quad Suns, the big hub bubbles and the four path signs (Musical Toolkit, Planet Atlas, Minigames, Alien Evo). Zoom back in and every name returns.

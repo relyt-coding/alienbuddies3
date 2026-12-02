@@ -117,6 +117,7 @@ function rebuildPadGrid(){
     const idx=i;
     el.addEventListener('pointerdown',e=>{
       e.preventDefault();
+      if(hatchPadSing())return;   // v0.2.331: a just-hatched buddy gets the press, not the drum
       // v0.2.213: the hotkey badge is a button: it opens this pad's edit window (sound + hotkey) instead of playing the pad
       if(e.target&&e.target.closest&&e.target.closest('.pad-key:not(.ghost-key)')){e.stopPropagation();openPadPicker(idx);return;}
       if(e.pointerType==='touch'&&!padEditMode&&sndId){padTouchFire(idx,e,'ptr');return;}   // one hit per finger (see below)
@@ -494,6 +495,21 @@ document.getElementById('padKeybindClear')&&document.getElementById('padKeybindC
 
 
 
+// v0.2.331 (Tyler): while a buddy is hatching, or while that buddy is being named, the drum pads belong to HIM: a pad
+//   press plays his sound (and makes him react) instead of hitting a drum. Once naming is finished the drums come back.
+//   Returns true when it took the press.
+function hatchPadSing(){
+  const er=document.getElementById('eggReveal');
+  const nm=document.getElementById('alienNameModal');
+  const reveal=!!er&&er.classList.contains('on');
+  const naming=!!nm&&nm.classList.contains('open');
+  if(!reveal&&!naming){window.__hatchBuddy=null;return false;}
+  if(reveal&&typeof window.eggRevealTap==='function'){window.eggRevealTap();return true;}
+  const idx=window.__hatchBuddy;
+  if(idx!=null&&typeof buddyVoice==='function'){try{buddyVoice(idx,1);}catch(e){}}
+  return true;
+}
+
 // Global keydown handler to fire pads via bound keys — ignore held-down repeats
 window.addEventListener('keydown',e=>{
   if(e.repeat) return; // block turbo from holding key
@@ -504,6 +520,7 @@ window.addEventListener('keydown',e=>{
   Object.entries(padBindings).forEach(([idx,b])=>{
     if(b.key&&e.code===b.key){
       e.preventDefault();
+      if(hatchPadSing())return;   // a just-hatched buddy gets the press, not the drum
       const i=parseInt(idx);
       // pads unlock in order: only the NEXT pad answers a key, and its key buys it (v0.2.206). A pad further along is not
       // yours yet, so its key does nothing at all (v0.2.265 — before this, a key for an unowned pad opened its sound list).
@@ -529,6 +546,7 @@ window.addEventListener('mousedown',e=>{
   Object.entries(padBindings).forEach(([idx,b])=>{
     if(b.mouse!==undefined&&e.button===b.mouse){
       e.preventDefault();
+      if(hatchPadSing())return;   // a just-hatched buddy gets the press, not the drum
       firePad(parseInt(idx),e);
     }
   });

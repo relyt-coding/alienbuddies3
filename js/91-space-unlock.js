@@ -62,9 +62,15 @@
     const t=e.target;if(t&&(t.isContentEditable||/^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName)))return;
     if(!B.contains('game-active'))return;
     if(document.querySelector('#raceOverlay.on')||B.contains('cockpit-open'))return;   // minigames use Space themselves
+    // v0.2.331 (Tyler): ONE thing per press. Once something has acted on this key press, the rest of the game stands down,
+    //   and if a keyboard ring is showing (the arrows picked something) the ring is the one that gets it.
+    if(e.__abSpace1)return;
+    if(document.querySelector('.pk-cur,.seq-cur,.bk-cur,.fire-cur,.mk-cur,.vk-cur,.er-cur,.na-cur,.cs-cur,.pad-ui-cur,.shop-cur,.rng-cur,.st-cur'))return;
+    // the action point: from here on this press belongs to this layer, and no other Space handler may also fire
+    const take=()=>{e.__abSpace1=1;e.preventDefault();try{e.stopImmediatePropagation();}catch(_){}};
     // the hatch screen: tap the egg, then AWESOME!
     const er=$('eggReveal');
-    if(er&&er.classList.contains('on')){e.preventDefault();
+    if(er&&er.classList.contains('on')){take();
       if(er.classList.contains('show-btns')){if(!e.repeat){const ok=$('erOk');ok&&ok.click();}return;}
       if(er.classList.contains('open-burst'))return;   // already cracked: the card's buttons arrive in a moment
       const now=performance.now();
@@ -74,7 +80,7 @@
     if(e.repeat)return;
     // v0.2.215: the matching game: on the win screen Space claims the prize (during a round it does nothing)
     const mm=$('matchingModal');
-    if(mm&&getComputedStyle(mm).display!=='none'){e.preventDefault();
+    if(mm&&getComputedStyle(mm).display!=='none'){take();
       const mv=$('matchVictory'),cl=$('matchVictoryClose');
       if(mv&&getComputedStyle(mv).display!=='none'&&cl)cl.click();
       return;}
@@ -96,17 +102,17 @@
     const quiet=!afford&&!buddyCan&&performance.now()-hatchClosedAt>700&&!document.querySelector('.cornerEgg.lit');
     if(quiet){
       if(phFresh()){
-        e.preventDefault();
+        take();
         const owned=typeof mgPhOn==='function'&&mgPhOn(),b=$('planetHopBtn');
         // owned: open the levels straight away. locked but affordable: press the card, which buys it and opens it.
         if(owned&&typeof openPlanetHop==='function')openPlanetHop();
         else if(b)b.click();
         return;
       }
-      if(mgReady&&mg.classList.contains('match-glow')&&typeof openMatchingGame==='function'){e.preventDefault();openMatchingGame();return;}
+      if(mgReady&&mg.classList.contains('match-glow')&&typeof openMatchingGame==='function'){take();openMatchingGame();return;}
     }
     if(!L.length)return;
-    e.preventDefault();   // (also stops Space from pressing whatever button has focus)
+    take();   // (also stops Space from pressing whatever button has focus)
     const pick=afford||L[0];   // nothing affordable: the cheapest shakes "not yet"
     press(pick.el,pick.how);
   });

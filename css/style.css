@@ -1974,6 +1974,10 @@ body.store-open:not(.desktop-mode) #partyStyleBtn,body.bunker-open:not(.desktop-
 .ww-res-grid small{font-size:.55rem;letter-spacing:.2em;color:#778;}
 .ww-reward{font-size:1.05rem;letter-spacing:.1em;color:#e8ff00;margin:6px 0;}
 .ww-res-btns{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;}
+/* v0.2.333: the keyboard ring on the LEVEL CLEAR card (arrows move it, Space / Enter take it) */
+.ww-res-btns .ww-btn.ph-cur{outline:3px solid #ffd25a;outline-offset:3px;box-shadow:0 0 18px -2px rgba(255,210,90,.75);}
+@keyframes phCurPulse{0%,100%{outline-color:#ffd25a;}50%{outline-color:#fff6c9;}}
+.ww-res-btns .ww-btn.ph-cur:not(.ww-play){animation:phCurPulse 1.2s ease-in-out infinite;}
 
 /* PLANET HOP */
 #planetHopBtn{width:100%;margin-top:.35rem;font-family:'Bebas Neue',sans-serif;font-size:.85rem;letter-spacing:.15em;padding:.55rem .8rem;border-radius:12px;border:1px solid #1f5a6a;background:#03121a;color:#7fe8ff;cursor:pointer;touch-action:manipulation;box-shadow:0 0 14px -6px #00e5ff;}

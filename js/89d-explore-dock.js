@@ -24,28 +24,36 @@
 body #collapseShopBtn{display:none!important;}
 body.desktop-mode #openStoreBtn{display:none!important;}
 body:not(.desktop-mode) #openStoreBtn.gem-ready{border-color:#44eebb!important;color:#44eebb!important;}
-/* the right panel holds one thing before the tree exists: the gem launch. It sits INSIDE the game column, low on
-   the right, where the drum page is always empty (the pads and the egg are centred above it). v0.2.331: it used to be
-   pinned to the screen's right edge, which put it out in the black gutter when the column was narrow. */
-#gemGate{position:fixed;right:0;bottom:16px;width:324px;
-  display:none;align-items:flex-end;justify-content:flex-end;padding:0 12px;z-index:64;pointer-events:auto;}
+/* the launch card lives in the RIGHT GUTTER, the empty panel beside the game column, in its upper-middle. It used to
+   hang off the screen's right edge; v0.2.334 puts it inside that gutter at the spot Tyler marked. When there is no
+   gutter to speak of (a phone, or a window with the game filling it) the card stays away and the little round gem
+   tracker is the launch instead. */
+#gemGate{position:fixed;right:0;top:clamp(84px,34%,460px);width:360px;
+  display:none;align-items:flex-start;justify-content:flex-end;padding:0 28px;z-index:64;pointer-events:auto;}
 body.gem-gate #gemGate{display:flex;}
 body:not(.desktop-mode) #gemGate{display:none!important;}
-#gemGate .gg-in{width:100%;max-width:300px;}`;
+#gemGate.gg-tight #skillTreeUnlockBtn{min-height:58px;gap:.5rem;padding:.5rem .55rem;border-radius:12px;}
+#gemGate.gg-tight #skillTreeUnlockBtn .st-name{font-size:1rem;letter-spacing:.06em;}
+#gemGate.gg-tight #skillTreeUnlockBtn #skillTreeUnlockCost{font-size:.78rem !important;letter-spacing:.06em;}
+#gemGate.gg-tight #skillTreeUnlockBtn .st-orbit{width:30px;height:30px;}
+#gemGate.gg-tight #skillTreeUnlockBtn .st-orbit b{left:0;top:8px;width:26px;height:12px;}
+#gemGate .gg-in{width:100%;max-width:320px;}`;
   document.head.appendChild(baseCss);
 
-  // v0.2.331: the launch belongs INSIDE the game column. It used to be pinned to the screen's right edge, which
-  // left it floating in the black gutter whenever the game ran as a narrow centre column (a small window, or a
-  // phone-shaped one). It now follows the column's right edge and shrinks to fit when the column is narrow.
+  // v0.2.334: the launch card sits in the right gutter, the empty panel beside the game column, at the spot Tyler
+  //   marked out (upper middle). It reads the column's right edge and keeps a 28px margin inside the gutter, and it
+  //   shrinks if the gutter is narrow. No gutter worth using: it stays hidden and the round gem tracker is the launch.
   function placeGate(){
     if(!gate)return;
     const panel=$('gameView');
     const r=panel?panel.getBoundingClientRect():null;
-    const right=r&&r.right>0?Math.min(innerWidth,r.right):innerWidth;
-    const left=r&&r.width>0?Math.max(0,r.left):0;
-    const col=Math.max(240,right-left);                       // how much room the game column actually gives us
-    gate.style.right=Math.max(6,innerWidth-right+12)+'px';
-    gate.style.width=Math.max(240,Math.min(324,col-24))+'px';
+    const colRight=r&&r.width>0?Math.min(innerWidth,r.right):0;
+    const room=innerWidth-colRight-56;                        // the gutter's own width, less a margin either side
+    if(room<168){gate.style.display='none';return;}           // phone / no gutter: the gem tracker does the job
+    gate.style.display='';
+    gate.style.right='28px';
+    gate.style.width=Math.max(168,Math.min(360,room))+'px';
+    gate.classList.toggle('gg-tight',room<286);
   }
   addEventListener('resize',()=>{try{placeGate();}catch(e){}});
 

@@ -2,6 +2,14 @@
 
 Newest first. Maintained by sync-alienbuddies.ps1.
 
+## v0.2.333 - 2026-12-01 21:18
+- **The Luna Moth looks like a Luna Moth now.** Mint-green wings with the purple leading edge, a yellow-ringed eyespot on every wing, the long curving tails, a fluffy cream body, glossy eyes and feathered antennae. It hovers with a shadow under it and beats all four wings.
+- **The moth fight is a chase.** It used to hold you still in one spot. Now the ground keeps scrolling at the beat and the moth flies ahead of you, slowly pulling further away as the fight goes on, so you are running after it while you dodge its swoops and stoops.
+- The moon at the end of the underground levels sits properly in the sky instead of sinking into the hill.
+- **Space / Enter now claim the prize** on the Matching Game's VICTORY card, including when you opened it from the Cockpit. (That was the case where it did nothing.)
+- **On Planet Hop's LEVEL CLEAR card:** Space or Enter takes NEXT LEVEL, and the left/right arrows move a golden ring between RETRY, NEXT LEVEL and LEVELS so you can take either of the others.
+- The Explore the Galaxies card sits in the empty panel on the right of the game, upper middle, where it belongs, instead of being pinned to the edge of the screen.
+
 ## v0.2.332 - 2026-12-01 20:18
 - The hold-to-launch card sits inside the game now. It used to be pinned to the screen's right edge, so on a smaller or narrower window it floated out in the black space beside the page. It now hugs the right side of the game itself, low down where the drum page and the sequencer are empty, and it shrinks to fit when the window is narrow.
 - Planet Hop: the dark pointed hill that drifted across the right of the horizon is gone for good. It was meant to be a soft foreground hump but read as a dark wedge stuck on the skyline. The ground, the far hills and the exit ramp still give the depth.

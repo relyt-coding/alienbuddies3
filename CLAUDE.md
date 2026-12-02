@@ -1,8 +1,8 @@
 # Alien Buddies: notes for building
 
 <!-- ship:auto:start -->
-- Version: 0.2.332 · shipped 2026-12-01
-- Last change: The hold-to-launch card sits inside the game now. It used to be pinned…
+- Version: 0.2.333 · shipped 2026-12-01
+- Last change: **The Luna Moth looks like a Luna Moth now.** Mint-green wings with the…
 <!-- ship:auto:end -->
 
 **In flight / next:** the Vault is EMPTY on purpose — Tyler is writing the entries and their recall questions himself in the

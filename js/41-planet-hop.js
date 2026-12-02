@@ -14,6 +14,11 @@ function phGemVal(b,L){return b&&b.cleared?(+L===1?1.5:((b.dust||0)>=.999?1:.5))
 
 (function(){
   const $=id=>document.getElementById(id);
+  // v0.2.333: the LEVEL CLEAR card's keyboard ring (arrows choose, Space / Enter take)
+  let resCur=null;
+  function resPaint(btns){
+    (btns||['phRetry','phNext','phLevels'].map(id=>$(id)).filter(Boolean)).forEach(b=>b.classList.toggle('ph-cur',b===resCur));
+  }
   const ov=document.createElement('div');ov.id='phOverlay';ov.className='ww-like';
   ov.innerHTML=`
     <div class="ww-hud">
@@ -316,6 +321,28 @@ function phGemVal(b,L){return b&&b.cleared?(+L===1?1.5:((b.dust||0)>=.999?1:.5))
   addEventListener('keydown',e=>{
     if(!ov.classList.contains('open'))return;
     const k=e.code||e.key;
+    // v0.2.333 (Tyler): on the LEVEL CLEAR card, Space / Enter takes NEXT LEVEL and the arrow keys move a ring
+    //   between RETRY / NEXT LEVEL / LEVELS, so the other two are one arrow and a press away. Arrows only mean
+    //   jump and bounce while the run is actually playing, which is why this block sits above that.
+    const resP=$('phResults');
+    if(resP&&resP.classList.contains('open')){
+      const btns=['phRetry','phNext','phLevels'].map(id=>$(id)).filter(b=>b&&b.offsetParent!==null);
+      if(btns.length){
+        if(k==='ArrowRight'||k==='ArrowDown'||k==='ArrowLeft'||k==='ArrowUp'){
+          e.preventDefault();e.stopImmediatePropagation();
+          const d=(k==='ArrowRight'||k==='ArrowDown')?1:-1,i=btns.indexOf(resCur);
+          resCur=btns[i<0?(d>0?0:btns.length-1):(i+d+btns.length)%btns.length];
+          resPaint(btns);return;
+        }
+        if(k==='Space'||k==='Enter'||k==='NumpadEnter'){
+          e.preventDefault();e.stopImmediatePropagation();
+          const pick=(resCur&&btns.includes(resCur))?resCur:($('phNext')||$('phLevels')||btns[0]);
+          resCur=null;resPaint(btns);
+          if(!e.repeat)pick.click();
+          return;
+        }
+      }
+    }else if(resCur){resCur=null;}
     // v0.2.271: P or ESC pauses a run. In the pause card the same keys resume, L is LEVEL SELECT and SHIFT is SPACESHIP.
     if(R&&R.paused){
       if(k==='KeyP'||k==='Escape'){e.preventDefault();e.stopImmediatePropagation();unpause();return;}
@@ -457,9 +484,15 @@ function phGemVal(b,L){return b&&b.cleared?(+L===1?1.5:((b.dust||0)>=.999?1:.5))
   }
   function arenaUpdate(dt){
     const A=R.arena,lv=R.lv,S=R.S;if(!A||A.won||R.won)return;
-    S.s=A.at;
+    // v0.2.334 (Tyler): the LUNA MOTH fight is a chase, not a standstill. The ground scrolls with the beat and the
+    //   moth keeps its distance ahead, so it flies backwards away from you while you run and dodge. The other two
+    //   bosses keep the old stationary arena.
+    const chase=A.step===3;
+    if(chase){const u=tau();if(A.lastU==null)A.lastU=u;A.runD=Math.max(0,Math.min(.35,u-A.lastU));A.lastU=u;}
+    if(!chase)S.s=A.at;
     while(R.inputs.length){const i=R.inputs.shift();if(i.w==='j'){const r=phJump(lv,S);if(r==='double')burst(S.s,S.h,'#00e5ff',10,.7);}}
-    const s0=S.s;phStep(lv,S,dt);S.s=s0;
+    const s0=S.s;phStep(lv,S,dt);
+    S.s=chase?Math.min(lv.end-.05,s0+(A.runD||0)):s0;
     const ab=tau()-A.at;
     // ── the boss arrives once: its name, a shake and its roar ──
     if(!A.announced&&ab>=0){A.announced=true;R.shake=14;
@@ -524,6 +557,7 @@ function phGemVal(b,L){return b&&b.cleared?(+L===1?1.5:((b.dust||0)>=.999?1:.5))
       ${R.gemGain>0?`<div class="ww-reward">💎 +${R.gemGain}× Alien Gems forever!${first&&L<11&&phLevelOpen(L+1)?' · Level '+(L+1)+' unlocked':''}</div>`:first&&L<11&&!phLevelOpen(L+1)?`<div class="ww-reward">🔒 Next: ${mgPhLockMsg(L+1)}</div>`:''}
       <div class="ww-res-btns"><button class="ww-btn" id="phRetry">RETRY</button>${!R.custom&&L<11?(phLevelOpen(L+1)?'<button class="ww-btn ww-play" id="phNext">NEXT LEVEL</button>':'<button class="ww-btn ww-play" id="phNext">FIND THE NEXT WORLD</button>'):''}<button class="ww-btn" id="phLevels">LEVELS</button></div>`;
     $('phResults').classList.add('open');
+    resCur=null;resPaint();   // a fresh card starts with no ring: Space goes straight to NEXT LEVEL
     const again=R.custom;$('phRetry').addEventListener('click',()=>start(again||L));
     const nx=$('phNext');if(nx)nx.addEventListener('click',()=>{if(!phLevelOpen(L+1)){findNextWorld();return;}sel=L+1;start(L+1);});
     $('phLevels').addEventListener('click',()=>{if(!again)sel=L<11?L+1:L;stop();showSelect();});
@@ -690,7 +724,7 @@ function phGemVal(b,L){return b&&b.cleared?(+L===1?1.5:((b.dust||0)>=.999?1:.5))
         sg.addColorStop(0,'rgba(10,14,24,0)');sg.addColorStop(.3,`rgba(${PH_DAY[pl]},.35)`);sg.addColorStop(.62,pp.glow);sg.addColorStop(1,pp.sky[1]);
         g.fillStyle=sg;g.beginPath();g.arc(CX,CY,RP-2,A0,A1);g.arc(CX,CY,RP+40*UP,A1,A0,true);g.closePath();g.fill();
         g.save();g.beginPath();g.arc(CX,CY,RP-2,A0,A1);g.arc(CX,CY,RP+40*UP,A1,A0,true);g.closePath();g.clip();
-        const [sx,sy]=P(e+2.6,1.7),sr=UP*.7,sun=g.createRadialGradient(sx,sy,0,sx,sy,sr*3.2);sun.addColorStop(0,'#ffffff');sun.addColorStop(.28,'rgba(255,248,220,.95)');sun.addColorStop(.32,'rgba(255,236,190,.45)');sun.addColorStop(1,'rgba(255,236,190,0)');
+        const [sx,sy]=P(e+2.6,3.2),sr=UP*.7,sun=g.createRadialGradient(sx,sy,0,sx,sy,sr*3.2);sun.addColorStop(0,'#ffffff');sun.addColorStop(.28,'rgba(255,248,220,.95)');sun.addColorStop(.32,'rgba(255,236,190,.45)');sun.addColorStop(1,'rgba(255,236,190,0)');
         g.fillStyle=sun;g.beginPath();g.arc(sx,sy,sr*3.2,0,Math.PI*2);g.fill();
         [[.55,1.1,'ridge',.55],[.2,.7,'near',.8]].forEach(([base,amp,_,al],j)=>{g.beginPath();for(let i=0;i<=30;i++){const ss=e+1+i*.4,hh=base+amp*(.5+.5*Math.sin(ss*(.9+j*.7)+j*2))*(.6+.4*Math.sin(ss*2.3+j));const [x,y]=P(ss,hh);i?g.lineTo(x,y):g.moveTo(x,y);}
           for(let i=30;i>=0;i--){const [x,y]=P(e+1+i*.4,-.2);g.lineTo(x,y);}g.closePath();g.globalAlpha=al;g.fillStyle=j?T.ridge[0]:pp.glow+'66';g.fill();g.globalAlpha=1;});
@@ -1130,49 +1164,146 @@ function phGemVal(b,L){return b&&b.cleared?(+L===1?1.5:((b.dust||0)>=.999?1:.5))
     g.restore();
     g.restore();
   }
-  // v0.2.315: THE LUNA MOTH - world 1's boss. Moth wings with a moon spot, a fluffy collar, feathery antennae
-  //   and glowing eyes. It reads the same wind-up as the other bosses, so the pose tells you a strike is coming.
+  // v0.2.334 (Tyler): THE LUNA MOTH, redrawn. A real luna moth: pale mint wings with a purple leading edge,
+  //   a yellow-ringed eyespot on every wing, long curving hindwing tails, a fluffy cream body, a segmented
+  //   abdomen, big glossy eyes and feathered antennae. It hovers, so it is drawn with air under it and a
+  //   shadow on the ground, and it flaps all four wings out of phase so it never looks like a flat sticker.
   function drawLunaMoth(sc,t,pulse){
-    const A=R.arena||{},wind=A.wind||0,flap=Math.sin(t*7.5+wind*1.6);
-    g.save();g.lineJoin='round';g.lineCap='round';
-    // wings, behind the body, beating
-    [-1,1].forEach(side=>{
-      g.save();g.translate(side*sc*.16,-sc*.12);g.rotate(side*(.10+.36*flap));
-      const wg=g.createLinearGradient(0,0,side*sc*1.1,sc*.6);
-      wg.addColorStop(0,'#f6efff');wg.addColorStop(.5,'#cdbcff');wg.addColorStop(1,'#7f6cc0');
-      g.fillStyle=wg;g.strokeStyle='#241a3a';g.lineWidth=Math.max(2,sc*.05);
-      g.beginPath();g.ellipse(side*sc*.55,-sc*.1,sc*.6,sc*.42,side*.18,0,Math.PI*2);g.fill();g.stroke();
-      g.beginPath();g.ellipse(side*sc*.42,sc*.34,sc*.4,sc*.28,side*-.12,0,Math.PI*2);g.fill();g.stroke();
-      // the moon spot that gives it its name
-      g.fillStyle='rgba(255,255,255,.8)';g.beginPath();g.arc(side*sc*.6,-sc*.16,sc*.13,0,Math.PI*2);g.fill();
-      g.fillStyle='rgba(120,110,190,.5)';g.beginPath();g.arc(side*sc*.6,-sc*.16,sc*.07,0,Math.PI*2);g.fill();
+    const A=R.arena||{},wind=A.wind||0;
+    const f1=Math.sin(t*6.2+wind*1.3),f2=Math.sin(t*6.2+wind*1.3-1.1);
+    const bob=Math.sin(t*2.1)*sc*.05, S=v=>v*sc;
+    g.save();g.lineJoin='round';g.lineCap='round';g.translate(0,bob);
+    // ── the pale glow it gives off (brighter as it winds up) ──
+    const ga=Math.min(.62,.16+wind*.5+(pulse||0)*.2);
+    {const ag=g.createRadialGradient(0,0,S(.25),0,0,S(1.85));
+     ag.addColorStop(0,`rgba(196,255,214,${ga})`);ag.addColorStop(.5,`rgba(140,230,180,${ga*.34})`);ag.addColorStop(1,'rgba(140,230,180,0)');
+     g.fillStyle=ag;g.beginPath();g.arc(0,S(.05),S(1.85),0,Math.PI*2);g.fill();}
+    // ── one wing (side -1/1, fore or hind) ──
+    const wing=(side,fore)=>{
+      g.save();
+      g.translate(side*S(.06),fore?S(-.24):S(-.04));
+      g.rotate(side*((fore?(.07+.30*f1):(.02+.17*f2))+wind*.09));
+      const gr=g.createLinearGradient(0,0,side*S(1.0),fore?S(-.5):S(.8));
+      gr.addColorStop(0,'#fbfff0');gr.addColorStop(.34,'#d6f7c4');gr.addColorStop(.72,'#9ddda4');gr.addColorStop(1,'#63ad84');
+      g.fillStyle=gr;
+      g.strokeStyle='rgba(26,48,38,.55)';g.lineWidth=Math.max(1.2,S(.02));
+      g.beginPath();
+      if(fore){
+        g.moveTo(0,0);
+        g.bezierCurveTo(side*S(.36),S(-.40),side*S(.82),S(-.62),side*S(1.14),S(-.50));
+        g.bezierCurveTo(side*S(1.34),S(-.42),side*S(1.28),S(.02),side*S(1.06),S(.22));
+        g.bezierCurveTo(side*S(.82),S(.40),side*S(.44),S(.30),side*S(.24),S(.12));
+        g.bezierCurveTo(side*S(.14),S(.05),side*S(.05),S(.02),0,0);
+      }else{
+        g.moveTo(0,0);
+        g.bezierCurveTo(side*S(.32),S(.04),side*S(.80),S(.22),side*S(.98),S(.54));
+        g.bezierCurveTo(side*S(1.08),S(.78),side*S(.88),S(.96),side*S(.62),S(.84));
+        g.bezierCurveTo(side*S(.58),S(1.04),side*S(.48),S(1.24),side*S(.36),S(1.34));
+        g.bezierCurveTo(side*S(.32),S(1.10),side*S(.28),S(.84),side*S(.20),S(.62));
+        g.bezierCurveTo(side*S(.11),S(.38),side*S(.04),S(.16),0,0);
+      }
+      g.closePath();g.fill();g.stroke();
+      // veins, faint
+      g.save();g.clip();g.strokeStyle='rgba(58,104,80,.32)';g.lineWidth=Math.max(.8,S(.012));
+      if(fore){
+        [[.30,-.42],[.62,-.42],[.92,-.34],[1.02,-.02],[.86,.20]].forEach(([dx,dy])=>{
+          g.beginPath();g.moveTo(side*S(.06),S(-.16));g.quadraticCurveTo(side*S(dx*.62),S(dy*.55),side*S(dx),S(dy));g.stroke();});
+      }else{
+        [[.34,.30],[.62,.46],[.78,.66],[.62,.82],[.40,1.16]].forEach(([dx,dy])=>{
+          g.beginPath();g.moveTo(side*S(.05),S(.02));g.quadraticCurveTo(side*S(dx*.6),S(dy*.5),side*S(dx),S(dy));g.stroke();});
+      }
       g.restore();
+      // the eyespot: a yellow ring round a dark plum centre, with a glint
+      const ex=side*S(fore?.72:.62), ey=S(fore?-.20:.44), er=S(fore?.21:.18);
+      const eg=g.createRadialGradient(ex,ey,er*.1,ex,ey,er);
+      eg.addColorStop(0,'#3a2246');eg.addColorStop(.55,'#5b3a6a');eg.addColorStop(.72,'#f6d06a');eg.addColorStop(.88,'#b98f3a');eg.addColorStop(1,'rgba(150,110,60,0)');
+      g.fillStyle=eg;g.beginPath();g.arc(ex,ey,er,0,Math.PI*2);g.fill();
+      g.fillStyle='rgba(255,255,255,.85)';g.beginPath();g.arc(ex-er*.30,ey-er*.30,er*.20,0,Math.PI*2);g.fill();
+      // the purple leading edge of the fore wing (the luna's signature)
+      if(fore){
+        g.strokeStyle='rgba(122,58,110,.85)';g.lineWidth=Math.max(1.4,S(.035));
+        g.beginPath();g.moveTo(side*S(.06),S(-.14));
+        g.bezierCurveTo(side*S(.38),S(-.46),side*S(.80),S(-.64),side*S(1.14),S(-.52));g.stroke();
+        g.strokeStyle='rgba(206,150,220,.35)';g.lineWidth=Math.max(1,S(.014));
+        g.beginPath();g.moveTo(side*S(.08),S(-.19));
+        g.bezierCurveTo(side*S(.40),S(-.50),side*S(.80),S(-.68),side*S(1.12),S(-.56));g.stroke();
+      }
+      // a soft fringe along the outer edge
+      g.strokeStyle='rgba(245,255,238,.5)';g.lineWidth=Math.max(.8,S(.01));
+      g.beginPath();
+      if(fore){g.moveTo(side*S(1.14),S(-.50));g.bezierCurveTo(side*S(1.34),S(-.42),side*S(1.28),S(.02),side*S(1.06),S(.22));}
+      else{g.moveTo(side*S(.98),S(.54));g.bezierCurveTo(side*S(1.08),S(.78),side*S(.88),S(.96),side*S(.62),S(.84));}
+      g.stroke();
+      g.restore();
+    };
+    wing(-1,false);wing(1,false);   // hind wings first, behind the fore wings
+    wing(-1,true);wing(1,true);
+    // ── the body: a fluffy cream thorax over a segmented pale-green abdomen ──
+    {const bg=g.createLinearGradient(0,S(-.34),0,S(.80));
+     bg.addColorStop(0,'#fffdf3');bg.addColorStop(.45,'#f2f0d8');bg.addColorStop(1,'#c9dcae');
+     g.fillStyle=bg;g.strokeStyle='rgba(40,60,44,.45)';g.lineWidth=Math.max(1.1,S(.018));
+     g.beginPath();g.moveTo(0,S(-.40));
+     g.bezierCurveTo(S(.19),S(-.36),S(.23),S(.02),S(.20),S(.28));
+     g.bezierCurveTo(S(.17),S(.56),S(.09),S(.74),0,S(.80));
+     g.bezierCurveTo(S(-.09),S(.74),S(-.17),S(.56),S(-.20),S(.28));
+     g.bezierCurveTo(S(-.23),S(.02),S(-.19),S(-.36),0,S(-.40));
+     g.closePath();g.fill();g.stroke();
+     // segment lines down the abdomen
+     g.strokeStyle='rgba(120,150,110,.5)';g.lineWidth=Math.max(.8,S(.012));
+     [.06,.22,.38,.54,.68].forEach(y=>{g.beginPath();g.moveTo(S(-.13),S(y));g.quadraticCurveTo(0,S(y+.045),S(.13),S(y));g.stroke();});
+     // fur round the thorax
+     g.strokeStyle='#fffdf3';g.lineWidth=Math.max(1.4,S(.03));
+     for(let i=0;i<11;i++){const a=-Math.PI*.95+i*(Math.PI*.9/10),x=Math.cos(a)*S(.23),y=S(-.30)+Math.sin(a)*S(.17);
+       g.beginPath();g.moveTo(x*.7,y*.94);g.lineTo(x*1.14,y*1.06);g.stroke();}
+    }
+    // ── head, eyes, antennae ──
+    {const hg=g.createRadialGradient(-S(.05),S(-.56),S(.02),0,S(-.48),S(.22));
+     hg.addColorStop(0,'#fffdf6');hg.addColorStop(1,'#e6e6cd');
+     g.fillStyle=hg;g.strokeStyle='rgba(40,60,44,.5)';g.lineWidth=Math.max(1.2,S(.02));
+     g.beginPath();g.arc(0,S(-.48),S(.20),0,Math.PI*2);g.fill();g.stroke();
+     // eyes
+     [-1,1].forEach(side=>{
+       const ex=side*S(.10),ey=S(-.50);
+       const eg=g.createRadialGradient(ex-S(.02),ey-S(.02),S(.01),ex,ey,S(.10));
+       eg.addColorStop(0,'#4a4466');eg.addColorStop(.45,'#1c1630');eg.addColorStop(1,'#0a0714');
+       g.fillStyle=eg;g.beginPath();g.arc(ex,ey,S(.10),0,Math.PI*2);g.fill();
+       g.fillStyle='rgba(255,255,255,.92)';g.beginPath();g.arc(ex-S(.032),ey-S(.036),S(.033),0,Math.PI*2);g.fill();
+       g.fillStyle='rgba(190,240,255,.75)';g.beginPath();g.arc(ex+S(.04),ey+S(.035),S(.014),0,Math.PI*2);g.fill();});
+    }
+    // feathered antennae: a stem with little barbs, curling up and out
+    [-1,1].forEach(side=>{
+      g.strokeStyle='rgba(34,28,48,.85)';g.lineWidth=Math.max(1.3,S(.022));
+      g.beginPath();g.moveTo(side*S(.06),S(-.62));
+      g.quadraticCurveTo(side*S(.26),S(-.98),side*S(.46),S(-1.08));g.stroke();
+      g.strokeStyle='rgba(60,52,80,.7)';g.lineWidth=Math.max(.7,S(.01));
+      for(let i=1;i<=7;i++){
+        const k=i/8,u=1-k;
+        const bx=side*(S(.06)*u*u+2*S(.26)*u*k+S(.46)*k*k), by=S(-.62)*u*u+2*S(-.98)*u*k+S(-1.08)*k*k;
+        const nx=side*S(.055), ny=-S(.035);
+        g.beginPath();g.moveTo(bx,by);g.lineTo(bx+nx,by+ny);g.moveTo(bx,by);g.lineTo(bx+nx*.4,by+ny*1.7);g.stroke();}
+      // bright tip
+      g.fillStyle='#ffe9a8';g.beginPath();g.arc(side*S(.46),S(-1.08),S(.038),0,Math.PI*2);g.fill();
     });
-    // body
-    const bg=g.createLinearGradient(0,-sc*.55,0,sc*.5);
-    bg.addColorStop(0,'#f1e9ff');bg.addColorStop(1,'#8d7bc4');
-    g.fillStyle=bg;g.strokeStyle='#241a3a';g.lineWidth=Math.max(2,sc*.05);
-    g.beginPath();g.ellipse(0,0,sc*.2,sc*.48,0,0,Math.PI*2);g.fill();g.stroke();
-    // fluffy collar
-    for(let i=0;i<5;i++){const a=Math.PI*(.2+i*.15);
-      g.beginPath();g.arc(Math.cos(a)*sc*.16,-sc*.3-Math.sin(a)*sc*.07,sc*.1,0,Math.PI*2);g.fillStyle='#e4dbff';g.fill();}
-    // antennae with bright tips
-    g.strokeStyle='#241a3a';g.lineWidth=Math.max(1.6,sc*.032);
-    [-1,1].forEach(side=>{
-      g.beginPath();g.moveTo(side*sc*.07,-sc*.44);g.quadraticCurveTo(side*sc*.26,-sc*.84,side*sc*.44,-sc*.9);g.stroke();
-      g.fillStyle='#ffe9a8';g.beginPath();g.arc(side*sc*.45,-sc*.91,sc*.055,0,Math.PI*2);g.fill();});
-    // head and eyes
-    g.fillStyle='#f8f2ff';g.strokeStyle='#241a3a';g.lineWidth=Math.max(2,sc*.05);
-    g.beginPath();g.arc(0,-sc*.42,sc*.19,0,Math.PI*2);g.fill();g.stroke();
-    [-1,1].forEach(side=>{
-      const eg=g.createRadialGradient(side*sc*.07,-sc*.44,0,side*sc*.07,-sc*.44,sc*.1);
-      eg.addColorStop(0,'#ffffff');eg.addColorStop(.45,'#b7f7ff');eg.addColorStop(1,'#2f6a96');
-      g.fillStyle=eg;g.beginPath();g.arc(side*sc*.07,-sc*.44,sc*.085,0,Math.PI*2);g.fill();});
-    // a pale halo while it winds up
-    if(pulse>0){g.globalAlpha=Math.min(.55,pulse*.45);g.fillStyle='#cdbcff';
-      g.beginPath();g.arc(0,0,sc*1.15,0,Math.PI*2);g.fill();g.globalAlpha=1;}
+    // a white flash when a hit lands
+    if((R.arena&&R.arena.recoil||0)>.02){g.globalAlpha=Math.min(.7,R.arena.recoil*.8);g.fillStyle='#ffffff';
+      g.beginPath();g.arc(0,0,S(.9),0,Math.PI*2);g.fill();g.globalAlpha=1;}
     g.restore();
   }
+  // test mode only: a peek at the live run, so the boss chase can be checked without eyeballing every frame
+  if(typeof TEST_MODE!=='undefined'&&TEST_MODE)window.__phRun=function(){
+    try{return{lv:R?R.L:null,s:R?+R.S.s.toFixed(2):null,tau:R?+tau().toFixed(2):null,end:R?R.lv.end:null,
+      arena:R&&R.arena?{at:R.arena.at,step:R.arena.step,attacks:R.arena.attacks.length,runD:R.arena.runD||0}:null,
+      won:R?!!R.won:null,state:R?R.state:null};}catch(e){return 'ERR '+e.message;}
+  };
+  // test mode only: drop straight into the boss arena (the fight is too far into the level to play there by hand)
+  if(typeof TEST_MODE!=='undefined'&&TEST_MODE)window.__phWarp=function(){
+    try{if(!R||!R.arena)return 'no arena';
+      R.T0=getCtx().currentTime-lat()-R.arena.at*R.beat-(typeof mgOffset==='function'?mgOffset():0)-R.beat*.1;
+      R.S.s=R.arena.at;R.S.h=0;R.S.vy=0;R.S.grounded=true;R.S.dead=null;
+      return 'ok '+R.arena.at;}catch(e){return 'ERR '+e.message;}
+  };
+  // test mode only: end the run now (the level-clear card is otherwise a whole level away)
+  if(typeof TEST_MODE!=='undefined'&&TEST_MODE)window.__phWin=function(){try{if(!R)return 'no run';win();return 'ok';}catch(e){return 'ERR '+e.message;}};
   // test mode only: paint the moth onto the game canvas and hand back a PNG of it, so the art can be checked
   // without playing a whole fight (it is the same drawing call the arena uses)
   if(typeof TEST_MODE!=='undefined'&&TEST_MODE)window.__phMothPreview=function(t,pu){
@@ -1242,10 +1373,17 @@ function phGemVal(b,L){return b&&b.cleared?(+L===1?1.5:((b.dust||0)>=.999?1:.5))
   }
   function drawBossArena(lv,S,t,pulse){
     const A=R.arena;if(!A)return;
-    const [bx,by,bf]=P(A.at+2.5,0);
-    const sc=BP*.34;
+    // v0.2.334: the moth hovers ahead of you and keeps its distance as you run, so its spot is worked out from
+    //   where you are now, not from a fixed point. The other bosses stay parked where they were.
+    const mothB=lv.P.lvl===3;
+    // the moth slowly pulls further away as the fight goes on, so the chase reads as it retreating
+    const prog=mothB?Math.max(0,Math.min(1,(u-A.at)/Math.max(1,lv.end-A.at))):0;
+    const ms=mothB?Math.max(A.at+2.4,S.s+2.7+prog*1.4):A.at+2.5;
+    const [bx,by,bf]=P(ms,0);
+    const sc=BP*(mothB?.40:.34);
+    const air=mothB?UP*(1.5+Math.sin(t*2.1)*.13):0;
     const downT=A.downT?(performance.now()-A.downT)/1000:0,sink=Math.max(0,Math.min(1,downT/1.2));
-    const [px,py]=P(A.at,0),u=tau();
+    const [px,py]=P(S.s,0),u=tau();
     // ── the strike you can see coming: a ring on your feet that closes exactly on the impact ──
     A.attacks.forEach(a=>{
       if(u<a.t-1.6||u>a.hit+.42)return;
@@ -1271,7 +1409,7 @@ function phGemVal(b,L){return b&&b.cleared?(+L===1?1.5:((b.dust||0)>=.999?1:.5))
         // the attack itself, travelling in from the boss with a shadow under it
         const p=Math.max(0,Math.min(1,(u-a.t)/.5));
         const mothA=lv.P.lvl===3;
-        const s=A.at+2.5-2.5*p;
+        const s=ms-(ms-S.s)*p;
         const [ax,ay]=P(s,.15+Math.sin(p*Math.PI)*.6);
         const [sx2,sy2]=P(s,0);
         g.save();g.fillStyle=`rgba(0,0,0,${.28*p})`;g.beginPath();g.ellipse(sx2,sy2,BP*.24*p,BP*.09*p,0,0,Math.PI*2);g.fill();g.restore();
@@ -1290,11 +1428,16 @@ function phGemVal(b,L){return b&&b.cleared?(+L===1?1.5:((b.dust||0)>=.999?1:.5))
       }
     });
     // ── the boss: rears back before every strike, recoils when zapped, sinks when beaten ──
+    // v0.2.334: the moth hovers, so its shadow stays on the ground and shrinks as it rises
+    if(air>0){
+      g.save();g.fillStyle='rgba(0,0,0,.30)';g.beginPath();
+      g.ellipse(bx,by,sc*1.25,sc*.26,0,0,Math.PI*2);g.fill();g.restore();
+    }
     g.save();
-    g.translate(bx,by+sink*sc*1.9);
+    g.translate(bx,by+sink*sc*1.9-air);
     g.rotate(bf);
     g.globalAlpha=1-sink*.95;
-    g.fillStyle=`rgba(0,0,0,${.35*(1-sink)})`;g.beginPath();g.ellipse(0,0,sc*1.5,sc*.3,0,0,Math.PI*2);g.fill();
+    if(air<=0){g.fillStyle=`rgba(0,0,0,${.35*(1-sink)})`;g.beginPath();g.ellipse(0,0,sc*1.5,sc*.3,0,0,Math.PI*2);g.fill();}
     g.rotate(-A.wind*.2+A.recoil*.16);
     const jit=A.wind>.8?(Math.random()-.5)*sc*.05:0;
     g.translate(jit,0);
@@ -1304,19 +1447,19 @@ function phGemVal(b,L){return b&&b.cleared?(+L===1?1.5:((b.dust||0)>=.999?1:.5))
     // ── its hits left, right over its head, and a white pop when one lands ──
     if(A.hp!=null){
       g.save();g.textAlign='center';g.font=`${Math.round(UP*.6)}px 'Bebas Neue',sans-serif`;
-      const y=by-UP*3.2;
+      const y=by-air-sc*1.6;
       for(let i=0;i<3;i++){const on=i<A.hp,col=on?'#ff6a5a':'#3a2a33';g.fillStyle=col;g.shadowColor=col;g.shadowBlur=on?10:0;
         g.beginPath();g.arc(bx-(1-i)*UP*.42,y,UP*.13,0,Math.PI*2);g.fill();}
       g.shadowBlur=0;g.restore();
     }
     if(A.recoil>.02){g.save();g.globalAlpha=A.recoil*.6;g.fillStyle='#dffcff';
-      g.beginPath();g.arc(bx,by-sc*.9,sc*(1+.9*(1-A.recoil)),0,Math.PI*2);g.fill();g.restore();}
+      g.beginPath();g.arc(bx,by-air-sc*.2,sc*(1+.9*(1-A.recoil)),0,Math.PI*2);g.fill();g.restore();}
     // ── your ZAP shots: a bright bolt with a trail ──
     A.shots.forEach(sh=>{const uu=tau();if(uu<sh.t-.1||uu>sh.hit+.35)return;
       const p=Math.max(0,Math.min(1,(uu-sh.t)/.45));
       for(let k=3;k>=0;k--){
         const q=Math.max(0,p-k*.07);
-        const [sx,sy]=P(A.at+2.5*q,0.9+Math.sin(q*Math.PI)*.6);
+        const [sx,sy]=P(S.s+(ms-S.s)*q,0.9+Math.sin(q*Math.PI)*.6);
         g.save();g.globalAlpha=1-k*.24;g.fillStyle=k?'#7fe8ff':'#ffffff';
         g.shadowColor='#4ae0ff';g.shadowBlur=k?10:22;g.beginPath();g.arc(sx,sy,BP*(.11-k*.02),0,Math.PI*2);g.fill();g.restore();}
     });

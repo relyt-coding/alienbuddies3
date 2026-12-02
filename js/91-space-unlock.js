@@ -61,11 +61,21 @@
     if(!(_kc==='Space'||_kc==='Enter'||_kc==='NumpadEnter')||e.ctrlKey||e.metaKey||e.altKey)return;
     const t=e.target;if(t&&(t.isContentEditable||/^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName)))return;
     if(!B.contains('game-active'))return;
-    if(document.querySelector('#raceOverlay.on')||B.contains('cockpit-open'))return;   // minigames use Space themselves
+    // v0.2.333 (Tyler): the matching game's win screen claims on Space / Enter. This has to be checked BEFORE the
+    //   cockpit guard, because the game is usually opened from the Cockpit and the body keeps `cockpit-open` the whole
+    //   time it is on screen, which used to make Space do nothing at all on the VICTORY card.
+    if(e.__abSpace1)return;
+    const mm=$('matchingModal');
+    if(mm&&getComputedStyle(mm).display!=='none'){
+      e.__abSpace1=1;e.preventDefault();try{e.stopImmediatePropagation();}catch(_){}
+      const mv=$('matchVictory'),cl=$('matchVictoryClose');
+      if(mv&&getComputedStyle(mv).display!=='none'&&cl)cl.click();
+      return;
+    }
+    if(document.querySelector('#raceOverlay.on')||B.contains('cockpit-open'))return;   // the other minigames use Space themselves
     // v0.2.331 (Tyler): ONE thing per press. Once something has acted on this key press, the rest of the game stands down,
     //   and if a keyboard ring is showing (the arrows picked something) the ring is the one that gets it.
-    if(e.__abSpace1)return;
-    if(document.querySelector('.pk-cur,.seq-cur,.bk-cur,.fire-cur,.mk-cur,.vk-cur,.er-cur,.na-cur,.cs-cur,.pad-ui-cur,.shop-cur,.rng-cur,.st-cur'))return;
+    if(document.querySelector('.pk-cur,.seq-cur,.bk-cur,.fire-cur,.mk-cur,.vk-cur,.er-cur,.na-cur,.cs-cur,.pad-ui-cur,.shop-cur,.rng-cur,.st-cur,.ph-cur'))return;
     // the action point: from here on this press belongs to this layer, and no other Space handler may also fire
     const take=()=>{e.__abSpace1=1;e.preventDefault();try{e.stopImmediatePropagation();}catch(_){}};
     // the hatch screen: tap the egg, then AWESOME!
@@ -78,12 +88,6 @@
       if(!e.repeat||now-eggTapAt>180){eggTapAt=now;const cv=$('erCanvas');cv&&press(cv,'down');}
       return;}
     if(e.repeat)return;
-    // v0.2.215: the matching game: on the win screen Space claims the prize (during a round it does nothing)
-    const mm=$('matchingModal');
-    if(mm&&getComputedStyle(mm).display!=='none'){take();
-      const mv=$('matchVictory'),cl=$('matchVictoryClose');
-      if(mv&&getComputedStyle(mv).display!=='none'&&cl)cl.click();
-      return;}
     if(B.contains('intro-run')||(typeof overlayUp==='function'&&overlayUp()))return;
     // something is already unlocking (the egg lamp warming up, the Fusebox switch flipping): wait for it
     if(document.querySelector('.cornerEgg.lit,#fuseTeaser.flipped')){e.preventDefault();return;}

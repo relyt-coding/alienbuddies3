@@ -121,7 +121,13 @@ body.phone-land #partyTeaser .pt-tag{font-size:12px;padding:2px 6px 1px;}
   // v0.2.231: the ball used to wait 30 s from the moment the sequencer appeared, so it often landed in the middle of the
   //   Fusebox cutscene. Now it waits for that cutscene to finish, then shows 3 s later.
   const cutting=()=>B.contains('intro-run')||(typeof newFileIntroRunning==='function'&&newFileIntroRunning())||(typeof unlockCutsceneRunning==='function'&&unlockCutsceneRunning());
-  const cost=()=>typeof PARTY_LADDER!=='undefined'?PARTY_LADDER[0].cost:1e6;
+  // v0.2.326: the ball is the corner ACTIVATOR for the party steps now, not a second teaser. When the next job in the
+  //   tuning script (js/89g) is ALIEN PARTY or one of its styles, the ball takes the little fusebox's place (js/89 hides
+  //   it), carries that job's price and fill, and pressing it buys it. Every other job keeps the fusebox.
+  const partyJob=()=>{
+    const j=typeof window.tuneNextJob==='function'?window.tuneNextJob():null;
+    return j&&/^party/.test(j.id||'')?j:null;
+  };
   function size(){return B.contains('phone-land')?30:B.contains('desktop-mode')?54:48;}
   function paint(now){
     raf=requestAnimationFrame(paint);
@@ -171,21 +177,24 @@ body.phone-land #partyTeaser .pt-tag{font-size:12px;padding:2px 6px 1px;}
     else{tz.classList.remove('on','ready');cancelAnimationFrame(raf);raf=0;if(typeof tzRelease==='function')tzRelease('L');}
   }
   function tick(){
-    const active=B.contains('game-active'),seq=typeof drum!=='undefined'&&drum.seqTracks>=1&&!(typeof fuseboxOwned!=='undefined'&&!fuseboxOwned),owned=typeof shop!=='undefined'&&(shop.partyLevel||0)>=1;
-    if(!active||!seq){readyAt=0;show(false);return;}
+    const active=B.contains('game-active'),job=partyJob();
+    if(!active||!job){readyAt=0;show(false);return;}
     if(cutting()){readyAt=0;show(false);return;}   // wait for the Fusebox cutscene
     if(!readyAt){readyAt=performance.now()+(seqWasLoaded?0:3000);seqWasLoaded=false;}   // loaded with the sequencer already: no wait
-    const want=!owned&&performance.now()>=readyAt&&!(typeof overlayUp==='function'&&overlayUp())&&!B.contains('roll-full')&&!B.contains('vox-full');
+    const want=performance.now()>=readyAt&&!(typeof overlayUp==='function'&&overlayUp())&&!B.contains('roll-full')&&!B.contains('vox-full');
     show(want);if(!want)return;
-    const c=cost(),ready=score>=c;tz.classList.toggle('ready',ready);
-    tagTxt.innerHTML=fmtJh(c);fill.style.width=(Math.min(1,score/c)*100).toFixed(1)+'%';
+    const c=job.cost||0,ready=c>0?score>=c:true;tz.classList.toggle('ready',ready);
+    const h=c?fmtJh(c):'FREE';if(tagTxt._h!==h){tagTxt._h=h;tagTxt.innerHTML=h;}
+    fill.style.width=(c?Math.min(1,score/c):1)*100+'%';
     if((++tf)%5===0)place();
   }
   let seqWasLoaded=false;
   if(typeof startGame==='function'){const sg=window.startGame;window.startGame=function(){const r=sg.apply(this,arguments);readyAt=0;seqWasLoaded=typeof drum!=='undefined'&&drum.seqTracks>=1&&!(typeof fuseboxOwned!=='undefined'&&!fuseboxOwned);show(false);thumbNav();return r;};}
   tz.addEventListener('click',e=>{e.stopPropagation();
-    if(score>=cost()&&typeof buyPartyNext==='function'){show(false);buyPartyNext();return;}
-    tz.classList.remove('nope');void tz.offsetWidth;tz.classList.add('nope');setTimeout(()=>tz.classList.remove('nope'),500);
+    const job=partyJob();if(!job)return;
+    if((job.cost||0)>0&&score<job.cost){tz.classList.remove('nope');void tz.offsetWidth;tz.classList.add('nope');setTimeout(()=>tz.classList.remove('nope'),500);return;}
+    // the same press the card and the fusebox make: charge, spark, switch the party on
+    if(typeof window.tunePress==='function')window.tunePress();
   });
 
   setInterval(()=>{try{thumbNav();tick();}catch(e){console.warn('thumb nav / party',e);}},250);

@@ -96,7 +96,9 @@ body.desktop-mode #accountBtn{top:98px;}
   b.addEventListener('click',()=>{if(panel&&panel.classList.contains('on'))close();else open();});
 
   function paint(){
-    const show=tuneWifi&&document.body.classList.contains('game-active');
+    // v0.2.327: the wifi step is gone (the tuning line ends at the Vault), so all four Quad Suns are the trigger now;
+    //   a file that already bought the wifi signal keeps it.
+    const show=(tuneWifi||allSuns())&&document.body.classList.contains('game-active');
     b.classList.toggle('on',!!show);
     b.classList.toggle('new',!!show&&!accountSeen);
   }

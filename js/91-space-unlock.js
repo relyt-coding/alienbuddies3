@@ -27,8 +27,11 @@
     add(document.querySelector('.cornerEgg:not(.full)'),aCost,'down');
     add($('alienBuyBtn'),aCost,'click');   // v0.2.228: the Fusebox's HATCH ALIEN BUDDY card counts too when it's on screen
     if(typeof drum!=='undefined'&&drum.seqTracks===0)add($('seqTeaser'),typeof seqTrackCost==='function'?seqTrackCost(0):Infinity,'down');
-    add($('fuseTeaser'),typeof FUSE_COST!=='undefined'?FUSE_COST:Infinity,'click');
-    add($('partyTeaser'),typeof PARTY_LADDER!=='undefined'?PARTY_LADDER[0].cost:Infinity,'click');
+    // v0.2.326: the corner activator (the fusebox, or the disco ball when the next job is a party step) carries
+    //   the tuning script's next price, so Space must read that price, not the old 15-joule breaker card
+    const tuneCost=(function(){try{const j=typeof window.tuneNextJob==='function'?window.tuneNextJob():null;return j&&isFinite(j.cost)?j.cost:Infinity;}catch(e){return Infinity;}})();
+    add($('fuseTeaser'),tuneCost,'click');
+    add($('partyTeaser'),tuneCost,'click');
     // v0.2.215: the Vault card in the Fusebox counts even when it's scrolled out of view
     const vc=$('vaultBuyCard');
     if(vc&&vc.offsetParent!==null&&typeof vaultUnlocked!=='undefined'&&!vaultUnlocked&&typeof VAULT_COST!=='undefined')L.push({el:vc,cost:VAULT_COST,how:'click'});

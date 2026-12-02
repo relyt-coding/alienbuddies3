@@ -41,7 +41,44 @@ function keysVoiceOwned(i){return i<(shop.keysLevel||0);}
     else{if(g.gain.cancelAndHoldAtTime)g.gain.cancelAndHoldAtTime(t);else g.gain.cancelScheduledValues(t);g.gain.setTargetAtTime(0,t,r/3);}
     const end=t+r*3;oscs.forEach(x=>{try{x.stop(end);}catch(e){}});
     setTimeout(()=>{try{g.disconnect();}catch(e){}try{o&&o.disconnect();}catch(e){}},(end-c.currentTime)*1000+120);}
-  // one note: its own fade node into the music bus, plus a little of it into the built-in hall reverb
+  // ── THE KEYS EFFECT BUS (v0.2.328) ──
+  //  Every key note plays into this one shared chain instead of straight into the drums bus, so ten notes at once cost
+  //  the same as one. With nothing bought it is transparent (no chorus, no echo, the filter wide open, no tremolo), and
+  //  each RACK bubble on the skill tree switches one stage on live — see keysRackApply().
+  let KR=null;
+  function keysRackOwned(id){return typeof unlockedSkills!=='undefined'&&!!unlockedSkills['kr_'+id];}
+  function keysRackApply(){
+    if(!KR)return;
+    const t=KR.c.currentTime;
+    KR.chWet.gain.setTargetAtTime((keysRackOwned('chorus') ? .4 : 0),t,.06);
+    KR.filt.frequency.setTargetAtTime(keysRackOwned('filter')?1700:20000,t,.09);
+    KR.echoWet.gain.setTargetAtTime((keysRackOwned('echo') ? .28 : 0),t,.06);
+    KR.tDepth.gain.setTargetAtTime((keysRackOwned('tremolo') ? .22 : 0),t,.06);
+  }
+  window.keysRackApply=keysRackApply;
+  function keysBus(){
+    const c=getCtx();
+    if(KR&&KR.c===c)return KR;
+    const input=c.createGain(),out=c.createGain();
+    const chWet=c.createGain(),chDelay=c.createDelay(.08),chLfo=c.createOscillator(),chDepth=c.createGain();
+    const filt=c.createBiquadFilter(),trem=c.createGain(),tLfo=c.createOscillator(),tDepth=c.createGain();
+    const echo=c.createDelay(1.5),echoFb=c.createGain(),echoWet=c.createGain();
+    chLfo.type='sine';chLfo.frequency.value=.7;chDepth.gain.value=.004;
+    chLfo.connect(chDepth);chDepth.connect(chDelay.delayTime);chDelay.delayTime.value=.02;chWet.gain.value=0;
+    filt.type='lowpass';filt.frequency.value=20000;filt.Q.value=.6;
+    trem.gain.value=1;tLfo.type='sine';tLfo.frequency.value=4.5;tDepth.gain.value=0;
+    tLfo.connect(tDepth);tDepth.connect(trem.gain);
+    echo.delayTime.value=.26;echoFb.gain.value=.3;echoWet.gain.value=0;
+    input.connect(filt);input.connect(chDelay);chDelay.connect(chWet);chWet.connect(filt);
+    filt.connect(trem);trem.connect(out);out.connect(drumMasterGain);
+    filt.connect(echo);echo.connect(echoWet);echoWet.connect(trem);echo.connect(echoFb);echoFb.connect(echo);
+    try{chLfo.start();tLfo.start();}catch(e){}
+    KR={c,input,out,filt,trem,chWet,echoWet,tDepth};
+    keysRackApply();
+    return KR;
+  }
+
+  // one note: its own fade node into the keys bus, plus a little of it into the built-in hall reverb
   // v0.2.209 VOICE LIMIT: mashing the keys used to stack dozens of ringing notes (each several oscillators + filters) until
   //   the audio engine ran out of time and dropped out. At most MAXV notes sound at once (held or fading); a new one quickly
   //   fades the oldest (a 12 ms fade on its own kill gain, so nothing clicks) and stops its oscillators.
@@ -51,8 +88,8 @@ function keysVoiceOwned(i){return i<(shop.keysLevel||0);}
     try{v.k.gain.setTargetAtTime(0,now,.012);}catch(e){}
     (v.o._oscs||[]).forEach(x=>{try{x.stop(now+.08);}catch(e){}});
     setTimeout(()=>{try{v.k.disconnect();}catch(e){}},200);}
-  function playNote(id,t,f,vel){const c=getCtx(),o=c.createGain(),k=c.createGain();o._note=1;o.gain.value=1;k.gain.value=1;o.connect(k);k.connect(drumMasterGain);
-    if(typeof rvbNode!=='undefined'&&rvbNode){const sg=c.createGain();sg.gain.value=REVERB_SEND[id]||.25;k.connect(sg);sg.connect(rvbNode);}
+  function playNote(id,t,f,vel){const c=getCtx(),o=c.createGain(),k=c.createGain();o._note=1;o.gain.value=1;k.gain.value=1;o.connect(k);k.connect(keysBus().input);
+    if(typeof rvbNode!=='undefined'&&rvbNode){const sg=c.createGain();sg.gain.value=Math.max(REVERB_SEND[id]||.25,(keysRackOwned('reverb') ? .6 : 0));k.connect(sg);sg.connect(rvbNode);}
     const now=c.currentTime;for(let i=live.length-1;i>=0;i--)if(live[i].o._end&&live[i].o._end<now)live.splice(i,1);
     while(live.length>=MAXV)hardKill(live.shift());
     const s=SYN[id](t,f,vel,o);live.push({s,o,k});return s;}
@@ -449,9 +486,10 @@ function keysVoiceOwned(i){return i<(shop.keysLevel||0);}
 
 // ══════════════════════════════════════════════
 //  BUDDY KEYS ON THE SKILL TREE (v0.2.293)
-//  The first thing you meet in the north east of the map after Quad Sun II: the keyboard, then one bubble per voice.
-//  The prices are the shop's own ladder (keysLadderCost), paid in energy, and every purchase runs buyNextKeyVoice()
-//  above, which is the same code the Fusebox card runs.
+//  v0.2.328 (Tyler): BUDDY KEYS sits on the musical branch now, after the SEQUENCER hub, and the keyboard gets an
+//  EFFECT RACK (five little effects, one bubble each). The VOICES live on the Quad Sun II side, with the rest of the
+//  sounds, because a voice is a sound you found. The prices are the shop's own ladder (keysLadderCost), paid in
+//  energy, and every purchase runs buyNextKeyVoice() above, which is the same code the Fusebox card runs.
 //  (The nodes are built here rather than in js/20 because the voice names and the price ladder live in this file.)
 // ══════════════════════════════════════════════
 (function(){
@@ -465,12 +503,35 @@ function keysVoiceOwned(i){return i<(shop.keysLevel||0);}
       desc:n===1?'Swaps your drum pads for a keyboard your buddies sing on, one key per note. ×1.2 drum multiplier. Paid in energy.'
                 :'Adds the '+KEYS_VOICES[n-1].name+' voice. Your buddies sing every note in it, and the drum multiplier climbs ×1.2. Paid in energy.',
       cost:keysLadderCost(n-1),
-      requires:[n===1?'sun_points':('key_lvl_'+(n-1))],
-      x:x,y:y,branch:'points',mult:0,gemMult:0,pay:'j',gear:'key'
+      // the keyboard itself: after the sequencer. The voices: on the Quad Sun II branch, after its first continent,
+      //   trailing up and left along the planet branch so they read as more sounds found there.
+      requires:[n===1?'seq_lvl_1':(n===2?'cont_om':('key_lvl_'+(n-1)))],
+      x:n===1?430:(-475-96*(n-1)),y:n===1?-320:(-830-96*(n-1)),branch:n===1?'points':'planets',mult:0,gemMult:0,pay:'j',gear:'key'
     };
     SKILL_TREE_NODES.push(node);SKILL_MAP[node.id]=node;
     x+=108;y-=6;
   }
+
+  // ── THE KEYS EFFECT RACK (v0.2.328) ──
+  //  Five bubbles straight after BUDDY KEYS, and the thing they switch on is audible: every key note runs through one
+  //  shared chain (see keysBus() above), so the keyboard stops being a dry beep and becomes an instrument.
+  const RACK=[
+    ['kr_reverb', '🏛', 'Reverb', 'A room behind the keyboard: every note rings on for a moment, like playing in a hall.'],
+    ['kr_echo',   '📣', 'Echo',   'Each note comes back once, a beat later, like calling into a cave.'],
+    ['kr_chorus', '🌊', 'Chorus', 'Thickens every note with a twin that drifts slightly out of tune, so one key sounds like several.'],
+    ['kr_filter', '🎚', 'Filter', 'Softens the top off the keyboard: warm and round instead of bright and thin.'],
+    ['kr_tremolo','〰', 'Tremolo', 'The volume pulses gently as you hold a note, like a slow wobble in the air.'],
+  ];
+  let rx=430+108*KEYS_VOICES.length,ry=-320-6*KEYS_VOICES.length;
+  RACK.forEach(([id,icon,name,desc],i)=>{
+    const node={
+      id,icon,name,desc:'Adds '+name.toUpperCase()+' to the keyboard: '+desc+' ×1.2 Alien Gems.',
+      cost:[40,60,90,130,180][i],requires:[i===0?'key_lvl_1':RACK[i-1][0]],
+      x:rx,y:ry,branch:'points',mult:0,gemMult:1.2
+    };
+    SKILL_TREE_NODES.push(node);SKILL_MAP[node.id]=node;
+    rx+=96;ry+=10;
+  });
   if(typeof GEAR_TRAILS!=='undefined')GEAR_TRAILS.push({
     kind:'key',pref:'key_lvl_',max:KEYS_VOICES.length,start:1,parent:'sun_points',card:'keysCard',always:true,
     have:()=>(typeof shop!=='undefined'&&shop.keysLevel)||0

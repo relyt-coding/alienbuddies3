@@ -49,22 +49,20 @@ const MUSIC_TREE_NODES=(function(){
   const br=(id,icon,name,desc,cost,req,pos,extra)=>{N.push(Object.assign({id,icon,name,desc,cost,requires:[req],x:pos.x,y:pos.y,branch:'points',mult:0,gemMult:1.2},extra||{}));return pos;};
   const fork={x:340,y:-300};
 
-  // ── DRUM PADS 101 (v0.2.290) ──
-  //  The first reading chapter, hung as a short trail above the Tuning Fork. Each node carries one of the three cards
-  //  (js/68b): same title, same text, same picture, because a fact is only written once. Reading the card in the Vault
-  //  is what pays the little boost; the node is the branch's copy of it.
-  br('pad_what','🟪','Drum Pad','What a drum pad actually is: a rubber square that answers your tap with a sound. ×1.2 Alien Gems.',140,'neural_tap_1',rel(fork,180,220),
+  // ── THE DRUM PAD HUB + ITS PADS (v0.2.291, re-parented v0.2.328) ──
+  //  Tyler's order: Quad Sun I → DRUM PAD (the big hub bubble) → 2nd Pad → … → 8th Pad. The reading cards are a
+  //  little side trail off the hub, so they never sit between the sun and your first pad.
+  //  Same prices the Fusebox card used (PAD_COSTS), paid in ENERGY: each one runs buyNextPad(), so the drum multiplier,
+  //  the default sound and the pad grid all behave exactly as they did in the shop.
+  const PAD_NODE_NAMES=['','','2nd Pad','3rd Pad','4th Pad','5th Pad','6th Pad','7th Pad','8th Pad'];
+  br('pad_what','🟪','Drum Pad','What a drum pad actually is: a rubber square that answers your tap with a sound. ×1.2 Alien Gems.',140,'pad_kit',rel(fork,180,220),
     {card:'cd_what',fact:'A drum pad is a square of rubber you hit with your finger, and a drum sound comes out. There is no drum skin and no stick: just a pad that listens for your tap and answers with a sound.'});
   br('pad_hard','✨','The Spark Inside','How a pad knows how hard you hit it: a thin disc that turns a tap into a tiny spark of electricity. ×1.2 Alien Gems.',220,'pad_what',rel(fork,165,320),
     {card:'cd_hard',fact:'Under every pad sits a thin disc of brass with a layer of crystal-like ceramic on it. Squeeze the ceramic and it makes a tiny spark of electricity, and the harder the tap the bigger the spark. The machine measures the spark and plays the sound at that strength.'});
-  const pad_kit=br('pad_kit','🔲','The 4×4 Square','Why real pad controllers are a square of four by four: sixteen sounds, two hands, no sticks. ×1.2 Alien Gems.',300,'pad_hard',rel(fork,150,410),
-    {card:'cd_kit',fact:'Real pad controllers put their pads in a square of four by four, because that is how many different sounds two hands can reach without looking. One small square holds a whole drum kit.'});
+  const pad_kit=br('pad_kit','🔲','Drum Pad','Your drum. Every pad you add hangs off this bubble: one more sound under your hands, and ×1.2 to your drum multiplier for each. ×1.2 Alien Gems.',300,
+    'sun_points',rel(fork,150,410),{hub:true,
+      card:'cd_kit',fact:'Real pad controllers put their pads in a square of four by four, because that is how many different sounds two hands can reach without looking. One small square holds a whole drum kit.'});
 
-  // ── THE PADS THEMSELVES (v0.2.291) ──
-  //  The first GEAR on the tree. Seven nodes, one per pad, a short trail off the end of the reading cards. Same prices the
-  //  Fusebox card used (PAD_COSTS), but paid in ENERGY: read what a pad is, then build the pad. Each one runs buyNextPad(),
-  //  so the drum multiplier, the default sound and the pad grid all behave exactly as they did in the shop.
-  const PAD_NODE_NAMES=['','','2nd Pad','3rd Pad','4th Pad','5th Pad','6th Pad','7th Pad','8th Pad'];
   let padPos=side(pad_kit,128);
   for(let n=2;n<=8;n++){
     const id='pad_lvl_'+n;
@@ -73,9 +71,9 @@ const MUSIC_TREE_NODES=(function(){
     padPos=side(padPos,104);
   }
 
-  // ── THE SEQUENCER (v0.2.292) ──
-  //  The second gear trail: one node per track, straight on from the end of the pad cards. Track 1 is the sequencer
-  //  itself, so buying it runs the same boot-up the shop card ran (starter beat, animation, sound).
+  // ── THE SEQUENCER HUB (v0.2.292, hub v0.2.328) ──
+  //  Back at DRUM PAD the loop grows: the sequencer first, then its tracks on one trail and its features on another.
+  //  Track 1 is the sequencer itself, so buying it runs the same boot-up the shop card ran (starter beat, animation, sound).
   let seqPos=along(pad_kit,120);
   for(let n=1;n<=MAX_SEQ_TRACKS;n++){
     const id='seq_lvl_'+n;
@@ -83,7 +81,7 @@ const MUSIC_TREE_NODES=(function(){
       n===1?'Builds the SEQUENCER: a loop of 16 steps that plays itself, and every step makes energy. Paid in energy.'
            :'Adds sequencer track '+n+': one more sound in the same loop. Your drum multiplier goes up ×1.2. Paid in energy.',
       seqTrackCost(n-1),n===1?'pad_kit':('seq_lvl_'+(n-1)),seqPos,
-      {pay:'j',gear:'seq',gemMult:0,fixedCost:true});
+      {pay:'j',gear:'seq',gemMult:0,fixedCost:true,hub:n===1});
     seqPos=along(seqPos,112);
   }
 
@@ -399,8 +397,8 @@ const SKILL_TREE_NODES = [
   // ── CENTER ──
   {id:'core', icon:'✦', name:'Tucana Core', desc:'The heart of the Tucana Galaxy. All four Quad Sun paths begin here.', cost:50, requires:[], x:0, y:0, branch:'center', mult:0},
 
-  // ── QUAD SUN 1 — Planet Exploration (↖) ──
-  {id:'sun_planets', icon:'☀', name:'Quad Sun I', desc:'The first of four Quad Suns. Opens the Planet Exploration path. Grants ×2 points.', cost:150, requires:['core'], x:-200, y:-200, branch:'planets', mult:2},
+  // ── QUAD SUN II — Planet Atlas (↖) ──
+  {id:'sun_planets', icon:'☀', name:'Quad Sun II', desc:'The second Quad Sun. Opens the Planet Atlas path: worlds and continents full of new sounds. Grants ×2 points.', cost:150, requires:['core'], x:-200, y:-200, branch:'planets', mult:2},
 
   // Planet Mantra
   {id:'planet_mantra', icon:'🌍', name:'Planet Mantra', desc:'First contact with Planet Mantra. Unlocks the Om continent and standard sounds. Grants ×1.5 points.', cost:300, requires:['sun_planets'], x:-260, y:-540, branch:'planets', mult:1.5},
@@ -503,9 +501,11 @@ const SKILL_TREE_NODES = [
   // the next world — placeholder at the end of the planet road
   {id:'planet_next', icon:'🌑', name:'???', desc:'An unknown world detected at the edge of the Tucana system. Coming in a future update.', cost:2400, requires:['planet_zephyr'], x:-1900, y:-2800, branch:'planets', mult:1.5, placeholder:true},
 
-  // ── QUAD SUN 2 — Musical Toolkit (↗) ──
-  {id:'sun_points', icon:'☀', name:'Quad Sun II', desc:'The second Quad Sun. Opens the Musical Toolkit path: tools and features to make your music better. Grants ×2 points.', cost:150, requires:['core'], x:200, y:-200, branch:'points', mult:2},
-  {id:'neural_tap_1', icon:'🎼', name:'Tuning Fork', desc:'The first tool in your Musical Toolkit: every music tool on this path grows from here.', cost:200, requires:['sun_points'], x:340, y:-300, branch:'points', mult:1.5},
+  // ── QUAD SUN I — Musical Toolkit (↗) ──
+  // v0.2.327: the numbers swapped with the paths (Tyler): the musical branch is Sun I now, the planets are Sun II, so
+  //   the first sun you light is the one that shows the pads, the sequencer and the music tools.
+  {id:'sun_points', icon:'☀', name:'Quad Sun I', desc:'The first Quad Sun. Opens the Musical Toolkit path: the drum pads, the sequencer and every music tool. Grants ×2 points.', cost:150, requires:['core'], x:200, y:-200, branch:'points', mult:2},
+  {id:'neural_tap_1', icon:'🎼', name:'Tuning Fork', desc:'The first tool in your Musical Toolkit: every music tool on this path grows from here.', cost:200, requires:['kr_tremolo'], x:340, y:-300, branch:'points', mult:1.5},
   // ── Musical Toolkit (v0.2.90): each big HUB opens a new idea, and its small branches unlock the actual features.
   //    Hubs: ×1.5 Alien Gems + a music fact. Branches: ×1.2 Alien Gems. Sequencer features stay hidden until bought.
   ...MUSIC_TREE_NODES,
@@ -513,6 +513,11 @@ const SKILL_TREE_NODES = [
   // ── QUAD SUN 3 — Minigames (↙) ──
   {id:'sun_minigames', icon:'☀', name:'Quad Sun III', desc:'The third Quad Sun. Opens the Minigame Nexus path. Grants ×2 points.', cost:150, requires:['core'], x:-200, y:200, branch:'minigames', mult:2},
   // (the Matching Game is bought in the bunker; this path opens the Cockpit with Planet Hop 1–5, then everything after it)
+  // v0.2.328 (Tyler): the branch starts with the two games you already have by the time you can light a sun (the
+  //   Matching Game and Planet Hop's first world), and the Cockpit is the third bubble. Both are earned, not sold:
+  //   they light up on their own (see the sync at the end of js/44) and can never be bought here.
+  {id:'mg_matching', icon:'🃏', name:'Matching Game', desc:'The emoji matching game in the Bunker. It arrives with your first alien buddy, so it is already yours.', cost:0, requires:['sun_minigames'], x:-300, y:250, branch:'minigames', mult:0, earned:true},
+  {id:'ph_luna', icon:'🌙', name:'Planet Hop: Luna', desc:'Planet Hop on Luna, the first world: five levels of running round the planet to the beat.', cost:0, requires:['mg_matching'], x:-250, y:320, branch:'minigames', mult:0, earned:true},
   {id:'mg_cockpit', icon:'🚀', name:'Minigame Cockpit', desc:'Builds the COCKPIT: a new page left of the bunker (swipe right from the bunker, or press GAMES) where all your minigames live, and the shelves your crystals stand on.', cost:300, requires:['sun_minigames'], x:-340, y:300, branch:'minigames', mult:1.5},
   {id:'mg_select', icon:'🗂️', name:'Level Select', desc:'Adds a SELECT button beside the MATCHING GAME: replay any level you have cleared to chase a faster time and a better crystal. Crystals boost Alien Gems and energy for good.', cost:400, requires:['mg_cockpit'], x:-200, y:390, branch:'minigames', mult:1.5},
   {id:'ph_ice', icon:'❄️', name:'Ice Planet', desc:'Opens GLACIA in Planet Hop: levels 4–7 — bounce pads, falling icicles, ice scorpions and crystal bells you ring with BOUNCE.', cost:450, requires:['mg_cockpit'], x:-480, y:370, branch:'minigames', mult:1.5},
@@ -529,7 +534,7 @@ const SKILL_TREE_NODES = [
 
   // ── QUAD SUN 4 — Alien Evolution (↘) ──
   {id:'sun_aliens', icon:'☀', name:'Quad Sun IV', desc:'The fourth Quad Sun. Opens the Alien Evolution path. Grants ×2 points.', cost:150, requires:['core'], x:200, y:200, branch:'aliens', mult:2},
-  {id:'buddy_designer', icon:'🎨', name:'Alien Designer', desc:'Dress your alien buddies: hats, glasses and shoes. Comes with a starter piece of each; more come from the Best Buddy puzzles. Open any alien in the Bunker and tap ALIEN DESIGNER.', cost:120, requires:['sun_aliens'], x:340, y:300, branch:'aliens', mult:1.5},
+  {id:'buddy_designer', icon:'🎨', name:'Alien Designer', desc:'Dress your alien buddies: hats, glasses and shoes. Comes with a starter piece of each; more come from the Best Buddy puzzles. Open any alien in the Bunker and tap ALIEN DESIGNER.', cost:120, requires:['party_lvl_1'], x:340, y:300, branch:'aliens', mult:1.5},
   {id:'pigment_lab', icon:'🧪', name:'Pigment Lab', desc:'Recolour your buddies in the Alien Designer: body, eyes, mouth, antennae, tips and feet.', cost:250, requires:['buddy_designer'], x:190, y:360, branch:'aliens',
     fact:'Pigments make colour by soaking up some light and bouncing the rest back: a red pigment reflects red light and absorbs the others. That\'s why mixing paints makes colours darker, while mixing coloured lights makes them brighter.'},
   {id:'shape_shifter', icon:'📏', name:'Shape Shifter', desc:'Change your buddies\' antenna length and eye size in the Alien Designer.', cost:400, requires:['pigment_lab'], x:110, y:450, branch:'aliens',
@@ -567,13 +572,17 @@ const SKILL_TREE_NODES = [
 // Prices (v0.2.113): tuned with the test-mode bot so the tree is a long road, not a shopping spree.
 // Minigame path ≈ Cockpit + Planet Hop 1–5 ~45 min · Ice Planet ~1h15 · Worm Whack ~1h45 · Magmora ~2h30 · Beat Defense ~3h30 · Wyrm trail after.
 (function costBalance(){
+  // v0.2.327: the four suns, cheapest first, and any order (they only need the Core).
+  const SUN_COST={sun_points:5,sun_planets:25,sun_minigames:50,sun_aliens:100};
   const MG={mg_cockpit:500,ph_ice:12000,ww_moon:45000,ph_magma:150000,beat_defense:500000,ww_deep:300000,ww_t1:600000,ww_t2:1e6,ww_t3:1.6e6,ww_t4:2.5e6,grand_tournament:5e6};
   // v0.2.236: the first music planets were 3,000 / 5,000 gems; Tyler wanted 1,000 / 2,500
   const FIRST={planet_mantra:1000,planet_hyphae:2500};
   const BR={planets:10,aliens:8,points:5};
   SKILL_TREE_NODES.forEach(n=>{
     if(n.id==='core')return;
-    if(/^sun_/.test(n.id)){n.cost=100;return;}   // v0.2.209: each Quad Sun is 100 Alien Gems
+    // v0.2.327: Tyler's sun prices: the first sun is a cheap 5 gems so its ignition comes early and shows you the
+    //   music branch you already own; then 25, 50 and 100 further out. Any order.
+    if(/^sun_/.test(n.id)){n.cost=SUN_COST[n.id];return;}
     if(MG[n.id]!=null){n.cost=MG[n.id];return;}
     if(FIRST[n.id]!=null){n.cost=FIRST[n.id];return;}
     if(!n.id.startsWith('mt_')&&!n.fixedCost&&BR[n.branch])n.cost=Math.round(n.cost*BR[n.branch]);
@@ -635,6 +644,11 @@ function stSyncGearNodes(){
   GEAR_TRAILS.forEach(t=>{
     const have=t.have();
     for(let n=(t.start||2);n<=t.max;n++){const id=t.pref+n;if(n<=have&&!unlockedSkills[id]){unlockedSkills[id]=true;changed=true;}}
+  });
+  // v0.2.328: the sequencer features are bought one at a time and the branch order is not the old ladder order any
+  //   more, so each one is matched by its own FLAG (seqFeatHas), never by how many are owned.
+  SKILL_TREE_NODES.forEach(n=>{
+    if(n.featId&&!unlockedSkills[n.id]&&typeof seqFeatHas==='function'&&seqFeatHas(n.featId)){unlockedSkills[n.id]=true;changed=true;}
   });
   return changed;
 }
@@ -722,6 +736,8 @@ function applySkillEffects(){
   // Quantum Strike — handled in seqStepMultiplier()
   // Singularity — handled in totalMultiplier
   // Alien Awakening — visual handled in spawnBouncer
+  // v0.2.328: the Buddy Keys effect rack is switched live from the tree (js/60 owns the bus)
+  if(typeof window.keysRackApply==='function')try{window.keysRackApply();}catch(e){}
 }
 
 // ── Check if skill can be unlocked ──
@@ -736,11 +752,19 @@ function skillAvailable(id){
 function buySkill(id){
   const node = SKILL_MAP[id];
   if(!node || unlockedSkills[id]) return;
+  if(node.earned){ if(typeof showToast==='function')showToast('That one arrives on its own: play to earn it.'); return; }
   if(!skillAvailable(id)) { showToast('Unlock the required skills first!'); return; }
   const price = skillCost(node);
   // v0.2.291: GEAR is paid for in energy and buys the real thing through its own purchase code
   if(skillPayJ(node)){
     if(skillHaveJ() < price) { showToast('Not enough energy!'); return; }
+    // v0.2.328: a sequencer feature bought on its own bubble. The tree charges that upgrade's price and switches it
+    //   on through the same tuneGrantFeat the drum screen used, so BPM → ARR → SONG → 32 → 64 can be taken in that
+    //   order (the old ladder forced 32 steps before arrangement).
+    if(node.featId){
+      score-=price;
+      if(typeof tuneGrantFeat==='function')tuneGrantFeat(node.featId);
+    }
     if(node.gear==='pad'){
       const want = parseInt(String(id).replace('pad_lvl_',''),10);   // the pad number this node builds
       if(drum.pads >= want){ unlockedSkills[id]=true; renderSkillTree(); autoSave(); return; }
@@ -965,29 +989,44 @@ function renderSkillTree(){
   inner.innerHTML = '';
   if(typeof stLayoutEnsure==='function') stLayoutEnsure(); // js/62-tree-layout.js grows the organic map (once)
 
-  // Visibility state for each node: unlocked -> available -> silhouette (1 step past available) -> hidden
+  // Visibility state for each node: unlocked -> available -> hidden.
+  // v0.2.327 (Tyler): only the bubbles that are next show, nothing further. The old "silhouette" step (the row of "?"
+  //   bubbles one past what you can buy) is gone, so you can never see a chain you have not reached yet.
   // v0.2.309: nodes the tuning script hands out (js/89g) are `retired`, so they never show and never sell.
   const availableIds = new Set(
-    SKILL_TREE_NODES.filter(n => !n.retired && !unlockedSkills[n.id] && skillAvailable(n.id)).map(n=>n.id)
+    SKILL_TREE_NODES.filter(n => !n.retired && !n.earned && !unlockedSkills[n.id] && skillAvailable(n.id)).map(n=>n.id)
   );
-  const silhouetteIds = new Set(
-    SKILL_TREE_NODES.filter(n =>
-      !n.retired && !unlockedSkills[n.id] && !availableIds.has(n.id) && n.id!=='core' &&
-      n.requires.some(r => availableIds.has(r) || unlockedSkills[r])
-    ).map(n=>n.id)
-  );
-  const stateOf = id => unlockedSkills[id] ? 'unlocked' : availableIds.has(id) ? 'available' : silhouetteIds.has(id) ? 'silhouette' : 'hidden';
+  // v0.2.327 (Tyler): a path stays completely hidden until its own Quad Sun is lit, even for things you already own
+  //   (they are revealed by that sun's ignition, not shown straight away). The suns and the Core themselves are open.
+  const SUN_OF_BRANCH={planets:'sun_planets',points:'sun_points',minigames:'sun_minigames',aliens:'sun_aliens'};
+  const sunOpen=node=>{
+    if(!node||node.id==='core'||/^sun_/.test(node.id))return true;
+    const sun=SUN_OF_BRANCH[node.branch];
+    return !sun||!!unlockedSkills[sun];
+  };
+
+  const silhouetteIds = new Set();   // (kept for the renderer below: nothing is a silhouette any more)
+  const stateOf = id => {
+    const n=SKILL_MAP[id];
+    if(n&&!sunOpen(n))return 'hidden';          // its Quad Sun is not lit yet: the whole path is still dark
+    if(unlockedSkills[id])return 'unlocked';
+    return availableIds.has(id)?'available':'hidden';
+  };
   // soft nebula glow around the explored parts of the galaxy, and orbit rings round the planets (behind everything)
   if(typeof stDrawDecor==='function') stDrawDecor(inner, stateOf);
 
   // Draw branch labels
   const branchLabels = [
-    {text:'🪐 PLANET ATLAS', x:-250, y:-330, color:BRANCH_COLORS.planets},
-    {text:'🎵 MUSICAL TOOLKIT', x:200, y:-80, color:BRANCH_COLORS.points},
-    {text:'🃏 MINIGAMES', x:-340, y:60, color:BRANCH_COLORS.minigames},
-    {text:'🛸 ALIEN EVO', x:200, y:60, color:BRANCH_COLORS.aliens},
+    {text:'🪐 PLANET ATLAS', x:-250, y:-330, color:BRANCH_COLORS.planets, branch:'planets'},
+    {text:'🎵 MUSICAL TOOLKIT', x:200, y:-80, color:BRANCH_COLORS.points, branch:'points'},
+    {text:'🃏 MINIGAMES', x:-340, y:60, color:BRANCH_COLORS.minigames, branch:'minigames'},
+    {text:'🛸 ALIEN EVO', x:200, y:60, color:BRANCH_COLORS.aliens, branch:'aliens'},
   ];
+  // v0.2.327 (Tyler): a path stays completely hidden until its own Quad Sun is lit, even for things you already own
+  //   (they are revealed by that sun's ignition, not shown straight away). The suns and the Core themselves are open.
   branchLabels.forEach(bl=>{
+    if(bl.branch&&unlockedSkills[SUN_OF_BRANCH[bl.branch]]===undefined)return;   // (never happens; keeps older builds safe)
+    if(bl.branch&&!unlockedSkills[SUN_OF_BRANCH[bl.branch]])return;              // the sun is not lit: no sign post yet
     const lbl = document.createElement('div');
     lbl.className = 'st-branch-label';
     lbl.style.cssText = `left:${bl.x}px;top:${bl.y}px;color:${bl.color};transform:translateX(-50%);`;
@@ -1013,7 +1052,8 @@ function renderSkillTree(){
 
   // Draw nodes
   SKILL_TREE_NODES.forEach(node=>{
-    if(node.retired) return;   // the tuning script sells this now
+    if(node.retired) return;   // (nothing is retired since v0.2.327, the tree is the shop again)
+    if(!sunOpen(node)) return; // hidden until its Quad Sun is lit
     const isCenter = node.id === 'core';
     const isUnlocked = !!unlockedSkills[node.id];
     const isAvailable = availableIds.has(node.id);

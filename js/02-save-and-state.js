@@ -83,7 +83,7 @@ function autoSave(){
     mgBought:(typeof mgBought!=='undefined')?mgBought:undefined,bdProgress:(typeof bdProgress!=='undefined')?bdProgress:undefined,tipsOwned,tipsSet,tipsMult,vaultSeen,vaultOwned,vaultKnown,vaultBadges,deckRead,tabFaces,accountSeen,tuneWifi,drumTrackerActive,seqTrackerActive,shopOpenCount,hasSeenSeqHint,
     savedPatterns,savedArrangements,songSlots,
     padSounds:[...padSounds],
-    soundVols:{...soundVols},soundVolsV:2,
+    soundVols:{...soundVols},soundVolsV:3,
     visiblePads,
     seqBpm,seqSteps:STEPS,seqKey,seqKeyMinor,trackFx,
     seqEnergy,energyEmptyHints,
@@ -370,6 +370,11 @@ updateMatchingBtn();
   // v0.2.170: every sound now sits at 75% by default (100% = a third louder). Older saves stored 100% = normal, so
   //   scale their settings to keep everything sounding exactly the same.
   if(data.soundVols&&!data.soundVolsV)for(const k in data.soundVols)soundVols[k]=Math.round(data.soundVols[k]*75)/100;
+  // v0.2.326: the kicks start at 50% now, so a file whose kick is still on the old 75% default drops to the new one once.
+  //   A kick someone moved (to anything but exactly 75%) is left alone.
+  if((data.soundVolsV||0)<3){
+    ['kick','trapkick'].forEach(k=>{if(soundVols[k]!=null&&Math.abs(soundVols[k]-.75)<.001)soundVols[k]=.5;});
+  }
   // Restore visible pads
   if(data.visiblePads!==undefined)visiblePads=data.visiblePads;
   else visiblePads=drum.pads;

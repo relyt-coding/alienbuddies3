@@ -22,7 +22,7 @@ const VAULT_TABS=[
   {id:'words',  name:'MUSIC WORDS',  col:'#ffd23f',req:'core'},
 ];
 // v0.2.148: five tabs open with the skill tree's centre: the Tucana Core and each Quad Sun opens one
-const VAULT_REQ_NAME={core:'the Tucana Core',sun_planets:'Quad Sun I (Planet Atlas)',sun_points:'Quad Sun II (Musical Toolkit)',sun_minigames:'Quad Sun III (Minigame Nexus)',sun_aliens:'Quad Sun IV (Alien Evolution)'};
+const VAULT_REQ_NAME={core:'the Tucana Core',sun_planets:'Quad Sun II (Planet Atlas)',sun_points:'Quad Sun I (Musical Toolkit)',sun_minigames:'Quad Sun III (Minigame Nexus)',sun_aliens:'Quad Sun IV (Alien Evolution)'};
 // v0.2.159: a tab only exists once it's unlocked AND has something in it (no locked tabs, no "more to discover")
 function vaultTabShown(id){return vaultTabOpen(id)&&(vaultEntries(id).some(e=>e.on())||vaultTipsIn(id).some(i=>i<vaultTipFar()));}
 function vaultTabOpen(id){const t=VAULT_TABS.find(t=>t.id===id);return !!t&&(!t.req||(typeof unlockedSkills!=='undefined'&&!!unlockedSkills[t.req])||false);}

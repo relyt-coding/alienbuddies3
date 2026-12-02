@@ -178,3 +178,19 @@ setInterval(()=>{
   if(bb)bb.classList.remove('lead-glow');   // (the bunker button has its own "come visit" glow: js/66)
   if(mb)mb.classList.toggle('lead-glow',on);
 },500);
+
+
+// ── v0.2.328 (Tyler): the Matching Game and Planet Hop's first world light up on the skill tree by themselves ──
+//  They are the two games every player already has by the time a Quad Sun is affordable, so they are the first
+//  two bubbles on the Minigame branch (the Cockpit is the third). They are never sold there: this only marks them.
+(function(){
+  const SYNC=[['mg_matching',()=>typeof totalAliens!=='undefined'&&totalAliens>=1],
+              ['ph_luna',()=>typeof mgPhOn==='function'&&mgPhOn()]];
+  function tick(){
+    if(typeof unlockedSkills==='undefined')return;
+    let changed=false;
+    SYNC.forEach(([id,fn])=>{try{if(!unlockedSkills[id]&&fn()){unlockedSkills[id]=true;changed=true;}}catch(e){}});
+    if(changed&&document.getElementById('skillTreeInner'))try{renderSkillTree();}catch(e){}
+  }
+  setInterval(tick,1200);setTimeout(tick,1500);
+})();

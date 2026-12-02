@@ -42,12 +42,17 @@ function distCurve(k=3){const v=new Float32Array(256);for(let i=0;i<256;i++){con
 // v0.2.170: each sound's volume slider defaults to 75%, which plays it at its normal level; 100% is a third louder,
 //   so there's headroom to push a sound up in your mix
 const SOUND_VOL_DEFAULT=.75;
+// v0.2.326: the two kicks start quieter (50% instead of 75%), so a beat with a kick on every step does not swamp
+//   the hats and the melody (Tyler, on a computer's speakers). Sliders still work exactly as before: 75% is the
+//   normal level, so a kick left at 50 plays at two thirds of it.
+const SOUND_VOL_START={kick:.5,trapkick:.5};
+function defaultSoundVol(id){return SOUND_VOL_START[id]!==undefined?SOUND_VOL_START[id]:SOUND_VOL_DEFAULT;}
 // v0.2.208: level trims so every buddy sound sits at about the same loudness next to the drums (measured in Chrome:
 //   peaks for hits, average level for held notes). The volume sliders still work on top of this.
 const SOUND_TRIM={pad:.42,basenote:.55,bell:.6,wobble:.7,stab:.75,downlift:.8,cowbell:.8,rimshot:.6,junglesnare:.82,riser:.88,
   clap:1.4,shaker:1.6,vinyl:1.4,choir:2.2,glitch:2.6,arp:1.8,lead:1.4,chord:1.2,pluck:1.1};
 function getSoundGainVal(id){
-  const sv=soundVols[id]!==undefined?soundVols[id]:SOUND_VOL_DEFAULT;
+  const sv=soundVols[id]!==undefined?soundVols[id]:defaultSoundVol(id);
   return sv/SOUND_VOL_DEFAULT*masterVol*(SOUND_TRIM[id]||1);
 }
 

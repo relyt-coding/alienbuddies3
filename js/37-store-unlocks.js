@@ -64,7 +64,7 @@ function partyOwnedStyles(){return PARTY_LADDER.slice(0,Math.max(0,shop.partyLev
       name:i===0?'Alien Party':lvl.main,
       desc:lvl.sub,
       cost:lvl.cost,
-      requires:[i===0?'sun_aliens':('party_lvl_'+i)],
+      requires:[i===0?'sun_aliens':'party_lvl_1'],   // v0.2.328: ALIEN PARTY first, then the styles SPLIT (any order)
       x:x,y:y,branch:'aliens',mult:0,gemMult:0,pay:'j',gear:'party'
     };
     SKILL_TREE_NODES.push(node);SKILL_MAP[node.id]=node;
@@ -76,23 +76,24 @@ function partyOwnedStyles(){return PARTY_LADDER.slice(0,Math.max(0,shop.partyLev
   });
 
   // ── v0.2.296: SEQUENCER UPGRADES on the tree ──
-  //  BPM control, 32 steps, 64 steps, then the Arrangement and Song tabs, continuing the sequencer trail.
-  //  Every purchase runs buySeqFeatNext(), the same code the shop card runs.
-  const tail=SKILL_MAP['seq_lvl_6']||{x:0,y:0};
+  //  v0.2.328 (Tyler): the order is BPM → ARRANGEMENT → SONG → 32 STEPS → 64 STEPS, the way the musical branch reads,
+  //  and every one is bought on its own bubble (the old ladder order used to force 32 steps before arrangement). The
+  //  price is still that upgrade's own price from SEQ_FEATS, and the purchase still runs tuneGrantFeat, so the flags,
+  //  the toasts and the save behave exactly as they did in the shop.
+  const tail=SKILL_MAP['seq_lvl_1']||{x:0,y:0};
   let px=tail.x,py=tail.y;
-  SEQ_FEATS.forEach((f,i)=>{
+  const SF_ORDER=['bpm','arrange','song','steps32','steps64'];
+  SF_ORDER.forEach((fid,i)=>{
+    const f=SEQ_FEATS.find(x=>x.id===fid);if(!f)return;
     px+=79;py-=79;
     const node={
       id:'sf_lvl_'+(i+1), icon:'🎚', name:f.main, desc:f.sub, cost:f.cost,
       requires:[i===0?'seq_lvl_1':('sf_lvl_'+i)],
-      x:px,y:py,branch:'points',mult:0,gemMult:0,pay:'j',fixedCost:true,gear:'seqfeat'
+      x:px,y:py,branch:'points',mult:0,gemMult:0,pay:'j',fixedCost:true,gear:'feat',featId:fid
     };
     SKILL_TREE_NODES.push(node);SKILL_MAP[node.id]=node;
   });
-  if(typeof GEAR_TRAILS!=='undefined')GEAR_TRAILS.push({
-    kind:'seqfeat',pref:'sf_lvl_',max:SEQ_FEATS.length,start:1,parent:'seq_lvl_1',card:'seqUpCard',always:true,
-    have:()=>(typeof shop!=='undefined'&&shop.seqFeat)||0
-  });
+  // (no GEAR_TRAIL for the features: each one is matched by its own flag in stSyncGearNodes, js/20)
 })();
 
 (function(){

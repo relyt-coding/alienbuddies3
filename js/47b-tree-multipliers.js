@@ -13,7 +13,7 @@
 
   // one row per trail. cost(n) / lvlName(n) / lvlDesc(n) take the shop's own zero based level number.
   const MULT=[
-    {k:'mc', pref:'mc_lvl_', levels:6, icon:'👆', art:'score', branchName:'Multi-Click',
+    {k:'mc', pref:'mc_lvl_', parent:'kr_tremolo', levels:6, icon:'👆', art:'score', branchName:'Multi-Click',
      unlockName:'Multi-Click',
      unlockCost:()=>UNLOCK_COST,
      unlockDesc:'Each tap starts counting as more than one click. Paid in energy.',
@@ -23,7 +23,7 @@
      unlock:()=>unlockMultiClick(), next:()=>buyMultiClickNext(),
      have:()=>(typeof shop!=='undefined'&&shop.multiClickUnlocked)?Math.min(7,(shop.multiClickLevel||0)+2):0},
 
-    {k:'ab', pref:'ab_lvl_', levels:6, icon:'💠', art:'i:gem', branchName:'Alien Power',
+    {k:'ab', pref:'ab_lvl_', parent:'kr_tremolo', levels:6, icon:'💠', art:'i:gem', branchName:'Alien Power',
      unlockName:'Alien Power',
      unlockCost:()=>ALIEN_POWER_UNLOCK_COST,
      unlockDesc:'Makes every alien buddy in your file worth more energy per second. Paid in energy.',
@@ -33,7 +33,7 @@
      unlock:()=>unlockAlienBoost(), next:()=>buyAlienBoostNext(),
      have:()=>(typeof shop!=='undefined'&&shop.alienBoostUnlocked)?Math.min(7,(shop.alienBoostLevel||0)+2):0},
 
-    {k:'dd', pref:'dd_lvl_', levels:7, icon:'🥁', art:'drum', branchName:'Drum Dots',
+    {k:'dd', pref:'dd_lvl_', parent:'kr_tremolo', levels:7, icon:'🥁', art:'drum', branchName:'Drum Dots',
      unlockName:'Drum Dots',
      unlockCost:()=>DOT_UNLOCK_COST,
      unlockDesc:'The dot rows over your pads climb in bigger steps: x3 instead of x2, and up from there. Paid in energy.',
@@ -43,7 +43,7 @@
      unlock:()=>unlockDrumDots(), next:()=>buyDrumMult(),
      have:()=>(typeof shop!=='undefined'&&shop.drumDotsUnlocked)?Math.min(8,(shop.multLevel||0)+2):0},
 
-    {k:'sd', pref:'sd_lvl_', levels:7, icon:'🎛', art:'steps', branchName:'Sequencer Dots',
+    {k:'sd', pref:'sd_lvl_', parent:'sf_lvl_5', levels:7, icon:'🎛', art:'steps', branchName:'Sequencer Dots',
      unlockName:'Sequencer Dots',
      unlockCost:()=>DOT_UNLOCK_COST,
      unlockDesc:'The dot rows along the sequencer climb in bigger steps. Needs a sequencer track first. Paid in energy.',
@@ -53,7 +53,7 @@
      unlock:()=>unlockSeqDots(), next:()=>buySeqMult(),
      have:()=>(typeof shop!=='undefined'&&shop.seqDotsUnlocked)?Math.min(8,(shop.seqMultLevel||0)+2):0},
 
-    {k:'sm', pref:'sm_lvl_', levels:7, icon:'🎚', art:'steps', branchName:'Step Multi-Click',
+    {k:'sm', pref:'sm_lvl_', parent:'kr_tremolo', levels:7, icon:'🎚', art:'steps', branchName:'Step Multi-Click',
      unlockName:'Step Multi-Click',
      unlockCost:()=>SEQ_MC_UNLOCK_COST,
      unlockDesc:'Every sequencer step starts counting as more than one click. Needs a sequencer track first. Paid in energy.',
@@ -73,7 +73,7 @@
     const first=spot();
     const n1={
       id:T.pref+'1', icon:T.icon, name:T.unlockName, desc:T.unlockDesc, cost:T.unlockCost(),
-      requires:['core'], x:first.x, y:first.y, branch:'center', mult:0, gemMult:0, pay:'j', mulGear:T.k
+      requires:[T.parent||'core'], x:first.x, y:first.y, branch:'points', mult:0, gemMult:0, pay:'j', mulGear:T.k
     };
     SKILL_TREE_NODES.push(n1);SKILL_MAP[n1.id]=n1;
     let prev=n1.id;
@@ -81,7 +81,7 @@
       const p=spot();
       const node={
         id:T.pref+(n+2), icon:T.icon, name:T.lvlName(n), desc:T.lvlDesc(n), cost:T.cost(n),
-        requires:[prev], x:p.x, y:p.y, branch:'center', mult:0, gemMult:0, pay:'j', mulGear:T.k
+        requires:[prev], x:p.x, y:p.y, branch:'points', mult:0, gemMult:0, pay:'j', mulGear:T.k
       };
       SKILL_TREE_NODES.push(node);SKILL_MAP[node.id]=node;
       prev=node.id;

@@ -10,9 +10,9 @@
 //  step 1 is 25 J and every step is x4, so each one is a real step and never a wall
 //  followed by a freebie (the old ladders jumped 25 J -> 25 kJ -> 250 J -> 2.5 TJ).
 //
-//  WHERE IT SITS IN THE FLOW: the script starts once the sequencer exists (track 1
-//  is still the old seqTeaser), and the wifi signal is the last step: switching it
-//  on is what brings up the ACCOUNT button in the top right (js/89f).
+//  WHERE IT SITS IN THE FLOW: the script starts once the sequencer exists (track 1 is still the old seqTeaser),
+//  and THE VAULT is the last step (v0.2.327). After that the corner fusebox goes and the Vault's book takes that
+//  corner, and everything still to buy is bought on the skill tree instead.
 //
 //  HOW "NEXT" IS WORKED OUT: every step has a have() that reads the real game state,
 //  not a step counter. So a file that already has things (or bought them from the
@@ -31,7 +31,9 @@
   const price=i=>Math.round(P0*Math.pow(4,i));
 
   // ── the script ────────────────────────────────────────────────────────────
-  const PARTY_NAMES=['ALIEN PARTY','DISCO ORBIT','CONGA LINE'];
+  //  v0.2.327 (Tyler): this line ENDS at the Vault. It is the last job the drum screen ever names: once the Vault is
+  //  in, the corner fusebox goes and the Vault's book takes that corner for good. Everything that used to come after
+  //  it (the later party styles, 64 steps, tracks 6-10) is bought on the skill tree now, where it is also shown.
   const STEPS=[
     {id:'trk2',  name:'TRACK 2',      sub:'A second sequencer track',        have:()=>drum.seqTracks>=2,  buy:()=>buySeqTrack(true)},
     {id:'trk3',  name:'TRACK 3',      sub:'A third sequencer track',         have:()=>drum.seqTracks>=3,  buy:()=>buySeqTrack(true)},
@@ -43,24 +45,12 @@
     {id:'song',  name:'SONG TAB',     sub:'Line arrangements up into a song',have:()=>seqFeatHas('song'),    buy:()=>tuneGrantFeat('song')},
     {id:'keys',  name:'BUDDY KEYS',   sub:'Your buddies sing the notes',     have:()=>(shop.keysLevel||0)>=1, buy:()=>window.buyNextKeyVoice(true)},
     {id:'s32',   name:'32 STEPS',     sub:'A two-bar loop',                  have:()=>seqFeatHas('steps32'), buy:()=>tuneGrantFeat('steps32')},
-    // v0.2.325: the Vault costs joules like every other job now (Tyler). It sits between 32 STEPS and
-    // DISCO ORBIT on the same x4 curve.
+    // v0.2.325: the Vault costs joules like every other job now (Tyler). It is the LAST one (v0.2.327).
     {id:'vault', name:'THE VAULT',    sub:'Lessons, words and boosts',
      have:()=>typeof vaultUnlocked!=='undefined'&&!!vaultUnlocked,
      buy:()=>{vaultUnlocked=true;if(typeof syncVault==='function')syncVault();}},
-    {id:'party2',name:PARTY_NAMES[1], sub:'A new party style',               have:()=>(shop.partyLevel||0)>=2, buy:()=>window.buyPartyNext(true)},
-    {id:'s64',   name:'64 STEPS',     sub:'A full four-bar loop',            have:()=>seqFeatHas('steps64'), buy:()=>tuneGrantFeat('steps64')},
-    {id:'trk6',  name:'TRACK 6',      sub:'A sixth sequencer track',         have:()=>drum.seqTracks>=6,  buy:()=>buySeqTrack(true)},
-    {id:'trk7',  name:'TRACK 7',      sub:'A seventh sequencer track',       have:()=>drum.seqTracks>=7,  buy:()=>buySeqTrack(true)},
-    {id:'trk8',  name:'TRACK 8',      sub:'An eighth sequencer track',       have:()=>drum.seqTracks>=8,  buy:()=>buySeqTrack(true)},
-    {id:'party3',name:PARTY_NAMES[2], sub:'A new party style',               have:()=>(shop.partyLevel||0)>=3, buy:()=>window.buyPartyNext(true)},
-    {id:'trk9',  name:'TRACK 9',      sub:'A ninth sequencer track',         have:()=>drum.seqTracks>=9,  buy:()=>buySeqTrack(true)},
-    {id:'trk10', name:'TRACK 10',     sub:'The tenth and last track',        have:()=>drum.seqTracks>=10, buy:()=>buySeqTrack(true)},
   ];
   STEPS.forEach((s,i)=>{s.cost=s.free?0:price(i);});
-
-  // the last job: the wifi signal. v0.2.325: it costs joules too, one more step on the same x4 curve.
-  const WIFI={id:'wifi',name:'WIFI SIGNAL',sub:'Sign in and keep your files',cost:price(STEPS.length)};
 
   // ── look ─────────────────────────────────────────────────────────────────
   const css=document.createElement('style');css.textContent=`
@@ -72,10 +62,10 @@
 #tuneNext.on{display:block;}
 /* v0.2.322: sitting inside the sequencer, between the last track and the SAVE / CLEAR / EXPORT row */
 #tuneNext.in-seq{max-width:none;margin:3px 0 4px;}
+/* v0.2.326: one line only (Tyler): the bare job name and its price, so the outline is a thin row, not a card.
+   The picture and the little sentence under the name are gone. */
 #tuneNext .tn-row{display:flex;align-items:center;gap:.5rem;}
-#tuneNext .tn-ico{font-size:1rem;line-height:1;filter:drop-shadow(0 0 6px rgba(0,255,136,.6));}
 #tuneNext .tn-name{font-size:.95rem;color:#d8ffe9;}
-#tuneNext .tn-sub{font-size:.6rem;color:#4f8f74;margin-top:.1rem;letter-spacing:.12em;}
 #tuneNext .tn-price{margin-left:auto;font-size:.95rem;color:#8fe3b0;white-space:nowrap;}
 #tuneNext .tn-bar{display:block;height:3px;margin-top:.42rem;border-radius:2px;background:#0c2018;overflow:hidden;}
 #tuneNext .tn-bar i{display:block;height:100%;width:0;border-radius:2px;background:linear-gradient(90deg,#00ff88,#8affc9);transition:width .35s;}
@@ -90,8 +80,8 @@
 
   const card=document.createElement('div');
   card.id='tuneNext';card.setAttribute('role','button');
-  card.innerHTML='<div class="tn-row"><span class="tn-ico">⚡</span>'
-    +'<span><span class="tn-name"></span><div class="tn-sub"></div></span>'
+  // v0.2.326: just the next row's name and price (no picture, no second line), so it reads like the row you get
+  card.innerHTML='<div class="tn-row"><span class="tn-name"></span>'
     +'<span class="tn-price"></span></div><span class="tn-bar"><i></i></span>';
 
   function host(){
@@ -121,15 +111,21 @@
   // ── which job is next ────────────────────────────────────────────────────
   function nextJob(){
     if(typeof drum==='undefined'||typeof shop==='undefined')return null;
+    // v0.2.327: the Vault is the end of the line. Once it is in, the drum screen has nothing left to name — every
+    //   later thing (styles, 64 steps, tracks 6-10) is bought on the skill tree.
+    if(typeof vaultUnlocked!=='undefined'&&vaultUnlocked)return null;
     for(const s of STEPS){let has=false;try{has=!!s.have();}catch(e){has=true;}if(!has)return s;}
-    return tuneWifi?null:WIFI;
+    return null;
   }
+  const isTrack=s=>!!s&&/^trk/.test(s.id||'');
 
-  // ── the spark: energy runs from the fusebox to the outline ───────────────
+  // ── the spark: energy runs from the corner activator to the thing it switches on ─────────
   function spark(done){
-    const fu=$('fuseTeaser');
-    const a=fu&&fu.getBoundingClientRect().width?fu.getBoundingClientRect():{left:innerWidth-40,top:40,width:0,height:0};
-    const b=card.getBoundingClientRect();
+    const sq=e=>{const r=e&&e.getBoundingClientRect();return r&&r.width?r:null;};
+    // the start: whichever activator is in the corner, the little fusebox or the disco ball (js/69)
+    const a=sq($('fuseTeaser'))||sq($('partyTeaser'))||{left:innerWidth-40,top:40,width:0,height:0};
+    // the landing: the outline when it is on screen (track rows), otherwise the thing the job brings in
+    const b=(card.classList.contains('on')&&sq(card))||sq($('partyBtn'))||{left:innerWidth*.5,top:innerHeight*.6,width:0,height:0};
     const x0=a.left+a.width/2,y0=a.top+a.height/2,x1=b.left+b.width/2,y1=b.top+b.height*.5;
     const dot=document.createElement('div');dot.id='tuneSpark';document.body.appendChild(dot);
     const t0=performance.now(),DUR=620;
@@ -159,9 +155,7 @@
     if(typeof autoSave==='function')autoSave();
     spark(()=>{
       try{
-        if(s===WIFI){tuneWifi=true;if(typeof autoSave==='function')autoSave();
-          if(typeof showToast==='function')showToast('📶 Wifi signal on. Your account is in the top right.');}
-        else if(typeof s.buy==='function')s.buy();
+        if(typeof s.buy==='function')s.buy();
         // v0.2.311: the jobs that are not obvious get one sentence with a picture, once, right here
         if(typeof window.tuneCard==='function')setTimeout(()=>window.tuneCard(s.id),260);
       }catch(e){}
@@ -177,15 +171,17 @@
     const playing=B.contains('game-active');
     // the script starts once the sequencer exists: track 1 is still the old seqTeaser's job (js/66)
     const started=typeof drum!=='undefined'&&drum.seqTracks>=1;
-    if(!mount()||!s||!playing||!started){card.classList.remove('on','ready');return;}
+    // v0.2.326: the outline IS the next row you will get, so it only lives inside the sequencer when the next job
+    //   is a sequencer track. For every other job (the party, BPM, the Vault, the wifi) it stays away until the line
+    //   comes back to a track: the corner activator (fusebox, or the disco ball for the party) carries the price,
+    //   the fill and the press instead.
+    if(!isTrack(s)||!playing||!started||!mount()){card.classList.remove('on','ready');return;}
     card.classList.add('on');
     card.querySelector('.tn-name').textContent=s.name;
-    card.querySelector('.tn-sub').textContent=s.sub;
     card.querySelector('.tn-price').innerHTML=s.cost?fmtJh(s.cost):'FREE';
     const p=s.cost?Math.max(0,Math.min(1,(typeof score==='number'?score:0)/s.cost)):1;
     card.querySelector('.tn-bar i').style.width=(p*100).toFixed(1)+'%';
     card.classList.toggle('ready',p>=1);
-    card.querySelector('.tn-ico').textContent=s===WIFI?'📶':'⚡';
   }
   setInterval(paint,320);
   setTimeout(paint,0);
@@ -194,32 +190,22 @@
   window.tunePress=press;          // v0.2.324: the corner fusebox presses the same button the card does
 
   // ── RETIRED FROM THE SKILL TREE (v0.2.309) ───────────────────────────────
-  //  The tuning script hands these out now, so the tree stops selling them: no bubbles, no silhouettes,
-  //  no way to buy. The nodes stay in SKILL_TREE_NODES on purpose, because the old Fusebox cards are
-  //  retired by asking which tree node owned their ladder (GEAR_TRAILS in js/20). Deleting the nodes
-  //  would make those cards come back, which is exactly what happened when the shop moved to the tree.
-  const RETIRED_TREE=/^(seq_lvl_|sf_lvl_|key_lvl_|party_lvl_)/;
-  if(typeof SKILL_TREE_NODES!=='undefined')SKILL_TREE_NODES.forEach(n=>{if(RETIRED_TREE.test(n.id))n.retired=true;});
+  //  v0.2.327 (Tyler): the tree sells these now — the drum screen's line stops at the Vault, so the pads, tracks,
+  //  sequencer features, buddy keys and party styles have to be buyable on the map again. Nothing is retired.
 
-  // ── THE VAULT: its own job, right after 32 STEPS (v0.2.308) ───────────────
-  //  It used to be a 450 J card in the Fusebox. Now it is one of the tuning jobs (free, in the script
-  //  just after 32 STEPS), and a little book appears in the top right the moment it is pressed. That
-  //  icon is its home until the ACCOUNT panel exists (the wifi step), and then the Vault lives in
-  //  there too and can be put on a side tab with the usual right-click menu.
+  // ── THE VAULT: the LAST job on the line (v0.2.327) ───────────────────────
+  //  It used to be a 450 J card in the Fusebox, then one of the tuning jobs. Now it is the last one: once it is in,
+  //  the corner fusebox goes away and the book takes that corner for good (Tyler). The account lives beside it.
   const vcss=document.createElement('style');vcss.textContent=`
 #vaultBtn{position:fixed;top:52px;right:12px;z-index:66;display:none;align-items:center;justify-content:center;
   width:34px;height:30px;border-radius:11px;border:1px solid #3a3a1a;background:rgba(18,15,6,.86);
   color:#ffe9a8;font-size:1rem;line-height:1;cursor:pointer;backdrop-filter:blur(4px);
-  -webkit-tap-highlight-color:transparent;touch-action:manipulation;transition:top .25s,border-color .2s;}
+  -webkit-tap-highlight-color:transparent;touch-action:manipulation;transition:border-color .2s;}
 #vaultBtn.on{display:inline-flex;}
 #vaultBtn:active{transform:scale(.95);}
 #vaultBtn .vb-dot{position:absolute;top:-3px;right:-3px;width:8px;height:8px;border-radius:50%;
   background:#ffd23f;box-shadow:0 0 6px #ffd23f;display:none;}
-#vaultBtn.new .vb-dot{display:block;}
-body.desktop-mode #vaultBtn{top:56px;width:38px;height:33px;}
-/* the corner reads top to bottom in the order things arrive: gems, Vault, account.
-   Once the account is up the Vault lives inside it, so the book puts itself away. */
-body.explore-docked #vaultBtn{right:calc(min(34vw,470px) + 12px);}`;
+#vaultBtn.new .vb-dot{display:block;}`;
   document.head.appendChild(vcss);
 
   const vb=document.createElement('button');
@@ -229,15 +215,35 @@ body.explore-docked #vaultBtn{right:calc(min(34vw,470px) + 12px);}`;
   document.body.appendChild(vb);
   vb.addEventListener('click',e=>{e.stopPropagation();if(typeof openVault==='function')openVault();});
 
+  // the book sits in the corner the little fusebox used to hang in (js/89 cornerSpotR), just under the gem pill so
+  //   the two never cover each other: gems, then the Vault, then the account, top to bottom.
+  function vaultPlace(){
+    const w=vb.offsetWidth||34,h=vb.offsetHeight||30;
+    const p=typeof cornerSpotR==='function'?cornerSpotR(w,h):{x:innerWidth-w-12,y:12};
+    const gp=document.getElementById('gemPill');
+    const gq=gp&&gp.getBoundingClientRect();
+    let y=(gq&&gq.width&&gq.bottom>0&&Math.abs(gq.right-(p.x+w))<80)?Math.round(gq.bottom+8):p.y;
+    // the gem ring (js/71) also lives in this corner; if it is up, the book sits under it rather than on it
+    const ring=document.getElementById('gemRing');
+    const rq=ring&&ring.classList.contains('on')?ring.getBoundingClientRect():null;
+    if(rq&&rq.width&&rq.bottom>0&&Math.abs(rq.right-(p.x+w))<100)y=Math.max(y,Math.round(rq.bottom+6));
+    vb.style.left=p.x+'px';vb.style.top=y+'px';vb.style.right='auto';
+    // and the account reads below whichever of the two is lowest (js/89f)
+    const ac=document.getElementById('accountBtn');
+    if(ac&&ac.classList.contains('on'))ac.style.top=(y+h+8)+'px';
+  }
+  addEventListener('resize',()=>{if(vb.classList.contains('on'))vaultPlace();});
+
   function vaultTick(){
     if(typeof vaultUnlocked==='undefined')return;
-    if(!vaultUnlocked){vb.classList.remove('on','new');return;}
     const playing=B.contains('game-active');
-    // v0.2.312: once the account exists the Vault lives inside it, so the corner book goes away
-    vb.classList.toggle('on',playing&&!(typeof tuneWifi!=='undefined'&&tuneWifi));
-    B.toggle('tune-wifi',!!(typeof tuneWifi!=='undefined'&&tuneWifi));
-    try{vb.classList.toggle('new',playing&&typeof vaultAnyNew==='function'&&vaultAnyNew());}catch(e){}
+    if(!vaultUnlocked||!playing){vb.classList.remove('on','new');return;}
+    if(!vb.classList.contains('on')){vb.classList.add('on');vaultPlace();setTimeout(vaultPlace,60);}
+    // the explore panel can dock or move under it, so the book keeps checking where the corner is
+    if((++vbTick)%2===0)vaultPlace();
+    try{vb.classList.toggle('new',typeof vaultAnyNew==='function'&&vaultAnyNew());}catch(e){}
   }
+  let vbTick=0;
   setInterval(vaultTick,500);
   setTimeout(vaultTick,0);
 })();

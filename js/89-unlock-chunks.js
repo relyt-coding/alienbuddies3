@@ -184,6 +184,9 @@ window.cornerSpotR=function(w,h){
   if(B.contains('desktop-mode')){   // computer: the top-right of the drum pad column (the egg is top-left)
     const gv=$('gameView'),ap=gv&&gv.querySelector('.app'),el=ap&&ap.getBoundingClientRect().width?ap:gv,r=el?el.getBoundingClientRect():{left:0,top:0,right:innerWidth};
     let x=Math.min(innerWidth,r.right)-16-w,y=Math.max(0,r.top)+14;
+    // v0.2.327: the explore panel docks over that corner on a computer, so the corner icon steps left of it instead
+    //   of hiding behind it (the Vault book lives here for good now)
+    if(B.contains('explore-docked'))x=Math.max(8,innerWidth-Math.min(innerWidth*.34,470)-12-w);
     const fq=vis($('dawFillBtnR'));if(fq&&$('dawFillBtnR').classList.contains('show')&&x+w>fq.left-8)y=Math.max(y,fq.bottom+8);
     return {x,y};}
   // upright phone: the top-right corner, level with the egg
@@ -266,7 +269,10 @@ body.phone-land #partyTeaser .pt-string,body.phone-land #fuseTeaser .ft-wire{dis
     // it carries THAT price and fill, not its own 15-joule breaker (that step bought nothing once the shop
     // page went away).
     const job=(typeof window.tuneNextJob==='function')?window.tuneNextJob():null;
-    if(!active||!seq||!job||flip){if(!flip)show(false);seqAt=0;return;}
+    // v0.2.326: the party steps are the disco ball's job now (js/69): the ball takes this corner and this
+    //   activator role for them, so the fusebox steps aside until the line comes back to something electrical.
+    const isParty=!!job&&/^party/.test(job.id||'');
+    if(!active||!seq||!job||isParty||flip){if(!flip)show(false);seqAt=0;return;}
     if(!seqAt)seqAt=performance.now()-(seqLoaded?60000:0);seqLoaded=false;
     // wait for the sequencer's own unlock flourish to finish
     const want=performance.now()-seqAt>=4000&&!(typeof overlayUp==='function'&&overlayUp())&&!B.contains('intro-run')&&!(typeof unlockCutsceneRunning==='function'&&unlockCutsceneRunning());

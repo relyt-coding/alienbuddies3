@@ -2,6 +2,28 @@
 
 Newest first. Maintained by sync-alienbuddies.ps1.
 
+## v0.2.328 - 2026-12-01 15:20
+- The Quad Suns swapped numbers with their paths: the GOLD **Musical Toolkit** is **Quad Sun I** now (5 gems) and the purple **Planet Atlas** is **Quad Sun II** (25). Minigames is 50 (III) and Alien Evolution 100 (IV). Any order, as long as the Core is lit.
+- A path stays completely dark until its sun is lit, and then it appears with everything you have already bought showing as owned. That is the sun's ignition moment: the music sun shows your pads, sequencer, tracks and tools.
+- Only the bubbles you can buy next are on the map. The row of "?" bubbles one step further is gone, so you can never read a chain ahead.
+- The drum screen's outline now FINISHES at the Vault. Once the Vault is in, the little corner fusebox goes away for good and the Vault's book takes that corner (just under the gem count), where it stays.
+- Everything after the Vault (the later party styles, 64 steps, tracks 6-10) is bought on the skill tree now, the same prices as before, through the same purchase code.
+- The ACCOUNT button opens when all four Quad Suns are lit (it used to need the old wifi step).
+- **The Musical branch reads like the drum itself now:** DRUM PAD (big bubble) → 2nd to 8th pad, then SEQUENCER (big bubble) → BPM, ARRANGEMENT, SONG, 32 STEPS, 64 STEPS, SEQUENCER DOTS, then BUDDY KEYS → the **new keys effect rack** → the rest of the music tools. The sequencer features can be bought in that order now (arrangement no longer waits for 32 steps).
+- **The keys effect rack** is five new bubbles after Buddy Keys — REVERB, ECHO, CHORUS, FILTER and TREMOLO — and they are audible: every key note runs through one shared chain, so the keyboard stops being a dry beep. With none bought it sounds exactly as before.
+- **Alien Party** is the first bubble on Quad Sun IV, and the six styles now split off it so they can be taken in any order.
+- **The buddy voices** moved to the Quad Sun II side, after the first continent, with the rest of the sounds you found.
+- Quad Sun III starts with the two games you already have (the Matching Game and Planet Hop on Luna) and the Minigame Cockpit is the third bubble.
+
+## v0.2.327 - 2026-12-01 14:25
+- The outline under the sequencer is a thin row now: just the name of the next track and its price, with the bar under them. The lightning picture and the little sentence under the name are gone, so it takes about a third less height.
+- The two kick sounds start at 50 volume instead of 75, so a kick on every step no longer swamps the hats and the melody. Files that still have the old 75 default drop to 50 once; a kick you moved yourself is left alone.
+
+## v0.2.326 - 2026-12-01 13:34
+- When the next job is the ALIEN PARTY (or one of its styles), the disco ball takes the corner instead of the little fusebox. It shows that job's price, fills up as you save, and pressing it buys the party. Every other job keeps the fusebox.
+- The green outline under the sequencer is only for a track now. While the party (or BPM, the Vault, the wifi) is the next job it stays away, so the outline always means "this is the next row you will get", and it comes back at the next track upgrade.
+- The ball and the fusebox no longer sit on top of each other in that corner, and Space now reads the real price on whichever one is showing.
+
 ## v0.2.325 - 2026-12-01 12:47
 - The Vault and the wifi signal cost energy now, like every other step. The Vault is 26.21 MJ, sitting between 32 steps and disco orbit, and the wifi signal is 6.87 TJ at the very end of the line.
 - Both still do exactly what they did: the Vault opens and puts its book in the corner, and the wifi brings up the account.

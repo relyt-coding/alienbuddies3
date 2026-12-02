@@ -547,35 +547,10 @@ function phGemVal(b,L){return b&&b.cleared?(+L===1?1.5:((b.dust||0)>=.999?1:.5))
   //  A few near-black shapes at the very front, off to one side, every dozen beats or so. They move a little faster than the
   //  world (they are closer to the camera), and they are deliberately rare: one on screen is depth, five is wallpaper.
   function drawFore(lv,S,CX,CY,t,s0,s1){
-    const pl=lv.P.planet;
-    for(let k=Math.floor((s0-2)/9);k<=Math.ceil((s1+2)/9);k++){
-      if(hsh(k,41)>.55)continue;                                 // still sparse, but not invisible
-      const ss=k*9+2+hsh(k,42)*5,side=hsh(k,43)<.5?-1:1;
-      const [x,fy]=[P(ss,0)[0],P(ss,0)[1]];
-      if(x<W*.06||x>W*.94)continue;
-      const bx=side<0?Math.min(x,W*.22):Math.max(x,W*.78);
-      const sz=UP*(1.4+hsh(k,44)*1.0);
-      // v0.2.315: these used to be pointed near-black wedges with a bright rim, which read as a slice of
-      // pizza stuck to the camera. Now they are soft, rounded foreground hills: no outline, a little
-      // transparent, and the shape comes from three overlapping humps.
-      g.save();g.translate(bx+side*UP*.5,fy+UP*.62);g.rotate(side*(.04+hsh(k,45)*.05));
-      g.globalAlpha=.5;g.fillStyle=pl===2?'#0a0504':pl===1?'#07101b':'#08080f';
-      g.beginPath();g.moveTo(-sz*.72,sz*.3);
-      g.quadraticCurveTo(-sz*.66,-sz*.18,-sz*.34,-sz*.4);
-      g.quadraticCurveTo(-sz*.14,-sz*.56,-sz*.02,-sz*.72);
-      g.quadraticCurveTo(sz*.12,-sz*.5,sz*.3,-sz*.34);
-      g.quadraticCurveTo(sz*.58,-sz*.12,sz*.72,sz*.3);
-      g.closePath();g.fill();
-      // a whisper of the sky's light along the top, no hard line
-      const hg=g.createLinearGradient(0,-sz*.72,0,sz*.1);
-      hg.addColorStop(0,pl===2?'rgba(255,150,90,.22)':pl===1?'rgba(160,215,255,.18)':'rgba(180,170,255,.16)');
-      hg.addColorStop(1,'rgba(0,0,0,0)');
-      g.globalAlpha=.5;g.fillStyle=hg;
-      g.beginPath();g.moveTo(-sz*.72,sz*.3);g.quadraticCurveTo(-sz*.66,-sz*.18,-sz*.34,-sz*.4);
-      g.quadraticCurveTo(-sz*.14,-sz*.56,-sz*.02,-sz*.72);g.quadraticCurveTo(sz*.12,-sz*.5,sz*.3,-sz*.34);
-      g.quadraticCurveTo(sz*.58,-sz*.12,sz*.72,sz*.3);g.closePath();g.fill();
-      g.globalAlpha=1;g.restore();
-    }
+    // v0.2.331 (Tyler): the big dark foreground humps are gone. However soft they were painted, on the right of
+    // the screen one read as a dark pointed wedge ("like a Hershey kiss") stuck on the horizon. The ground, the
+    // mid hills and the exit ramp already carry the depth, so the foreground layer draws nothing now.
+    return;
   }
   // ── effects ──
   function burst(s,h,col,n,spd){for(let k=0;k<n;k++){const a=Math.random()*Math.PI*2,v=(1.2+Math.random()*3)*(spd||1);R.fx.push({s,h,vs:Math.cos(a)*v*.5,vh:Math.sin(a)*v,life:1,col,z:2+Math.random()*3});}}

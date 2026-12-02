@@ -24,14 +24,30 @@
 body #collapseShopBtn{display:none!important;}
 body.desktop-mode #openStoreBtn{display:none!important;}
 body:not(.desktop-mode) #openStoreBtn.gem-ready{border-color:#44eebb!important;color:#44eebb!important;}
-/* the right panel holds one thing before the tree exists: the gem launch. Pinned to the right of the screen,
-   because the sidebar collapses until the old Fusebox flag is set and the launch must stay reachable. */
-#gemGate{position:fixed;right:0;top:50%;transform:translateY(-50%);width:min(34vw,470px);
-  display:none;align-items:center;justify-content:center;padding:1rem;z-index:64;pointer-events:auto;}
+/* the right panel holds one thing before the tree exists: the gem launch. It sits INSIDE the game column, low on
+   the right, where the drum page is always empty (the pads and the egg are centred above it). v0.2.331: it used to be
+   pinned to the screen's right edge, which put it out in the black gutter when the column was narrow. */
+#gemGate{position:fixed;right:0;bottom:16px;width:324px;
+  display:none;align-items:flex-end;justify-content:flex-end;padding:0 12px;z-index:64;pointer-events:auto;}
 body.gem-gate #gemGate{display:flex;}
 body:not(.desktop-mode) #gemGate{display:none!important;}
 #gemGate .gg-in{width:100%;max-width:300px;}`;
   document.head.appendChild(baseCss);
+
+  // v0.2.331: the launch belongs INSIDE the game column. It used to be pinned to the screen's right edge, which
+  // left it floating in the black gutter whenever the game ran as a narrow centre column (a small window, or a
+  // phone-shaped one). It now follows the column's right edge and shrinks to fit when the column is narrow.
+  function placeGate(){
+    if(!gate)return;
+    const panel=$('gameView');
+    const r=panel?panel.getBoundingClientRect():null;
+    const right=r&&r.right>0?Math.min(innerWidth,r.right):innerWidth;
+    const left=r&&r.width>0?Math.max(0,r.left):0;
+    const col=Math.max(240,right-left);                       // how much room the game column actually gives us
+    gate.style.right=Math.max(6,innerWidth-right+12)+'px';
+    gate.style.width=Math.max(240,Math.min(324,col-24))+'px';
+  }
+  addEventListener('resize',()=>{try{placeGate();}catch(e){}});
 
   // v0.2.323: before the tree exists, the right panel holds ONE thing: the gem launch. The button that
   // used to live in the shop page ("EXPLORE THE GALAXIES - hold to launch") is moved in here, so the hold
@@ -198,6 +214,7 @@ body.explore-docked #exploreDock{display:flex;}
     // time you hold a gem
     const gems=(typeof alienGems==='number')?Math.floor(alienGems):0;
     if(!treeOn())buildGate();
+    if(gate)placeGate();
     const showGate=!treeOn()&&gems>0;
     document.body.classList.toggle('gem-gate',showGate);
     {const ob=$('openStoreBtn');if(ob)ob.classList.toggle('gem-ready',!treeOn()&&gems>=25);}

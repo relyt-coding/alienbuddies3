@@ -2,6 +2,10 @@
 
 Newest first. Maintained by sync-alienbuddies.ps1.
 
+## v0.2.332 - 2026-12-01 20:18
+- The hold-to-launch card sits inside the game now. It used to be pinned to the screen's right edge, so on a smaller or narrower window it floated out in the black space beside the page. It now hugs the right side of the game itself, low down where the drum page and the sequencer are empty, and it shrinks to fit when the window is narrow.
+- Planet Hop: the dark pointed hill that drifted across the right of the horizon is gone for good. It was meant to be a soft foreground hump but read as a dark wedge stuck on the skyline. The ground, the far hills and the exit ramp still give the depth.
+
 ## v0.2.331 - 2026-12-01 17:40
 - While a buddy is hatching, and while you are naming him, the drum pads belong to HIM: every pad (key or tap) plays the sound he just brought and sets him off, instead of hitting a drum. The drums come straight back once naming is finished.
 - Space and Enter now do exactly ONE thing per press. If a keyboard ring is showing (you picked something with the arrows), that ring gets the press; otherwise the unlock layer takes it, and nothing underneath can also fire on the same press (no more hatching an egg and starting a minigame together).

@@ -1,8 +1,8 @@
 # Alien Buddies: notes for building
 
 <!-- ship:auto:start -->
-- Version: 0.2.330 · shipped 2026-12-01
-- Last change: Zooming the skill tree right out no longer turns it into a grey smudge…
+- Version: 0.2.332 · shipped 2026-12-01
+- Last change: The hold-to-launch card sits inside the game now. It used to be pinned…
 <!-- ship:auto:end -->
 
 **In flight / next:** the Vault is EMPTY on purpose — Tyler is writing the entries and their recall questions himself in the

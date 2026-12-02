@@ -149,8 +149,10 @@
       });
     }
     NODES.forEach(n=>{if(!P[n.id])P[n.id]={x:n.x,y:n.y};});   // anything unreachable keeps its spot
-    // v0.2.319: whatever a long trail drifted to, no bubble is left outside its branch's quarter. Only nodes
-    // already past 42 degrees get moved (one accessory bubble at the end of the chain), so nothing else shifts.
+    // v0.2.319/0.2.329: no bubble is left outside its branch's quarter. The clamp is deliberately tighter
+    // (34 degrees, not 45) because relax() then pushes overlapping bubbles apart and can drift them a few
+    // degrees further out; clamping right to the line left no room and two neighbours could land on top of
+    // each other, which is worse than a bubble sitting slightly wide.
     Object.keys(HOME).forEach(b=>{
       const h=HOME[b]*D;
       NODES.forEach(n=>{
@@ -159,10 +161,35 @@
         const p=P[n.id];if(!p)return;
         const r=Math.hypot(p.x,p.y);if(r<1)return;
         const a=Math.atan2(p.y,p.x),d=wrap(a-h);
-        if(Math.abs(d)>42*D){const na=h+(d>0?1:-1)*42*D;P[n.id]={x:Math.cos(na)*r,y:Math.sin(na)*r};}
+        if(Math.abs(d)>34*D){const na=h+(d>0?1:-1)*34*D;P[n.id]={x:Math.cos(na)*r,y:Math.sin(na)*r};}
       });
     });
     relax(P);
+    // v0.2.329: relax balances its springs against the overlap rule, so a few accessory bubbles settle just
+    // inside each other. They are pushed apart RADIALLY (along their own line from the core), which leaves
+    // every angle untouched and so cannot break the quarter rule above.
+    (function separateRadial(){
+      const list=NODES.filter(n=>!n.retired&&P[n.id]);
+      const radOf=id=>id==='core'?36:(SKILL_MAP[id]&&SKILL_MAP[id].hub)?42:27;
+      for(let pass=0;pass<40;pass++){
+        let moved=false;
+        for(let i=0;i<list.length;i++)for(let j=i+1;j<list.length;j++){
+          const a=list[i],b=list[j],pa=P[a.id],pb=P[b.id];
+          const need=radOf(a.id)+radOf(b.id)+5;
+          const dx=pa.x-pb.x,dy=pa.y-pb.y,d=Math.hypot(dx,dy);
+          if(d>=need)continue;
+          const ra=Math.hypot(pa.x,pa.y),rb=Math.hypot(pb.x,pb.y);
+          const push=(need-d)/2+1;
+          const A1=ra>=rb?a:b, B1=ra>=rb?b:a;      // A1 is the outer one
+          const qA=P[A1.id],qB=P[B1.id];
+          const rA=Math.hypot(qA.x,qA.y)||1,rB=Math.hypot(qB.x,qB.y)||1;
+          qA.x*= (rA+push)/rA; qA.y*= (rA+push)/rA;
+          const inR=Math.max(20,rB-push); qB.x*= inR/rB; qB.y*= inR/rB;
+          moved=true;
+        }
+        if(!moved)break;
+      }
+    })();
     NODES.forEach(n=>{n.x=Math.round(P[n.id].x);n.y=Math.round(P[n.id].y);});
   }
 

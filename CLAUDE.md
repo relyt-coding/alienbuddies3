@@ -1,8 +1,8 @@
 # Alien Buddies: notes for building
 
 <!-- ship:auto:start -->
-- Version: 0.2.325 · shipped 2026-12-01
-- Last change: The Vault and the wifi signal cost energy now, like every other step…
+- Version: 0.2.329 · shipped 2026-12-01
+- Last change: The four paths on the skill tree are back inside their own quarters…
 <!-- ship:auto:end -->
 
 **In flight / next:** the Vault is EMPTY on purpose — Tyler is writing the entries and their recall questions himself in the

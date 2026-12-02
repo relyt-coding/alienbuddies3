@@ -2,6 +2,10 @@
 
 Newest first. Maintained by sync-alienbuddies.ps1.
 
+## v0.2.329 - 2026-12-01 16:36
+- The four paths on the skill tree are back inside their own quarters. The last batch of bubbles, the accessory chain and the new keys rack, pushed a few of them over the line and left two pairs of accessory bubbles sitting on top of each other.
+- The layout now keeps every bubble inside its path's quarter and separates any that touch by sliding them along their own line from the middle, so they cannot drift back out.
+
 ## v0.2.328 - 2026-12-01 15:20
 - The Quad Suns swapped numbers with their paths: the GOLD **Musical Toolkit** is **Quad Sun I** now (5 gems) and the purple **Planet Atlas** is **Quad Sun II** (25). Minigames is 50 (III) and Alien Evolution 100 (IV). Any order, as long as the Core is lit.
 - A path stays completely dark until its sun is lit, and then it appears with everything you have already bought showing as owned. That is the sun's ignition moment: the music sun shows your pads, sequencer, tracks and tools.

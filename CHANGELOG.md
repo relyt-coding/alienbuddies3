@@ -2,6 +2,14 @@
 
 Newest first. Maintained by sync-alienbuddies.ps1.
 
+## v0.2.334 - 2026-12-01 23:02
+- **The right panel is a menu now, not a small copy of the tree.** Four tabs along the top, one per Quad Sun (Musical Toolkit, Planet Atlas, Minigame Nexus, Alien Evolution). Pick a tab, and its path reads as a list: the sun, then its categories (Drum Pad, Sequencer, Effects... or the planets, or the party styles), and a category opens into its own rows with the price and a GET button. Tapping a row's GET buys it exactly like the tree does.
+- Full screen is the only place to experience the real tree now. The FULL SCREEN button is still in the panel's corner.
+- **Space starts the matching game** when the Bunker is open (its panel on a phone, its sidebar on a computer), instead of reaching for the egg behind the panel or doing nothing.
+- **Planet Hop is no longer so eager.** Space or Enter only opens it when the press is at least 2 seconds after the last time Space did something, so the press that closes an overlay does not also start a level.
+- **The boss retreat is no longer an empty screen.** When a boss goes down, you stay on screen (you used to run into the exit and fade out) and the "THE BOSS RETREATS" line shows where you are, instead of off the left of the screen.
+- The bottom of a chasm fades to dark now, instead of its glow leaking out past the side walls at the end of 1-1.
+
 ## v0.2.333 - 2026-12-01 21:18
 - **The Luna Moth looks like a Luna Moth now.** Mint-green wings with the purple leading edge, a yellow-ringed eyespot on every wing, the long curving tails, a fluffy cream body, glossy eyes and feathered antennae. It hovers with a shadow under it and beats all four wings.
 - **The moth fight is a chase.** It used to hold you still in one spot. Now the ground keeps scrolling at the beat and the moth flies ahead of you, slowly pulling further away as the fight goes on, so you are running after it while you dodge its swoops and stoops.

@@ -145,19 +145,18 @@ body.explore-docked #exploreDock{display:flex;}
     if(busy||mounted||!wantDock()||modalOpen())return;
     build();
     busy=true;
-    const cv=$('skillTreeCanvas');if(!cv){busy=false;return;}
-    body.appendChild(cv);
+    const host=dock.querySelector('.exd-body');
     const sv=$('storeView');if(sv)sv.style.display='none';
     document.body.classList.add('explore-docked');
+    // v0.2.335 (Tyler): the panel is a MENU now, not a mini tree. The canvas never leaves the full-screen modal.
+    dock.classList.add('exd-menu');
     mounted=true;busy=false;
-    if(typeof stLayoutEnsure==='function')stLayoutEnsure();
-    if(typeof renderSkillTree==='function')renderSkillTree();
-    centre();
+    if(typeof window.exdMenuMount==='function')window.exdMenuMount(host);
   }
   function undock(){
     if(!mounted)return;
-    const cv=$('skillTreeCanvas'),m=$('skillTreeModal');
-    if(cv&&m){const z=$('stZoomCtl');if(z)m.insertBefore(cv,z);else m.appendChild(cv);}
+    if(typeof window.exdMenuUnmount==='function')window.exdMenuUnmount();
+    dock.classList.remove('exd-menu');
     const sv=$('storeView');if(sv)sv.style.display='';
     document.body.classList.remove('explore-docked');
     mounted=false;

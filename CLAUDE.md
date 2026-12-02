@@ -1,8 +1,8 @@
 # Alien Buddies: notes for building
 
 <!-- ship:auto:start -->
-- Version: 0.2.333 · shipped 2026-12-01
-- Last change: **The Luna Moth looks like a Luna Moth now.** Mint-green wings with the…
+- Version: 0.2.334 · shipped 2026-12-01
+- Last change: **The right panel is a menu now, not a small copy of the tree.** Four…
 <!-- ship:auto:end -->
 
 **In flight / next:** the Vault is EMPTY on purpose — Tyler is writing the entries and their recall questions himself in the

@@ -61,6 +61,10 @@
     if(!(_kc==='Space'||_kc==='Enter'||_kc==='NumpadEnter')||e.ctrlKey||e.metaKey||e.altKey)return;
     const t=e.target;if(t&&(t.isContentEditable||/^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName)))return;
     if(!B.contains('game-active'))return;
+    // v0.2.335 (Tyler): remember when the last Space/Enter landed. Planet Hop is only offered when this press is at
+    //   least 2 seconds after the previous one, so the press that closes an overlay never also starts a level.
+    const prevSpaceAt=window.__abSpaceAt||-1e9;
+    window.__abSpaceAt=performance.now();
     // v0.2.333 (Tyler): the matching game's win screen claims on Space / Enter. This has to be checked BEFORE the
     //   cockpit guard, because the game is usually opened from the Cockpit and the body keeps `cockpit-open` the whole
     //   time it is on screen, which used to make Space do nothing at all on the VICTORY card.
@@ -89,6 +93,15 @@
       return;}
     if(e.repeat)return;
     if(B.contains('intro-run')||(typeof overlayUp==='function'&&overlayUp()))return;
+    // v0.2.335 (Tyler): when the BUNKER is the thing on screen (its panel on a phone, its sidebar expanded on a
+    //   computer) and the matching game has a level ready, Space starts it. Before, it reached for the egg behind the
+    //   panel (or did nothing at all) instead of the game you were looking at.
+    const bv=$('bunkerView');
+    const bunkerUp=B.contains('bunker-open')||(B.contains('desktop-mode')&&!!bv&&!bv.classList.contains('sidebar-collapsed'));
+    if(bunkerUp){
+      const mb=$('matchingGameBtn');
+      if(mb){take();press(mb,'click');return;}
+    }
     // something is already unlocking (the egg lamp warming up, the Fusebox switch flipping): wait for it
     if(document.querySelector('.cornerEgg.lit,#fuseTeaser.flipped')){e.preventDefault();return;}
     const L=candidates();
@@ -105,7 +118,7 @@
     //   buddy waiting to hatch, and never on the same press that closed the hatch screen.
     const quiet=!afford&&!buddyCan&&performance.now()-hatchClosedAt>700&&!document.querySelector('.cornerEgg.lit');
     if(quiet){
-      if(phFresh()){
+      if(phFresh()&&performance.now()-prevSpaceAt>2000){
         take();
         const owned=typeof mgPhOn==='function'&&mgPhOn(),b=$('planetHopBtn');
         // owned: open the levels straight away. locked but affordable: press the card, which buys it and opens it.

@@ -336,6 +336,7 @@ function phGemVal(b,L){return b&&b.cleared?(+L===1?1.5:((b.dust||0)>=.999?1:.5))
         }
         if(k==='Space'||k==='Enter'||k==='NumpadEnter'){
           e.preventDefault();e.stopImmediatePropagation();
+          window.__abSpaceAt=performance.now();   // v0.2.335: so Planet Hop is not reopened straight after this press
           const pick=(resCur&&btns.includes(resCur))?resCur:($('phNext')||$('phLevels')||btns[0]);
           resCur=null;resPaint(btns);
           if(!e.repeat)pick.click();
@@ -426,6 +427,9 @@ function phGemVal(b,L){return b&&b.cleared?(+L===1?1.5:((b.dust||0)>=.999?1:.5))
   }
   function win(){
     R.won=performance.now();clearInterval(R.sched);
+    // v0.2.335 (Tyler): when a BOSS goes down, the player does NOT vanish into the exit. That escape animation left the
+    //   screen with no runner and no moth for the couple of seconds before the crystal room, which read as a bug.
+    R.bossEnd=!!(R.arena&&R.arena.won);
     if(R.lv.P.finish==='portal'){try{sWarp(getCtx().currentTime+R.beat*.5);}catch(e){}if(R.hum)R.hum.stop(R.beat*2.5);R.hum=null;}
     if(R.wind){R.wind.stop();R.wind=null;}
     const L=R.L,P=R.lv.P,dust=R.lv.dust.length?R.got.size/R.lv.dust.length:1,stars=dust>=.9?3:dust>=.6?2:1;
@@ -473,7 +477,7 @@ function phGemVal(b,L){return b&&b.cleared?(+L===1?1.5:((b.dust||0)>=.999?1:.5))
     R.shake=20;
     for(let k=0;k<7;k++)burst(A.at+2.5,1+Math.random()*2.2,['#ffd166','#ff66ff','#7fe8ff','#ffffff'][k%4],22,1.5);
     try{phSnd('special',.8);}catch(e){}
-    R.texts.push({s:A.at+2.6,h:3.2,txt:lv.P.lvl===11?'BOSS DOWN':'THE BOSS RETREATS',col:lv.P.lvl===11?'#ffd166':'#bfe9ff',life:2,sz:1.4});
+    R.texts.push({s:S.s+1.2,h:3.0,txt:lv.P.lvl===11?'BOSS DOWN':'THE BOSS RETREATS',col:lv.P.lvl===11?'#ffd166':'#bfe9ff',life:2.2,sz:1.4});
     if(lv.P.lvl===7&&typeof bossShot!=='undefined'&&!bossShot){bossShot=true;try{autoSave();}catch(e){}
       setTimeout(()=>{try{showToast('NEW ABILITY: the antenna shot! Press ZAP in a boss fight.');}catch(e){}},1500);}
     setTimeout(()=>{
@@ -899,10 +903,12 @@ function phGemVal(b,L){return b&&b.cleared?(+L===1?1.5:((b.dust||0)>=.999?1:.5))
     // the wall faces: a band of this world's rock down each side, fading into the dark
     const wall=(pts,dir)=>{for(let k=0;k<3;k++){g.beginPath();pts.forEach((q,i)=>i?g.lineTo(q[0],q[1]):g.moveTo(q[0],q[1]));g.lineWidth=BP*(.22-k*.07);g.strokeStyle=k===2?(pl===1?'rgba(220,245,255,.35)':pl===2?'rgba(255,140,60,.35)':'rgba(255,255,255,.12)'):k?T.crust:T.body;g.globalAlpha=k?.55:.8;g.stroke();}g.globalAlpha=1;};
     wall(L,1);wall(Rr,-1);
+    // v0.2.335 (Tyler): the deep glow is painted BEFORE the fade and much softer, so the bottom of the hole goes to
+    //   black instead of glowing out past the wall bands at the sides.
+    if(pl===0){const [gx,gy]=P((p.a+p.b)/2,-D*.72),gg=g.createRadialGradient(gx,gy,0,gx,gy,BP*(p.b-p.a)*.40+16);gg.addColorStop(0,'rgba(150,130,255,.085)');gg.addColorStop(1,'rgba(150,130,255,0)');g.fillStyle=gg;g.fillRect(gx-BP*3,gy-BP*3,BP*6,BP*6);}
+    if(pl===1){const [gx,gy]=P((p.a+p.b)/2,-2.2),gg=g.createRadialGradient(gx,gy,0,gx,gy,Math.min(BP*1.2,BP*(p.b-p.a)*.4+20));gg.addColorStop(0,'rgba(127,232,255,.18)');gg.addColorStop(1,'rgba(127,232,255,0)');g.fillStyle=gg;g.fillRect(gx-BP*3,gy-BP*3,BP*6,BP*6);}
     // fade the walls into darkness further down
     const fd=g.createRadialGradient(CX,CY,RP-D*UP,CX,CY,RP-.4*UP);fd.addColorStop(0,pl===2?'rgba(20,4,2,.95)':'rgba(2,2,8,.95)');fd.addColorStop(.75,'rgba(2,2,8,.35)');fd.addColorStop(1,'rgba(2,2,8,0)');g.fillStyle=fd;poly(outline);g.fill();
-    if(pl===0){const [gx,gy]=P((p.a+p.b)/2,-D*.82),gg=g.createRadialGradient(gx,gy,0,gx,gy,BP*(p.b-p.a)*.55+20);gg.addColorStop(0,'rgba(150,130,255,.16)');gg.addColorStop(1,'rgba(150,130,255,0)');g.fillStyle=gg;g.fillRect(gx-BP*3,gy-BP*3,BP*6,BP*6);}
-    if(pl===1){const [gx,gy]=P((p.a+p.b)/2,-2.2),gg=g.createRadialGradient(gx,gy,0,gx,gy,Math.min(BP*1.2,BP*(p.b-p.a)*.4+20));gg.addColorStop(0,'rgba(127,232,255,.22)');gg.addColorStop(1,'rgba(127,232,255,0)');g.fillStyle=gg;g.fillRect(gx-BP*3,gy-BP*3,BP*6,BP*6);}
     if(pl===2){// a lava river a little way down, glowing up the walls
       const lv0=1.5,lg=g.createRadialGradient(CX,CY,RP-(lv0+.5)*UP,CX,CY,RP-lv0*UP);lg.addColorStop(0,'#ff5a1a');lg.addColorStop(.7,'#ffb02e');lg.addColorStop(1,'#ffe27a');
       g.fillStyle=lg;g.beginPath();g.arc(CX,CY,RP-lv0*UP+Math.sin(t*2+p.a)*2,ang(p.a-.5),ang(p.b+.5));g.arc(CX,CY,RP-D*UP,ang(p.b+.5),ang(p.a-.5),true);g.closePath();g.fill();
@@ -1302,6 +1308,12 @@ function phGemVal(b,L){return b&&b.cleared?(+L===1?1.5:((b.dust||0)>=.999?1:.5))
       R.S.s=R.arena.at;R.S.h=0;R.S.vy=0;R.S.grounded=true;R.S.dead=null;
       return 'ok '+R.arena.at;}catch(e){return 'ERR '+e.message;}
   };
+  // test mode only: jump the run to any distance (the finish of a level is a long way from the start)
+  if(typeof TEST_MODE!=='undefined'&&TEST_MODE)window.__phGo=function(at){
+    try{if(!R)return 'no run';const q=Math.max(0,Math.min(R.lv.end-.02,+at||0));
+      R.T0=getCtx().currentTime-lat()-q*R.beat-(typeof mgOffset==='function'?mgOffset():0)-R.beat*.05;
+      R.S.s=q;R.S.h=0;R.S.vy=0;R.S.grounded=true;R.S.dead=null;return 'ok '+q;}catch(e){return 'ERR '+e.message;}
+  };
   // test mode only: end the run now (the level-clear card is otherwise a whole level away)
   if(typeof TEST_MODE!=='undefined'&&TEST_MODE)window.__phWin=function(){try{if(!R)return 'no run';win();return 'ok';}catch(e){return 'ERR '+e.message;}};
   // test mode only: paint the moth onto the game canvas and hand back a PNG of it, so the art can be checked
@@ -1583,7 +1595,7 @@ function phGemVal(b,L){return b&&b.cleared?(+L===1?1.5:((b.dust||0)>=.999?1:.5))
     if(R.arena&&S.s>=R.arena.at-.01&&!R.won)drawBossArena(lv,S,t,pulse);
     // trail + alien
     let es=S.s,eh=S.h,ea=1,esc=1;
-    if(R.won){const u=(performance.now()-R.won)/1000/R.beat,e=lv.end,f=lv.P.finish;
+    if(R.won&&!R.bossEnd){const u=(performance.now()-R.won)/1000/R.beat,e=lv.end,f=lv.P.finish;
       if(f==='dive'){es=e+Math.min(u,1.15)*1.6;eh=Math.max(-4.5,4*u-4*u*u);ea=eh<-.4?Math.max(0,1+(eh+.4)/2.2):1;
         if(u>1.25&&!R.finFx){R.finFx=1;burst(e+1.9,-.2,PH_CAVE[lv.P.planet].glow,22,1.2);}}
       else if(f==='exit'){es=e+u*1.7;eh=Math.abs(Math.sin(u*Math.PI))*.45;ea=Math.max(0,1-Math.max(0,u-1.1)/.8);}

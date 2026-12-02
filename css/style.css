@@ -636,7 +636,17 @@ body.pick-mode .alien-cell.occupied:not(.onscreen){opacity:.45;}
 .st-node.silhouette .st-node-cost{display:none;}
 .st-node.silhouette:active{transform:none!important;}
 @keyframes stPulse{0%,100%{box-shadow:0 0 8px -3px rgba(34,85,170,.4);}50%{box-shadow:0 0 18px -2px rgba(34,85,170,.7);}}
-.st-node-label{font-family:'Bebas Neue',sans-serif;font-size:.88rem;letter-spacing:.08em;color:#5b6d8f;text-align:center;max-width:120px;line-height:1.2;text-transform:uppercase;margin-top:3px;}
+.st-node-label{font-family:'Bebas Neue',sans-serif;font-size:.88rem;letter-spacing:.08em;color:#5b6d8f;text-align:center;max-width:120px;line-height:1.2;text-transform:uppercase;margin-top:3px;transition:opacity .18s ease;}
+/* v0.2.330: zoomed right out, the small names and prices turned into a grey smudge (at 0.5 zoom a .88rem label
+   is about 7px tall). Below the threshold the map shows just the bubbles and their links, and the names fade
+   back in as you zoom. Landmarks keep their names at any zoom so the map still reads: the core, the four Quad
+   Suns, the hubs and the four branch labels. */
+#skillTreeModal.st-far .st-node-label,
+#skillTreeModal.st-far .st-node-cost{opacity:0;}
+#skillTreeModal.st-far .st-node.center .st-node-label,
+#skillTreeModal.st-far .st-node.hub .st-node-label,
+#skillTreeModal.st-far .st-node[data-sun] .st-node-label{opacity:1;}
+.st-node-cost{transition:opacity .18s ease;}
 .st-node.unlocked .st-node-label{color:#3a8a6a;}
 .st-node.available .st-node-label{color:#4466aa;}
 .st-node.center .st-node-label{color:#4a8add;font-size:1rem;}

@@ -2,6 +2,10 @@
 
 Newest first. Maintained by sync-alienbuddies.ps1.
 
+## v0.2.330 - 2026-12-01 16:52
+- Zooming the skill tree right out no longer turns it into a grey smudge. The little names and prices fade away once they are too small to read, so a wide view shows the bubbles and their links, clean.
+- The landmarks keep their names at any zoom: the Core, the four Quad Suns, the big hub bubbles and the four path signs (Musical Toolkit, Planet Atlas, Minigames, Alien Evo). Zoom back in and every name returns.
+
 ## v0.2.329 - 2026-12-01 16:36
 - The four paths on the skill tree are back inside their own quarters. The last batch of bubbles, the accessory chain and the new keys rack, pushed a few of them over the line and left two pairs of accessory bubbles sitting on top of each other.
 - The layout now keeps every bubble inside its path's quarter and separates any that touch by sliding them along their own line from the middle, so they cannot drift back out.

@@ -888,10 +888,15 @@ function closeSkillTree(){
 }
 
 const ST_MIN_SCALE = 0.3, ST_MAX_SCALE = 2.5;
+// v0.2.330: below this zoom the little names and prices are too small to read, so the map shows bubbles only
+const ST_LABEL_SCALE = 0.62;
 function applyStTransform(){
   const inner = document.getElementById('skillTreeInner');
   // 3D view: js/35-solar-tree.js turns the pan / zoom into a camera (target, yaw, tilt); flat view: a plain pan + zoom
   if(inner && !(typeof stApply3D==='function' && stApply3D())) inner.style.transform = `translate(${stPanX}px,${stPanY}px) scale(${stScale})`;
+  // v0.2.330: one class drives the label fade (see css/style.css), in both the flat and the 3D view
+  const modal = document.getElementById('skillTreeModal');
+  if(modal) modal.classList.toggle('st-far', (stScale || 1) < ST_LABEL_SCALE);
   const sl = document.getElementById('stZoomSlider');
   if(sl){ // slider position is on a log scale so each notch feels like the same amount of zoom
     const v = Math.log(stScale/ST_MIN_SCALE)/Math.log(ST_MAX_SCALE/ST_MIN_SCALE)*100;

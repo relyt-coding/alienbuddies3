@@ -1,8 +1,8 @@
 # Alien Buddies: notes for building
 
 <!-- ship:auto:start -->
-- Version: 0.2.329 · shipped 2026-12-01
-- Last change: The four paths on the skill tree are back inside their own quarters…
+- Version: 0.2.330 · shipped 2026-12-01
+- Last change: Zooming the skill tree right out no longer turns it into a grey smudge…
 <!-- ship:auto:end -->
 
 **In flight / next:** the Vault is EMPTY on purpose — Tyler is writing the entries and their recall questions himself in the

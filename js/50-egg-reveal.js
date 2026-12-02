@@ -143,13 +143,14 @@
   }
   // where the hatching buddy is at o seconds after the egg opens (shared with the test harness via window.__hatchPose):
   // it rises and grows while spinning two turns (ease-out), lands at 20°, then bobs gently; the bob eases in.
-  // The antennae stay at the landing angle the whole time, and the fur sprite is made once at the final size.
+  // v0.2.337: the antennae spin with the buddy now (they used to be pinned at 20° the whole way up, which read as
+  // glued on). Without antAngle they use the same rotation as the body, so they land at 20° like everything else.
   function hatchPose(o,W,H){
     o=Math.max(0,o);   // v0.2.269: the frame clock can sit behind the hatch time, and a negative o made the sprite size negative
     const baseY=H*.55,eh=W*.33,k=Math.max(0,Math.min(1,o/1.1)),e=Math.max(0,Math.min(1,1-Math.pow(1-k,3))),ang=20+(1-e)*720,size=Math.max(1,W*.5*(.35+.65*e));
     const bk=Math.max(0,Math.min(1,(o-1.1)/.6)),bob=Math.sin(Math.max(0,o-1.1)*3)*bk*bk*(3-2*bk);
     const ph=(o/.6)%1,pulse=ph<.1?(ph/.1)*(ph/.1)*(3-2*ph/.1):Math.pow(1-(ph-.1)/.9,3);   // beat: quick swell, slow fade
-    return{size,bob,by:baseY-eh*.12-e*eh*.06+bob*3,opts:{view:'turn',angle:ang,antAngle:20,t:o+1,noShadow:true,pulse,furPx:Math.ceil(W*.25*Math.min(2,window.devicePixelRatio||1)/12)*12}};
+    return{size,bob,by:baseY-eh*.12-e*eh*.06+bob*3,opts:{view:'turn',angle:ang,t:o+1,noShadow:true,pulse,furPx:Math.ceil(W*.25*Math.min(2,window.devicePixelRatio||1)/12)*12}};
   }
   window.__hatchPose=hatchPose;
   const sstep=(e0,e1,x)=>{const k=Math.max(0,Math.min(1,(x-e0)/(e1-e0)));return k*k*(3-2*k);};

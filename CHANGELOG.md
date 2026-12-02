@@ -2,6 +2,9 @@
 
 Newest first. Maintained by sync-alienbuddies.ps1.
 
+## v0.2.337 - 2026-12-02 17:20
+- The antennae spin with your new buddy in the hatch animation. They were pinned at their landing angle for the whole spin, which is what made it look glued on.
+
 ## v0.2.336 - 2026-12-02 17:01
 - The unlocks run in a new order: the sequencer first, then the ALIEN PARTY with the disco ball, then tracks 2 and 3 after that.
 - Track 2 does not open until the party is bought. The sequencer card says ALIEN PARTY FIRST in the meantime, and tapping it tells you the same.

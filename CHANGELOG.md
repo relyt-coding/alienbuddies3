@@ -2,6 +2,11 @@
 
 Newest first. Maintained by sync-alienbuddies.ps1.
 
+## v0.2.336 - 2026-12-02 17:01
+- The unlocks run in a new order: the sequencer first, then the ALIEN PARTY with the disco ball, then tracks 2 and 3 after that.
+- Track 2 does not open until the party is bought. The sequencer card says ALIEN PARTY FIRST in the meantime, and tapping it tells you the same.
+- The ALIEN PARTY card now sits right under the SEQUENCER card, with the sequencer upgrades after it.
+
 ## v0.2.335 - 2026-12-02 15:51
 - Your alien no longer vanishes during a boss fight. On level 3 the boss's drawing stopped halfway through the frame, which took your buddy down with it; it is back on screen from the moment the moth appears.
 - The pit at the end of 1-1 is deeper, so it reads as a hole you dive into instead of a shallow groove.

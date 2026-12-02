@@ -1,8 +1,8 @@
 # Alien Buddies: notes for building
 
 <!-- ship:auto:start -->
-- Version: 0.2.335 · shipped 2026-12-02
-- Last change: Your alien no longer vanishes during a boss fight. On level 3 the…
+- Version: 0.2.336 · shipped 2026-12-02
+- Last change: The unlocks run in a new order: the sequencer first, then the ALIEN…
 <!-- ship:auto:end -->
 
 **In flight / next:** the Vault is EMPTY on purpose — Tyler is writing the entries and their recall questions himself in the

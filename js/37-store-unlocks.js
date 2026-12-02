@@ -114,9 +114,11 @@ function partyOwnedStyles(){return PARTY_LADDER.slice(0,Math.max(0,shop.partyLev
       <div class="alien-card-stats">STYLES: <span id="partyStoreCardNum">0</span>/${PARTY_LADDER.length}</div>
       <div class="psc-next" id="partyStoreCardMain"></div></div>
     <div class="alien-card-price" id="partyStoreCardPrice"></div>`;
-  const ab=$('alienBuyBtn');if(ab)ab.after(partyCard);
+  // v0.2.336: the party card follows the SEQUENCER card now (Tyler's order: track 1, the disco ball, then tracks 2 and 3)
+  const sc=$('seqCard'),ab=$('alienBuyBtn');
+  if(sc)sc.after(partyCard);else if(ab)ab.after(partyCard);
   const seqUpCard=card('seqUpCard','🎚 SEQUENCER UPGRADES','New controls for your sequencer');
-  const sc=$('seqCard');if(sc)sc.after(seqUpCard);
+  partyCard.after(seqUpCard);
 
   function paint(pre,owned,total,lbl,next,maxMain,maxSub){
     $(pre+'Num').textContent=owned;$(pre+'Lbl').textContent=lbl;

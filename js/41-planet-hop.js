@@ -689,12 +689,12 @@ function phGemVal(b,L){return b&&b.cleared?(+L===1?1.5:((b.dust||0)>=.999?1:.5))
     if(e>s1+4||e<s0-6)return;
     if(f==='dive'){
       // a clean crater: a smooth bowl with shaded walls, low rounded rims and a lit hole into the cave below
-      const a=e+.75,b=e+3.05,m=(a+b)/2,T=PH_THEME[pl],D=3.1,N=16,sL=[],sR=[],dd=[];
-      for(let i=0;i<=N;i++){const u=i/N,fl=Math.pow(u,1.3)*.5;dd.push(u*D);sL.push(a-fl);sR.push(b+fl);}   // the walls open OUT with depth</
+      const a=e+.75,b=e+3.05,m=(a+b)/2,T=PH_THEME[pl],D=4.0,N=16,sL=[],sR=[],dd=[];   // v0.2.335: a proper shaft (was 3.1 deep and read as a puddle on a phone)
+      for(let i=0;i<=N;i++){const u=i/N,fl=Math.pow(u,1.3)*.34;dd.push(u*D);sL.push(a-fl);sR.push(b+fl);}   // the walls open OUT with depth</
       const top=[];for(let i=1;i<24;i++){const q=P(b-(b-a)*i/24,.02);top.push([q[0],q[1]]);}
       const wallL=sL.map((x,i)=>P(x,-dd[i])),wallR=sR.map((x,i)=>P(x,-dd[i]));
       const out=wallL.concat([...wallR].reverse()).map(q=>[q[0],q[1]]).concat(top);
-      const wg=g.createRadialGradient(CX,CY,RP-D*UP,CX,CY,RP);wg.addColorStop(0,'#05050f');wg.addColorStop(.5,pl===2?'#1a0906':'#0d0d1c');wg.addColorStop(.86,T.deep);wg.addColorStop(1,T.crust);   // v0.2.287: a lit rim, so a crater read as a hole instead of a black slab
+      const wg=g.createRadialGradient(CX,CY,Math.max(1,RP-D*UP),CX,CY,RP);wg.addColorStop(0,'#05050f');wg.addColorStop(.5,pl===2?'#1a0906':'#0d0d1c');wg.addColorStop(.86,T.deep);wg.addColorStop(1,T.crust);   // v0.2.287: a lit rim, so a crater read as a hole instead of a black slab
       g.fillStyle=wg;poly(out);g.fill();
       g.save();poly(out);g.clip();
       // shaded wall faces down both sides
@@ -1385,6 +1385,9 @@ function phGemVal(b,L){return b&&b.cleared?(+L===1?1.5:((b.dust||0)>=.999?1:.5))
   }
   function drawBossArena(lv,S,t,pulse){
     const A=R.arena;if(!A)return;
+    // v0.2.335: u used to be declared further down, so level 3 threw a ReferenceError every frame the boss was
+    //   on screen and everything drawn after it (the buddy!) never happened. Declared first now.
+    const u=tau();
     // v0.2.334: the moth hovers ahead of you and keeps its distance as you run, so its spot is worked out from
     //   where you are now, not from a fixed point. The other bosses stay parked where they were.
     const mothB=lv.P.lvl===3;
@@ -1395,7 +1398,7 @@ function phGemVal(b,L){return b&&b.cleared?(+L===1?1.5:((b.dust||0)>=.999?1:.5))
     const sc=BP*(mothB?.40:.34);
     const air=mothB?UP*(1.5+Math.sin(t*2.1)*.13):0;
     const downT=A.downT?(performance.now()-A.downT)/1000:0,sink=Math.max(0,Math.min(1,downT/1.2));
-    const [px,py]=P(S.s,0),u=tau();
+    const [px,py]=P(S.s,0);
     // ── the strike you can see coming: a ring on your feet that closes exactly on the impact ──
     A.attacks.forEach(a=>{
       if(u<a.t-1.6||u>a.hit+.42)return;

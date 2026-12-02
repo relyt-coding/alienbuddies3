@@ -2,6 +2,10 @@
 
 Newest first. Maintained by sync-alienbuddies.ps1.
 
+## v0.2.335 - 2026-12-02 15:51
+- Your alien no longer vanishes during a boss fight. On level 3 the boss's drawing stopped halfway through the frame, which took your buddy down with it; it is back on screen from the moment the moth appears.
+- The pit at the end of 1-1 is deeper, so it reads as a hole you dive into instead of a shallow groove.
+
 ## v0.2.334 - 2026-12-01 23:02
 - **The right panel is a menu now, not a small copy of the tree.** Four tabs along the top, one per Quad Sun (Musical Toolkit, Planet Atlas, Minigame Nexus, Alien Evolution). Pick a tab, and its path reads as a list: the sun, then its categories (Drum Pad, Sequencer, Effects... or the planets, or the party styles), and a category opens into its own rows with the price and a GET button. Tapping a row's GET buys it exactly like the tree does.
 - Full screen is the only place to experience the real tree now. The FULL SCREEN button is still in the panel's corner.

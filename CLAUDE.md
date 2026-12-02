@@ -1,8 +1,8 @@
 # Alien Buddies: notes for building
 
 <!-- ship:auto:start -->
-- Version: 0.2.334 · shipped 2026-12-01
-- Last change: **The right panel is a menu now, not a small copy of the tree.** Four…
+- Version: 0.2.335 · shipped 2026-12-02
+- Last change: Your alien no longer vanishes during a boss fight. On level 3 the…
 <!-- ship:auto:end -->
 
 **In flight / next:** the Vault is EMPTY on purpose — Tyler is writing the entries and their recall questions himself in the

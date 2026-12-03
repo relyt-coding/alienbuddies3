@@ -32,16 +32,15 @@ body:not(.desktop-mode) #openStoreBtn.gem-ready{border-color:#44eebb!important;c
   display:none;align-items:flex-start;justify-content:flex-end;padding:0 28px;z-index:64;pointer-events:auto;}
 body.gem-gate #gemGate{display:flex;}
 body:not(.desktop-mode) #gemGate{display:none!important;}
-#gemGate.gg-tight #skillTreeUnlockBtn{min-height:70px;gap:.55rem;padding:.55rem .6rem;border-radius:12px;}
-#gemGate.gg-tight #skillTreeUnlockBtn .st-name{font-size:1.02rem;letter-spacing:.06em;}
-#gemGate.gg-tight #skillTreeUnlockBtn #skillTreeUnlockCost{font-size:.78rem !important;letter-spacing:.06em;}
-#gemGate.gg-tight #skillTreeUnlockBtn .st-orbit{width:44px;height:44px;}
-#gemGate.gg-tight #skillTreeUnlockBtn .st-orbit b{width:11px;height:11px;margin:-5.5px;}
-#gemGate.gg-tight #skillTreeUnlockBtn .st-orbit b:nth-of-type(1){width:14px;height:14px;margin:-7px;transform:translate(-9px,-11px);}
-#gemGate.gg-tight #skillTreeUnlockBtn .st-orbit b:nth-of-type(2){transform:translate(11px,-9px);}
-#gemGate.gg-tight #skillTreeUnlockBtn .st-orbit b:nth-of-type(3){transform:translate(-8px,10px);}
-#gemGate.gg-tight #skillTreeUnlockBtn .st-orbit b:nth-of-type(4){transform:translate(10px,10px);}
-#gemGate .gg-in{width:100%;max-width:320px;}`;
+#gemGate.gg-tight #skillTreeUnlockBtn{min-height:78px;gap:.55rem;padding:.55rem .6rem;border-radius:12px;}
+#gemGate.gg-tight #skillTreeUnlockBtn .st-name{font-size:1.45rem;letter-spacing:.05em;}
+#gemGate.gg-tight #skillTreeUnlockBtn #skillTreeUnlockCost{font-size:1rem !important;letter-spacing:.05em;}
+#gemGate.gg-tight #skillTreeUnlockBtn .st-orbit{width:48px;height:48px;}
+#gemGate.gg-tight #skillTreeUnlockBtn .st-orbit b:nth-of-type(1){width:16px;height:16px;margin:-8px;transform:translate(-7px,-10px);}
+#gemGate.gg-tight #skillTreeUnlockBtn .st-orbit b:nth-of-type(2){width:14px;height:14px;margin:-7px;transform:translate(10px,-8px);}
+#gemGate.gg-tight #skillTreeUnlockBtn .st-orbit b:nth-of-type(3){width:15px;height:15px;margin:-7.5px;transform:translate(-6px,9px);}
+#gemGate.gg-tight #skillTreeUnlockBtn .st-orbit b:nth-of-type(4){width:12px;height:12px;margin:-6px;transform:translate(9px,9px);}
+#gemGate .gg-in{width:100%;max-width:400px;}`;
   document.head.appendChild(baseCss);
 
   // v0.2.347 (Tyler): the launch card keeps a decent size even when the game column runs to the edge. It never
@@ -56,8 +55,8 @@ body:not(.desktop-mode) #gemGate{display:none!important;}
     if(innerWidth<=760||document.body.classList.contains('thumb-nav')){gate.style.display='none';return;}
     gate.style.display='';
     gate.style.right='22px';
-    gate.style.width=Math.max(280,Math.min(360,room))+'px';
-    gate.classList.toggle('gg-tight',room<310);
+    gate.style.width=Math.max(300,Math.min(420,room))+'px';
+    gate.classList.toggle('gg-tight',room<340);
   }
   addEventListener('resize',()=>{try{placeGate();}catch(e){}});
 

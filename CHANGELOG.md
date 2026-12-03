@@ -2,6 +2,10 @@
 
 Newest first. Maintained by sync-alienbuddies.ps1.
 
+## v0.2.349 - 2026-12-03 03:23
+- The Explore the Galaxies card has much bigger words now (the title is about half again as large), and the card is wider so it has room.
+- The little picture in it is just the four Quad Suns now. The planet that used to sit in the middle is gone.
+
 ## v0.2.348 - 2026-12-03 03:10
 - Space hatches the next buddy again. Two things ate the press: a locked matching card in the Bunker, and the Bunker's own arrow-key ring (its first press only lit the ring up). Space and Enter now hatch straight away when you can afford the egg.
 - The dot colours run light blue, then the darker blue, then purple, then the rest of the spectrum. Trap kick is back to its original red.

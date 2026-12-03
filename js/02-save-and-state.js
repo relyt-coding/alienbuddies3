@@ -169,7 +169,17 @@ let padSounds=['hihat',null,null,null,null];
 let masterVol=1;
 const soundVols={}; // soundId -> 0-1
 
-function color(i){return COLORS[i%COLORS.length];}
+// v0.2.342 (Tyler): the tier dots start on COOL colours, so nobody reads a puzzle into them matching the warm
+// drum pads. Five cool steps, then it blends into the rest of the spectrum (skipping the cool ones already used).
+const TIER_COOL=[
+  {hex:'#00aaff',rgb:'0,170,255'},
+  {hex:'#00ffee',rgb:'0,255,238'},
+  {hex:'#8f6bff',rgb:'143,107,255'},
+  {hex:'#44ffcc',rgb:'68,255,204'},
+  {hex:'#00ffbb',rgb:'0,255,187'}
+];
+const TIER_REST=[5,13,1,10,9,4,3,7,8,0,12].map(i=>COLORS[i]);
+function color(i){ return i<5 ? TIER_COOL[i] : TIER_REST[(i-5)%TIER_REST.length]; }
 // Custom tier multiplier progression: ×3, ×9, ×18, ×27, ×36, ×42, ×51, ×60
 const TIER_MULT_BASE=[3,9,18,27,36,42,51,60];
 // Dot-row multipliers scale with the owned level: level -1 = ×3 pattern, level 0 = ×4, 1 = ×5 ... up to ×10.

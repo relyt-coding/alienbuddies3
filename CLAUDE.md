@@ -1,8 +1,8 @@
 # Alien Buddies: notes for building
 
 <!-- ship:auto:start -->
-- Version: 0.2.344 · shipped 2026-12-02
-- Last change: The moth on level 1-3 only uses its ground ring attack now. The…
+- Version: 0.2.345 · shipped 2026-12-03
+- Last change: The four drum pad buttons are warm colours now (amber, coral, butter…
 <!-- ship:auto:end -->
 
 **In flight / next:** the Vault is EMPTY on purpose — Tyler is writing the entries and their recall questions himself in the

@@ -2,6 +2,10 @@
 
 Newest first. Maintained by sync-alienbuddies.ps1.
 
+## v0.2.345 - 2026-12-03 02:09
+- The four drum pad buttons are warm colours now (amber, coral, butter, rose) and the dot colours start cool (blue, cyan, violet, aqua, mint), so the two no longer look like they are meant to match. After the fifth tier the dots blend back into the rest of the spectrum.
+- The 3rd to 6th eggs cost a lot more, because they were hatching far too fast: 300 mJ, 1.5 J, 10 J and 60 J (they were 100 mJ, 0.5 J, 2.5 J and 12.5 J). The first two eggs are unchanged at 25 and 50 mJ.
+
 ## v0.2.344 - 2026-12-03 04:45
 - The moth on level 1-3 only uses its ground ring attack now. The triangle swoop is gone, so every strike is one you jump over.
 

@@ -1,8 +1,8 @@
 # Alien Buddies: notes for building
 
 <!-- ship:auto:start -->
-- Version: 0.2.342 · shipped 2026-12-02
-- Last change: On a phone the gem counter lives in the bottom right corner now, as a…
+- Version: 0.2.343 · shipped 2026-12-02
+- Last change: The top right corner of the phone screen is the Fusebox, the disco ball…
 <!-- ship:auto:end -->
 
 **In flight / next:** the Vault is EMPTY on purpose — Tyler is writing the entries and their recall questions himself in the

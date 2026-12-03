@@ -413,6 +413,9 @@
     cont_reishi:'amulet', snd_re_gong:'amulet', snd_re_deepdrone:'amulet', snd_re_ceremony:'amulet', snd_re_lowbowl:'amulet', snd_re_resonance:'amulet',
     cont_bella:'i:star', snd_be_snap:'i:star', snd_be_woodsnap:'i:star', snd_be_brightpop:'i:star', snd_be_crackle:'i:star', snd_be_accent:'i:star',
     neural_tap_1:'score', mg_cockpit:'i:rocket', mg_select:'folders', ph_ice:'snowflake', ww_moon:'worm',
+    // v0.2.347: the music hubs get their own faces, so the Explore list is readable at a glance
+    mt_effects:'wave', mt_key:'keys', mt_piano:'steps', mt_groove:'notes', mt_mastering:'score',
+    mt_arrangement:'folders', mt_vocals:'whale', mt_chops:'note',
     ph_magma:'volcano', beat_defense:'i:ufo', grand_tournament:'trophy', ww_deep:'i:moon',
     ww_t1:'worm', ww_t2:'worm', ww_t3:'worm', ww_t4:'crown',
     buddy_designer:'palette', pigment_lab:'i:flask', shape_shifter:'ruler',

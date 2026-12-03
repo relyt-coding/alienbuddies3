@@ -91,11 +91,19 @@ function mgLoad(data){
   addEventListener('keydown',e=>{if(e.code==='Escape'&&document.body.classList.contains('cockpit-open')&&document.body.classList.contains('desktop-mode')){closeCockpit();}});
 })();
 function openCockpit(){
-  // desktop: a window over everything (outside the game screen, so nothing floats above it); phone: a page beside the bunker
-  const ck=document.getElementById('cockpitView'),desk=document.body.classList.contains('desktop-mode'),host=desk?document.body:(document.getElementById('gameScreen')||document.body);
+  // v0.2.347 (Tyler): on a computer the cockpit is a PANEL now, sitting in the Bunker's column instead of a window
+  //   over the drum page. It goes inside #gameScreen so it takes the same grid cell, and the Bunker steps aside.
+  const desk=document.body.classList.contains('desktop-mode');
+  const ck=document.getElementById('cockpitView');
+  const host=document.getElementById('gameScreen')||document.body;
   if(ck&&ck.parentElement!==host)host.appendChild(ck);
+  if(desk){const bv=document.getElementById('bunkerView');if(bv)bv.classList.remove('sidebar-collapsed');}
   document.body.classList.add('cockpit-open');mgRefresh();}
-function closeCockpit(){document.body.classList.remove('cockpit-open');}
+function closeCockpit(){
+  document.body.classList.remove('cockpit-open');
+  // v0.2.347: put the minigame list back in the Bunker, or the panel comes back with an empty middle
+  if(typeof mgRefresh==='function')try{mgRefresh();}catch(e){}
+}
 function openCockpitPage(){
   if(document.body.classList.contains('desktop-mode')||typeof swipeNavGo!=='function'){openCockpit();return;}
   swipeNavGo(4,1);

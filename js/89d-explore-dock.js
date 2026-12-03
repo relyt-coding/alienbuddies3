@@ -32,28 +32,32 @@ body:not(.desktop-mode) #openStoreBtn.gem-ready{border-color:#44eebb!important;c
   display:none;align-items:flex-start;justify-content:flex-end;padding:0 28px;z-index:64;pointer-events:auto;}
 body.gem-gate #gemGate{display:flex;}
 body:not(.desktop-mode) #gemGate{display:none!important;}
-#gemGate.gg-tight #skillTreeUnlockBtn{min-height:58px;gap:.5rem;padding:.5rem .55rem;border-radius:12px;}
-#gemGate.gg-tight #skillTreeUnlockBtn .st-name{font-size:1rem;letter-spacing:.06em;}
+#gemGate.gg-tight #skillTreeUnlockBtn{min-height:70px;gap:.55rem;padding:.55rem .6rem;border-radius:12px;}
+#gemGate.gg-tight #skillTreeUnlockBtn .st-name{font-size:1.02rem;letter-spacing:.06em;}
 #gemGate.gg-tight #skillTreeUnlockBtn #skillTreeUnlockCost{font-size:.78rem !important;letter-spacing:.06em;}
-#gemGate.gg-tight #skillTreeUnlockBtn .st-orbit{width:30px;height:30px;}
-#gemGate.gg-tight #skillTreeUnlockBtn .st-orbit b{left:0;top:8px;width:26px;height:12px;}
+#gemGate.gg-tight #skillTreeUnlockBtn .st-orbit{width:44px;height:44px;}
+#gemGate.gg-tight #skillTreeUnlockBtn .st-orbit b{width:11px;height:11px;margin:-5.5px 0 0 -5.5px;}
+#gemGate.gg-tight #skillTreeUnlockBtn .st-orbit b:nth-of-type(1){transform:translate(0,-17px);}
+#gemGate.gg-tight #skillTreeUnlockBtn .st-orbit b:nth-of-type(2){transform:translate(17px,0);}
+#gemGate.gg-tight #skillTreeUnlockBtn .st-orbit b:nth-of-type(3){transform:translate(0,17px);}
+#gemGate.gg-tight #skillTreeUnlockBtn .st-orbit b:nth-of-type(4){transform:translate(-17px,0);}
 #gemGate .gg-in{width:100%;max-width:320px;}`;
   document.head.appendChild(baseCss);
 
-  // v0.2.334: the launch card sits in the right gutter, the empty panel beside the game column, at the spot Tyler
-  //   marked out (upper middle). It reads the column's right edge and keeps a 28px margin inside the gutter, and it
-  //   shrinks if the gutter is narrow. No gutter worth using: it stays hidden and the round gem tracker is the launch.
+  // v0.2.347 (Tyler): the launch card keeps a decent size even when the game column runs to the edge. It never
+  //   shrinks below 280; with no gutter at all (a phone) it stays hidden and the round gem tracker is the launch.
   function placeGate(){
     if(!gate)return;
     const panel=$('gameView');
     const r=panel?panel.getBoundingClientRect():null;
     const colRight=r&&r.width>0?Math.min(innerWidth,r.right):0;
-    const room=innerWidth-colRight-56;                        // the gutter's own width, less a margin either side
-    if(room<168){gate.style.display='none';return;}           // phone / no gutter: the gem tracker does the job
+    const room=innerWidth-colRight-44;                        // the gutter's own width, less a margin either side
+    if(room<168&&innerWidth>760){/* no gutter, but a real screen: keep the card anyway */}
+    if(innerWidth<=760||document.body.classList.contains('thumb-nav')){gate.style.display='none';return;}
     gate.style.display='';
-    gate.style.right='28px';
-    gate.style.width=Math.max(168,Math.min(360,room))+'px';
-    gate.classList.toggle('gg-tight',room<286);
+    gate.style.right='22px';
+    gate.style.width=Math.max(280,Math.min(360,room))+'px';
+    gate.classList.toggle('gg-tight',room<310);
   }
   addEventListener('resize',()=>{try{placeGate();}catch(e){}});
 
@@ -96,7 +100,7 @@ body:not(.desktop-mode) #gemGate{display:none!important;}
   function build(){
     if(dock)return;
     const css=document.createElement('style');css.textContent=`
-#exploreDock{position:fixed;top:0;right:0;bottom:0;width:min(34vw,470px);z-index:300;display:none;flex-direction:column;
+#exploreDock{position:fixed;top:0;right:0;bottom:0;width:var(--bunker-w,360px);z-index:300;display:none;flex-direction:column;
   background:#040612;border-left:1px solid #0a0a2a;box-shadow:-18px 0 40px -30px #000;}
 body.explore-docked #exploreDock{display:flex;}
 #exploreDock .exd-head{display:flex;align-items:center;gap:.4rem;padding:.5rem .7rem;

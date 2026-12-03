@@ -2,6 +2,12 @@
 
 Newest first. Maintained by sync-alienbuddies.ps1.
 
+## v0.2.347 - 2026-12-03 02:38
+- The minigame cockpit on a computer is a panel now, in the Bunker's column, with the drum page still beside it. It used to open as a window over the middle of the game. BACK puts the Bunker back.
+- The Explore panel is always the same width as the Bunker panel now. It used to be much wider.
+- The Explore list has a little round picture next to every row, so you can recognise the upgrades at a glance. The music hubs each got their own picture (waveform for Effects, keyboard for Key, steps for Piano Roll, notes for Groove, and so on).
+- The Explore the Galaxies card keeps a bigger shape, and its picture shows all four Quad Suns (gold, violet, ember, ice) circling the core instead of three bodies.
+
 ## v0.2.346 - 2026-12-03 02:13
 - FIND THE NEXT WORLD on the level clear card takes you back to the main screen now, then a box tells you the next planets are in the Explore tab, with an OPEN EXPLORE button and a GOT IT.
 

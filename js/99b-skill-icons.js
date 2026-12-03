@@ -477,6 +477,25 @@
     g.restore();
   }
   window.stIconURL=function(id){
+    // v0.2.340: a sound bubble shows the buddy who brings that sound. The pairing is fixed for every save, so the
+    //   same character always stands for the same sound. The four starting pad sounds have no buddy (yet).
+    const keep=(typeof window.buddyKeeperOf==='function')?window.buddyKeeperOf(id):null;
+    if(keep!=null){
+      const ckB='b'+keep;
+      if(cache[ckB])return cache[ckB];
+      const SB=128,cvB=document.createElement('canvas');cvB.width=cvB.height=SB;
+      const gB=cvB.getContext('2d');gB.scale(SB/100,SB/100);
+      scene(id,gB);
+      gB.save();gB.beginPath();gB.arc(50,50,50,0,TAU);gB.clip();
+      gB.translate(50,49);gB.scale(.92,.92);gB.translate(-50,-50);
+      if(typeof drawBuddy==='function')drawBuddy(gB,50,58,62,{idx:keep,view:'front',t:1.2,speed:0,sing:0});
+      gB.restore();
+      const rimB=gB.createRadialGradient(50,50,34,50,50,50);
+      rimB.addColorStop(0,'rgba(0,0,0,0)');rimB.addColorStop(1,'rgba(0,0,0,.42)');
+      gB.fillStyle=rimB;gB.beginPath();gB.arc(50,50,50,0,TAU);gB.fill();
+      gB.strokeStyle='rgba(255,255,255,.18)';gB.lineWidth=1.4;gB.beginPath();gB.arc(50,50,48.6,0,TAU);gB.stroke();
+      return cache[ckB]=cvB.toDataURL('image/png');
+    }
     const key=MAP[id]||'i:star';
     const node=(typeof SKILL_MAP!=='undefined'&&SKILL_MAP)?SKILL_MAP[id]:null;
     // v0.2.335: three star layouts per picture, picked by the node's own hash, so a row of pads or tracks does not
@@ -504,4 +523,28 @@
     return cache[ck]=cv.toDataURL('image/png');
   };
   window.stIconKeys=function(){return Object.keys(MAP);};
+
+  // ══════════════════════════════════════════════
+  //  THE SOUND → BUDDY PAIRING (v0.2.340)
+  //  Each sound has ONE buddy, always the same one, on every save and every device: the buddy's look is generated
+  //  from its index with a fixed seed, so the character is the same picture everywhere. The four starting pad sounds
+  //  (hi-hat, kick, snare, trap kick) have no buddy yet.
+  // ══════════════════════════════════════════════
+  const DEFAULT_SND=['hihat','kick','snare','trapkick'];
+  let _sndOrder=null;
+  function soundOrder(){
+    if(_sndOrder)return _sndOrder;
+    const ids=(typeof SOUND_MAP!=='undefined'&&SOUND_MAP)?Object.keys(SOUND_MAP):[];
+    _sndOrder=ids.filter(id=>DEFAULT_SND.indexOf(id)<0).sort();
+    return _sndOrder;
+  }
+  window.buddyKeeperOf=function(id){
+    if(!id||typeof id!=='string')return null;
+    // tree nodes are named snd_<sound>; the sound itself is <sound>
+    const sndId=id.replace(/^snd_/,'');
+    if(DEFAULT_SND.indexOf(sndId)>=0)return null;
+    const i=soundOrder().indexOf(sndId);
+    if(i<0)return null;
+    return i%99;                                                          // 100 looks, 0..98
+  };
 })();

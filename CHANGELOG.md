@@ -2,6 +2,11 @@
 
 Newest first. Maintained by sync-alienbuddies.ps1.
 
+## v0.2.340 - 2026-12-02 18:50
+- Every sound on the map is an alien buddy now. The bubble shows the character who brings that sound, and it is the SAME character on every save and every device, so you learn them like a cast. The four starting pad sounds (hi-hat, kick, snare, trap kick) have no buddy yet, on purpose.
+- Tap a sound bubble and you go straight to that buddy on a pedestal under a spotlight, with its sound and what it is made of. Any key, or a tap on the buddy, plays the sound again, so you can hammer it as fast as you like. Escape or CLOSE steps back to the map.
+- Sound bubbles no longer open the buy card first: the card is still there for everything else, and the pedestal is the way into a sound.
+
 ## v0.2.339 - 2026-12-02 18:36
 - The drum pad upgrades on the map show the drum pad GRID now, not a snare drum. Each level fills in one more pad (2nd Pad shows two lit, 3rd Pad three, up to a full 4x4), so you can read the progression straight off the bubble.
 - The Alien Designer's paint palette is redrawn: a wooden board with a thumb hole, five glossy paint dabs with highlights, and a pink fan brush across it.

@@ -1,8 +1,8 @@
 # Alien Buddies: notes for building
 
 <!-- ship:auto:start -->
-- Version: 0.2.339 · shipped 2026-12-02
-- Last change: The drum pad upgrades on the map show the drum pad GRID now, not a…
+- Version: 0.2.340 · shipped 2026-12-02
+- Last change: Every sound on the map is an alien buddy now. The bubble shows the…
 <!-- ship:auto:end -->
 
 **In flight / next:** the Vault is EMPTY on purpose — Tyler is writing the entries and their recall questions himself in the

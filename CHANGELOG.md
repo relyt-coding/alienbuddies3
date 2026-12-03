@@ -2,6 +2,10 @@
 
 Newest first. Maintained by sync-alienbuddies.ps1.
 
+## v0.2.339 - 2026-12-02 18:36
+- The drum pad upgrades on the map show the drum pad GRID now, not a snare drum. Each level fills in one more pad (2nd Pad shows two lit, 3rd Pad three, up to a full 4x4), so you can read the progression straight off the bubble.
+- The Alien Designer's paint palette is redrawn: a wooden board with a thumb hole, five glossy paint dabs with highlights, and a pink fan brush across it.
+
 ## v0.2.338 - 2026-12-02 18:28
 - The skill tree bubbles are little round windows now instead of a small sticker on a black dot. Every picture is painted edge to edge: a depth of the path's own colour (gold for the Musical Toolkit, violet for the Planet Atlas, ember for the Minigames, ice for Alien Evolution), a scatter of stars, a faint tilted orbit, the picture sitting in it, a rim light and a soft shade round the edge.
 - Each bubble gets its own layout of stars and its own orbit tilt, so a row of pads or tracks no longer looks like the same stamp repeated.

@@ -15,6 +15,56 @@
   const ball=(g,x,y,r,c)=>{g.fillStyle=rg(g,x,y,r,c);g.beginPath();g.arc(x,y,r,0,TAU);g.fill();ink(g);g.fillStyle='rgba(255,255,255,.8)';g.beginPath();g.ellipse(x-r*.36,y-r*.4,r*.18,r*.12,-.6,0,TAU);g.fill();};
   const star=(g,x,y,R,r,n,rot)=>{g.beginPath();for(let i=0;i<n*2;i++){const a=rot+i*Math.PI/n,d=i%2?r:R;i?g.lineTo(x+Math.cos(a)*d,y+Math.sin(a)*d):g.moveTo(x+Math.cos(a)*d,y+Math.sin(a)*d);}g.closePath();};
 
+  // v0.2.339: the pad upgrades are the PAD GRID, not a snare drum. The level fills in more pads, so 2nd Pad
+  //   reads as two pads lit, 3rd as three, and so on, all the way to a full 4x4.
+  const padgridN=n=>g=>{
+    glow(g,50,50,44,'rgba(160,168,255',.32);
+    const S=12.4,G=3.2,x0=50-(4*S+3*G)/2,y0=x0;
+    const COLS=['#5ef2a0','#ff8f6b','#7fd0ff','#ffd23f'];
+    const order=[[3,0],[2,1],[1,2],[0,3],[3,1],[2,2],[1,3],[0,0],[3,2],[2,3],[1,0],[0,1],[3,3],[2,0],[1,1],[0,2]];
+    const lit={};for(let i=0;i<Math.min(16,n);i++){const [r,c]=order[i];lit[r*4+c]=COLS[i%4];}
+    for(let r=0;r<4;r++)for(let c=0;c<4;c++){
+      const x=x0+c*(S+G),y=y0+r*(S+G),k=lit[r*4+c],rad=3;
+      g.beginPath();
+      g.moveTo(x+rad,y);g.lineTo(x+S-rad,y);g.quadraticCurveTo(x+S,y,x+S,y+rad);g.lineTo(x+S,y+S-rad);
+      g.quadraticCurveTo(x+S,y+S,x+S-rad,y+S);g.lineTo(x+rad,y+S);g.quadraticCurveTo(x,y+S,x,y+S-rad);
+      g.lineTo(x,y+rad);g.quadraticCurveTo(x,y,x+rad,y);g.closePath();
+      if(k){g.fillStyle=rg(g,x+S/2,y+S/2,S*.7,['#ffffff',k,k]);g.fill();ink(g,1.8);}
+      else{g.fillStyle=lg(g,x,y,x+S,y+S,['#343a60','#1d2038']);g.fill();ink(g,1.8);}
+    }
+  };
+  // v0.2.339: a proper artist's palette for the Alien Designer - a wooden board with a thumb hole, glossy paint
+  //   dabs with highlights, and a fan brush laid across it. (Defined after the ART table below.)
+  const artPalette=g=>{
+    glow(g,50,52,45,'rgba(255,170,90',.30);
+    g.save();g.translate(50,53);g.rotate(-.18);
+    // wooden board
+    g.beginPath();
+    g.moveTo(-33,-6);g.bezierCurveTo(-34,-26,-14,-34,4,-32);g.bezierCurveTo(24,-30,36,-18,34,2);
+    g.bezierCurveTo(32,20,18,32,2,30);g.bezierCurveTo(-16,28,-32,16,-33,-6);g.closePath();
+    g.fillStyle=lg(g,-30,-26,26,30,['#f6dcbc','#d9a878','#8d5c36']);g.fill();ink(g,3);
+    // grain
+    g.save();g.clip();g.strokeStyle='rgba(120,70,40,.20)';g.lineWidth=1.4;
+    [-16,-4,8,20].forEach(y=>{g.beginPath();g.moveTo(-36,y);g.quadraticCurveTo(0,y+5,36,y-2);g.stroke();});
+    g.restore();
+    // thumb hole
+    g.beginPath();g.ellipse(-20,14,8.5,6.5,-.5,0,TAU);g.fillStyle='#2a1a12';g.fill();ink(g,2.4);
+    g.beginPath();g.ellipse(-20,14,8.5,6.5,-.5,0,TAU);g.strokeStyle='rgba(255,230,200,.35)';g.lineWidth=1.4;g.stroke();
+    // paint dabs, each with a wet highlight
+    [[-2,-18,'#ff4fa8'],[-18,-8,'#ffd23f'],[12,-10,'#44eebb'],[-6,4,'#4aa8ff'],[16,8,'#ff8f3a']].forEach(([x,y,c])=>{
+      const R=6.6;
+      g.fillStyle=rg(g,x-1,y-1,R,[ '#ffffff',c,c]);g.beginPath();g.arc(x,y,R,0,TAU);g.fill();ink(g,1.9);
+      g.fillStyle='rgba(255,255,255,.75)';g.beginPath();g.ellipse(x-2,y-2.4,R*.4,R*.26,-.6,0,TAU);g.fill();
+    });
+    g.restore();
+    // fan brush across the top right
+    g.save();g.translate(70,26);g.rotate(.62);
+    g.fillStyle=lg(g,-4,-3,4,3,['#f0e2c8','#c9a878']);g.beginPath();g.roundRect?g.roundRect(-14,-2.6,28,5.2,2.4):g.rect(-14,-2.6,28,5.2);g.fill();ink(g,2);
+    g.fillStyle='#c8ccd8';g.beginPath();g.roundRect?g.roundRect(12,-3.6,8,7.2,1.6):g.rect(12,-3.6,8,7.2);g.fill();ink(g,1.8);
+    g.fillStyle='#ff7fbf';g.beginPath();g.moveTo(20,-3.6);g.quadraticCurveTo(33,-6,36,0);g.quadraticCurveTo(33,6,20,3.6);g.closePath();g.fill();ink(g,1.8);
+    g.restore();
+  };
+
   const ART={
     // ── v0.2.290: the three Drum Pads 101 cards (js/68b) ──
     padhit(g){glow(g,50,54,46,'rgba(160,168,255',.32);
@@ -344,6 +394,9 @@
       g.fillStyle='rgba(140,120,90,.35)';[[38,46,4],[56,60,3.4],[48,72,3],[60,38,2.6]].forEach(([x,y,r])=>{g.beginPath();g.arc(x,y,r,0,TAU);g.fill();});
       g.fillStyle='rgba(255,255,255,.85)';g.beginPath();g.ellipse(38,38,5,9,-.4,0,TAU);g.fill();}
   };
+  // v0.2.339: the redrawn palette and one pad-grid picture per pad level, added after the table so they can use it
+  ART.palette=artPalette;
+  for(let n=2;n<=8;n++)ART['padgrid'+n]=padgridN(n);
 
   // node id → picture. 'i:' = reuse the matching game sprite, anything else is drawn above.
   const MAP={
@@ -368,7 +421,7 @@
 
   const cache={};
   // v0.2.292: the gear trails (pads, sequencer) reuse pictures that already exist
-  for(let n=2;n<=8;n++)MAP['pad_lvl_'+n]='drum';
+  for(let n=2;n<=8;n++)MAP['pad_lvl_'+n]='padgrid'+n;
   for(let n=1;n<=6;n++)MAP['seq_lvl_'+n]='steps';
   // v0.2.293: buddy keys and its voices
   for(let n=1;n<=12;n++)MAP['key_lvl_'+n]='keys';

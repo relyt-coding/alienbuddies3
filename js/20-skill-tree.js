@@ -978,6 +978,8 @@ function drawLinks(inner, stateOf){
   ['ghost','dim','lit','next'].forEach(kind=>groups[kind].forEach(([reqId,node])=>{
     const path=document.createElementNS(NS,'path');
     path.setAttribute('d',stLinkPath(reqId,node.id));path.setAttribute('class','st-link '+kind);
+    // v0.2.341: the ends, so the memory diet can hide a line that is nowhere near the camera
+    path.dataset.a=reqId;path.dataset.b=node.id;
     if(kind==='lit'||kind==='next') path.style.stroke=BRANCH_COLORS[node.branch]||'#44eebb';
     svg.appendChild(path);
   }));

@@ -190,7 +190,11 @@
         if(!moved)break;
       }
     })();
-    NODES.forEach(n=>{n.x=Math.round(P[n.id].x);n.y=Math.round(P[n.id].y);});
+    // v0.2.341 (Tyler): the whole galaxy is spread out, so it reads as a solar system with room to breathe
+    // instead of a cluster. Scaling the finished layout keeps every angle, the four quarters and the spacing
+    // rules exactly as they were: it is the same map with more space in it.
+    const SPREAD=1.5;
+    NODES.forEach(n=>{n.x=Math.round(P[n.id].x*SPREAD);n.y=Math.round(P[n.id].y*SPREAD);});
   }
 
   // ── relax: push apart anything that overlaps; springs keep links near their length and nodes near their spot ──

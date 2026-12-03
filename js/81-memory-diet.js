@@ -17,12 +17,27 @@
     pending=0;last=performance.now();
     const open=modal.classList.contains('open'),in3d=modal.classList.contains('st-3d');
     const els=modal.querySelectorAll('.st-node,.st-branch-label');
-    if(!open||!in3d||typeof stAnchor!=='function'){els.forEach(e=>{if(e._cull){e._cull=false;e.classList.remove('st-cull');}});return;}
+    const links=modal.querySelectorAll('.st-link');
+    const clear=()=>{els.forEach(e=>{if(e._cull){e._cull=false;e.classList.remove('st-cull');}});
+      links.forEach(p=>{if(p._cull){p._cull=false;p.classList.remove('st-cull');}});};
+    if(!open||!in3d||typeof stAnchor!=='function'){clear();return;}
     const W=cv.clientWidth,H=cv.clientHeight,s=stScale||1,a=stAnchor(cv),tx=(a.x-stPanX)/s,ty=(a.y-stPanY)/s;
-    const R=Math.max(W,H)*1.3/s+140,list=[];   // map units: the window is about W/s by H/s; the tilted far side reaches further
-    els.forEach(e=>{if(e._mx==null){if(!e.offsetWidth)return;e._mx=e.offsetLeft+e.offsetWidth/2;e._my=e.offsetTop+e.offsetHeight/2;}list.push([Math.hypot(e._mx-tx,e._my-ty),e]);});
+    // v0.2.341: with the galaxy spread out, the cut is a rectangle round the camera instead of a circle, so the same
+    // screen keeps far fewer bubbles (and their pictures) alive.
+    const hw=Math.max(W,H)*1.05/s/2+150, hh=Math.max(W,H)*1.05/s/2+150;
+    const outside=(x,y)=>Math.abs(x-tx)>hw||Math.abs(y-ty)>hh;
+    const list=[];
+    els.forEach(e=>{if(e._mx==null){if(!e.offsetWidth)return;e._mx=e.offsetLeft+e.offsetWidth/2;e._my=e.offsetTop+e.offsetHeight/2;}
+      list.push([Math.abs(e._mx-tx)+Math.abs(e._my-ty),e]);});
     list.sort((p,q)=>p[0]-q[0]);
-    list.forEach(([d,e],i)=>{const hide=d>R||i>=CAP;if(hide!==!!e._cull){e._cull=hide;e.classList.toggle('st-cull',hide);}});
+    list.forEach(([d,e],i)=>{const hide=outside(e._mx,e._my)||i>=CAP;if(hide!==!!e._cull){e._cull=hide;e.classList.toggle('st-cull',hide);}});
+    // a line is only drawn when at least one end is in view
+    links.forEach(p=>{
+      const A=SKILL_MAP[p.dataset.a],Bb=SKILL_MAP[p.dataset.b];
+      let hide=false;
+      if(A&&Bb)hide=outside(A.x,A.y)&&outside(Bb.x,Bb.y);
+      if(hide!==!!p._cull){p._cull=hide;p.classList.toggle('st-cull',hide);}
+    });
   }
   window.stCull=cull;
   // run after every camera move, at most ~8 times a second, and once more when it settles

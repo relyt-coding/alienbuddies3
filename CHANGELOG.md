@@ -2,6 +2,11 @@
 
 Newest first. Maintained by sync-alienbuddies.ps1.
 
+## v0.2.341 - 2026-12-02 18:56
+- The galaxy is spread out half as wide again, so the paths breathe and it reads like a solar system instead of a cluster. Every quarter and every gap is exactly as it was, just with more room.
+- Only what is near the camera is drawn now. Far bubbles (and their pictures) are skipped, and a line is only drawn when at least one of its ends is in view, so the extra size costs nothing. Pan or zoom and the rest fills in.
+- Zoom out (the slider, the minus button, or the mouse wheel) to see more of the system at once.
+
 ## v0.2.340 - 2026-12-02 18:50
 - Every sound on the map is an alien buddy now. The bubble shows the character who brings that sound, and it is the SAME character on every save and every device, so you learn them like a cast. The four starting pad sounds (hi-hat, kick, snare, trap kick) have no buddy yet, on purpose.
 - Tap a sound bubble and you go straight to that buddy on a pedestal under a spotlight, with its sound and what it is made of. Any key, or a tap on the buddy, plays the sound again, so you can hammer it as fast as you like. Escape or CLOSE steps back to the map.

@@ -2,6 +2,11 @@
 
 Newest first. Maintained by sync-alienbuddies.ps1.
 
+## v0.2.338 - 2026-12-02 18:28
+- The skill tree bubbles are little round windows now instead of a small sticker on a black dot. Every picture is painted edge to edge: a depth of the path's own colour (gold for the Musical Toolkit, violet for the Planet Atlas, ember for the Minigames, ice for Alien Evolution), a scatter of stars, a faint tilted orbit, the picture sitting in it, a rim light and a soft shade round the edge.
+- Each bubble gets its own layout of stars and its own orbit tilt, so a row of pads or tracks no longer looks like the same stamp repeated.
+- The pixelated edge is gone, so the pictures are smooth at any zoom.
+
 ## v0.2.337 - 2026-12-02 17:20
 - The antennae spin with your new buddy in the hatch animation. They were pinned at their landing angle for the whole spin, which is what made it look glued on.
 

@@ -3287,9 +3287,12 @@ body.stats-open #gemRing{display:none !important;}
 .fs-footer{color:#4e8f6b !important;letter-spacing:.3em !important;text-shadow:0 0 12px rgba(0,0,0,.9);}
 
 /* ─── SKILL TREE PICTURES (v0.2.288) ─── */
-.st-ico{display:block;width:64%;height:64%;background-repeat:no-repeat;background-position:center;background-size:contain;image-rendering:pixelated;pointer-events:none;}
-.st-node.center .st-ico{width:62%;height:62%;}
-.st-node.hub .st-ico{width:58%;height:58%;}
+/* v0.2.335 (Tyler): the bubble picture is a full-bleed round scene now, not a little sticker floating in the
+   middle. The art is painted edge to edge by js/99b, so it fills the whole bubble. */
+.st-ico{display:block;width:100%;height:100%;background-repeat:no-repeat;background-position:center;background-size:cover;
+  border-radius:50%;pointer-events:none;}
+.st-node.center .st-ico{width:100%;height:100%;}
+.st-node.hub .st-ico{width:100%;height:100%;}
 /* suns, stars and planets are drawn as lit spheres - no picture on top */
 .st-node.st-sun .st-ico,.st-node.st-star .st-ico,.st-node.st-planet .st-ico{display:none;}
 .st-node.st-world .st-ico{opacity:.94;}

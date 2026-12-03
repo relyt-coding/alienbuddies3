@@ -376,19 +376,79 @@
   for(let n=1;n<=7;n++)MAP['party_lvl_'+n]='disco';
   // v0.2.296: the sequencer upgrades
   for(let n=1;n<=5;n++)MAP['sf_lvl_'+n]='steps';
+  // ══════════════════════════════════════════════
+  //  v0.2.335 (Tyler): every bubble is a little round WINDOW now, not a sticker on a black dot.
+  //  The picture is drawn edge to edge: a branch-coloured depth, a scatter of stars, a faint orbit ring, the
+  //  pictogram sitting in it, a rim light and a soft vignette. A hash of the node id picks the star layout, the
+  //  ring tilt and where the shine falls, so two bubbles in the same family never look like the same stamp.
+  // ══════════════════════════════════════════════
+  const PAL={
+    points:   ['#2a1c00','#ffcc00','#6b4a00'],
+    planets:  ['#200a33','#aa66ff','#3d1560'],
+    minigames:['#2a0c04','#ff6644','#6b2410'],
+    aliens:   ['#04211b','#44eebb','#0a4f3e'],
+    center:   ['#08152e','#44aaff','#0f2c55'],
+    none:     ['#12121f','#8899cc','#1d1d33']
+  };
+  const hashStr=s=>{let h=2166136261;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619);}return (h>>>0);};
+  const rgbOf=h=>[parseInt(h.slice(1,3),16),parseInt(h.slice(3,5),16),parseInt(h.slice(5,7),16)];
+  const mixCol=(a,b,k)=>{const A=rgbOf(a),B=rgbOf(b);return 'rgb('+A.map((v,i)=>Math.round(v+(B[i]-v)*k)).join(',')+')';};
+  function scene(id,g){
+    const node=(typeof SKILL_MAP!=='undefined'&&SKILL_MAP)?SKILL_MAP[id]:null;
+    const br=node&&node.branch?node.branch:'none';
+    const pal=PAL[br]||PAL.none,h=hashStr(String(id));
+    // the depth: deep at the rim, bright toward the upper left
+    const bg=g.createRadialGradient(36,32,3,52,54,66);
+    bg.addColorStop(0,pal[1]);bg.addColorStop(.34,mixCol(pal[0],pal[1],.35));bg.addColorStop(1,pal[2]);
+    g.fillStyle=bg;g.beginPath();g.arc(50,50,50,0,TAU);g.fill();
+    // stars: the hash decides where they sit and how big
+    g.save();g.beginPath();g.arc(50,50,50,0,TAU);g.clip();
+    for(let i=0;i<11;i++){
+      const a=((h>>>(i*3))%360)*Math.PI/180,r=6+((h>>>(i*2+5))%40);
+      const x=50+Math.cos(a)*r,y=50+Math.sin(a)*r*.92,s=.6+((h>>>(i+7))%10)/9;
+      g.globalAlpha=.25+.55*((h>>>(i+2))%10)/9;
+      g.fillStyle='#ffffff';g.beginPath();g.arc(x,y,s,0,TAU);g.fill();
+    }
+    g.globalAlpha=1;
+    // one faint orbit, tilted by the hash
+    g.save();g.translate(50,50);g.rotate((h%80)/80*.9-.45);
+    g.strokeStyle='rgba(255,255,255,.16)';g.lineWidth=1.2;
+    g.beginPath();g.ellipse(0,0,30,11,0,0,TAU);g.stroke();
+    const oa=((h>>>9)%360)*Math.PI/180;
+    g.fillStyle='rgba(255,255,255,.9)';g.beginPath();g.arc(Math.cos(oa)*30,Math.sin(oa)*11,1.9,0,TAU);g.fill();
+    g.restore();
+    // soft light from the top left
+    const sh=g.createRadialGradient(34,26,2,34,26,44);
+    sh.addColorStop(0,'rgba(255,255,255,.30)');sh.addColorStop(1,'rgba(255,255,255,0)');
+    g.fillStyle=sh;g.fillRect(0,0,100,100);
+    g.restore();
+  }
   window.stIconURL=function(id){
     const key=MAP[id]||'i:star';
-    if(cache[key])return cache[key];
+    const node=(typeof SKILL_MAP!=='undefined'&&SKILL_MAP)?SKILL_MAP[id]:null;
+    // v0.2.335: three star layouts per picture, picked by the node's own hash, so a row of pads or tracks does not
+    // look like the same stamp repeated. (More than three would cost too much memory on a phone.)
+    const ck=key+'|'+(node&&node.branch?node.branch:'none')+'|'+(hashStr(String(id))%3);
+    if(cache[ck])return cache[ck];
     const S=128,cv=document.createElement('canvas');cv.width=cv.height=S;
     const g=cv.getContext('2d');g.scale(S/100,S/100);
+    scene(id,g);
+    // the pictogram sits in the window, a touch high so it clears the rim
+    g.save();g.translate(50,47);g.scale(.80,.80);g.translate(-50,-50);
     if(key.slice(0,2)==='i:'){
       const sp=(typeof window.matchIconSprite==='function')?window.matchIconSprite(key.slice(2),S):null;
-      if(sp){g.imageSmoothingEnabled=false;g.drawImage(sp,0,0,100,100);}
-      else{ART.note(g);}
+      if(sp)g.drawImage(sp,0,0,100,100);
+      else ART.note(g);
     }else{
       (ART[key]||ART.note)(g);
     }
-    return cache[key]=cv.toDataURL('image/png');
+    g.restore();
+    // rim light + vignette, so the bubble still reads as a round button
+    const rim=g.createRadialGradient(50,50,34,50,50,50);
+    rim.addColorStop(0,'rgba(0,0,0,0)');rim.addColorStop(1,'rgba(0,0,0,.45)');
+    g.fillStyle=rim;g.beginPath();g.arc(50,50,50,0,TAU);g.fill();
+    g.strokeStyle='rgba(255,255,255,.16)';g.lineWidth=1.4;g.beginPath();g.arc(50,50,48.6,0,TAU);g.stroke();
+    return cache[ck]=cv.toDataURL('image/png');
   };
   window.stIconKeys=function(){return Object.keys(MAP);};
 })();

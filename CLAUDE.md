@@ -1,8 +1,8 @@
 # Alien Buddies: notes for building
 
 <!-- ship:auto:start -->
-- Version: 0.2.337 · shipped 2026-12-02
-- Last change: The antennae spin with your new buddy in the hatch animation. They were…
+- Version: 0.2.338 · shipped 2026-12-02
+- Last change: The skill tree bubbles are little round windows now instead of a small…
 <!-- ship:auto:end -->
 
 **In flight / next:** the Vault is EMPTY on purpose — Tyler is writing the entries and their recall questions himself in the

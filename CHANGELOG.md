@@ -1,6 +1,13 @@
-﻿# Changelog
+# Changelog
 
 Newest first. Maintained by sync-alienbuddies.ps1.
+
+## v0.2.348 - 2026-12-03 03:10
+- Space hatches the next buddy again. Two things ate the press: a locked matching card in the Bunker, and the Bunker's own arrow-key ring (its first press only lit the ring up). Space and Enter now hatch straight away when you can afford the egg.
+- The dot colours run light blue, then the darker blue, then purple, then the rest of the spectrum. Trap kick is back to its original red.
+- The four Quad Suns on the Explore the Galaxies card sit still now, each lit from a different side (top left, top right, bottom left, bottom right) so they read as four separate worlds.
+- THE COCKPIT has proper art: every game in it has a drawn picture instead of an emoji, the "WIN ALIEN GEMS" sign is gone, and the rows are even and readable.
+- The side tab says COCKPIT while you are in the cockpit, there is a green BUNKER switch at the bottom of the cockpit, and the Bunker's bottom button is a COCKPIT button, so the two panels are one click apart.
 
 ## v0.2.347 - 2026-12-03 02:38
 - The minigame cockpit on a computer is a panel now, in the Bunker's column, with the drum page still beside it. It used to open as a window over the middle of the game. BACK puts the Bunker back.
@@ -96,8 +103,8 @@ Newest first. Maintained by sync-alienbuddies.ps1.
 - The drum screen's outline now FINISHES at the Vault. Once the Vault is in, the little corner fusebox goes away for good and the Vault's book takes that corner (just under the gem count), where it stays.
 - Everything after the Vault (the later party styles, 64 steps, tracks 6-10) is bought on the skill tree now, the same prices as before, through the same purchase code.
 - The ACCOUNT button opens when all four Quad Suns are lit (it used to need the old wifi step).
-- **The Musical branch reads like the drum itself now:** DRUM PAD (big bubble) â†’ 2nd to 8th pad, then SEQUENCER (big bubble) â†’ BPM, ARRANGEMENT, SONG, 32 STEPS, 64 STEPS, SEQUENCER DOTS, then BUDDY KEYS â†’ the **new keys effect rack** â†’ the rest of the music tools. The sequencer features can be bought in that order now (arrangement no longer waits for 32 steps).
-- **The keys effect rack** is five new bubbles after Buddy Keys â€” REVERB, ECHO, CHORUS, FILTER and TREMOLO â€” and they are audible: every key note runs through one shared chain, so the keyboard stops being a dry beep. With none bought it sounds exactly as before.
+- **The Musical branch reads like the drum itself now:** DRUM PAD (big bubble) → 2nd to 8th pad, then SEQUENCER (big bubble) → BPM, ARRANGEMENT, SONG, 32 STEPS, 64 STEPS, SEQUENCER DOTS, then BUDDY KEYS → the **new keys effect rack** → the rest of the music tools. The sequencer features can be bought in that order now (arrangement no longer waits for 32 steps).
+- **The keys effect rack** is five new bubbles after Buddy Keys — REVERB, ECHO, CHORUS, FILTER and TREMOLO — and they are audible: every key note runs through one shared chain, so the keyboard stops being a dry beep. With none bought it sounds exactly as before.
 - **Alien Party** is the first bubble on Quad Sun IV, and the six styles now split off it so they can be taken in any order.
 - **The buddy voices** moved to the Quad Sun II side, after the first continent, with the rest of the sounds you found.
 - Quad Sun III starts with the two games you already have (the Matching Game and Planet Hop on Luna) and the Minigame Cockpit is the third bubble.
@@ -137,7 +144,7 @@ Newest first. Maintained by sync-alienbuddies.ps1.
 - Their size still tells you which is nearest, and they still pass at different speeds, so the depth is still there without the smudge.
 
 ## v0.2.320 - 2026-12-01 11:41
-- The Explore panel has its own zoom now: a âˆ’ and a + next to FULL SCREEN. Before this the zoom controls stayed behind in the full-screen tree, so the only way to see more of the map was to leave the panel.
+- The Explore panel has its own zoom now: a − and a + next to FULL SCREEN. Before this the zoom controls stayed behind in the full-screen tree, so the only way to see more of the map was to leave the panel.
 - The panel opens about a fifth closer than it used to, so the bubbles are big enough to read and tap without going full screen first.
 - Panning and buying work the same as always in the panel: drag to move around, tap a bubble for its card.
 
@@ -197,7 +204,7 @@ Newest first. Maintained by sync-alienbuddies.ps1.
 - The alien party and buddy keys do not get a card. They already have their own show when they arrive, and a card on top would just be in the way.
 
 ## v0.2.310 - 2026-12-01 06:17
-- TALL VIEW. It is in the VIEW menu by the sequencer, and in Settings â–¸ VIEW, and it only appears once you have 6 tracks.
+- TALL VIEW. It is in the VIEW menu by the sequencer, and in Settings ▸ VIEW, and it only appears once you have 6 tracks.
 - Switch it on and the sequencer takes the height: all ten tracks fit on screen at once, the drum pads shrink to one row of four, and the score and dot trackers go compact.
 - Switch it off and everything is exactly as it was. It remembers which you picked.
 - The old rule that only shows three and a half tracks and hides the rest behind a scroll steps aside while TALL VIEW is on.
@@ -317,8 +324,8 @@ Newest first. Maintained by sync-alienbuddies.ps1.
 - Three dots: the drum pad cards lost their long dashes, and so did the Vault wording around them. Same words, cleaner punctuation.
 
 ## v0.2.290 - 2026-11-30 20:55
-- DRUM PADS in the Vault opens on a new reading chapter: DRUM PADS 101, three cards you swipe through (or use the arrows). What a drum pad is, how it knows how hard you hit it, and why real pad controllers are a square of four by four. No quiz â€” reading is the reward.
-- Every card you read for the first time is a permanent Ã—1.02 tap boost, and the tabs keep count (0 / 3 READ).
+- DRUM PADS in the Vault opens on a new reading chapter: DRUM PADS 101, three cards you swipe through (or use the arrows). What a drum pad is, how it knows how hard you hit it, and why real pad controllers are a square of four by four. No quiz — reading is the reward.
+- Every card you read for the first time is a permanent ×1.02 tap boost, and the tabs keep count (0 / 3 READ).
 - The same three cards are three new bubbles at the start of the MUSICAL TOOLKIT branch, up and to the right of the Tuning Fork, so the tree and the Vault now show the same thing. Each one carries its card's picture.
 - The four old single drum-pad lessons are gone from that tab, replaced by the chapter.
 
@@ -327,13 +334,13 @@ Newest first. Maintained by sync-alienbuddies.ps1.
 - The arrow ring is still there, it just waits for an actual arrow key now. The same goes for the VOX, AUTO and ROLL views, which sit on the same screen.
 
 ## v0.2.288 - 2026-11-30 18:58
-- Every bubble in the galaxy shows a drawn picture now instead of an emoji. Where the matching game already had the right picture it uses that one â€” rocket, flying saucer, gem, DNA, moon, star, galaxy, satellite, flask â€” and everything else has a new picture drawn in the same style: bells, drums, a singing bowl, shells, leaves, a wave, a log, a crown, a trophy, a snowflake, a volcano, the worm and the rest.
+- Every bubble in the galaxy shows a drawn picture now instead of an emoji. Where the matching game already had the right picture it uses that one — rocket, flying saucer, gem, DNA, moon, star, galaxy, satellite, flask — and everything else has a new picture drawn in the same style: bells, drums, a singing bowl, shells, leaves, a wave, a log, a crown, a trophy, a snowflake, a volcano, the worm and the rest.
 - The card that opens when you tap a node shows the same picture at the top.
 
 ## v0.2.287 - 2026-11-30 11:30
 - The crystal room opens again when you finish a world's last level. It was appearing behind the Planet Hop screen all along, so the level just sat there until you closed it.
 - The crater you dive into reads as a hole now: it has a lit rim and a purple glow at the bottom instead of a plain black slab.
-- Skill cards keep up with your gems. The buy button used to freeze at the count it opened with, so you had to close and reopen the card once the counter caught up â€” it now updates as the gems come in.
+- Skill cards keep up with your gems. The buy button used to freeze at the count it opened with, so you had to close and reopen the card once the counter caught up — it now updates as the gems come in.
 - The GAMES button in the Bunker has been redrawn: a rocket badge, GAMES with COCKPIT under it, and a chevron.
 
 ## v0.2.286 - 2026-11-30 10:52
@@ -352,18 +359,18 @@ Newest first. Maintained by sync-alienbuddies.ps1.
 
 ## v0.2.282 - 2026-11-30 09:45
 - The Bunker is on the keyboard: the arrows walk the 99 cells (up and down a full row), SPACE or ENTER opens the buddy under the ring, SHIFT + LEFT/RIGHT switches to your previous or next bunker, and ESC lets go.
-- The Buddy Designer answers the keyboard too â€” arrows ring its tabs, swatches and options, SPACE picks one, LEFT/RIGHT moves a slider. The Cockpit already worked this way (arrows over its cards, SPACE opens one).
+- The Buddy Designer answers the keyboard too — arrows ring its tabs, swatches and options, SPACE picks one, LEFT/RIGHT moves a slider. The Cockpit already worked this way (arrows over its cards, SPACE opens one).
 - Swiping between pages puts the KNOWLEDGE VAULT to the LEFT of the minigame Cockpit now.
 
 ## v0.2.281 - 2026-11-30 09:20
-- CTRL (a quick tap of either one) switches the instrument between DRUMS and KEYS â€” the same switch the DRUMS | KEYS buttons use, so your sound and labels follow.
+- CTRL (a quick tap of either one) switches the instrument between DRUMS and KEYS — the same switch the DRUMS | KEYS buttons use, so your sound and labels follow.
 - The sequencer works on the keyboard: arrows walk a glowing ring over the steps, SPACE (or ENTER) lights or clears a step, SHIFT + SPACE plays that track's sound, SHIFT + LEFT/RIGHT jumps a beat and CTRL + LEFT/RIGHT a bar, P starts or stops the loop, and ESC lets go.
 
 ## v0.2.280 - 2026-11-29 23:23
 - The four Quad Suns sit still on their docking rings until you own all four. Buy the last one and they begin their slow glide around the core.
 
 ## v0.2.279 - 2026-11-29 20:04
-- Fixed the 3D skill tree going flat and then crashing Safari. Every node was running its own endless bobbing animation at the same time as being turned to face you, and Safari cannot do both: it dropped the whole galaxy flat and then the tab died. In 3D the bubbles now hold still â€” the flat map still bobs.
+- Fixed the 3D skill tree going flat and then crashing Safari. Every node was running its own endless bobbing animation at the same time as being turned to face you, and Safari cannot do both: it dropped the whole galaxy flat and then the tab died. In 3D the bubbles now hold still — the flat map still bobs.
 - The rest of the 3D view got much cheaper too: the camera only turns the nodes a few times a second instead of every frame, the suns glide at a gentler update rate, and the big orbit ring no longer spins or glows its shadow.
 - On a phone the 3D view now opens a little closer in, so the names under the planets are readable instead of a grey smear.
 
@@ -376,7 +383,7 @@ Newest first. Maintained by sync-alienbuddies.ps1.
 - Effects work on the keyboard. In the EFFECTS window, the musical-key window, the VOX / AUTO / ROLL sequencer views and the chop editor: the arrow keys walk a glowing ring over whatever is on screen, SPACE or ENTER presses it (open a section, flip a switch, choose a value), LEFT / RIGHT moves a slider (SHIFT for a big step, CTRL for a fine one) and ESC closes the panel through its own close button.
 
 ## v0.2.276 - 2026-11-29 00:35
-- "WHAT'S YOUR NAME?" works on the keyboard and a controller: the arrows pick the name box, OK or LATER, SPACE starts typing, and SPACE again accepts the name â€” or, with nothing typed, lets the card slide away. ENTER does the same and ESC closes.
+- "WHAT'S YOUR NAME?" works on the keyboard and a controller: the arrows pick the name box, OK or LATER, SPACE starts typing, and SPACE again accepts the name — or, with nothing typed, lets the card slide away. ENTER does the same and ESC closes.
 - SPACE activates Planet Hop while it is still locked but you can afford it (it buys the unlock and opens the levels), as well as when a level is waiting.
 - A pause card can no longer be left sitting over the next Planet Hop run.
 
@@ -387,24 +394,24 @@ Newest first. Maintained by sync-alienbuddies.ps1.
 
 ## v0.2.274 - 2026-11-28 23:55
 - Stalactites hang straight down from the cave roof and are actually joined to it now (they used to lean with the curve of the planet and could float a little under the roof).
-- More varied skylines: background landmarks mix from the whole set instead of the same three per level, some are mirrored, slightly different sizes, pushed further back and spaced out more, plus a new boulder cluster â€” so the arch is no longer everywhere.
-- The crystal vault is a room now: you teleport into a vault full of giant crystals in your crystal's colour, and take a shard of it for yourself. "TOO HARD TO BREAK Â· TAKE A SHARD".
+- More varied skylines: background landmarks mix from the whole set instead of the same three per level, some are mirrored, slightly different sizes, pushed further back and spaced out more, plus a new boulder cluster — so the arch is no longer everywhere.
+- The crystal vault is a room now: you teleport into a vault full of giant crystals in your crystal's colour, and take a shard of it for yourself. "TOO HARD TO BREAK · TAKE A SHARD".
 
 ## v0.2.273 - 2026-11-28 23:31
-- The crystal room opens the moment a world's portal or cave exit finishes (it used to arrive after a long pause), and the crystal is not banked until you TAKE it â€” walk in, take the crystal, then the level results.
-- Crystals you have won now sit right under PLANET HOP in the Bunker (â—† LUNA Ã—1.5 â€¦), until the crystal hall takes over later.
-- Pits no longer sparkle â€” the little stars inside the hole are gone, leaving just a faint glow deep down.
+- The crystal room opens the moment a world's portal or cave exit finishes (it used to arrive after a long pause), and the crystal is not banked until you TAKE it — walk in, take the crystal, then the level results.
+- Crystals you have won now sit right under PLANET HOP in the Bunker (◆ LUNA ×1.5 …), until the crystal hall takes over later.
+- Pits no longer sparkle — the little stars inside the hole are gone, leaving just a faint glow deep down.
 - The mouth of the last cave is smoother where it cuts the ground, stalactites are fewer and properly tapered instead of flat triangles, and there are rare dark foreground shapes at the edges of the run for some depth.
 
 ## v0.2.272 - 2026-11-28 23:02
-- SPACE is the game's again. The Fusebox sidebar on a computer used to answer the arrow keys all the time, so it quietly picked a card in the background and then swallowed SPACE â€” pressing SPACE looked like it did nothing (or clicked the wrong card). Now the sidebar only takes the keyboard while the pointer is actually over it, and it hands SPACE straight back after one press; the Vault window and the buddy card also stop it listening.
+- SPACE is the game's again. The Fusebox sidebar on a computer used to answer the arrow keys all the time, so it quietly picked a card in the background and then swallowed SPACE — pressing SPACE looked like it did nothing (or clicked the wrong card). Now the sidebar only takes the keyboard while the pointer is actually over it, and it hands SPACE straight back after one press; the Vault window and the buddy card also stop it listening.
 - No more egg streaking in from the top-left corner before a hatch: the little egg only flies up into the hatch card when it is really on screen, and if it isn't, the card simply opens.
 
 ## v0.2.271 - 2026-11-28 22:44
 - Planet Hop can be paused: P or ESC freezes the run exactly where it is (music and all), and the pause card lets you RESUME (P / ESC), go to LEVEL SELECT (L) or leave for the SPACESHIP (SHIFT).
-- Your jump is the kick now. Where a level asks you to jump, the song leaves its own kick out, so you hear one kick instead of two a few milliseconds apart â€” a clean run sounds like the beat, and a missed jump is a hole in it.
+- Your jump is the kick now. Where a level asks you to jump, the song leaves its own kick out, so you hear one kick instead of two a few milliseconds apart — a clean run sounds like the beat, and a missed jump is a hole in it.
 - The cave you drop into at the end of a level is a proper cave mouth: wider, smooth, opening out as it goes down, with no spiky rocks on the rim.
-- Holes are wider and open out with depth too, instead of pinching to a slot â€” they look like something you would not want to fall into. (The spot where you actually fall stays exactly where it was, so no jump gets harder.)
+- Holes are wider and open out with depth too, instead of pinching to a slot — they look like something you would not want to fall into. (The spot where you actually fall stays exactly where it was, so no jump gets harder.)
 - SPACE now starts Planet Hop when it has a level you have not cleared yet, one step before the matching game.
 
 ## v0.2.270 - 2026-11-28 21:58
@@ -413,10 +420,10 @@ Newest first. Maintained by sync-alienbuddies.ps1.
 - A buddy is never drawn at a broken size: if a screen ever works one out wrong, it now draws nothing for that frame instead of throwing.
 
 ## v0.2.269 - 2026-11-28 21:38
-- Fixed the frozen hatch: on a busy computer the first frame after the egg cracked could be drawn with a negative buddy size, which crashed the canvas half way through the picture â€” the buddy never appeared and the scene sat still behind the buttons. The frame timing and the sprite size are both clamped now, and a bad size can no longer break the drawing at all.
+- Fixed the frozen hatch: on a busy computer the first frame after the egg cracked could be drawn with a negative buddy size, which crashed the canvas half way through the picture — the buddy never appeared and the scene sat still behind the buttons. The frame timing and the sprite size are both clamped now, and a bad size can no longer break the drawing at all.
 
 ## v0.2.268 - 2026-11-28 21:20
-- Naming a buddy on a keyboard is a straight line now: LEFT and RIGHT move the caret inside the name box (and stay put when it is empty), UP and DOWN step out of the box onto NAME FOR ME Â· SAVE Â· CLEAR, UP from that line drops you back into typing, and DOWN carries on to the â€¹ â€º arrows. Anything you pick gets the usual glowing ring.
+- Naming a buddy on a keyboard is a straight line now: LEFT and RIGHT move the caret inside the name box (and stay put when it is empty), UP and DOWN step out of the box onto NAME FOR ME · SAVE · CLEAR, UP from that line drops you back into typing, and DOWN carries on to the ‹ › arrows. Anything you pick gets the usual glowing ring.
 - The BUNKER and FUSEBOX tabs down the sides hide themselves while the buddy card is open, so nothing behind the card can be seen or tapped.
 
 ## v0.2.267 - 2026-11-28 21:12
@@ -427,16 +434,16 @@ Newest first. Maintained by sync-alienbuddies.ps1.
 - The Knowledge Vault's lessons are being rewritten by hand, so its tabs are empty again for now.
 
 ## v0.2.265 - 2026-11-28 20:43
-- A pad you have not bought yet no longer answers its key on the keyboard: before this, pressing the key for a later pad opened its sound list, so you could pick a sound for a pad that was not there yet. That key now does nothing until you own the pad â€” the next pad's key still buys it.
+- A pad you have not bought yet no longer answers its key on the keyboard: before this, pressing the key for a later pad opened its sound list, so you could pick a sound for a pad that was not there yet. That key now does nothing until you own the pad — the next pad's key still buys it.
 
 ## v0.2.264 - 2026-11-28 20:19
 - The Knowledge Vault is full: 344 lessons, music words and skill-tree facts across its nine tabs, from Game Basics and Alien Buddies up to 160 Music Words.
-- Every one of them asks you a short question after you have read it â€” get it right and half the price comes back, the card gets a star and the tab's ring fills a little. Finish a tab for the badge and its bigger boost.
+- Every one of them asks you a short question after you have read it — get it right and half the price comes back, the card gets a star and the tab's ring fills a little. Finish a tab for the badge and its bigger boost.
 
 ## v0.2.263 - 2026-11-28 19:52
-- The Knowledge Vault teaches now. Buy a lesson, read it, and the same card asks you one short question: answer it right and half the price comes straight back, and the card is stamped as recalled. A wrong answer costs nothing â€” it shows you the right one so you learn it.
-- Every tab has a mastery ring that fills as you recall what is in it, and each card you recall gets a star. Finish a tab and it is marked complete for a badge, one more permanent Ã—1.25 tap boost, and a short sting that climbs a step higher for each of the nine tabs.
-- Music words ask themselves ("Which word meansâ€¦?") out of their own definitions, so every word in the Vault can be recalled too.
+- The Knowledge Vault teaches now. Buy a lesson, read it, and the same card asks you one short question: answer it right and half the price comes straight back, and the card is stamped as recalled. A wrong answer costs nothing — it shows you the right one so you learn it.
+- Every tab has a mastery ring that fills as you recall what is in it, and each card you recall gets a star. Finish a tab and it is marked complete for a badge, one more permanent ×1.25 tap boost, and a short sting that climbs a step higher for each of the nine tabs.
+- Music words ask themselves ("Which word means…?") out of their own definitions, so every word in the Vault can be recalled too.
 - On a computer the Vault's arrow keys pick an answer and Space takes it, so nothing gets answered by accident.
 
 ## v0.2.262 - 2026-11-28 11:06
@@ -446,26 +453,26 @@ Newest first. Maintained by sync-alienbuddies.ps1.
 ## v0.2.261 - 2026-11-28 10:53
 - The Planet Hop bosses got a proper fight: every strike is telegraphed with a ring on the ground that closes exactly as it lands, the boss rears back before each one, and the last half of the fight throws double strikes.
 - Clearer results: the energy bar shows three segments, the fight counts the waves you have dodged, ZAP pulses when it is ready, and the boss's hearts sit over its head.
-- Beating one now has a moment: the boss sinks in a burst of light before the level ends, and each one is announced by name when you reach it â€” FROST SCORPION, MAGMA BLOOM.
+- Beating one now has a moment: the boss sinks in a burst of light before the level ends, and each one is announced by name when you reach it — FROST SCORPION, MAGMA BLOOM.
 
 ## v0.2.260 - 2026-11-28 10:11
 - Two rows left Settings: BACKGROUND HUM (it switches itself off the moment you own the sequencer, and the switch still lives in the soundboard) and INTRO REPLAY (opening your file from the file select plays the intro anyway).
 
 ## v0.2.259 - 2026-11-28 09:48
-- Settings is tidier: it reads in groups now (AUDIO Â· PLAY Â· DISPLAY Â· MORE) with quiet section lines instead of one long column, the small links are three compact chips, and SAVE & EXIT / DONE sit together at the bottom with the version as a footnote.
+- Settings is tidier: it reads in groups now (AUDIO · PLAY · DISPLAY · MORE) with quiet section lines instead of one long column, the small links are three compact chips, and SAVE & EXIT / DONE sit together at the bottom with the version as a footnote.
 - FULLSCREEN only appears on a computer (where it does something), and its button simply says ENTER / EXIT.
 
 ## v0.2.258 - 2026-11-28 09:29
 - The Fusebox works on keys now: arrows walk every card you can buy, Space buys the one you are on.
 - Settings too: arrows walk the rows, Space presses what is in the row (a switch flips, a button clicks) and Left/Right turn the volume slider.
-- Fly your ship by hand in the galaxy map with WASD. Tap a node to hand the controls back to autopilot â€” it flies there again.
+- Fly your ship by hand in the galaxy map with WASD. Tap a node to hand the controls back to autopilot — it flies there again.
 
 ## v0.2.257 - 2026-11-28 09:18
-- The buddy name card works on keys and controllers now: arrows walk âœ•, NAME FOR ME, SAVE, CLEAR, the â€¹ â€º arrows and the letter grid, Space presses, Shift saves and Escape (B on a pad) closes it.
+- The buddy name card works on keys and controllers now: arrows walk ✕, NAME FOR ME, SAVE, CLEAR, the ‹ › arrows and the letter grid, Space presses, Shift saves and Escape (B on a pad) closes it.
 - The file select and the Cockpit got the same treatment: arrows walk the save cards / minigame cards, Space opens the one you are on.
 
 ## v0.2.256 - 2026-11-28 09:11
-- Testing a sound in the pad list now flashes its row â€” a quick green glow â€” whether you press SHIFT or the â–¶ button, so you can see the press landed even with the sound muted.
+- Testing a sound in the pad list now flashes its row — a quick green glow — whether you press SHIFT or the ▶ button, so you can see the press landed even with the sound muted.
 
 ## v0.2.255 - 2026-11-28 09:04
 - In the pad sound list the arrow keys now reach UP to the KEY BIND box: press ENTER (or SHIFT) there to bind a key, then press the key you want. The arrow keys still won't bind themselves (they zoom the timelines).
@@ -473,7 +480,7 @@ Newest first. Maintained by sync-alienbuddies.ps1.
 - Fixed: cancelling a key bind with Escape used to leave the listener running, so the next key you pressed anywhere quietly became that pad's key.
 
 ## v0.2.254 - 2026-11-28 08:00
-- On the hatch screen, SPACE or ENTER is AWESOME and SHIFT is NAME IT, just like before â€” and any arrow key now brings up a glowing choice between the two, so you can step onto NAME IT and press SPACE.
+- On the hatch screen, SPACE or ENTER is AWESOME and SHIFT is NAME IT, just like before — and any arrow key now brings up a glowing choice between the two, so you can step onto NAME IT and press SPACE.
 - A controller can type a buddy's name now: with a pad connected, the name card grows a letter grid you can walk with the d-pad (A types, B deletes, DONE saves), so no phone keyboard is needed.
 
 ## v0.2.253 - 2026-11-28 07:48
@@ -482,25 +489,25 @@ Newest first. Maintained by sync-alienbuddies.ps1.
 
 ## v0.2.252 - 2026-11-28 07:41
 - ENTER now does everything SPACE does: unlocking the next thing, tapping an egg, claiming a Matching Game win, and jumping in Planet Hop and Buddy Race.
-- The selection ring in the pad sound list has no outer halo any more â€” that halo was what got sliced off at the edge of the list. The glow sits inside the row now.
+- The selection ring in the pad sound list has no outer halo any more — that halo was what got sliced off at the edge of the list. The glow sits inside the row now.
 
 ## v0.2.251 - 2026-11-28 07:36
-- The glowing selection ring in the pad sound list no longer gets cut off at the edges of the list â€” it now sits inside the row and rounds off properly. The Vault's ring got the same treatment.
+- The glowing selection ring in the pad sound list no longer gets cut off at the edges of the list — it now sits inside the row and rounds off properly. The Vault's ring got the same treatment.
 
 ## v0.2.250 - 2026-11-28 07:29
-- SHIFT + a drum pad's key now opens that pad's sound list, even when it already has a sound â€” handy for swapping a sound or nudging its volume without leaving the keyboard. The plain key still just plays the pad.
+- SHIFT + a drum pad's key now opens that pad's sound list, even when it already has a sound — handy for swapping a sound or nudging its volume without leaving the keyboard. The plain key still just plays the pad.
 
 ## v0.2.249 - 2026-11-28 07:24
-- The Vault costs 3Ã— more to open: 450 J instead of 150 J.
+- The Vault costs 3× more to open: 450 J instead of 150 J.
 - The Vault works on a keyboard or controller now. Arrow keys walk it and Space presses: it opens with the ring already on BACK, so backing out is one press, then DOWN takes you into the tabs and the lessons.
-- Pressing a drum pad's hotkey when that pad has no sound opens its sound list instead of doing nothing â€” arrows walk the list, Left/Right nudges the volume, Space picks the sound.
+- Pressing a drum pad's hotkey when that pad has no sound opens its sound list instead of doing nothing — arrows walk the list, Left/Right nudges the volume, Space picks the sound.
 
 ## v0.2.248 - 2026-11-28 06:38
-- NEW GAME++ is in: finish a New Game+ run and its own door appears in the Cockpit. Same climb from zero, but timed, and it hands out 3 time-trial crystals graded by how fast you got there â€” a faster replay upgrades them instead of adding more.
+- NEW GAME++ is in: finish a New Game+ run and its own door appears in the Cockpit. Same climb from zero, but timed, and it hands out 3 time-trial crystals graded by how fast you got there — a faster replay upgrades them instead of adding more.
 - Your main file now keeps what a run earned you (its eggs and time-trial result) instead of losing it on the next save.
 
 ## v0.2.247 - 2026-11-28 06:20
-- NEW GAME+ is here: a whole second climb of the game from zero, with the ACTIVATE buttons back as the difficulty and 99 buddies to find again. Your main game is parked and never touched while you play it â€” step between the two whenever you like.
+- NEW GAME+ is here: a whole second climb of the game from zero, with the ACTIVATE buttons back as the difficulty and 99 buddies to find again. Your main game is parked and never touched while you play it — step between the two whenever you like.
 - It lives in the Cockpit, once you have bought the NEW GAME+ node in the skill tree (after Beat Defense). Fill the bunker with 99 buddies in a run and a special egg lands in your main game's Incubator.
 
 ## v0.2.246 - 2026-11-28 05:44
@@ -510,7 +517,7 @@ Newest first. Maintained by sync-alienbuddies.ps1.
 ## v0.2.245 - 2026-11-28 04:06
 - Your ship's wings are swept back with squared-off tips instead of long spikes, the glass dome is a touch bigger, and the hull has one soft panel break and a sheen on the nose.
 - The galaxy map is lighter to open on phones: the ship draws each angle the first time it needs it instead of all 32 at once, only redraws when it actually turns, and quietly falls back to its drawn picture if the 3D one ever fails.
-- You can't fly off the edge of the galaxy any more â€” dragging stops at the map, and turning your phone sideways keeps you looking at the same spot.
+- You can't fly off the edge of the galaxy any more — dragging stops at the map, and turning your phone sideways keeps you looking at the same spot.
 
 ## v0.2.244 - 2026-11-27 17:48
 - Unlocking the Bunker or the Fusebox on a phone no longer flashes the drum pads and then slides over: the cutscene now zooms straight into the new screen and leaves you standing on it.
@@ -519,7 +526,7 @@ Newest first. Maintained by sync-alienbuddies.ps1.
 - The ship got its detail pass: a two-tone hull with panel seams, a teal racing stripe, a row of windows, a glass dome with a little pilot inside, engine glow behind the flame, plus fin tips and wing lights.
 
 ## v0.2.242 - 2026-11-27 08:10
-- Your ship is now a real little 3D model: it turns to face where it is flying, banks into its turns, and shows its tail when it flies away â€” no more flat picture flipping left and right. Same ship, same fins, dome and flame, just solid from every side.
+- Your ship is now a real little 3D model: it turns to face where it is flying, banks into its turns, and shows its tail when it flies away — no more flat picture flipping left and right. Same ship, same fins, dome and flame, just solid from every side.
 
 ## v0.2.241 - 2026-11-27 07:10
 - Planet Hop boss fights: the second half of the last level in Glacia and Magmora is now an arena. You stand at the checkpoint crystal and hop the boss's attacks as they come in on the beat.
@@ -527,32 +534,32 @@ Newest first. Maintained by sync-alienbuddies.ps1.
 - A hit sends you back to the crystal at the arena entrance.
 
 ## v0.2.240 - 2026-11-27 06:20
-- Planet Hop crystals: finishing the last level of a world opens the portal into a crystal room. Your stardust average decides the colour â€” 100% platinum, 90%+ blue, 75%+ green, below that dark â€” and the crystal boosts Alien Gems and energy for good (2Ã— / 3Ã— / 4Ã— at platinum for Luna, Glacia and Magmora, with the lower colours stepping down).
+- Planet Hop crystals: finishing the last level of a world opens the portal into a crystal room. Your stardust average decides the colour — 100% platinum, 90%+ blue, 75%+ green, below that dark — and the crystal boosts Alien Gems and energy for good (2× / 3× / 4× at platinum for Luna, Glacia and Magmora, with the lower colours stepping down).
 - Replay a world with more stardust and its crystal improves.
 - New CRYSTALS hall in the Cockpit: every planet trophy, plus a slot for every matching level, with silhouettes for the ones still waiting.
 
 ## v0.2.239 - 2026-11-27 05:45
-- The Planet Hop level box now shows one world per line â€” LUNA 1â€“3, GLACIA 4â€“7, MAGMORA 8â€“11 â€” so you can always see where you are.
+- The Planet Hop level box now shows one world per line — LUNA 1–3, GLACIA 4–7, MAGMORA 8–11 — so you can always see where you are.
 
 ## v0.2.238 - 2026-11-27 05:20
-- Planet Hop is now 11 levels: Luna 1â€“3, Glacia 4â€“7, Magmora 8â€“11. Old Planet Hop stars are cleared once; everything else you own stays.
+- Planet Hop is now 11 levels: Luna 1–3, Glacia 4–7, Magmora 8–11. Old Planet Hop stars are cleared once; everything else you own stays.
 - The last level of each world now ends at a warp portal, and the results screen points you to the Galaxies for the next world.
-- The giant comet that chased you is gone â€” only the small meteors that fall onto the path remain.
+- The giant comet that chased you is gone — only the small meteors that fall onto the path remain.
 - The old levels' ideas are folded together, so each world teaches more per level instead of stretching it out.
 
 ## v0.2.237 - 2026-11-27 04:10
 - New in the skill tree: LEVEL SELECT (400 gems) puts a SELECT third beside the MATCHING GAME. It lists the levels you have cleared, plus one card showing what still stands in the way of the next level.
-- Replay any cleared level as a TIME TRIAL: the clock starts on your first flip. Beat the par time and you earn a crystal â€” the faster you are, the better the crystal.
+- Replay any cleared level as a TIME TRIAL: the clock starts on your first flip. Beat the par time and you earn a crystal — the faster you are, the better the crystal.
 - Crystals boost your Alien Gems and your energy for good, and they add up as you collect more.
 
 ## v0.2.236 - 2026-11-27 02:40
 - Skill tree prices: Minigame Cockpit is 500 gems (was 3,000), Planet Mantra 1,000 (was 3,000) and Planet Hyphae 2,500 (was 5,000).
-- Skill tree buys are a normal press again â€” no more holding the button down.
+- Skill tree buys are a normal press again — no more holding the button down.
 - Your ship now flies over to circle any node you tap, not just the ones you own.
 - iPhone: the 3D tree hides far bubbles before it draws them and keeps fewer on screen, which should stop the Safari reload when switching to 3D.
 
 ## v0.2.235 - 2026-11-27 02:10
-- Matching Game: the arrow keys now wrap â€” right from the last card goes to the first, and up / down go round the rows.
+- Matching Game: the arrow keys now wrap — right from the last card goes to the first, and up / down go round the rows.
 - Your buddies float over the matching game again unless you turn them off (an old "off" setting no longer sticks).
 - New PAUSE button in the matching game stops the sequencer loop while you play; PLAY starts it again.
 
@@ -582,7 +589,7 @@ Newest first. Maintained by sync-alienbuddies.ps1.
 - Game controllers work: the D-pad or left stick acts like the arrow keys, A acts like Space (unlock the next thing, jump, flip a card) and B acts like Escape.
 
 ## v0.2.227 - 2026-11-26 23:20
-- Clearing Planet Hop level 1 now gives +1.5Ã— Alien Gems (if you already cleared it, you get the extra automatically).
+- Clearing Planet Hop level 1 now gives +1.5× Alien Gems (if you already cleared it, you get the extra automatically).
 - Planet Hop levels keep you busy: open stretches of ground now have a stardust hop on almost every beat, so there's always something to jump for. (Moon jumps and bounce pads still take two beats in the air.)
 - On computers, Planet Hop's camera pulls back so you can see more of the sky and the ground.
 
@@ -615,7 +622,7 @@ Newest first. Maintained by sync-alienbuddies.ps1.
 - The space bar no longer starts the Matching Game before you've hatched your first buddy and the Bunker has opened.
 
 ## v0.2.219 - 2026-11-26 21:45
-- PLANET HOP is now in your Bunker, right under the Matching Game: unlock it for 5 Alien Gems and play levels 1â€“3 straight away. Every win boosts your Alien Gems for good, so it's the place to grind gems. The Minigame Cockpit in the skill tree now opens levels 4â€“5.
+- PLANET HOP is now in your Bunker, right under the Matching Game: unlock it for 5 Alien Gems and play levels 1–3 straight away. Every win boosts your Alien Gems for good, so it's the place to grind gems. The Minigame Cockpit in the skill tree now opens levels 4–5.
 - The Matching Game and Planet Hop buttons are bigger and easier to spot, each with its own drawn icon.
 
 ## v0.2.218 - 2026-11-26 21:35
@@ -644,7 +651,7 @@ Newest first. Maintained by sync-alienbuddies.ps1.
 
 ## v0.2.212 - 2026-11-26 13:30
 - The ACTIVATE button is bigger and easier to spot: it has an energy bar that fills as you save up, and once you can afford it, it turns bright green, glows, pulses and its five dots light up.
-- Your 3rd buddy now costs 100 mJ (it was 50 mJ, the same as your 2nd), so the first eggs go 25 â†’ 50 â†’ 100 mJ.
+- Your 3rd buddy now costs 100 mJ (it was 50 mJ, the same as your 2nd), so the first eggs go 25 → 50 → 100 mJ.
 
 ## v0.2.211 - 2026-11-26 13:25
 - Your buddies sing! When a buddy plays its sound, its mouth opens wide and it does a little squash-and-hop: on the hatch screen, floating around, in its Bunker card and in the Alien Designer.
@@ -670,7 +677,7 @@ Newest first. Maintained by sync-alienbuddies.ps1.
 - Sounds now come from your alien buddies! Every buddy brings one sound when it hatches (your first brings the Clap). It sings it twice when it hatches, and again whenever you tap it: on the hatch screen, floating across the screen (taps on a drum pad still play the pad), in its Bunker card and in the Alien Designer. The Fusebox no longer sells sounds.
 - The Fusebox is now something you earn: after the sequencer, a little fusebox appears next to your energy. Save up 15 J and tap it to flip the switch on.
 - The Bunker, Fusebox and Vault open by themselves the moment you unlock them, and on computers every screen you've unlocked starts open.
-- The ALIEN PARTY is now Ã—2 energy (each party style after it is still Ã—1.5 more).
+- The ALIEN PARTY is now ×2 energy (each party style after it is still ×1.5 more).
 - The disco ball now arrives after the Fusebox, and it no longer covers the dot trackers (on computers it hangs above your energy; on sideways phones it sits to the right of it).
 - Fixed: the Bunker unlock cutscene had no sound.
 - Fixed: on Samsung folding phones (and phones with a big text size), the drum pads could be pushed almost completely off the bottom of the screen. The top of the screen now shrinks to make room, and the pads always fit.
@@ -732,7 +739,7 @@ Newest first. Maintained by sync-alienbuddies.ps1.
 - Every price in the Shop now has a power bar with a percentage, so you can see how close you are to affording it at a glance.
 - After your first buddy hatches, eggs now come one at a time in the top-left corner instead of beside your energy. A new one rolls in after each hatch until you have 10 buddies, then you buy them in the Shop.
 - The PET ALIEN BUDDY card in the Shop now shows the next egg wiggling (it glows when you can afford it), and buying there hatches that same buddy.
-- On computers, the drum pads shrink to fit the window, so a 2Ã—2 grid no longer runs off the bottom of the screen.
+- On computers, the drum pads shrink to fit the window, so a 2×2 grid no longer runs off the bottom of the screen.
 
 ## v0.2.198 - 2026-11-24 00:12
 - You can now always buy your next egg from the drum screen. After your first three buddies, one egg stays beside your energy with the next buddy inside it, at the same price as the Shop.
@@ -763,7 +770,7 @@ Newest first. Maintained by sync-alienbuddies.ps1.
 ## v0.2.191 - 2026-11-19 20:55
 - New drum pads come much sooner: pad 2 costs 0.5 mJ, pad 3 costs 2 mJ, pad 4 costs 2.5 mJ and pad 5 costs 10 mJ. More sounds to play with right from the start.
 - Your second buddy's egg now costs 5 J (was 10 J), and the shaker costs 8 J.
-- Dot rows now climb in Ã—2s to start (Ã—2, Ã—6, Ã—12â€¦) instead of Ã—3s. The DOTS upgrades in the Shop move them to Ã—3s, then Ã—4s, and so on.
+- Dot rows now climb in ×2s to start (×2, ×6, ×12…) instead of ×3s. The DOTS upgrades in the Shop move them to ×3s, then ×4s, and so on.
 - The Knowledge Vault's BACK button is now on the right, in the same spot as the Bunker's, so you can tap twice to get out of both.
 - When your save file reaches 25 J without a name, a little card asks what your name is and names your file. It doesn't stop the music, and LATER closes it.
 
@@ -775,7 +782,7 @@ Newest first. Maintained by sync-alienbuddies.ps1.
 
 ## v0.2.188 - 2026-11-18 22:20
 - EXTRA BUNKERS: once your first bunker is full, the Shop's Tier 3 section sells more bunkers, up to 10 (room for 990 buddies).
-  - Flip between bunkers with the â€¹ â€º arrows at the top of the Bunker, or swipe the bar.
+  - Flip between bunkers with the ‹ › arrows at the top of the Bunker, or swipe the bar.
   - Tap a bunker's name to rename it, and tap the coloured dot to give it a colour theme (Cosmic, Ocean, Sunset, Lava, Ice, Candy, Gold).
   - Tap any buddy and use MOVE TO to sort it into another bunker.
   - Buddies past the first 99 cost a bit more each. They add a smaller energy boost each and still bring their Alien Gems.
@@ -808,7 +815,7 @@ Newest first. Maintained by sync-alienbuddies.ps1.
   - Three heat lamps appear at the top of your Bunker. Slide sideways to see them all.
   - Lamps run on live power: while an egg warms, each lamp takes a slice of the energy your music is making. No music, no heat. A first egg takes about 20 minutes.
   - Eggs only crack once they are fully warm. Then tap one 3 times to hatch it.
-  - Tap a warming egg to open its page: three pads with the egg's own instruments (swap them with âŸ³), and RECORD with a 4-beat count-in that loops 16 steps. Only the egg's sounds play there. The egg keeps its beat.
+  - Tap a warming egg to open its page: three pads with the egg's own instruments (swap them with ⟳), and RECORD with a 4-beat count-in that loops 16 steps. Only the egg's sounds play there. The egg keeps its beat.
 - Hatched buddies are RACERS. They sit in their own row with a little shoe, outside your 99 bunker slots. Tap one to name it and watch it run. Races come in a later update.
 - Filling your bunker (99 aliens) now gives a LIGHT EGG. It hatches a glowing see-through buddy with its own prism trail.
 - Played 0.1 and filled its bunker on this device? Every save file gets the golden 0.1 FOUNDER EGG.
@@ -816,7 +823,7 @@ Newest first. Maintained by sync-alienbuddies.ps1.
 
 ## v0.2.183 - 2026-11-18 18:53
 - ALIEN AWAKENING is here (Alien Evolution path, after Gem Harvester I). Your buddies wake up and leave a glowing trail as they float.
-  - The Alien Party menu gets a TRAILS ON/OFF switch (it works with or without a party) and a SPEED slider from Ã—0.5 to Ã—3. Speed is just for looks: it never changes your energy or gems.
+  - The Alien Party menu gets a TRAILS ON/OFF switch (it works with or without a party) and a SPEED slider from ×0.5 to ×3. Speed is just for looks: it never changes your energy or gems.
   - The Alien Designer gets a TRAIL tab: pick a trail for each buddy, or none.
 - 19 more trails to unlock in a new lane after Alien Awakening: Comet Tail, Moon Dust, Frost Crystals, Fire Wake, Stardust, Bubble Trail, Rainbow Ribbon, Neon Line, Pixel Trail, Paint Drips, Confetti, Hearts, Petal Drift, Lightning Zap, Aurora Veil, Echo, and at the end three that move to your music: Music Notes, Soundwave and Equalizer Bars.
 - New science facts in the Knowledge Vault about comets, snowflakes, soap bubbles, lightning, auroras, sound waves and equalizers.
@@ -841,7 +848,7 @@ Newest first. Maintained by sync-alienbuddies.ps1.
 - Everything costs the same as before compared with a tap, and your saves carry over exactly as they were.
 - Energy units are written in their real letters, so you can tell millijoules (mJ) from megajoules (MJ).
 - Knowledge Vault: new lesson "Joules and Watts". Joules are how much energy you have; watts are how fast it flows.
-- The Quad Sun unlock scenes now show what the suns really give: Ã—1.5 Alien Gems.
+- The Quad Sun unlock scenes now show what the suns really give: ×1.5 Alien Gems.
 
 ## v0.2.179 - 2026-11-16 11:35
 - The galaxy map is a real 3D solar system now. Drag to fly over it, pinch to zoom, and twist two fingers to turn the view (on a computer: right-drag, or Q and E). A new compass shows which way is north; tap it to face north again. The flat map is still there behind the 3D button.
@@ -867,7 +874,7 @@ Newest first. Maintained by sync-alienbuddies.ps1.
 ## v0.2.175 - 2026-11-15 20:35
 - The Knowledge Vault is a grid of boxes, 4 per row. Unlock a box and it opens in a pop-up; tap any box you own to read it again.
 - Cheaper sequencer progress: sequencer track 2 and the sequencer tracker are now 250,000 W each.
-- The Alien Party unlock and every party style now give Ã—1.5 watts, and so do the BPM, 32 steps and 64 steps upgrades.
+- The Alien Party unlock and every party style now give ×1.5 watts, and so do the BPM, 32 steps and 64 steps upgrades.
 - Sound unlocks 3 to 20 are 45% cheaper.
 
 ## v0.2.174 - 2026-11-15 19:43
@@ -917,7 +924,7 @@ Newest first. Maintained by sync-alienbuddies.ps1.
 - The Watts Breakdown only shows what you've unlocked, so it starts simple.
 
 ## v0.2.164 - 2026-11-15 16:26
-- Prices under a million are written out in full: 5,000 W, 100,000 W. Units (MW, GWâ€¦) start at 1 MW.
+- Prices under a million are written out in full: 5,000 W, 100,000 W. Units (MW, GW…) start at 1 MW.
 
 ## v0.2.163 - 2026-11-15 16:23
 - The Watts Breakdown and Alien Gem Math windows got a new look to match the rest of the game, with black-and-white pictures from the matching game instead of emoji.
@@ -928,7 +935,7 @@ Newest first. Maintained by sync-alienbuddies.ps1.
 - Alien Gem Math: tap the gem counter in the Bunker or the Shop to see where your gems come from (also at the bottom of the Watts Breakdown).
 - The PARTY button moved to the top-left corner with a little disco ball. MY ACCOUNT is now in Settings.
 - The DRUMS | KEYS switch is the same size as the buttons next to it.
-- Buddy Keys cost 10Ã— more, and unlocking them plays a little show: your buddies pop onto glowing keys and sing a scale.
+- Buddy Keys cost 10× more, and unlocking them plays a little show: your buddies pop onto glowing keys and sing a scale.
 - The sequencer's dot tracker now has its own 1 MW ACTIVATE button after you buy the sequencer (if you already had it, you keep it).
 
 ## v0.2.161 - 2026-11-15 15:16
@@ -937,7 +944,7 @@ Newest first. Maintained by sync-alienbuddies.ps1.
 - The Vault no longer shows its explanation pop-up when you open it. The ? button has it.
 
 ## v0.2.160 - 2026-11-15 15:10
-- Bigger drum pads early on: once you have 2 or 3 pads, the next ones show as outlines (snare 100 pts, 4th pad 5,000 pts), so the pads sit in a roomy 2Ã—2 grid instead of three small ones in a row. Three in a row only shows if you pick 3 in EDIT PADS.
+- Bigger drum pads early on: once you have 2 or 3 pads, the next ones show as outlines (snare 100 pts, 4th pad 5,000 pts), so the pads sit in a roomy 2×2 grid instead of three small ones in a row. Three in a row only shows if you pick 3 in EDIT PADS.
 - The 4th pad now costs 5,000 points.
 
 ## v0.2.159 - 2026-11-15 15:05
@@ -952,7 +959,7 @@ Newest first. Maintained by sync-alienbuddies.ps1.
 ## v0.2.157 - 2026-11-15 14:40
 - Every time you open a file, the pages come together again: the bunker, drum pads and shop once you've hatched a buddy, or just the drum pads before that.
 - Your buddies float in from off screen as the pages land, instead of already being there.
-- The background groove and its â™ª button are gone. The quiet background hum stays, with its switch in Settings (now called BACKGROUND HUM).
+- The background groove and its ♪ button are gone. The quiet background hum stays, with its switch in Settings (now called BACKGROUND HUM).
 
 ## v0.2.156 - 2026-11-15 14:30
 
@@ -1004,23 +1011,23 @@ Newest first. Maintained by sync-alienbuddies.ps1.
 
 ## v0.2.149 - 2026-11-15 10:40
 
-- The Knowledge Vault is now its own page: from the bunker, swipe right (or tap VAULT). Page order: Cockpit Â· Vault Â· Best Buddy Â· Bunker Â· Home Â· Shop Â· Galaxies. On a computer it still opens as a window.
-- Every lesson, fun fact and music word in the Vault now costs points to unlock, like tips. They only appear once you've unlocked the feature they're about. Each one you unlock is a permanent Ã—1.05 tap boost, and the price goes up a little with every one you own. Tips still give Ã—1.5. Score breakdown shows your Vault boost.
+- The Knowledge Vault is now its own page: from the bunker, swipe right (or tap VAULT). Page order: Cockpit · Vault · Best Buddy · Bunker · Home · Shop · Galaxies. On a computer it still opens as a window.
+- Every lesson, fun fact and music word in the Vault now costs points to unlock, like tips. They only appear once you've unlocked the feature they're about. Each one you unlock is a permanent ×1.05 tap boost, and the price goes up a little with every one you own. Tips still give ×1.5. Score breakdown shows your Vault boost.
 - Phones held upright: BUNKER, SETTINGS, EDIT PADS and SHOP now sit in one row along the bottom where your thumbs are. The top of the screen is just the title.
-- ALIEN PARTY is now a small PARTY button next to the â™ª. Tap it for a menu of your party styles: pick one to start or switch, or END PARTY (holding the button still ends it too).
+- ALIEN PARTY is now a small PARTY button next to the ♪. Tap it for a menu of your party styles: pick one to start or switch, or END PARTY (holding the button still ends it too).
 - Level 3: 30 seconds after you unlock the sequencer, a disco ball lowers in next to your score with the party's price. It fills up as you earn and sparkles when you can afford it. Tap it to unlock the party. The first party now costs 1,000,000 points (was 5,000,000).
 - The SHOP arrow now points down at the SHOP button on the bottom row.
 
 ## v0.2.148 - 2026-11-15 10:00
 
-- Five Knowledge Vault tabs now open with the heart of the skill tree: the Tucana Core opens MUSIC WORDS, Quad Sun I (Planet Atlas) opens SOUNDS & INSTRUMENTS, Quad Sun II (Musical Toolkit) opens EFFECTS & MIXING, Quad Sun III (Minigame Nexus) opens PIANO ROLL and Quad Sun IV (Alien Evolution) opens VOCALS. Locked tabs show a ðŸ”’ and say which node opens them.
+- Five Knowledge Vault tabs now open with the heart of the skill tree: the Tucana Core opens MUSIC WORDS, Quad Sun I (Planet Atlas) opens SOUNDS & INSTRUMENTS, Quad Sun II (Musical Toolkit) opens EFFECTS & MIXING, Quad Sun III (Minigame Nexus) opens PIANO ROLL and Quad Sun IV (Alien Evolution) opens VOCALS. Locked tabs show a 🔒 and say which node opens them.
 - GAME BASICS, ALIEN BUDDIES, DRUM PADS and SEQUENCER are open from the start. Tips inside a locked tab wait until it opens.
 
 ## v0.2.147 - 2026-11-15 09:45
 
 - NEW: the KNOWLEDGE VAULT. The bunker's TIPS button is now VAULT, opening a page with tabs: Game Basics, Alien Buddies, Drum Pads, Sequencer, Piano Roll, Sounds & Instruments, Effects & Mixing, Vocals and Music Words.
-- Tips are sorted into those tabs (same prices, same Ã—1.5 tap boost, any order), and tips 9 and 10 finally have real text (Piano Roll keys, the planet sound filter).
-- LEARN cards: short music lessons that unlock as you play (the drum kit, the backbeat, 16 steps = 1 bar, BPM, the 12 notes, octaves, timbreâ€¦). Every skill-tree fun fact you unlock is filed in its tab too.
+- Tips are sorted into those tabs (same prices, same ×1.5 tap boost, any order), and tips 9 and 10 finally have real text (Piano Roll keys, the planet sound filter).
+- LEARN cards: short music lessons that unlock as you play (the drum kit, the backbeat, 16 steps = 1 bar, BPM, the 12 notes, octaves, timbre…). Every skill-tree fun fact you unlock is filed in its tab too.
 - MUSIC WORDS: a glossary that grows as you unlock pads, the sequencer and skill-tree nodes (34 words to start).
 - New things are tagged NEW, and the VAULT button gets a dot until you've read them. Locked entries aren't named, just counted.
 - Level 1 is the egg: before your first buddy, the sequencer's spot is empty and the egg rolls into the middle of it (bigger). The sequencer teaser now fades in when BUNKER and SHOP appear, so unlocking it feels like level 2.
@@ -1040,8 +1047,8 @@ Newest first. Maintained by sync-alienbuddies.ps1.
 ## v0.2.144 - 2026-11-15 08:32
 
 - NEW: the groove. The background hum now plays on the title screen too (from your first tap there). Once the kick pad is yours, it grows into a groove of soft keys and bass (no drums, those are yours) to jam along with on the drum pads. It plays at 100 BPM; once the sequencer is unlocked it follows its BPM and, while it plays, lands right on its steps. It changes key with you when you pick one in KEY.
-- The â™ª button next to VIEW turns the groove on and off (same switch as GROOVE in Settings and the soundboard, which no longer disappear when the sequencer unlocks). Saves where the hum was switched off automatically when the sequencer unlocked get it back once.
-- NEW: a DRUMS | KEYS switch between VIEW and â™ª (once you own Buddy Keys). The little switch above the pads says DRUMS / KEYS now too.
+- The ♪ button next to VIEW turns the groove on and off (same switch as GROOVE in Settings and the soundboard, which no longer disappear when the sequencer unlocks). Saves where the hum was switched off automatically when the sequencer unlocked get it back once.
+- NEW: a DRUMS | KEYS switch between VIEW and ♪ (once you own Buddy Keys). The little switch above the pads says DRUMS / KEYS now too.
 - ALIEN PARTY: pressing it drops the disco ball in every time. No more STOP or style chip: during a party the button shows the style with a dot per style you own. Tap for the next style (a tap on the last one ends the party), or press and hold to end it straight away.
 - The ALIEN PARTY shop card got a new party look (with a little disco ball) and lines up with PET ALIEN BUDDY beside it.
 - The first 20 instruments in the sound library are half price.
@@ -1064,7 +1071,7 @@ Newest first. Maintained by sync-alienbuddies.ps1.
 
 ## v0.2.141 - 2026-11-14 18:53
 
-- Settings: VIEW is now a single OPEN button, with a line under it saying what's on screen right now (for example TRACKERS Â· SEQUENCER Â· DRUM PADS). It opens a VIEW panel with big, easy-to-tap rows for everything the VIEW button by the sequencer has: trackers, sequencer, pads / keys (drum pads or buddy keys) and step counts with their options. BACK returns to Settings. Both always match.
+- Settings: VIEW is now a single OPEN button, with a line under it saying what's on screen right now (for example TRACKERS · SEQUENCER · DRUM PADS). It opens a VIEW panel with big, easy-to-tap rows for everything the VIEW button by the sequencer has: trackers, sequencer, pads / keys (drum pads or buddy keys) and step counts with their options. BACK returns to Settings. Both always match.
 
 ## v0.2.140 - 2026-11-14 15:25
 
@@ -1092,7 +1099,7 @@ Newest first. Maintained by sync-alienbuddies.ps1.
 - Each planet is now its own little spiral galaxy: its continents circle it like moons, with their sounds curling outward as arms.
 - The map shows your progress: paths you own glow in their branch colour, a dotted line leads to anything you can buy next, and the parts of the galaxy you've explored light up with a soft glow.
 - The 25 accessory puzzles now coil inward like a snail shell, with the last one at the centre.
-- NEW: Planet Timbra, the wood planet (after Hyphae). 5 continents and 25 sounds: Rosewood (marimbas, xylophone, balafon), Bamboo (angklung, stamp tube, rain stick), Oak (slit drum, cajÃ³n, temple block), Ebony (claves, castanets, gÃ¼iro) and Cedar (cedar flute, pan pipe, didgeridoo).
+- NEW: Planet Timbra, the wood planet (after Hyphae). 5 continents and 25 sounds: Rosewood (marimbas, xylophone, balafon), Bamboo (angklung, stamp tube, rain stick), Oak (slit drum, cajón, temple block), Ebony (claves, castanets, güiro) and Cedar (cedar flute, pan pipe, didgeridoo).
 - NEW: Planet Alloy, the steel planet (after Timbra). 5 continents and 25 sounds: Chrome (five steel pans, tenor to bass), Cobalt (tubular bell, glockenspiel, music box), Titan (anvil, oil barrel, spring boing), Nickel (kalimba, agogo, tambourine) and Bronze (gamelan and a big gong).
 - 22 of the new sounds can be played in the piano roll, and all the tuned ones follow your song's KEY. Every new continent has a "Did you know?" fact about its instruments.
 - Holding Explore the Galaxies after it's unlocked now replays exactly the same launch as the first time.
@@ -1104,14 +1111,14 @@ Newest first. Maintained by sync-alienbuddies.ps1.
 - Every other text box (renaming a save, naming patterns and arrangements, BPM, sound search and volumes, the start step, the alien limit, chop and vocal names) also stays put when the keyboard comes up. Boxes low in a list glide up with the list instead of the whole screen lurching.
 - On phones, the Save Pattern and Save Arrangement panels now drop down from the top, so the keyboard never covers them, and the sound picker keeps one height while you search.
 - Explore the Galaxies: once unlocked, a tap opens it, and holding the button replays the launch animation.
-- Shop: the DISMISS button is now a small âœ• in the corner of maxed cards (it turns into a + to bring a card back).
+- Shop: the DISMISS button is now a small ✕ in the corner of maxed cards (it turns into a + to bring a card back).
 
 ## v0.2.136 - 2026-11-13 15:36
 
-- NEW: Buddy Keys (shop, under Drum Pad). Swap your drum pads for an 8-key keyboard with your own buddies sitting on the keys; tap a key and its buddy hops and sings the note. Switch between DRUM PADS and BUDDY KEYS in the VIEW menu (or Settings â†’ View).
-- 10 voices to unlock: Ooh, Aah, Bell, Marimba, Whistle, Chiptune, Robot, Kazoo, Bass and Choir. Each one adds Ã—1.2 to taps.
+- NEW: Buddy Keys (shop, under Drum Pad). Swap your drum pads for an 8-key keyboard with your own buddies sitting on the keys; tap a key and its buddy hops and sings the note. Switch between DRUM PADS and BUDDY KEYS in the VIEW menu (or Settings → View).
+- 10 voices to unlock: Ooh, Aah, Bell, Marimba, Whistle, Chiptune, Robot, Kazoo, Bass and Choir. Each one adds ×1.2 to taps.
 - The keys follow your song's key (C major if none), with a LOW / MID / HIGH octave switch. Key taps earn the same as pad taps; multi-touch, sliding across keys and A S D F G H J K on a computer all work.
-- Late-game balance: aliens #47â€“100 now come every 10â€“40 minutes instead of a quick burst followed by hours-long walls.
+- Late-game balance: aliens #47–100 now come every 10–40 minutes instead of a quick burst followed by hours-long walls.
 - Alien Power and Multi-Click no longer get stuck at a price that takes hours to reach in the late game.
 - The last vocal skills in the Galaxies (Vocal Stack through Vocoder) cost far fewer gems.
 - Fixes: the "Alien Gem" hint and the onboarding arrows no longer pop up on top of the shop, bunker, Best Buddy or minigames.
@@ -1158,7 +1165,7 @@ Newest first. Maintained by sync-alienbuddies.ps1.
 ## v0.2.129 - 2026-11-13 07:59
 
 - Matching cards: sharper, more detailed art (drawn at a resolution that fits the card size) and finer galaxy backs
-- One tap on UNLOCK Â· ðŸ’Ž 1 now buys the matching game and starts level 1
+- One tap on UNLOCK · 💎 1 now buys the matching game and starts level 1
 - Naming a buddy: the text box no longer looks like a contact-name field, so iPhones shouldn't offer AutoFill Contact
 - Naming a buddy: the card stays whole and steady above the keyboard (it shrinks to fit instead of getting cut off)
 - Shop buttons on phones: a tidy two-row layout with the price on its own strip, so text never overlaps
@@ -1167,7 +1174,7 @@ Newest first. Maintained by sync-alienbuddies.ps1.
 
 - Matching cards: calmer, dimmer galaxies on the face-down cards
 - Buddies on matching cards mostly face you now (straight on or a 3/4 turn, sometimes a head tilt); side-on poses are rare
-- Plain, symmetric pictures (UFO, planet, gem, flask and more) lean 8Â° for a bit of style
+- Plain, symmetric pictures (UFO, planet, gem, flask and more) lean 8° for a bit of style
 
 ## v0.2.127 - 2026-11-13 07:25
 
@@ -1176,7 +1183,7 @@ Newest first. Maintained by sync-alienbuddies.ps1.
 - If the page ever gets zoomed in, it zooms back out by itself (and text boxes no longer make iPhones zoom in when you tap them)
 - The dot tracker panels stay scrolled to the bottom (whole last row in view); they only move when you scroll them yourself, and snap back when you return to the drum pads
 - Shop: no emojis anymore except the gem
-- Title screen: the rename pencil sits right next to the âœ•
+- Title screen: the rename pencil sits right next to the ✕
 
 ## v0.2.126 - 2026-11-12 22:19
 
@@ -1186,7 +1193,7 @@ Newest first. Maintained by sync-alienbuddies.ps1.
 ## v0.2.125 - 2026-11-12 21:48
 
 - The ACTIVATE arrow now points at the button from the side, so nothing on the screen jumps when it appears
-- Title screen: the rename pencil sits closer to the âœ• (still with a safe gap)
+- Title screen: the rename pencil sits closer to the ✕ (still with a safe gap)
 
 ## v0.2.124 - 2026-11-12 21:40
 
@@ -1197,14 +1204,14 @@ Newest first. Maintained by sync-alienbuddies.ps1.
 - Settings has a VIEW section (trackers, sequencer, drum pads, step counts), the same switches as the VIEW button
 - Naming a buddy: NAME FOR ME and CLEAR keep the keyboard up, and the card stays put instead of sliding around
 - Buddy Designer button stays hidden until you unlock Buddy Designer
-- Title screen: the rename pencil is black & white, and on saved files it sits next to the âœ• with a safe gap
+- Title screen: the rename pencil is black & white, and on saved files it sits next to the ✕ with a safe gap
 - Party style chip and toasts no longer use emojis
 - Shop: long upgrade names never run under the price anymore
 
 ## v0.2.123 - 2026-11-12 20:25
 
 - New BEST BUDDY page (Alien Evolution path, right after Buddy Designer): your favourite buddy hangs out on a platform doing random idle animations: looking around, hopping, spinning, wiggling, napping. Tap them for hearts
-- Best Buddy sits left of the bunker; the Cockpit is now left of that. â—€ â–¶ arrows and SWITCH BUDDY pick who's out
+- Best Buddy sits left of the bunker; the Cockpit is now left of that. ◀ ▶ arrows and SWITCH BUDDY pick who's out
 - ACCESSORIZE: 100 accessories in 4 categories (25 head, 25 eyes, 25 shoes, 25 stands). Hats, eyewear and shoes show on floating buddies and in the bunker too
 - 25 puzzles along the Alien Evolution path unlock the accessories: Slide Puzzle, Light Up, Drum Echo, Twist Tiles, Bead Sort, Buddy Maze, Odd One Out and Beat Match, getting harder as you go. Pay once, play until solved
 - Theme songs: open a buddy in the bunker and tap MAKE A SONG FOR THIS BUDDY for a clean sequencer slate. Your own pattern comes back untouched, and the song plays (with dancing) on the Best Buddy page
@@ -1250,7 +1257,7 @@ Newest first. Maintained by sync-alienbuddies.ps1.
 - Glow party: each buddy gets a coloured halo (soft all party long, flaring on the beat)
 - Conga line: buddies run upright in side profile, all facing the way the line moves
 - New party style PLANET HOP (7th on the Alien Party ladder, 5T): buddies run along the sequencer, hopping every beat and double jumping on beat 4
-- Settings â†’ SHOP LAYOUT: A Classic, B Grid, C Tabs, D Shelves (saved per device)
+- Settings → SHOP LAYOUT: A Classic, B Grid, C Tabs, D Shelves (saved per device)
 - Tips can be bought in any order; buying a later tip opens it and leaves cheaper ones unread (older saves keep their tips)
 - Matching game: no emoji in its label, card pictures 20% smaller, buddies shown in eight different poses
 
@@ -1262,17 +1269,17 @@ Newest first. Maintained by sync-alienbuddies.ps1.
 
 - Floating buddies are about 30% bigger and tumble freely in zero gravity: each drifts slowly around its own random axis (turning, tipping and rolling), with the light staying fixed
 - The tier-up chime only plays when you can see that tracker (no chime from the shop, bunker, cockpit or behind a popup)
-- No alien emoji anywhere: Chloe on the title screen (slowly turning), the header, shop, stats, settings and save slots; new app icons and link preview image; text labels use ðŸ›¸
+- No alien emoji anywhere: Chloe on the title screen (slowly turning), the header, shop, stats, settings and save slots; new app icons and link preview image; text labels use 🛸
 
 ## v0.2.114 - 2026-11-11 01:15
 
-- Alien buddies: the ðŸ‘½ emoji is replaced by 3D craft buddies (pom-pom body, barrel pony-bead eyes and mouth, pipe-cleaner antennae with glowing tips, duck-shaped popsicle-stick feet). Buddy #1 is Chloe; all 100 buddies have their own colour combo
+- Alien buddies: the 👽 emoji is replaced by 3D craft buddies (pom-pom body, barrel pony-bead eyes and mouth, pipe-cleaner antennae with glowing tips, duck-shaped popsicle-stick feet). Buddy #1 is Chloe; all 100 buddies have their own colour combo
 - Floating buddies turn very slowly while free-floating (they hold still while a party style choreographs them); the bunker grid and the alien profile card show each buddy too
 - Buddy model: fluff and stray hairs turn with the body, depth-sorted antennae and beads, squish and contact shadow, glassy eyes, wood-grain feet, warm glow from the tips, blinks about every 15 s
-- New skill: BUDDY DESIGNER, the first node on Alien Evolution (after Quad Sun IV, before Gem Harvester I). Open an alien in the Bunker â†’ DESIGN BUDDY: colours for body, eyes, mouth, antenna, tips and feet, plus antenna length and eye size, random and original buttons
+- New skill: BUDDY DESIGNER, the first node on Alien Evolution (after Quad Sun IV, before Gem Harvester I). Open an alien in the Bunker → DESIGN BUDDY: colours for body, eyes, mouth, antenna, tips and feet, plus antenna length and eye size, random and original buttons
 - Minigames use buddy #1 (with any redesign): Planet Hop runs in side profile with stepping feet, Worm Whack and Beat Defense show the front view
 - Matching game: half the pairs are 29 space & science pictures redrawn in the minigame art style, half are buddies from your bunker (boards saved mid-game with emojis still resume)
-- Matching game unlocks in the bunker for 1 gem; Planet Hop moves behind the Minigame Cockpit (levels 1â€“5). Skill path: Cockpit (3K gems) â†’ Ice Planet (12K) â†’ Worm Whack â†’ Magmora. Saves that already bought Planet Hop keep it
+- Matching game unlocks in the bunker for 1 gem; Planet Hop moves behind the Minigame Cockpit (levels 1–5). Skill path: Cockpit (3K gems) → Ice Planet (12K) → Worm Whack → Magmora. Saves that already bought Planet Hop keep it
 - Sequencer: shows "100 BPM" until BPM control is bought; the pattern label no longer repeats the BPM
 
 ## v0.2.113 - 2026-11-10 09:00
@@ -1363,7 +1370,7 @@ Newest first. Maintained by sync-alienbuddies.ps1.
 ## v0.2.101 - 2026-11-09 16:57
 - Planet Hop: checkpoint flags are now crystals that light up when you pass them
 - Planet Hop: the crater into the underground is friendlier: smooth walls, rounded ledges and glowing orbs instead of sharp crystals
-- Planet Hop: removed the ROCK â€” LAND ON TOP sign on level 2 (the jump markers stay)
+- Planet Hop: removed the ROCK — LAND ON TOP sign on level 2 (the jump markers stay)
 
 ## v0.2.100 - 2026-11-09 16:50
 - Planet Hop: buttons stack the icon over the word on narrow phones, so BOUNCE and the drum label always fit
@@ -1413,20 +1420,20 @@ Newest first. Maintained by sync-alienbuddies.ps1.
 
 ## v0.2.93 - 2026-11-08 20:50
 
-- New minigame WORM WHACK (skill tree â†’ Minigames): rhythm whack-a-mole on a rocky moon, 30 composed songs/levels, pads = craters, gold/armored/hold worms, mines, Wyrm bosses on 10/20/30, stars + permanent points bonus
+- New minigame WORM WHACK (skill tree → Minigames): rhythm whack-a-mole on a rocky moon, 30 composed songs/levels, pads = craters, gold/armored/hold worms, mines, Wyrm bosses on 10/20/30, stars + permanent points bonus
 - New minigame PLANET HOP (after Worm Whack): rhythm platformer around a spinning planet, 15 levels/songs, jump + double jump + bounce-pad chains, low gravity, Luna/Glacia/Magmora, comet-chase bosses, stardust stars, restart on hit
-- Test mode: both minigames open instantly with every level unlocked (TEST panel â†’ MINIGAMES)
+- Test mode: both minigames open instantly with every level unlocked (TEST panel → MINIGAMES)
 - Alien Party store card: no emojis
 
 ## v0.2.92 - 2026-11-08 16:30
 
-- Alien Party is a store upgrade (appears at 5M points): Glow, then Disco Orbit, Conga Line, EQ Bars, Bounce House, Galaxy (each Ã—10 the price)
+- Alien Party is a store upgrade (appears at 5M points): Glow, then Disco Orbit, Conga Line, EQ Bars, Bounce House, Galaxy (each ×10 the price)
 - Sequencer Upgrades in the store: BPM 10M, 32 steps 32M, 64 steps 64M, Arrangement tab 10B, Song tab 10T (off the skill tree; old saves keep them + get gems back)
-- Click Ã—, Alien Power, dot multipliers and Tier 3 cost +75% per level, stacking
+- Click ×, Alien Power, dot multipliers and Tier 3 cost +75% per level, stacking
 - Party styles: aliens choreograph to the music (EQ bars use the real audio spectrum)
 - Sideways phone layout, desktop DAW mode with opt-in FILL
 - 3D solar-system skill tree (suns orbit the core; 3D / FLAT toggle)
-- Gems-only skill tree (Core Ã—2, Quad Suns Ã—4), 3-mode alien toggle, Name for me, sound previews on purchase
+- Gems-only skill tree (Core ×2, Quad Suns ×4), 3-mode alien toggle, Name for me, sound previews on purchase
 - Device fixes: tablet pads, big-monitor steps, onboarding arrow over the shop
 
 ## v0.2.91 - 2026-10-28 09:24

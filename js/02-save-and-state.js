@@ -170,10 +170,10 @@ let masterVol=1;
 const soundVols={}; // soundId -> 0-1
 
 // v0.2.342 (Tyler): the tier dots start on COOL colours, so nobody reads a puzzle into them matching the warm
-// drum pads. Five cool steps, then it blends into the rest of the spectrum (skipping the cool ones already used).
+// drum pads. v0.2.348: light blue first, then the darker blue, then purple, then the rest of the spectrum.
 const TIER_COOL=[
-  {hex:'#00aaff',rgb:'0,170,255'},
   {hex:'#00ffee',rgb:'0,255,238'},
+  {hex:'#00aaff',rgb:'0,170,255'},
   {hex:'#8f6bff',rgb:'143,107,255'},
   {hex:'#44ffcc',rgb:'68,255,204'},
   {hex:'#00ffbb',rgb:'0,255,187'}

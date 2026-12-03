@@ -36,11 +36,11 @@ body:not(.desktop-mode) #gemGate{display:none!important;}
 #gemGate.gg-tight #skillTreeUnlockBtn .st-name{font-size:1.02rem;letter-spacing:.06em;}
 #gemGate.gg-tight #skillTreeUnlockBtn #skillTreeUnlockCost{font-size:.78rem !important;letter-spacing:.06em;}
 #gemGate.gg-tight #skillTreeUnlockBtn .st-orbit{width:44px;height:44px;}
-#gemGate.gg-tight #skillTreeUnlockBtn .st-orbit b{width:11px;height:11px;margin:-5.5px 0 0 -5.5px;}
-#gemGate.gg-tight #skillTreeUnlockBtn .st-orbit b:nth-of-type(1){transform:translate(0,-17px);}
-#gemGate.gg-tight #skillTreeUnlockBtn .st-orbit b:nth-of-type(2){transform:translate(17px,0);}
-#gemGate.gg-tight #skillTreeUnlockBtn .st-orbit b:nth-of-type(3){transform:translate(0,17px);}
-#gemGate.gg-tight #skillTreeUnlockBtn .st-orbit b:nth-of-type(4){transform:translate(-17px,0);}
+#gemGate.gg-tight #skillTreeUnlockBtn .st-orbit b{width:11px;height:11px;margin:-5.5px;}
+#gemGate.gg-tight #skillTreeUnlockBtn .st-orbit b:nth-of-type(1){width:14px;height:14px;margin:-7px;transform:translate(-9px,-11px);}
+#gemGate.gg-tight #skillTreeUnlockBtn .st-orbit b:nth-of-type(2){transform:translate(11px,-9px);}
+#gemGate.gg-tight #skillTreeUnlockBtn .st-orbit b:nth-of-type(3){transform:translate(-8px,10px);}
+#gemGate.gg-tight #skillTreeUnlockBtn .st-orbit b:nth-of-type(4){transform:translate(10px,10px);}
 #gemGate .gg-in{width:100%;max-width:320px;}`;
   document.head.appendChild(baseCss);
 

@@ -127,7 +127,10 @@ function updateCollapseBtn(side, collapsed){
     if(btn) btn.textContent = collapsed ? '◀ FUSEBOX' : 'FUSEBOX ▶';
   } else {
     const btn = document.getElementById('collapseBunkerBtn');
-    if(btn) btn.textContent = collapsed ? 'BUNKER ▶' : '◀ BUNKER';
+    // v0.2.349: the tab names the panel it will show. While the cockpit is up, that is COCKPIT.
+    const ck=document.body.classList.contains('cockpit-open');
+    const label=ck?'COCKPIT':'BUNKER';
+    if(btn) btn.textContent = collapsed ? label+' ▶' : '◀ '+label;
   }
 }
 

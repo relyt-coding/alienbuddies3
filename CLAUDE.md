@@ -1,8 +1,8 @@
 # Alien Buddies: notes for building
 
 <!-- ship:auto:start -->
-- Version: 0.2.347 · shipped 2026-12-03
-- Last change: The minigame cockpit on a computer is a panel now, in the Bunker's…
+- Version: 0.2.348 · shipped 2026-12-03
+- Last change: Space hatches the next buddy again. Two things ate the press: a locked…
 <!-- ship:auto:end -->
 
 **In flight / next:** the Vault is EMPTY on purpose — Tyler is writing the entries and their recall questions himself in the

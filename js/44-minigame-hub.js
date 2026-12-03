@@ -77,15 +77,18 @@ function mgLoad(data){
     <div class="ck-window" aria-hidden="true"><div class="ck-stars"></div><div class="ck-planet p1"></div><div class="ck-planet p2"></div><div class="ck-planet p3"></div><div class="ck-dash"><i></i><i></i><i></i><i></i><i></i></div></div>
     <div class="ck-bonus" id="ckBonus"></div>
     <div class="ck-list" id="ckList"></div>
-    <div class="ck-soon" id="ckSoon"></div>`;
+    <div class="ck-soon" id="ckSoon"></div>
+    <button class="ck-switch" id="ckToBunker" type="button" style="display:none"><span>◀</span> BUNKER</button>`;
   const host=$('gameScreen')||document.body;host.appendChild(ck);
-  // the bunker's GAMES button (shown once the cockpit is unlocked)
+  // the bunker's COCKPIT button (shown once the cockpit is unlocked): a proper way across, not a hint
   const gb=document.createElement('button');gb.id='mgGamesBtn';gb.type='button';
-  gb.innerHTML='<span class="mgb-ico">🚀</span><span class="mgb-txt"><b>GAMES</b><small>COCKPIT · EVERY MINIGAME</small></span><span class="mgb-go">›</span>';
+  gb.innerHTML='<span class="mgb-ico" id="mgGamesIco"></span><span class="mgb-txt"><b>COCKPIT</b><small>EVERY MINIGAME</small></span><span class="mgb-go">›</span>';
   gb.style.display='none';
   const list=$('mgList');if(list)list.after(gb);
   gb.addEventListener('click',openCockpitPage);
+  if(typeof window.mgIconTag==='function'){const gi=document.getElementById('mgGamesIco');if(gi)gi.innerHTML=window.mgIconTag('bd','mgb-pic');}
   $('closeCockpitBtn').addEventListener('click',()=>{if(document.body.classList.contains('desktop-mode'))closeCockpit();else if(typeof swipeNavGo==='function')swipeNavGo(2,-1);else closeCockpit();});
+  const ckb=document.getElementById('ckToBunker');if(ckb)ckb.addEventListener('click',()=>closeCockpit());
   // close the cockpit whenever another page opens (buttons, swipes, keyboard)
   new MutationObserver(()=>{const b=document.body.classList;if(b.contains('cockpit-open')&&(b.contains('bunker-open')||b.contains('store-open'))&&!b.contains('desktop-mode'))b.remove('cockpit-open');}).observe(document.body,{attributes:true,attributeFilter:['class']});
   addEventListener('keydown',e=>{if(e.code==='Escape'&&document.body.classList.contains('cockpit-open')&&document.body.classList.contains('desktop-mode')){closeCockpit();}});
@@ -98,9 +101,23 @@ function openCockpit(){
   const host=document.getElementById('gameScreen')||document.body;
   if(ck&&ck.parentElement!==host)host.appendChild(ck);
   if(desk){const bv=document.getElementById('bunkerView');if(bv)bv.classList.remove('sidebar-collapsed');}
-  document.body.classList.add('cockpit-open');mgRefresh();}
+  document.body.classList.add('cockpit-open');mgRefresh();
+  // v0.2.349: the side tab says COCKPIT while the cockpit is up, and there is a BUNKER button at the bottom to swap back
+  const bv0=document.getElementById('bunkerView');
+  if(typeof updateCollapseBtn==='function')try{updateCollapseBtn('bunker',!!(bv0&&bv0.classList.contains('sidebar-collapsed')));}catch(e){}
+  const tab0=document.getElementById('collapseBunkerBtn');
+  if(tab0&&tab0.textContent.indexOf('BUNKER')>=0)tab0.textContent=tab0.textContent.replace('BUNKER','COCKPIT');
+  const cb=document.getElementById('ckToBunker');
+  if(cb)cb.style.display='';
+  // the layout code can rename the tab a moment later; one more pass settles it
+  setTimeout(()=>{if(typeof mgRefresh==='function')try{mgRefresh();}catch(e){}},260);
+}
 function closeCockpit(){
   document.body.classList.remove('cockpit-open');
+  const bv1=document.getElementById('bunkerView');
+  if(typeof updateCollapseBtn==='function')try{updateCollapseBtn('bunker',!!(bv1&&bv1.classList.contains('sidebar-collapsed')));}catch(e){}
+  const tab1=document.getElementById('collapseBunkerBtn');
+  if(tab1&&tab1.textContent.indexOf('COCKPIT')>=0)tab1.textContent=tab1.textContent.replace('COCKPIT','BUNKER');
   // v0.2.347: put the minigame list back in the Bunker, or the panel comes back with an empty middle
   if(typeof mgRefresh==='function')try{mgRefresh();}catch(e){}
 }
@@ -130,6 +147,14 @@ function mgRefresh(){
   const $=id=>document.getElementById(id);
   const list=$('mgList'),ckList=$('ckList'),gb=$('mgGamesBtn');if(!list)return;
   const inCk=mgCockpitOn();
+  // v0.2.349: the side tab names the panel it will show, and holds that name (this runs every tick, so nothing
+  //   downstream can quietly put it back to BUNKER while the cockpit is up)
+  {const tab=document.getElementById('collapseBunkerBtn');
+   if(tab){const bv=document.getElementById('bunkerView'),col=!!(bv&&bv.classList.contains('sidebar-collapsed'));
+     const open=document.body.classList.contains('cockpit-open');
+     const want=open?'COCKPIT':'BUNKER';
+     const txt=(col?'':'◀ ')+want+(col?' ▶':'');
+     if(tab.textContent!==txt)tab.textContent=txt;}}
   if(inCk&&list.parentElement!==ckList)ckList.appendChild(list);
   if(!inCk&&list.parentElement===ckList){const anchor=$('mgGamesBtn');anchor.before(list);}
   if(gb)gb.style.display=inCk?'':'none';
@@ -139,14 +164,21 @@ function mgRefresh(){
   if(ph&&ml&&ml.nextElementSibling!==ph)ml.after(ph);
   if(ww&&ph&&ph.nextElementSibling!==ww)ph.after(ww);
   if(bd){const last=ww||ml;if(last&&last.nextElementSibling!==bd)last.after(bd);}
+  // v0.2.349 (Tyler): no emojis in the cockpit, and no "win alien gems" sign. Every game shows its own drawn picture.
+  const ico=(k,c)=>(typeof window.mgIconTag==='function')?window.mgIconTag(k,c):'';
   if(ph){ph.style.display='';const on=mgPhOn()||_mgTest();ph.classList.toggle('mg-locked',!on);
     // v0.2.234: show your gem count against the price (3/5) so it's obvious when you can play
     const have=typeof alienGems!=='undefined'?Math.max(0,Math.floor(alienGems)):0;
-    const h=on?'PLANET HOP <span class="mg-price">WIN ALIEN GEMS</span>':'PLANET HOP <span class="mg-price">UNLOCK · 💎 '+Math.min(have,MG_PRICE.ph)+'/'+MG_PRICE.ph+'</span>';
+    const h=ico('ph')+'<span>PLANET HOP</span>'+(on?'':'<span class="mg-price">💎 '+Math.min(have,MG_PRICE.ph)+'/'+MG_PRICE.ph+'</span>');
     if(ph._h!==h){ph._h=h;ph.innerHTML=h;}
     // v0.2.225: it flashes (like the matching game) when you can afford to unlock it, or a level is open that you haven't cleared yet
     let fresh=false;if(on&&typeof phLevelOpen==='function'&&typeof phProgress!=='undefined')for(let L=1;L<=11;L++)if(phLevelOpen(L)&&!(phProgress.best[L]||{}).cleared){fresh=true;break;}
     ph.classList.toggle('ph-glow',on?fresh:(typeof alienGems!=='undefined'&&alienGems>=MG_PRICE.ph));}
+  // the other two games get their drawn pictures too
+  [['wormGameBtn','ww','WORM WHACK'],['beatDefenseBtn','bd','BEAT DEFENSE']].forEach(([id,k,label])=>{
+    const b=$(id);if(!b)return;const tag=ico(k);
+    if(b._ico!==tag){b._ico=tag;b.innerHTML=tag+'<span>'+label+'</span>';}
+  });
   // v0.2.273: crystals you have won sit right under PLANET HOP in the Bunker, until the crystal hall takes over
   let cr=$('phCrystalChips');
   if(ph&&!cr){cr=document.createElement('div');cr.id='phCrystalChips';ph.insertAdjacentElement('afterend',cr);}
@@ -154,15 +186,18 @@ function mgRefresh(){
     if(!have.length){cr.style.display='none';}
     else{cr.style.display='flex';cr.innerHTML=have.map(c=>'<span title="'+c.n+' crystal · '+['','BLUE','VIOLET','GOLD'][c.t]+'" style="display:inline-flex;align-items:center;gap:.3rem;font-family:\'Bebas Neue\',sans-serif;font-size:.78rem;letter-spacing:.08em;color:'+c.c+';border:1px solid '+c.c+'55;background:'+c.c+'14;border-radius:999px;padding:.1rem .45rem">◆ '+c.n+' ×'+(+c.m.toFixed(2))+'</span>').join('');}}
   if(typeof updateMatchingBtn==='function')updateMatchingBtn();
+  // the matching card is relabelled by its own code, so its picture goes back on afterwards
+  const mbn=$('matchingGameBtn');
+  if(mbn&&typeof window.mgIconTag==='function'&&!mbn.querySelector('img.mg-ico'))mbn.insertAdjacentHTML('afterbegin',window.mgIconTag('match'));
   // cockpit header + bonus + coming-soon cards
   const p=mgGemParts(),tot=1+p.ph+p.ww+p.bd;
   const cb=$('ckBonus');if(cb)cb.innerHTML=`Minigame gem bonus: <b>${mgFmtX(tot)}</b> Alien Gems`+(p.ph||p.ww||p.bd?` <small>(Planet Hop +${p.ph} · Worm Whack +${p.ww} · Beat Defense +${p.bd})</small>`:'');
   const soon=$('ckSoon');if(soon){const locked=[];
-    if(!_mgHas('ph_ice')&&!_mgTest())locked.push(['❄️','PLANET HOP 4–7','next in the skill tree: the Ice Planet']);
-    if(!_mgHas('ph_magma')&&!_mgTest())locked.push(['🌋','PLANET HOP 8–11','deeper in the skill tree: Magmora']);
-    if(!_mgHas('ww_moon')&&!mgBought.wwAll&&!_mgTest())locked.push(['🪱','WORM WHACK',_mgHas('ph_ice')?'next in the skill tree':'after the Ice Planet']);
-    if(!_mgHas('beat_defense')&&!_mgTest())locked.push(['🛸','BEAT DEFENSE','deeper in the skill tree']);
-    soon.innerHTML=locked.map(([i,n,w])=>`<div class="ck-soon-card"><span>${i}</span><b>${n}</b><small>🔒 ${w}</small></div>`).join('');}
+    if(!_mgHas('ph_ice')&&!_mgTest())locked.push(['ph','PLANET HOP 4–7','next in the skill tree: the Ice Planet']);
+    if(!_mgHas('ph_magma')&&!_mgTest())locked.push(['ph','PLANET HOP 8–11','deeper in the skill tree: Magmora']);
+    if(!_mgHas('ww_moon')&&!mgBought.wwAll&&!_mgTest())locked.push(['ww','WORM WHACK',_mgHas('ph_ice')?'next in the skill tree':'after the Ice Planet']);
+    if(!_mgHas('beat_defense')&&!_mgTest())locked.push(['bd','BEAT DEFENSE','deeper in the skill tree']);
+    soon.innerHTML=locked.map(([k,n,w])=>`<div class="ck-soon-card">${ico(k,'ck-ico')}<b>${n}</b><small>${ico('lock','ck-lock')} ${w}</small></div>`).join('');}
 }
 setInterval(()=>{if(document.body.classList.contains('game-active'))mgRefresh();},1500);
 

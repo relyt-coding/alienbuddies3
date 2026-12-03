@@ -92,16 +92,18 @@
       if(!e.repeat||now-eggTapAt>180){eggTapAt=now;const cv=$('erCanvas');cv&&press(cv,'down');}
       return;}
     if(e.repeat)return;
-    if(B.contains('intro-run')||(typeof overlayUp==='function'&&overlayUp()))return;
-    // v0.2.335 (Tyler): when the BUNKER is the thing on screen (its panel on a phone, its sidebar expanded on a
-    //   computer) and the matching game has a level ready, Space starts it. Before, it reached for the egg behind the
-    //   panel (or did nothing at all) instead of the game you were looking at.
+    // v0.2.348 (Tyler): the Bunker branch has to come BEFORE the overlay guard, because an open Bunker counts as an
+    //   overlay. With it after, Space was dead whenever the Bunker was the thing on screen.
     const bv=$('bunkerView');
     const bunkerUp=B.contains('bunker-open')||(B.contains('desktop-mode')&&!!bv&&!bv.classList.contains('sidebar-collapsed'));
-    if(bunkerUp){
+    if(bunkerUp&&!B.contains('intro-run')){
       const mb=$('matchingGameBtn');
-      if(mb){take();press(mb,'click');return;}
+      // only if the game actually has a level to play: a locked card ("3 MORE ALIENS") must not eat the press, or
+      // Space stops hatching the buddy in the egg at the top of the Bunker.
+      const playable=mb&&mb.classList.contains('match-glow')&&!(typeof mgBought!=='undefined'&&!mgBought.match);
+      if(playable){take();press(mb,'click');return;}
     }
+    if(B.contains('intro-run')||(typeof overlayUp==='function'&&overlayUp()))return;
     // something is already unlocking (the egg lamp warming up, the Fusebox switch flipping): wait for it
     if(document.querySelector('.cornerEgg.lit,#fuseTeaser.flipped')){e.preventDefault();return;}
     const L=candidates();

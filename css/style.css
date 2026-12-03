@@ -2098,6 +2098,16 @@ body.desktop-mode #cockpitView{display:none;position:relative;left:auto;top:auto
   background:#0a0a0a;}
 body.desktop-mode.cockpit-open #cockpitView{display:flex;}
 body.desktop-mode.cockpit-open #bunkerView{display:none;}
+/* v0.2.349: drawn pictures in the cockpit, and a proper way back to the Bunker */
+.mg-ico{width:26px;height:26px;flex:none;border-radius:7px;display:inline-block;background:#04070f;box-shadow:0 0 0 1px rgba(120,200,255,.18);}
+#planetHopBtn,#matchingGameBtn,#wormGameBtn,#beatDefenseBtn{display:flex;align-items:center;gap:.5rem;text-align:left;}
+.ck-ico{width:38px;height:38px;display:block;margin:0 auto .15rem;border-radius:9px;background:#04070f;opacity:.85;}
+.ck-lock{width:12px;height:12px;vertical-align:-2px;display:inline-block;opacity:.8;}
+.mgb-pic{width:30px;height:30px;display:block;border-radius:8px;}
+.ck-switch{margin:.45rem .6rem .8rem;padding:.62rem .9rem;border-radius:12px;border:1px solid #2c6a4a;background:#08200f;color:#7dffb0;
+  font-family:'Bebas Neue',sans-serif;font-size:1.12rem;letter-spacing:.14em;cursor:pointer;touch-action:manipulation;
+  display:flex;align-items:center;justify-content:center;gap:.5rem;flex:none;}
+.ck-switch:active{background:#0f3a22;}
 body.desktop-mode #cockpitView .page-header{padding-top:.9rem;padding-bottom:.5rem;}
 body.desktop-mode #cockpitView .page-title{font-size:1.7rem!important;}
 body.desktop-mode #cockpitView .ck-window{margin:0 .55rem;height:clamp(96px,20vh,170px);}
@@ -2420,16 +2430,23 @@ body.galaxy-intro .bouncer,body.unlock-scene .bouncer{visibility:hidden;}
 #skillTreeUnlockBtn .st-lbl{display:flex;flex-direction:column;gap:.15rem;flex:1;min-width:0;}
 #skillTreeUnlockBtn .st-name{font-size:1.35rem;letter-spacing:.12em;line-height:1;color:inherit;}
 #skillTreeUnlockBtn #skillTreeUnlockCost{font-size:1rem !important;letter-spacing:.12em;line-height:1;}
-/* orbit icon: the four Quad Suns circling the core, in their own colours */
-#skillTreeUnlockBtn .st-orbit{position:relative;width:54px;height:54px;flex:none;animation:stSpin 16s linear infinite;}
-@keyframes stSpin{to{transform:rotate(360deg);}}
-#skillTreeUnlockBtn .st-orbit i{position:absolute;left:50%;top:50%;width:11px;height:11px;margin:-5.5px 0 0 -5.5px;border-radius:50%;
-  background:radial-gradient(circle at 35% 35%,#ffffff,#9fd4ff 55%,#2a6ab0);box-shadow:0 0 9px rgba(140,200,255,.8);}
-#skillTreeUnlockBtn .st-orbit b{position:absolute;width:14px;height:14px;border-radius:50%;margin:-7px 0 0 -7px;left:50%;top:50%;}
-#skillTreeUnlockBtn .st-orbit b:nth-of-type(1){transform:translate(0,-22px);background:radial-gradient(circle at 35% 32%,#fffdf0,#ffcc00 55%,#a87a00);box-shadow:0 0 10px rgba(255,204,0,.8);}
-#skillTreeUnlockBtn .st-orbit b:nth-of-type(2){transform:translate(22px,0);background:radial-gradient(circle at 35% 32%,#f6efff,#aa66ff 55%,#5a2a8a);box-shadow:0 0 10px rgba(170,102,255,.8);}
-#skillTreeUnlockBtn .st-orbit b:nth-of-type(3){transform:translate(0,22px);background:radial-gradient(circle at 35% 32%,#fff2e8,#ff6644 55%,#8a2a10);box-shadow:0 0 10px rgba(255,102,68,.8);}
-#skillTreeUnlockBtn .st-orbit b:nth-of-type(4){transform:translate(-22px,0);background:radial-gradient(circle at 35% 32%,#eafff8,#44eebb 55%,#0a5a48);box-shadow:0 0 10px rgba(68,238,187,.8);}
+/* orbit icon: the four Quad Suns, sitting still, each lit from a different side so they read as four little worlds */
+#skillTreeUnlockBtn .st-orbit{position:relative;width:56px;height:56px;flex:none;}
+#skillTreeUnlockBtn .st-orbit i{position:absolute;left:50%;top:50%;width:9px;height:9px;margin:-4.5px 0 0 -4.5px;border-radius:50%;
+  background:radial-gradient(circle at 36% 32%,#ffffff,#9fd4ff 55%,#2a6ab0);box-shadow:0 0 8px rgba(140,200,255,.7);}
+#skillTreeUnlockBtn .st-orbit b{position:absolute;left:50%;top:50%;border-radius:50%;}
+/* gold: lit from the top left */
+#skillTreeUnlockBtn .st-orbit b:nth-of-type(1){width:17px;height:17px;margin:-8.5px;transform:translate(-12px,-14px);
+  background:radial-gradient(circle at 30% 26%,#fffdf0,#ffcc00 52%,#8a5f00 100%);box-shadow:inset -2px -3px 6px rgba(60,30,0,.55),0 0 10px rgba(255,204,0,.65);}
+/* violet: lit from the top right */
+#skillTreeUnlockBtn .st-orbit b:nth-of-type(2){width:14px;height:14px;margin:-7px;transform:translate(14px,-11px);
+  background:radial-gradient(circle at 70% 30%,#f8f2ff,#aa66ff 52%,#4a1f78 100%);box-shadow:inset 2px -3px 6px rgba(30,0,60,.5),0 0 10px rgba(170,102,255,.65);}
+/* ember: lit from the bottom left */
+#skillTreeUnlockBtn .st-orbit b:nth-of-type(3){width:15px;height:15px;margin:-7.5px;transform:translate(-10px,13px);
+  background:radial-gradient(circle at 34% 76%,#fff2e8,#ff6644 52%,#7a2208 100%);box-shadow:inset -2px 3px 6px rgba(60,10,0,.5),0 0 10px rgba(255,102,68,.6);}
+/* ice: lit from the bottom right, smallest (furthest back) */
+#skillTreeUnlockBtn .st-orbit b:nth-of-type(4){width:12px;height:12px;margin:-6px;transform:translate(12px,12px);
+  background:radial-gradient(circle at 68% 74%,#eafff8,#44eebb 52%,#07513f 100%);box-shadow:inset 2px 3px 6px rgba(0,40,30,.5),0 0 10px rgba(68,238,187,.6);}
 #skillTreeUnlockBtn .st-go{flex:none;width:12px;height:12px;border-top:3px solid currentColor;border-right:3px solid currentColor;transform:rotate(45deg);margin-right:.3rem;opacity:.8;}
 /* locked and can't afford yet: dim and quiet */
 #skillTreeUnlockBtn:not(.can-afford):not(.unlocked){filter:saturate(.45) brightness(.8);}

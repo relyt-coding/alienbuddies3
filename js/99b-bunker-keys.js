@@ -8,7 +8,9 @@
 (function(){
   const $=id=>document.getElementById(id);
   const on=()=>document.body.classList.contains('bunker-open')&&!!$('bunkerView')&&$('bunkerView').offsetParent!==null;
-  const visEl=e=>!!e&&e.offsetParent!==null;
+  const visEl=e=>{if(!e||!e.isConnected)return false;const s=getComputedStyle(e);
+    if(s.display==='none'||s.visibility==='hidden'||+s.opacity<.2)return false;
+    const r=e.getBoundingClientRect();return r.width>4&&r.height>4&&r.bottom>0&&r.right>0&&r.top<innerHeight&&r.left<innerWidth;};
   const cells=()=>[...document.querySelectorAll('#bunkerGrid .alien-cell')].filter(visEl);
   const COLS=11;
   let i=0,shown=false;
@@ -24,12 +26,32 @@
     if(b&&visEl(b)){b.click();return true;}
     return false;
   }
+  // v0.2.348 (Tyler): SPACE hatches the next buddy while the Bunker is open, if you can afford it. Before this the
+  //   first press only lit up the selection ring, which read as "Space does nothing".
+  function hatchNext(){
+    const n=typeof totalAliens==='number'?totalAliens:0;
+    const cost=typeof alienCost==='function'?alienCost(n):Infinity;
+    if(!(typeof score==='number'&&score>=cost))return false;
+    const btn=$('alienBuyBtn');
+    if(btn&&visEl(btn)){btn.click();return true;}
+    const ce=document.querySelector('.cornerEgg:not(.full)')||$('padEgg');
+    if(ce&&visEl(ce)){
+      const r=ce.getBoundingClientRect();
+      ce.dispatchEvent(new PointerEvent('pointerdown',{bubbles:true,cancelable:true,pointerType:'mouse',button:0,clientX:r.left+r.width/2,clientY:r.top+r.height/2}));
+      return true;
+    }
+    return false;
+  }
   document.addEventListener('keydown',e=>{
     if(!on())return;
     if(e.metaKey||e.altKey||e.ctrlKey)return;
     const k=e.code||e.key;
     const t=e.target;if(t&&(t.isContentEditable||/^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName)))return;
     if(!/^(Arrow|Space|Enter|NumpadEnter|Escape)/.test(k))return;
+    // the egg first: Space hatches when you can afford the next buddy
+    if((k==='Space'||k==='Enter'||k==='NumpadEnter'||e.key===' ')){
+      if(hatchNext()){e.preventDefault();e.stopImmediatePropagation();return;}
+    }
     if(k==='Escape'){if(shown){e.preventDefault();e.stopImmediatePropagation();shown=false;paint();}return;}
     if(!shown){
       shown=true;clamp();paint();

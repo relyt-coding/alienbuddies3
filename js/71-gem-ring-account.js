@@ -52,6 +52,9 @@ body.desktop-mode #gemRing.gr-h .gr-n{font-size:1.3rem;}body.desktop-mode #gemRi
 .gem-fly{position:fixed;left:0;top:0;z-index:470;pointer-events:none;width:22px;height:22px;margin:-11px 0 0 -11px;will-change:transform;}
 .gem-fly .agem{width:100%;height:100%;vertical-align:0;display:block;filter:drop-shadow(0 0 4px rgba(80,255,190,.8));}
 body:not(.game-active) #gemRing,body:not(.game-active) #accountBtnOld{display:none!important;}
+/* v0.2.350 (Tyler): the round gem counter is a PHONE thing. On a computer the corner belongs to the Fusebox, and
+   the Explore the Galaxies card is the way into the tree. */
+body.desktop-mode #gemRing{display:none!important;}
 body.store-open #gemRing,body.bunker-open #gemRing,body.cockpit-open #gemRing,body.bestbuddy-open #gemRing,body.vault-open #gemRing,body.intro-run #gemRing,body.roll-full #gemRing,body.vox-full #gemRing{display:none!important;}
 /* ── MY ACCOUNT ── */
 #accountBtnOld{position:fixed;z-index:50;display:none;align-items:center;gap:.4rem;font-family:'Bebas Neue',sans-serif;font-size:.95rem;letter-spacing:.09em;
@@ -104,12 +107,21 @@ body.desktop-mode #accountBox{border-radius:20px;}
   }
   function layout(){
     const land=B.contains('phone-land'),desk=B.contains('desktop-mode');
-    ring.classList.toggle('gr-h',land||desk);ring.classList.toggle('gr-v',!land&&!desk);
-    ring.style.setProperty('--gr',land?'34px':desk?'50px':'58px');
-    // v0.2.222: the top-right "next unlock" spot (js/89 cornerSpotR), after the Fusebox teaser and the disco ball
-    const w=ring.offsetWidth||90,h=ring.offsetHeight||50;
-    if(typeof cornerSpotR==='function'){const p=cornerSpotR(w,h);ring.style.left=p.x+'px';ring.style.top=p.y+'px';ring.style.right='auto';return;}
-    ring.style.left='auto';ring.style.right='10px';ring.style.top='calc(env(safe-area-inset-top,0px) + 8px)';
+    if(desk){ring.style.display='none';return;}      // the phone-only counter (v0.2.350)
+    ring.style.display='';
+    ring.classList.toggle('gr-h',land);ring.classList.toggle('gr-v',!land);
+    ring.style.setProperty('--gr',land?'34px':'52px');
+    // v0.2.350 (Tyler): bottom right on a phone, in line with the EDIT PADS button, so the top-right corner stays
+    //   free for the Fusebox, the disco ball and the Vault.
+    ring.style.left='auto';ring.style.top='auto';ring.style.right='10px';
+    const ep=$('padEditToggleBtn');
+    const r=ep&&ep.offsetParent!==null?ep.getBoundingClientRect():null;
+    const hpx=ring.offsetHeight||(land?40:82);
+    if(r&&r.width&&r.top<innerHeight&&r.bottom>0){
+      ring.style.bottom=Math.max(6,(innerHeight-r.bottom)+(r.height-hpx)/2)+'px';
+    }else{
+      ring.style.bottom='calc(env(safe-area-inset-bottom,0px) + 62px)';
+    }
   }
   function paint(){
     const g=goal(),gems=typeof alienGems!=='undefined'?alienGems:0,fl=Math.floor(gems);

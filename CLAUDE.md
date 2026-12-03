@@ -1,8 +1,8 @@
 # Alien Buddies: notes for building
 
 <!-- ship:auto:start -->
-- Version: 0.2.349 · shipped 2026-12-03
-- Last change: The Explore the Galaxies card has much bigger words now (the title is…
+- Version: 0.2.350 · shipped 2026-12-03
+- Last change: The round Alien Gem counter is a phone thing now. On a computer it is…
 <!-- ship:auto:end -->
 
 **In flight / next:** the Vault is EMPTY on purpose — Tyler is writing the entries and their recall questions himself in the

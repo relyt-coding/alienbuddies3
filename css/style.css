@@ -2104,6 +2104,8 @@ body.desktop-mode.cockpit-open #bunkerView{display:none;}
 .ck-ico{width:38px;height:38px;display:block;margin:0 auto .15rem;border-radius:9px;background:#04070f;opacity:.85;}
 .ck-lock{width:12px;height:12px;vertical-align:-2px;display:inline-block;opacity:.8;}
 .mgb-pic{width:30px;height:30px;display:block;border-radius:8px;}
+/* v0.2.350: on a computer the Fusebox owns the top right of the drum page (the round gem counter is a phone thing) */
+body.desktop-mode #fuseTeaser{left:auto !important;right:10px !important;top:8px !important;}
 .ck-switch{margin:.45rem .6rem .8rem;padding:.62rem .9rem;border-radius:12px;border:1px solid #2c6a4a;background:#08200f;color:#7dffb0;
   font-family:'Bebas Neue',sans-serif;font-size:1.12rem;letter-spacing:.14em;cursor:pointer;touch-action:manipulation;
   display:flex;align-items:center;justify-content:center;gap:.5rem;flex:none;}

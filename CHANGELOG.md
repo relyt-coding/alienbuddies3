@@ -2,6 +2,10 @@
 
 Newest first. Maintained by sync-alienbuddies.ps1.
 
+## v0.2.350 - 2026-12-03 03:29
+- The round Alien Gem counter is a phone thing now. On a computer it is gone, and the Fusebox owns the top right of the drum pad screen.
+- On a phone it sits in the bottom right corner, in line with the EDIT PADS button, so the top right stays free for the Fusebox, the disco ball and the Vault.
+
 ## v0.2.349 - 2026-12-03 03:23
 - The Explore the Galaxies card has much bigger words now (the title is about half again as large), and the card is wider so it has room.
 - The little picture in it is just the four Quad Suns now. The planet that used to sit in the middle is gone.

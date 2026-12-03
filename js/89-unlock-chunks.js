@@ -255,7 +255,7 @@ body.phone-land #partyTeaser .pt-string,body.phone-land #fuseTeaser .ft-wire{dis
     const gv=$('gameView');if(!gv)return;
     if(tz.parentElement!==gv)gv.appendChild(tz);
     const o=gv.getBoundingClientRect(),w=tz.offsetWidth||56,h=tz.offsetHeight||80,p=cornerSpotR(w,h);
-    tz.style.left=(p.x-o.left).toFixed(1)+'px';tz.style.top=(p.y-o.top).toFixed(1)+'px';
+    tz.style.left=(p.x-o.left).toFixed(1)+'px';tz.style.top=Math.max(6,p.y-o.top).toFixed(1)+'px';
   }
   function show(v){
     if(v===on)return;on=v;

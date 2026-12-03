@@ -1,53 +1,109 @@
 // ══════════════════════════════════════════════════════════════════════════════
-//  ONE GEM COUNTER, ONE PLACE (v0.2.312)
+//  ONE GEM COUNTER, ONE PLACE (v0.2.312, moved and given a job in v0.2.338)
 //
 //  The gem count used to live in two page headers: the Fusebox one and the Bunker
-//  one. On a computer the Fusebox is the right-hand sidebar, so the counter sat in
-//  the middle of that panel until Explore unlocked and then moved to the top left
-//  of the dock. Tyler: it wanders.
+//  one. Tyler: it wanders. Since v0.2.312 there is one pill.
 //
-//  Now there is one pill in the top right corner, in the same spot on every screen
-//  and every device, and the two in-panel counters are switched off. The pill opens
-//  the same gem breakdown the counters did.
-//
-//  The corner reads, top to bottom, in the order things arrive in the game:
-//    GEMS (first buddy)  ·  VAULT (32 steps)  ·  ACCOUNT (wifi signal)
+//  v0.2.338 (Tyler): on a phone the pill sits in the BOTTOM RIGHT corner, and the
+//  top right corner is left to the Fusebox, the disco ball and the Vault.
+//  The pill is also how the Galaxies are opened now:
+//    under 25 gems  -> a plain counter; tap it for your gem math
+//    at 25 and up   -> it glows; PRESS AND HOLD to launch Explore the Galaxies
+//  Once the Galaxies are bought the Explorer page stays unlocked, and a normal tap
+//  opens the tree. On a computer the pill stays in the top right (the sidebars live
+//  on the right, so the corner is free up there and busy down here).
 // ══════════════════════════════════════════════════════════════════════════════
 (function(){
   const B=document.body.classList;
+  const HOLD_MS=650, COST=25;
 
   const css=document.createElement('style');css.textContent=`
-#gemPill{position:fixed;top:10px;right:12px;z-index:66;display:none;align-items:center;gap:.3rem;
-  height:30px;padding:0 .55rem 0 .4rem;border-radius:11px;border:1px solid #1e4a3a;background:rgba(6,20,14,.86);
-  color:#8ff0c8;font-family:'Bebas Neue',sans-serif;font-size:.9rem;letter-spacing:.08em;line-height:1;
-  cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation;backdrop-filter:blur(4px);}
+#gemPill{position:fixed;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));top:auto;z-index:66;display:none;align-items:center;gap:.34rem;
+  height:34px;padding:0 .6rem 0 .5rem;border-radius:999px;border:1px solid #1e4a3a;background:rgba(6,20,14,.9);
+  color:#8ff0c8;font-family:'Bebas Neue',sans-serif;font-size:.95rem;letter-spacing:.08em;line-height:1;
+  cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation;backdrop-filter:blur(4px);
+  box-shadow:0 4px 14px -6px rgba(0,0,0,.9);overflow:hidden;transition:transform .12s,border-color .2s,box-shadow .2s,color .2s;}
 #gemPill.on{display:inline-flex;}
-#gemPill .gp-ico{font-size:.85rem;line-height:1;}
+#gemPill .gp-ico{font-size:.9rem;line-height:1;}
 #gemPill:active{transform:scale(.95);}
-body.desktop-mode #gemPill{top:14px;height:33px;}
-body.explore-docked #gemPill{right:calc(min(34vw,470px) + 12px);}
+body.desktop-mode #gemPill{top:14px;bottom:auto;right:12px;height:33px;}
+/* 25 gems and up: the pill is the door to the Galaxies, so it says so */
+#gemPill.ready{border-color:#3ddc84;color:#d6ffe6;box-shadow:0 0 16px -2px rgba(61,220,132,.8),0 4px 14px -6px rgba(0,0,0,.9);}
+#gemPill.ready .gp-tag{display:inline;font-size:.72rem;letter-spacing:.14em;color:#7dffc2;margin-left:.15rem;opacity:.9;}
+#gemPill .gp-tag{display:none;}
+#gemPill.glow{animation:gemPillGlow 1.9s ease-in-out infinite;}
+@keyframes gemPillGlow{0%,100%{box-shadow:0 0 12px -3px rgba(61,220,132,.6),0 4px 14px -6px rgba(0,0,0,.9);}50%{box-shadow:0 0 22px 1px rgba(61,220,132,.95),0 4px 14px -6px rgba(0,0,0,.9);}}
+#gemPill .gp-hold{position:absolute;left:0;bottom:0;height:3px;width:0;background:#7dffc2;border-radius:3px;pointer-events:none;}
+#gemPill.holding{border-color:#b8ffdc;color:#eafff3;}
 /* the two old in-panel counters stand down (their job is the pill now) */
 #gemInfoShop,#gemCounterBunker{display:none!important;}`;
   document.head.appendChild(css);
 
   const p=document.createElement('button');
   p.id='gemPill';p.type='button';p.title='Alien gems';
-  p.innerHTML='<span class="gp-ico">💎</span><span class="gp-n">0</span>';
+  p.innerHTML='<span class="gp-ico">💎</span><span class="gp-n">0</span><span class="gp-tag">HOLD</span><span class="gp-hold"></span>';
   document.body.appendChild(p);
-  p.addEventListener('click',e=>{e.stopPropagation();if(typeof openGemStats==='function')openGemStats();});
+  const num=p.querySelector('.gp-n'), bar=p.querySelector('.gp-hold'), tag=p.querySelector('.gp-tag');
+
+  function gems(){return typeof alienGems==='number'?Math.floor(alienGems):0;}
+  function unlocked(){return typeof skillTreeUnlocked!=='undefined'&&!!skillTreeUnlocked;}
+  function ready(){return unlocked()||gems()>=COST;}
+
+  // ── press and hold: at 25 gems this is the way into the Galaxies ──
+  let holdTimer=0, didHold=false;
+  function stopHold(){
+    if(holdTimer){clearInterval(holdTimer);holdTimer=0;}
+    bar.style.width='0';p.classList.remove('holding');
+  }
+  function launch(){
+    if(unlocked()){
+      if(typeof openSkillTree==='function')openSkillTree();
+      return;
+    }
+    if(typeof window.doSkillTreeUnlock==='function')window.doSkillTreeUnlock();
+  }
+  function startHold(e){
+    if(!ready())return;
+    if(e&&e.cancelable)e.preventDefault();
+    didHold=false;stopHold();
+    p.classList.add('holding');
+    const t0=performance.now();
+    holdTimer=setInterval(function(){
+      const k=Math.min(1,(performance.now()-t0)/HOLD_MS);
+      bar.style.width=(k*100)+'%';
+      if(k>=1){ stopHold(); didHold=true; launch(); }
+    },33);
+  }
+  p.addEventListener('pointerdown',startHold);
+  p.addEventListener('pointerup',stopHold);
+  p.addEventListener('pointercancel',stopHold);
+  p.addEventListener('pointerleave',stopHold);
+  p.addEventListener('contextmenu',e=>{if(ready())e.preventDefault();});
+  p.addEventListener('click',e=>{
+    e.stopPropagation();
+    if(didHold){didHold=false;return;}
+    if(unlocked()){ if(typeof openSkillTree==='function')openSkillTree(); return; }
+    if(gems()>=COST){
+      if(typeof showToast==='function')showToast('Hold the gem button to explore the galaxies!');
+      return;
+    }
+    if(typeof openGemStats==='function')openGemStats();
+  });
 
   let last=-1;
   function tick(){
     const playing=B.contains('game-active');
-    const n=typeof alienGems==='number'?Math.floor(alienGems):0;
+    const n=gems();
     const show=playing&&(n>0||(typeof totalAliens==='number'&&totalAliens>0));
     p.classList.toggle('on',!!show);
-    if(show&&n!==last){
-      last=n;
-      p.querySelector('.gp-n').textContent=typeof fmtGems==='function'?fmtGems(n):String(n);
-    }
+    if(show&&n!==last){ last=n; num.textContent=typeof fmtGems==='function'?fmtGems(n):String(n); }
+    const r=ready()&&playing;
+    p.classList.toggle('ready',r);
+    p.classList.toggle('glow',r&&!unlocked());
+    tag.textContent=unlocked()?'GALAXY':'HOLD';
+    p.title=unlocked()?'Open Explore the Galaxies':(n>=COST?'Hold to explore the galaxies':'Alien gems');
   }
-  setInterval(tick,500);
+  setInterval(tick,400);
   setTimeout(tick,0);
   window.gemPillTick=tick;
 })();

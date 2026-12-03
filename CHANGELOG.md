@@ -2,6 +2,11 @@
 
 Newest first. Maintained by sync-alienbuddies.ps1.
 
+## v0.2.342 - 2026-12-03 04:20
+- On a phone the gem counter lives in the bottom right corner now, as a round pill. The top right corner is left free for the Fusebox, the disco ball and the Vault.
+- Under 25 gems the pill is just your counter: tap it for the gem math.
+- At 25 gems it starts glowing and a PRESS AND HOLD launches Explore the Galaxies. That is what unlocks the Explorer page, and it stays unlocked after that, so a normal tap opens the tree from then on.
+
 ## v0.2.341 - 2026-12-02 18:56
 - The galaxy is spread out half as wide again, so the paths breathe and it reads like a solar system instead of a cluster. Every quarter and every gap is exactly as it was, just with more room.
 - Only what is near the camera is drawn now. Far bubbles (and their pictures) are skipped, and a line is only drawn when at least one of its ends is in view, so the extra size costs nothing. Pan or zoom and the rest fills in.

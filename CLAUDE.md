@@ -1,8 +1,8 @@
 # Alien Buddies: notes for building
 
 <!-- ship:auto:start -->
-- Version: 0.2.343 · shipped 2026-12-02
-- Last change: The top right corner of the phone screen is the Fusebox, the disco ball…
+- Version: 0.2.344 · shipped 2026-12-02
+- Last change: The moth on level 1-3 only uses its ground ring attack now. The…
 <!-- ship:auto:end -->
 
 **In flight / next:** the Vault is EMPTY on purpose — Tyler is writing the entries and their recall questions himself in the

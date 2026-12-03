@@ -2,6 +2,9 @@
 
 Newest first. Maintained by sync-alienbuddies.ps1.
 
+## v0.2.344 - 2026-12-03 04:45
+- The moth on level 1-3 only uses its ground ring attack now. The triangle swoop is gone, so every strike is one you jump over.
+
 ## v0.2.343 - 2026-12-03 04:30
 - The top right corner of the phone screen is the Fusebox, the disco ball and the Vault now, and nothing else. The Vault appears once you own it, and the disco ball appears once the Alien Party is unlocked.
 

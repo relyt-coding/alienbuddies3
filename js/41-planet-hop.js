@@ -514,8 +514,9 @@ function phGemVal(b,L){return b&&b.cleared?(+L===1?1.5:((b.dust||0)>=.999?1:.5))
       const t=A.at+A.nextAt;
       const idx=Math.round(A.nextAt/A.step);
       if(moth){
-        // the first wave is always a SWOOP (jump), then they alternate
-        A.attacks.push({t,hit:t+.5,res:false,idx,high:(idx%2===0)});
+        // v0.2.344 (Tyler): the MOTH only does the ground ring now. The triangle swoop is gone, so every strike is
+        // the one you jump over; the fight is about five clean jumps, then the climb up and the bop on the head.
+        A.attacks.push({t,hit:t+.5,res:false,idx,high:false});
       }else{
         A.attacks.push({t,hit:t+.5,res:false,idx});
         const half=Math.ceil(A.total/2)+1;

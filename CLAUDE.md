@@ -1,8 +1,8 @@
 # Alien Buddies: notes for building
 
 <!-- ship:auto:start -->
-- Version: 0.2.345 · shipped 2026-12-03
-- Last change: The four drum pad buttons are warm colours now (amber, coral, butter…
+- Version: 0.2.346 · shipped 2026-12-03
+- Last change: FIND THE NEXT WORLD on the level clear card takes you back to the main…
 <!-- ship:auto:end -->
 
 **In flight / next:** the Vault is EMPTY on purpose — Tyler is writing the entries and their recall questions himself in the

@@ -569,15 +569,24 @@ function phGemVal(b,L){return b&&b.cleared?(+L===1?1.5:((b.dust||0)>=.999?1:.5))
   }
   // v0.2.238: the last level of a world points at the skill tree instead of starting a locked level
   function findNextWorld(){
+    // v0.2.346 (Tyler): FIND THE NEXT WORLD takes you back to the main screen, then explains where the planets are.
+    try{if(R&&R.state==='play')stop();}catch(e){}
+    try{close();}catch(e){}
     let o=document.getElementById('phWorldHint');
     if(!o){
       o=document.createElement('div');o.id='phWorldHint';
-      o.innerHTML='<div class="pwh-box"><div class="pwh-kicker">PLANET HOP</div><div class="pwh-big">THE NEXT WORLD IS OUT THERE</div><div class="pwh-sub">Explore the Galaxies in the skill tree to find more planets to hop on.</div><div class="pwh-btns"><button class="ww-btn ww-play" id="pwhGo">OPEN THE GALAXY MAP</button><button class="ww-btn" id="pwhStay">STAY HERE</button></div></div>';
+      o.innerHTML='<div class="pwh-box"><div class="pwh-kicker">PLANET HOP</div><div class="pwh-big"></div><div class="pwh-sub"></div><div class="pwh-btns"><button class="ww-btn ww-play" id="pwhGo">OPEN EXPLORE</button><button class="ww-btn" id="pwhStay">GOT IT</button></div></div>';
       document.body.appendChild(o);
       o.addEventListener('click',e=>{if(e.target===o)o.classList.remove('open');});
       document.getElementById('pwhStay').addEventListener('click',()=>o.classList.remove('open'));
-      document.getElementById('pwhGo').addEventListener('click',()=>{o.classList.remove('open');try{if(typeof closePlanetHop==='function')closePlanetHop();}catch(e){}if(typeof openSkillTree==='function')openSkillTree();else if(typeof showToast==='function')showToast('Explore the Galaxies in the skill tree finds the next world.');});
+      document.getElementById('pwhGo').addEventListener('click',()=>{o.classList.remove('open');
+        if(typeof openSkillTree==='function')openSkillTree();
+        else if(typeof showToast==='function')showToast('Find more planets in the Explore tab.');});
     }
+    o.querySelector('.pwh-big').textContent='FIND MORE PLANETS TO HOP THROUGH';
+    o.querySelector('.pwh-sub').textContent='They are in the EXPLORE tab. Light up new worlds there, then come back and hop them.';
+    document.getElementById('pwhGo').textContent='OPEN EXPLORE';
+    document.getElementById('pwhStay').textContent='GOT IT';
     o.classList.add('open');
   }
 

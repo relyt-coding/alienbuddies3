@@ -2,6 +2,9 @@
 
 Newest first. Maintained by sync-alienbuddies.ps1.
 
+## v0.2.346 - 2026-12-03 02:13
+- FIND THE NEXT WORLD on the level clear card takes you back to the main screen now, then a box tells you the next planets are in the Explore tab, with an OPEN EXPLORE button and a GOT IT.
+
 ## v0.2.345 - 2026-12-03 02:09
 - The four drum pad buttons are warm colours now (amber, coral, butter, rose) and the dot colours start cool (blue, cyan, violet, aqua, mint), so the two no longer look like they are meant to match. After the fifth tier the dots blend back into the rest of the spectrum.
 - The 3rd to 6th eggs cost a lot more, because they were hatching far too fast: 300 mJ, 1.5 J, 10 J and 60 J (they were 100 mJ, 0.5 J, 2.5 J and 12.5 J). The first two eggs are unchanged at 25 and 50 mJ.

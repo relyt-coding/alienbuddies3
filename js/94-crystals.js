@@ -82,6 +82,7 @@
     document.body.appendChild(hall);
     $('chClose').addEventListener('click',()=>hall.classList.remove('open'));
     hall.addEventListener('click',e=>{if(e.target===hall)hall.classList.remove('open');});
+    document.addEventListener('keydown',e=>{if(e.key==='Escape'&&hall.classList.contains('open')){e.stopPropagation();hall.classList.remove('open');}},true);
   }
   window.openCrystalHall=function(){
     if(!hall)buildHall();
@@ -154,9 +155,9 @@
   @keyframes pcrPulse{0%,100%{opacity:.55;}50%{opacity:1;}}
 
   #crystalHallBtn{width:100%;margin:.4rem 0 .2rem;font-family:'Bebas Neue',sans-serif;font-size:.95rem;letter-spacing:.14em;padding:.55rem .8rem;border-radius:12px;border:1px solid #2a4a6a;background:#04101c;color:#8fd9ff;cursor:pointer;touch-action:manipulation;}
-  #crystalHall{position:fixed;inset:0;z-index:1200;display:none;align-items:center;justify-content:center;background:rgba(1,4,10,.86);padding:14px;}
+  #crystalHall{position:fixed;inset:0;z-index:1200;display:none;align-items:center;justify-content:center;background:rgba(1,4,10,.86);padding:max(14px,env(safe-area-inset-top,0px)) 14px max(14px,env(safe-area-inset-bottom,0px));}
   #crystalHall.open{display:flex;}
-  #crystalHall .ch-box{width:100%;max-width:640px;max-height:88vh;display:flex;flex-direction:column;overflow:hidden;border-radius:16px;border:1px solid #24425f;background:linear-gradient(160deg,#04101c,#02070f);padding:0;}
+  #crystalHall .ch-box{width:100%;max-width:640px;max-height:88vh;max-height:100%;display:flex;flex-direction:column;overflow:hidden;border-radius:16px;border:1px solid #24425f;background:linear-gradient(160deg,#04101c,#02070f);padding:0;}
   #crystalHall .ch-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;flex:0 0 auto;padding:14px 14px 8px;border-bottom:1px solid rgba(36,66,95,.55);background:rgba(4,16,28,.98);}
   /* v0.2.283: only the trophy list scrolls - the CRYSTALS title and CLOSE used to scroll away with it */
   #crystalHall #chBody{flex:1 1 auto;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;padding:8px 14px 14px;}

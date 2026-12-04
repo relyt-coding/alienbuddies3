@@ -377,7 +377,7 @@ function phGemVal(b,L){return b&&b.cleared?(+L===1?1.5:((b.dust||0)>=.999?1:.5))
       phFx(lowG,lv.P.cave&&!outside?(phCaveH(lv,S.s)-3.6)/3.6:false);}catch(e){}
     if(R.state==='play'&&!R.dead&&!R.won){
       try{padHud(tau());}catch(e){}
-      bossHud.classList.toggle('on',!!(R.arena&&!R.dead&&!R.won&&tau()>=R.arena.at-.001));
+      bossHud.classList.toggle('on',!!(R.arena&&!R.arena.stomp&&!R.dead&&!R.won&&tau()>=R.arena.at-.001));
       // v0.2.314: the level 3 boss is fought before the antenna shot exists, so no dead ZAP button
       bossHud.classList.toggle('nozap',!!(R.arena&&!(R.lv.P.lvl===11||(R.lv.P.lvl===7&&bossShot))));
       // count-in hops (with double jump) run on their own little physics; if you're still in the air when the
@@ -429,7 +429,7 @@ function phGemVal(b,L){return b&&b.cleared?(+L===1?1.5:((b.dust||0)>=.999?1:.5))
     R.won=performance.now();clearInterval(R.sched);
     // v0.2.335 (Tyler): when a BOSS goes down, the player does NOT vanish into the exit. That escape animation left the
     //   screen with no runner and no moth for the couple of seconds before the crystal room, which read as a bug.
-    R.bossEnd=!!(R.arena&&R.arena.won);
+    R.bossEnd=!!(R.arena&&R.arena.won&&!R.arena.stomp);   // v0.2.356: after the stomp you DO run into the portal
     if(R.lv.P.finish==='portal'){try{sWarp(getCtx().currentTime+R.beat*.5);}catch(e){}if(R.hum)R.hum.stop(R.beat*2.5);R.hum=null;}
     if(R.wind){R.wind.stop();R.wind=null;}
     const L=R.L,P=R.lv.P,dust=R.lv.dust.length?R.got.size/R.lv.dust.length:1,stars=dust>=.9?3:dust>=.6?2:1;
@@ -486,17 +486,54 @@ function phGemVal(b,L){return b&&b.cleared?(+L===1?1.5:((b.dust||0)>=.999?1:.5))
       win();
     },1600);
   }
+  // v0.2.356: the end of the moth fight. Its head waits at lv.mothX, about two units up; coming down onto it (or touching
+  //   it at all on the way past) is the stomp: you bounce off, it drops, and the run carries on to the portal. Sailing
+  //   over it or walking under it misses, and that is a hit like any other (back to the crystal).
+  function mothStomp(A,lv,S){
+    if(tau()<lv.mothF)return;
+    const dx=S.s-lv.mothX;
+    if(Math.abs(dx)<.55&&S.h>.95&&S.h<2.7){
+      A.stomp=true;A.won=true;A.downT=performance.now();
+      S.vy=3.2;S.grounded=false;S.air=1;S.onPad=null;
+      R.shake=20;burst(S.s,S.h,'#ffffff',24,1.4);
+      for(let k=0;k<6;k++)burst(lv.mothX,1.4+Math.random()*1.2,['#ffd166','#d8ffe8','#cdbcff','#ffffff'][k%4],18,1.4);
+      try{phSnd('special',.8);}catch(e){}
+      R.texts.push({s:S.s+1,h:3.2,txt:'LUNA MOTH DOWN!',col:'#ffd166',life:2.2,sz:1.4});
+      const wave=$('phWave');if(wave)wave.textContent='';
+      bossHud.classList.remove('on');
+      return;
+    }
+    if(dx>.6)arenaHit();
+  }
   function arenaUpdate(dt){
-    const A=R.arena,lv=R.lv,S=R.S;if(!A||A.won||R.won)return;
+    const A=R.arena,lv=R.lv,S=R.S;if(!A||R.won)return;
+    if(A.won&&!A.stomp)return;
     // v0.2.334 (Tyler): the LUNA MOTH fight is a chase, not a standstill. The ground scrolls with the beat and the
     //   moth keeps its distance ahead, so it flies backwards away from you while you run and dodge. The other two
     //   bosses keep the old stationary arena.
     const chase=A.step===3;
-    if(chase){const u=tau();if(A.lastU==null)A.lastU=u;A.runD=Math.max(0,Math.min(.35,u-A.lastU));A.lastU=u;}
-    if(!chase)S.s=A.at;
-    while(R.inputs.length){const i=R.inputs.shift();if(i.w==='j'){const r=phJump(lv,S);if(r==='double')burst(S.s,S.h,'#00e5ff',10,.7);}}
-    const s0=S.s;phStep(lv,S,dt);
-    S.s=chase?Math.min(lv.end-.05,s0+(A.runD||0)):s0;
+    if(chase){
+      // v0.2.356: the chase runs on the real course physics (fixed little steps, like the rest of the level), so the
+      //   finale's staircase can be climbed, a wall can stop you, and the moth's head is something you land on
+      const target=Math.min(tau(),lv.end+.01);R.inputs.sort((a,b)=>a.t-b.t);let guard=0;
+      while(S.s<target&&!S.dead&&guard++<2400){
+        while(R.inputs.length&&R.inputs[0].t<=S.s){const i=R.inputs.shift();if(i.w==='j'){const r=phJump(lv,S);if(r==='double')burst(S.s,S.h,'#00e5ff',10,.7);}}
+        const wasG=S.grounded;phStep(lv,S,PH_DT);
+        if(!wasG&&S.grounded&&S.s>1)burst(S.s,S.h,'#ccccdd',5,.5);
+        if(lv.mothX!=null&&!A.stomp&&!S.dead)mothStomp(A,lv,S);
+        if(R.arena!==A||A.hitT)return;
+      }
+      if(S.dead){arenaHit();return;}
+      if(A.stomp){
+        const pct=Math.max(0,Math.min(1,S.s/lv.end));$('phPct').textContent=Math.floor(pct*100)+'%';$('phProg').style.width=(pct*100)+'%';
+        if(S.s>=lv.end)win();
+        return;
+      }
+    }else{
+      S.s=A.at;
+      while(R.inputs.length){const i=R.inputs.shift();if(i.w==='j'){const r=phJump(lv,S);if(r==='double')burst(S.s,S.h,'#00e5ff',10,.7);}}
+      phStep(lv,S,dt);S.s=A.at;
+    }
     const ab=tau()-A.at;
     // ── the boss arrives once: its name, a shake and its roar ──
     if(!A.announced&&ab>=0){A.announced=true;R.shake=14;
@@ -512,6 +549,7 @@ function phGemVal(b,L){return b&&b.cleared?(+L===1?1.5:((b.dust||0)>=.999?1:.5))
     const moth=A.step===3;
     while(A.nextAt<=ab+1){
       const t=A.at+A.nextAt;
+      if(moth&&lv.mothF!=null&&t+.5>lv.mothF-1)break;   // v0.2.356: the strikes stop before the climb
       const idx=Math.round(A.nextAt/A.step);
       if(moth){
         // v0.2.344 (Tyler): the MOTH only does the ground ring now. The triangle swoop is gone, so every strike is
@@ -537,7 +575,7 @@ function phGemVal(b,L){return b&&b.cleared?(+L===1?1.5:((b.dust||0)>=.999?1:.5))
     const na=A.attacks.find(a=>!a.res);
     A.wind=na?Math.max(0,Math.min(1,1-(na.t-tau())/1.5)):0;
     A.recoil*=Math.pow(.015,dt);
-    if(A.hp==null&&tau()>=lv.end)arenaWin();
+    if(A.hp==null&&lv.mothX==null&&tau()>=lv.end)arenaWin();
     if(A.hp!=null&&tau()>lv.end){const b=Math.floor(tau());if(b!==A.lastClick){A.lastClick=b;try{phSnd('rimshot',.5);}catch(e){}}}
     // ── HUD ──
     const fill=$('phEnergyFill');if(fill)fill.style.width=(A.energy*100).toFixed(0)+'%';
@@ -698,30 +736,22 @@ function phGemVal(b,L){return b&&b.cleared?(+L===1?1.5:((b.dust||0)>=.999?1:.5))
     const e=lv.end,f=lv.P.finish,pl=lv.P.planet,C=PH_CAVE[pl];
     if(e>s1+4||e<s0-6)return;
     if(f==='dive'){
-      // a clean crater: a smooth bowl with shaded walls, low rounded rims and a lit hole into the cave below
-      const a=e+.75,b=e+3.05,m=(a+b)/2,T=PH_THEME[pl],D=4.0,N=16,sL=[],sR=[],dd=[];   // v0.2.335: a proper shaft (was 3.1 deep and read as a puddle on a phone)
+      // a bottomless crater: shaded walls and low rounded rims, then nothing but dark
+      const a=e+.75,b=e+3.05,m=(a+b)/2,T=PH_THEME[pl],D=9.0,N=24,sL=[],sR=[],dd=[];   // v0.2.356: bottomless - 9 deep, runs off the bottom of the screen and fades to black (no lit floor)
       for(let i=0;i<=N;i++){const u=i/N,fl=Math.pow(u,1.3)*.34;dd.push(u*D);sL.push(a-fl);sR.push(b+fl);}   // the walls open OUT with depth</
       const top=[];for(let i=1;i<24;i++){const q=P(b-(b-a)*i/24,.02);top.push([q[0],q[1]]);}
       const wallL=sL.map((x,i)=>P(x,-dd[i])),wallR=sR.map((x,i)=>P(x,-dd[i]));
       const out=wallL.concat([...wallR].reverse()).map(q=>[q[0],q[1]]).concat(top);
-      const wg=g.createRadialGradient(CX,CY,Math.max(1,RP-D*UP),CX,CY,RP);wg.addColorStop(0,'#05050f');wg.addColorStop(.5,pl===2?'#1a0906':'#0d0d1c');wg.addColorStop(.86,T.deep);wg.addColorStop(1,T.crust);   // v0.2.287: a lit rim, so a crater read as a hole instead of a black slab
+      const wg=g.createRadialGradient(CX,CY,Math.max(1,RP-D*UP),CX,CY,RP);wg.addColorStop(0,'#000');wg.addColorStop(.8,'#000');wg.addColorStop(.9,pl===2?'#1a0906':'#0b0b16');wg.addColorStop(.97,T.deep);wg.addColorStop(1,T.crust);   // v0.2.287: a lit rim, so a crater read as a hole instead of a black slab
       g.fillStyle=wg;poly(out);g.fill();
       g.save();poly(out);g.clip();
       // shaded wall faces down both sides
-      [wallL,wallR].forEach(pts=>{for(let k=0;k<3;k++){g.beginPath();pts.forEach((q,i)=>i?g.lineTo(q[0],q[1]):g.moveTo(q[0],q[1]));g.lineWidth=BP*(.26-k*.08);g.strokeStyle=k===2?'rgba(255,255,255,.14)':k?T.crust:T.body;g.globalAlpha=k?.5:.75;g.stroke();}g.globalAlpha=1;});
+      [wallL.slice(0,8),wallR.slice(0,8)].forEach(pts=>{for(let k=0;k<3;k++){g.beginPath();pts.forEach((q,i)=>i?g.lineTo(q[0],q[1]):g.moveTo(q[0],q[1]));g.lineWidth=BP*(.26-k*.08);g.strokeStyle=k===2?'rgba(255,255,255,.14)':k?T.crust:T.body;g.globalAlpha=k?.5:.75;g.stroke();}g.globalAlpha=1;});
       // a few faint rock layers following the bowl
       g.lineWidth=1.5;g.strokeStyle=T.strata;[.5,1.1,1.7].forEach(d=>{const i0=Math.round(d/D*N),[x0,y0]=P(sL[i0],-d),[x1,y1]=P(m,-d-.12),[x2,y2]=P(sR[i0],-d);g.beginPath();g.moveTo(x0,y0);g.quadraticCurveTo(x1,y1,x2,y2);g.stroke();});
-      // glow from the cave below washing up the walls
-      const [wx,wy]=P(m,-D),wgl=g.createRadialGradient(wx,wy,0,wx,wy,UP*2.6);wgl.addColorStop(0,C.glow+'66');wgl.addColorStop(1,C.glow+'00');g.fillStyle=wgl;g.fillRect(wx-UP*3,wy-UP*3,UP*6,UP*6);
+      // the dark swallowing the walls: nothing to see down there
+      const [wx,wy]=P(m,-1.2),[bx,by]=P(m,-3.2),dk=g.createLinearGradient(wx,wy,bx,by);dk.addColorStop(0,'rgba(0,0,0,0)');dk.addColorStop(1,'#000');g.fillStyle=dk;poly(out);g.fill();
       g.restore();
-      // the hole at the bottom
-      const pu=.5+.5*Math.sin(t*3),[hx,hy,hf]=P(m,-D),hw=Math.max(8,(sR[N]-sL[N])*BP*.5);
-      const hg=g.createRadialGradient(hx,hy,0,hx,hy,UP*1.3);hg.addColorStop(0,C.glow+'99');hg.addColorStop(1,C.glow+'00');g.globalAlpha=.6+.4*pu;g.fillStyle=hg;g.beginPath();g.arc(hx,hy,UP*1.3,0,Math.PI*2);g.fill();g.globalAlpha=1;
-      g.save();g.translate(hx,hy);g.rotate(hf);const og=g.createRadialGradient(0,0,0,0,0,hw);og.addColorStop(0,'#ffffff');og.addColorStop(.4,C.glow);og.addColorStop(1,C.glow+'00');
-      g.fillStyle=og;g.beginPath();g.ellipse(0,0,hw*1.1,UP*.2,0,0,Math.PI*2);g.fill();g.restore();
-      // a soft column of light rising out of it
-      const [tx,ty]=P(m,.9),lg=g.createLinearGradient(hx,hy,tx,ty);lg.addColorStop(0,C.glow+'38');lg.addColorStop(1,C.glow+'00');g.fillStyle=lg;
-      const c1=P(m-.25,-D),c2=P(m+.25,-D),c3=P(m+.55,.9),c4=P(m-.55,.9);g.beginPath();g.moveTo(c1[0],c1[1]);g.lineTo(c2[0],c2[1]);g.lineTo(c3[0],c3[1]);g.lineTo(c4[0],c4[1]);g.closePath();g.fill();
       // low, smooth rims curling over the edge
       [[a-.5,a+.06],[b-.06,b+.5]].forEach(([u,v])=>{const pts=[];for(let i=0;i<=16;i++){const ss=u+(v-u)*i/16;pts.push(P(ss,Math.pow(Math.sin(i/16*Math.PI),1.3)*.28));}pts.push(P(v,-.12),P(u,-.12));
         const rg=g.createLinearGradient(0,pts[8][1],0,pts[8][1]+UP*.45);rg.addColorStop(0,T.top);rg.addColorStop(.4,T.crust);rg.addColorStop(1,T.body);g.fillStyle=rg;poly(pts.map(q=>[q[0],q[1]]));g.fill();
@@ -1402,11 +1432,15 @@ function phGemVal(b,L){return b&&b.cleared?(+L===1?1.5:((b.dust||0)>=.999?1:.5))
     //   where you are now, not from a fixed point. The other bosses stay parked where they were.
     const mothB=lv.P.lvl===3;
     // the moth slowly pulls further away as the fight goes on, so the chase reads as it retreating
-    const prog=mothB?Math.max(0,Math.min(1,(u-A.at)/Math.max(1,lv.end-A.at))):0;
-    const ms=mothB?Math.max(A.at+2.4,S.s+2.7+prog*1.4):A.at+2.5;
+    const mEnd=lv.mothF!=null?lv.mothF:lv.end;
+    const prog=mothB?Math.max(0,Math.min(1,(u-A.at)/Math.max(1,mEnd-A.at))):0;
+    let ms=mothB?Math.max(A.at+2.4,S.s+2.7+prog*1.4):A.at+2.5;
+    // v0.2.356: in the finale the moth stops retreating and hangs just past the top of the stairs, low enough to land on
+    const fin=mothB&&lv.mothX!=null?Math.max(0,Math.min(1,(u-mEnd)/2)):0,fe=fin*fin*(3-2*fin);
+    if(fin>0)ms=ms+(lv.mothX-ms)*fe;
     const [bx,by,bf]=P(ms,0);
     const sc=BP*(mothB?.40:.34);
-    const air=mothB?UP*(1.5+Math.sin(t*2.1)*.13):0;
+    const air=mothB?UP*((1.5-.25*fe)+Math.sin(t*2.1)*.13*(1-fe*.6)):0;
     const downT=A.downT?(performance.now()-A.downT)/1000:0,sink=Math.max(0,Math.min(1,downT/1.2));
     const [px,py]=P(S.s,0);
     // ── the strike you can see coming: a ring on your feet that closes exactly on the impact ──
@@ -1494,7 +1528,7 @@ function phGemVal(b,L){return b&&b.cleared?(+L===1?1.5:((b.dust||0)>=.999?1:.5))
     // ── the fall: a flash and a ring where the boss goes down ──
     if(A.downT){
       const k=Math.min(1,downT/1.2);
-      g.save();g.globalAlpha=(1-k)*.85;g.fillStyle='#ffffff';g.beginPath();g.arc(bx,by-sc*.8,sc*(1+2.2*k),0,Math.PI*2);g.fill();g.restore();
+      g.save();g.globalAlpha=(1-k)*.85;g.fillStyle='#ffffff';g.beginPath();g.arc(bx,by-air-sc*.2,sc*(1+2.2*k),0,Math.PI*2);g.fill();g.restore();
       g.save();g.strokeStyle=`rgba(255,230,150,${.8*(1-k)})`;g.lineWidth=Math.max(2,BP*.08*(1-k));
       g.beginPath();g.ellipse(bx,by,BP*(.5+2*k),BP*(.16+.7*k),0,0,Math.PI*2);g.stroke();g.restore();
     }

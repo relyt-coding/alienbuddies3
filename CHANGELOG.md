@@ -2,6 +2,12 @@
 
 Newest first. Maintained by sync-alienbuddies.ps1.
 
+## v0.2.356 - 2026-12-03 22:40
+- The Luna Moth fight (level 1-3) now has a real ending: the strikes stop, the low gravity wears off, you climb three steps, leap off the top and land on the moth's head, then run on and jump through the portal.
+- The crater at the end of level 1-1 is bottomless now: no glowing floor, just dark all the way down.
+- Level 1-2 starts its second half with a wide hole you need two jumps to cross.
+- The Crystals trophy list always fits the phone screen, so CLOSE stays in reach. Tapping outside it or pressing Escape closes it too.
+
 ## v0.2.355 - 2026-12-03 22:30
 - The galaxy map is drawn a whole new way: one picture instead of hundreds of separate pieces. It's far lighter, so phones get the 3D view back without crashing, and it looks the same on every device.
 - Bubbles inside bubbles: the galaxy now only shows the big things. Planets, continents and hubs that hold a group of upgrades are worlds you fly into: tap one you own and the camera swoops inside, where its upgrades sit on their own spiral arms. Tap ‹ BACK, pinch out, or press Escape to fly back out.

@@ -1,8 +1,8 @@
 # Alien Buddies: notes for building
 
 <!-- ship:auto:start -->
-- Version: 0.2.355 · shipped 2026-12-03
-- Last change: The galaxy map is drawn a whole new way: one picture instead of…
+- Version: 0.2.356 · shipped 2026-12-03
+- Last change: The Luna Moth fight (level 1-3) now has a real ending: the strikes…
 <!-- ship:auto:end -->
 
 **In flight / next:** the Vault is EMPTY on purpose — Tyler is writing the entries and their recall questions himself in the
@@ -295,6 +295,11 @@ Open the Netlify usage page (build minutes / credits), then retrigger with an em
   (`interior(L)`, map coords = root + offset) and only unlocked/available members + their links show. `stWorldEnter/Exit/View`, ‹ BACK pill
   `#stWorldBack`, Escape / pinch-out exit; closing the map resets to the galaxy. stFocusNode is wrapped to focus the rep (or the interior spot).
   Phones default to 3D again (`ab2_tree3dP2`). Old DOM map for testing: localStorage `ab2_treeDom='1'`. New tree visuals must be drawn in 99c.
+- v0.2.356: **MOTH FINALE** (js/40 phBuild, lvl 3): `lv.mothF`=end-10 (low-grav zone ends there, strikes stop before it), stair blocks at
+  F+1.5/2.5/3.5 (h .8/1.6/2.4, bot acts F+1,2,3,5), `lv.mothX`=F+6.15 = the moth's head. Everything past the crystal is cleared on lvl 3.
+  js/41: the moth chase now steps real physics (PH_DT, deaths = arenaHit); `mothStomp()` = touch near mothX at h .95–2.7 → `A.stomp`
+  (bounce, moth sinks), passing it = a hit; after the stomp you run to lv.end and `win()` plays the portal jump (`bossEnd` false).
+  The level-end dive crater is 9 deep and fades to black (no lit floor). Level 2 course: `C P p2 k rE`. #crystalHall box max-height 100%.
 - Skill-tree descriptions: `gemsOnly` (js/20) strips any written "×N Alien Gems" and appends the node's REAL `gemMult`, so never hand-write gem amounts.
 
 ## Testing without a phone

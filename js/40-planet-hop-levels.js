@@ -122,7 +122,7 @@ const PH_DEBUT={s:[1,''],p:[1,''],st:[1,''],k:[2,''],rE:[1,''],P:[2,''],
 // the 11 courses (| marks the song's 8-bar sections; the two boss levels end with an 8-bar meteor chase)
 const PH_COURSE=[
   /* 1 First Steps   */ 'rA rE s rE | C p st',
-  /* 2 Under the Crater*/ 'rE k s2 k | C p2 k rE',
+  /* 2 Under the Crater*/ 'rE k s2 k | C P p2 k rE',
   /* 3 Moonbeam Bounce*/ 'rA s Lr P D2 | C rF D2 rA',
   /* 4 Glacia Glide  */ 'rA s Bf rF p2 B2 | C D2 B2 k Lg rA',
   /* 5 Frostbite Funk*/ 'rB i2 B2 rD P B1 | Bb C k i B1 D2 Lg | rE P i2 rA',
@@ -165,13 +165,26 @@ function phBuild(L,songIn){
     }
   }
   const lv={P,song,end,bossS,objs,acts,dust:[]};
+  const BLK=(a,b,h)=>({k:'block',a,b,h,fl:false});
   const fl=objs.find(o=>o.k==='flag');lv.cp=fl?fl.s:null;lv.signs=objs.filter(o=>o.k==='sign');
   if(P.boss&&!songIn){   // v0.2.241: the boss fight happens where the checkpoint crystal is
     lv.arena=lv.cp!=null?lv.cp:Math.max(8,end-48);
     lv.falls=[];   // no meteor / icicle cues during the arena
     // v0.2.314: the level 3 boss is fought in LOW GRAVITY, so the moon leaps you learned earlier are the way
     // through its strikes. The zone is added before the zone list is collected below.
-    if(P.lvl===3)objs.push({k:'zone',a:Math.max(2,lv.arena-2),b:lv.end+6,g:4});
+    // v0.2.356 (Tyler): the moth fight ENDS with a climb. The last 10 beats are the finale: low gravity switches off, three
+    //   steps rise ahead (the same staircase as the end of level 1), the moth hangs just past the top, you leap off and land
+    //   on its head, then run on and jump through the portal. Anything the course put past the crystal is cleared so the
+    //   chase is only the moth. lv.mothF = where the finale starts, lv.mothX = where its head waits.
+    if(P.lvl===3){
+      const F=lv.end-10;lv.mothF=F;lv.mothX=F+6.15;
+      for(let i=objs.length-1;i>=0;i--){const o=objs[i],x=o.k==='pit'||o.k==='block'?o.a:o.s;
+        if((o.k==='spike'||o.k==='pit'||o.k==='block'||o.k==='pad')&&x>=lv.arena-.5)objs.splice(i,1);}
+      for(let i=acts.length-1;i>=0;i--)if(acts[i].t>=lv.arena)acts.splice(i,1);
+      objs.push({k:'zone',a:Math.max(2,lv.arena-2),b:F,g:4});
+      objs.push(BLK(F+1.5,F+2.6,.8),BLK(F+2.5,F+3.6,1.6),BLK(F+3.5,F+5.4,2.4));
+      acts.push({t:F+1,w:'j'},{t:F+2,w:'j'},{t:F+3,w:'j'},{t:F+5,w:'j'});acts.sort((x,y)=>x.t-y.t);
+    }
   }
   lv.pits=objs.filter(o=>o.k==='pit');lv.blocks=objs.filter(o=>o.k==='block');lv.spikes=objs.filter(o=>o.k==='spike');
   lv.pads=objs.filter(o=>o.k==='pad');lv.zones=objs.filter(o=>o.k==='zone');

@@ -2,6 +2,9 @@
 
 Newest first. Maintained by sync-alienbuddies.ps1.
 
+## v0.2.362 - 2026-12-04 11:45
+- Inside a galaxy-map bubble (Drum Pad, Sequencer, Buddy Keys and the rest), every upgrade now grows out of the centre bubble as one connected tree: each branch keeps its own slice around the centre and every bubble sits next to the one it comes from, so nothing floats on its own.
+
 ## v0.2.361 - 2026-12-04 07:40
 - The four Quad Suns on the galaxy map are two and a half times bigger, so they look like suns next to your ship.
 - All the writing on the galaxy map (names, prices, path signs) is a third bigger and easier to read.

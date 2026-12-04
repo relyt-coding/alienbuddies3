@@ -228,13 +228,34 @@
     const root=SKILL_MAP[L];const mem=SKILL_TREE_NODES.filter(n=>WORLD[n.id]===L);
     const par={},kids={};
     mem.forEach(n=>{let p=L;for(const r of (n.requires||[])){const q=rep(r,L);if(q!==L&&q!==n.id&&WORLD[q]===L){p=q;break;}}par[n.id]=p;(kids[p]=kids[p]||[]).push(n.id);});
-    const order=[];const arms=(kids[L]||[]);
+    // v0.2.362 (Tyler): a real tree grown out of the centre bubble. Each branch leaving the centre gets its own slice of the
+    //   circle (sized by how many tips it ends in) and stays inside it. A run of upgrades snakes back and forth across its
+    //   slice, one row further out each time it reaches the edge, so every bubble sits right next to the one it grows from
+    //   and the whole thing stays compact. Where a branch splits, its slice is shared out the same way.
     const pos={};pos[L]={x:0,y:0};
-    arms.forEach((a,i)=>{
-      const seq=[];(function dfs(id){seq.push(id);(kids[id]||[]).forEach(dfs);})(a);
-      let ang=-Math.PI/2+i*Math.PI*2/Math.max(1,arms.length),r=(root&&root.hub?175:150);
-      seq.forEach((id,j)=>{if(j){const step=worldSet.has(id)?120:96;ang+=step/r;r+=step*.42;}pos[id]={x:Math.cos(ang)*r,y:Math.sin(ang)*r};});
-    });
+    const tips={};(function cnt(id){const k=kids[id]||[];tips[id]=k.length?k.reduce((a,c)=>a+cnt(c),0):1;return tips[id];})(L);
+    const R0=root&&root.hub?190:175,ARC=120,ROW=125,MINARC=130;
+    const put=(c,ang,r)=>{pos[c]={x:Math.cos(ang)*r,y:Math.sin(ang)*r};};
+    (function lay(id,a0,a1,ang,r,dir){
+      const k=kids[id]||[];
+      if(id!==L&&k.length===1){
+        const c=k[0],big=worldSet.has(c)?1.2:1,m=Math.min((a1-a0)/2,62/r);
+        let na=ang+dir*ARC*big/r,nr=r,nd=dir;
+        if(na>a1-m||na<a0+m){na=ang;nr=r+ROW*big;nd=-dir;}
+        put(c,na,nr);lay(c,a0,a1,na,nr,nd);return;
+      }
+      const tot=tips[id]||1;let a=a0;
+      k.forEach((c,i)=>{
+        const w=(a1-a0)*(tips[c]/tot);
+        let rc=id===L?R0:r+ROW*(worldSet.has(c)?1.2:1);
+        if(k.length>1)rc=Math.max(rc,MINARC/Math.max(.05,Math.min(w,Math.PI)));
+        const m=62/rc,roomy=w-2*m>ARC/rc;
+        // start at the edge of the slice that faces the way the parent was heading, so the snake reads as one line
+        const d=id===L?1:dir,st=roomy?(d>0?a+m:a+w-m):a+w/2;
+        put(c,st,rc);lay(c,a,a+w,st,rc,roomy?d:1);
+        a+=w;
+      });
+    })(L,-Math.PI/2-Math.PI/Math.max(1,(kids[L]||[]).length),Math.PI*1.5-Math.PI/Math.max(1,(kids[L]||[]).length),0,0,1);
     let R=160;for(const k in pos)R=Math.max(R,Math.hypot(pos[k].x,pos[k].y));
     return IP[L]={pos,par,R};
   }
@@ -288,7 +309,7 @@
     if(p){const a=panFor(p.x,p.y,Math.min(ST_MAX_SCALE,c.s*2));stScale=a.s;stPanX=a.x;stPanY=a.y;applyStTransform();}
     glide({x:c.x,y:c.y,s:c.s,yaw:c.yaw,tilt:c.tilt},450);
   }
-  window.stWorldEnter=enter;window.stWorldExit=exit;window.stWorldView=()=>view;window.stWorldOf=id=>WORLD[id]||null;
+  window.stWorldEnter=enter;window.__stInterior=interior;window.stWorldExit=exit;window.stWorldView=()=>view;window.stWorldOf=id=>WORLD[id]||null;
   // a BACK pill while you are inside a world
   const back=document.createElement('button');back.type='button';back.id='stWorldBack';
   const bcss=document.createElement('style');bcss.textContent=`

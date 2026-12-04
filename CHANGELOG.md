@@ -2,6 +2,10 @@
 
 Newest first. Maintained by sync-alienbuddies.ps1.
 
+## v0.2.354 - 2026-12-03 21:15
+- On a phone the galaxy map opens as the flat map now. The standing 3D view was too heavy for iPhone Safari and could crash the page.
+- The 3D button is still there if you want it, and your phone remembers your choice. In 3D a phone draws fewer bubbles at once to stay light.
+
 ## v0.2.353 - 2026-12-03 21:20
 - The galaxy map on iPhone should stand up again: the bubbles, their names and your ship were lying flat on the ground. They now turn to face you a different way that Safari handles properly.
 

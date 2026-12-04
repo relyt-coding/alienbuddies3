@@ -11,7 +11,9 @@
 // ══════════════════════════════════════════════
 (function(){
   const modal=document.getElementById('skillTreeModal'),cv=document.getElementById('skillTreeCanvas');if(!modal||!cv)return;
-  const CAP=(typeof IS_MOBILE_DEVICE!=='undefined'&&IS_MOBILE_DEVICE)?48:400;   // v0.2.236: 70 was still enough to reload Safari on a phone
+  const CAP=(typeof IS_MOBILE_DEVICE!=='undefined'&&IS_MOBILE_DEVICE)?48:400;
+  // v0.2.354: a phone that turns 3D on gets half as many standing bubbles (each is its own big GPU layer in Safari)
+  const capNow=()=>CAP<400&&typeof stIs3D==='function'&&stIs3D()?24:CAP;   // v0.2.236: 70 was still enough to reload Safari on a phone
   let pending=0,last=0;
   function cull(){
     pending=0;last=performance.now();
@@ -30,7 +32,7 @@
     els.forEach(e=>{if(e._mx==null){if(!e.offsetWidth)return;e._mx=e.offsetLeft+e.offsetWidth/2;e._my=e.offsetTop+e.offsetHeight/2;}
       list.push([Math.abs(e._mx-tx)+Math.abs(e._my-ty),e]);});
     list.sort((p,q)=>p[0]-q[0]);
-    list.forEach(([d,e],i)=>{const hide=outside(e._mx,e._my)||i>=CAP;if(hide!==!!e._cull){e._cull=hide;e.classList.toggle('st-cull',hide);}});
+    list.forEach(([d,e],i)=>{const hide=outside(e._mx,e._my)||i>=capNow();if(hide!==!!e._cull){e._cull=hide;e.classList.toggle('st-cull',hide);}});
     // a line is only drawn when at least one end is in view
     links.forEach(p=>{
       const A=SKILL_MAP[p.dataset.a],Bb=SKILL_MAP[p.dataset.b];

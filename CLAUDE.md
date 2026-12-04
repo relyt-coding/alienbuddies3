@@ -1,8 +1,8 @@
 # Alien Buddies: notes for building
 
 <!-- ship:auto:start -->
-- Version: 0.2.353 · shipped 2026-12-03
-- Last change: The galaxy map on iPhone should stand up again: the bubbles, their…
+- Version: 0.2.354 · shipped 2026-12-03
+- Last change: On a phone the galaxy map opens as the flat map now. The standing 3D…
 <!-- ship:auto:end -->
 
 **In flight / next:** the Vault is EMPTY on purpose — Tyler is writing the entries and their recall questions himself in the
@@ -282,6 +282,7 @@ Open the Netlify usage page (build minutes / credits), then retrigger with an em
 - v0.2.351: js/89j hides #cdFuse (cart). js/89i: on `thumb-nav` #gemPill takes the bottom row's 4th slot (--tn-x3 / --tn-w, 2.6rem tall), fill --gp = gems/25; after skillTreeUnlocked it gets `.ex` and reads EXPLORE; #gemRing is hidden on thumb-nav.
 - v0.2.352: js/89g STEPS start with party1 (buySeqTrack refuses track 2 before the party, v0.2.336), and press() refunds the cost when `s.have()` is still false after `s.buy()`.
 - v0.2.353: tree billboard = `transform: var(--st-bbt)` (rotateZ(-yaw) rotateX(-tilt), set by js/35 next to --st-bb) instead of the `rotate` axis-angle property: iPhone Safari drew the whole tree flat on the disc. Don't put another transform on .st-node in 3D.
+- v0.2.354: phones open the tree FLAT (js/35 `ST_3D_KEY` = `ab2_tree3dPhone`, default off; computers keep `ab2_tree3d`). Real 3D crashed iPhone Safari once v0.2.353 made it actually draw in 3D. js/81 `capNow()` = 24 standing bubbles on a phone in 3D (48 flat).
 - Skill-tree descriptions: `gemsOnly` (js/20) strips any written "×N Alien Gems" and appends the node's REAL `gemMult`, so never hand-write gem amounts.
 
 ## Testing without a phone

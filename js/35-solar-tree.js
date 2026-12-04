@@ -32,7 +32,12 @@ const ST_ANCHOR_Y = .58;     // the camera's target sits this far down the map w
 const ST_PERSP = 1700;       // (kept for old callers; the camera distance is stPersp() now)
 const ST_ORBIT_PERIOD = 120; // seconds for one full trip of the suns around the core
 let _st3d = true;
-try{ const v = localStorage.getItem('ab2_tree3d'); if(v === '0') _st3d = false; }catch(e){}
+// v0.2.354: on a phone the map opens FLAT. Since v0.2.353 iPhone Safari really draws the 3D view (before, it quietly
+//   drew it flat on the disc), and a real 3D tree full of picture bubbles ran the tab out of memory and Safari crashed.
+//   The 3D button still works on a phone; that choice is remembered under its own key.
+const ST_3D_KEY = (typeof IS_MOBILE_DEVICE !== 'undefined' && IS_MOBILE_DEVICE) ? 'ab2_tree3dPhone' : 'ab2_tree3d';
+if(ST_3D_KEY === 'ab2_tree3dPhone') _st3d = false;
+try{ const v = localStorage.getItem(ST_3D_KEY); if(v === '0') _st3d = false; else if(v === '1') _st3d = true; }catch(e){}
 let stYaw = 0, stTilt = ST_TILT;
 function stIs3D(){ return _st3d; }
 function stPersp(h){ return Math.max(700, Math.min(1500, h * 1.3)); }
@@ -110,7 +115,7 @@ function stTurn(dYaw, dTilt){
     const H = cv.clientHeight, before = H * (_st3d ? ST_ANCHOR_Y : .5);
     _st3d = !_st3d;
     stPanY += H * (_st3d ? ST_ANCHOR_Y : .5) - before;
-    try{ localStorage.setItem('ab2_tree3d', _st3d ? '1' : '0'); }catch(e){}
+    try{ localStorage.setItem(ST_3D_KEY, _st3d ? '1' : '0'); }catch(e){}
     paintToggle();
     if(typeof closeStDetail === 'function') closeStDetail();
     applyStTransform();

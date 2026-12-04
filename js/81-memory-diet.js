@@ -22,7 +22,7 @@
     const links=modal.querySelectorAll('.st-link');
     const clear=()=>{els.forEach(e=>{if(e._cull){e._cull=false;e.classList.remove('st-cull');}});
       links.forEach(p=>{if(p._cull){p._cull=false;p.classList.remove('st-cull');}});};
-    if(!open||!in3d||typeof stAnchor!=='function'){clear();return;}
+    if(!open||!in3d||typeof stAnchor!=='function'||modal.classList.contains('st-canvas')){clear();return;}   // v0.2.355: the canvas map (js/99c) has no layers to save
     const W=cv.clientWidth,H=cv.clientHeight,s=stScale||1,a=stAnchor(cv),tx=(a.x-stPanX)/s,ty=(a.y-stPanY)/s;
     // v0.2.341: with the galaxy spread out, the cut is a rectangle round the camera instead of a circle, so the same
     // screen keeps far fewer bubbles (and their pictures) alive.

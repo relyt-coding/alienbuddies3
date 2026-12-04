@@ -274,13 +274,13 @@
       const big=/^planet_/.test(n.id)&&PLANETS[n.id]&&PLANETS[n.id].rc;
       if(st==='unlocked'){
         const R=big?640:n.hub?430:/^sun_/.test(n.id)?300:n.id==='core'?360:0;
-        if(R){const g=document.createElement('div');g.className='st-nebula';
+        if(R){const g=document.createElement('div');g.className='st-nebula';g.dataset.col=col;   // (js/99c reads the colour)
           g.style.cssText=`left:${n.x-R}px;top:${n.y-R}px;width:${R*2}px;height:${R*2}px;background:radial-gradient(circle,${col}22 0%,${col}10 38%,transparent 70%);`;frag.appendChild(g);}
       }
       if(big){
         const cs=(kids[n.id]||[]).map(k=>SKILL_MAP[k]).filter(k=>k&&!/^planet_/.test(k.id));
         if(cs.length){const R=cs.reduce((s,k)=>s+Math.hypot(k.x-n.x,k.y-n.y),0)/cs.length;
-          const ring=document.createElement('div');ring.className='st-halo'+(st==='unlocked'?' on':'');
+          const ring=document.createElement('div');ring.className='st-halo'+(st==='unlocked'?' on':'');ring.dataset.col=col;
           ring.style.cssText=`left:${n.x-R}px;top:${n.y-R}px;width:${R*2}px;height:${R*2}px;border-color:${col}55;`;frag.appendChild(ring);}
       }
     });

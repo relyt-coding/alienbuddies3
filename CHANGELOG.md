@@ -2,6 +2,12 @@
 
 Newest first. Maintained by sync-alienbuddies.ps1.
 
+## v0.2.355 - 2026-12-03 22:30
+- The galaxy map is drawn a whole new way: one picture instead of hundreds of separate pieces. It's far lighter, so phones get the 3D view back without crashing, and it looks the same on every device.
+- Bubbles inside bubbles: the galaxy now only shows the big things. Planets, continents and hubs that hold a group of upgrades are worlds you fly into: tap one you own and the camera swoops inside, where its upgrades sit on their own spiral arms. Tap ‹ BACK, pinch out, or press Escape to fly back out.
+- Drum Pad holds the pads, Drum Dots and Multi-Click. Sequencer holds the tracks, steps and Step Dots. Buddy Keys holds the effects rack and the voices. Each planet holds its continents, and each continent holds its sound buddies. Alien Party, Alien Designer, Alien Awakening (trails), Best Buddy (puzzles), Worm Whack and the music hubs hold their own chains too.
+- A world with something you can buy inside shows a small gold number. Prices and the order you unlock things are exactly the same as before.
+
 ## v0.2.354 - 2026-12-03 21:15
 - On a phone the galaxy map opens as the flat map now. The standing 3D view was too heavy for iPhone Safari and could crash the page.
 - The 3D button is still there if you want it, and your phone remembers your choice. In 3D a phone draws fewer bubbles at once to stay light.

@@ -1,8 +1,8 @@
 # Alien Buddies: notes for building
 
 <!-- ship:auto:start -->
-- Version: 0.2.354 · shipped 2026-12-03
-- Last change: On a phone the galaxy map opens as the flat map now. The standing 3D…
+- Version: 0.2.355 · shipped 2026-12-03
+- Last change: The galaxy map is drawn a whole new way: one picture instead of…
 <!-- ship:auto:end -->
 
 **In flight / next:** the Vault is EMPTY on purpose — Tyler is writing the entries and their recall questions himself in the
@@ -283,6 +283,18 @@ Open the Netlify usage page (build minutes / credits), then retrigger with an em
 - v0.2.352: js/89g STEPS start with party1 (buySeqTrack refuses track 2 before the party, v0.2.336), and press() refunds the cost when `s.have()` is still false after `s.buy()`.
 - v0.2.353: tree billboard = `transform: var(--st-bbt)` (rotateZ(-yaw) rotateX(-tilt), set by js/35 next to --st-bb) instead of the `rotate` axis-angle property: iPhone Safari drew the whole tree flat on the disc. Don't put another transform on .st-node in 3D.
 - v0.2.354: phones open the tree FLAT (js/35 `ST_3D_KEY` = `ab2_tree3dPhone`, default off; computers keep `ab2_tree3d`). Real 3D crashed iPhone Safari once v0.2.353 made it actually draw in 3D. js/81 `capNow()` = 24 standing bubbles on a phone in 3D (48 flat).
+- v0.2.355 **CANVAS MAP + WORLDS (js/99c-tree-canvas.js)**. The tree is painted on ONE canvas (`#stCanvas` in #skillTreeCanvas). renderSkillTree
+  (js/20) still builds the DOM map exactly as before but `#skillTreeModal.st-canvas` hides #skillTreeInner / #skillTreeGround; 99c READS that hidden
+  DOM every re-render (state classes, sphere CSS vars, `.st-node-cost`, suns' / ship's `style.translate`, ground pieces incl. link `data-a/b`, nebula /
+  halo `data-col` from js/62) and draws it with js/35's camera maths (`P()` = target → zoom → yaw → tilt → perspective at the anchor; checked to
+  the pixel against the DOM). Bubbles are cached sprites (key = state+look), billboards, far→near. Taps: pointerdown/click on #skillTreeCanvas,
+  `hit()` → `openStDetail(id, fakeEl)` (fake rect = drawn bubble); ship → its hidden circle's click. js/81 culling is off in canvas mode.
+  WORLDS: `WORLD[member]=world` (buildWorlds: pad_kit, seq_lvl_1, key_lvl_1 incl. the Om voices, ab_lvl_1, mt_effects/key/piano/mastering/vocals/
+  chops, ww_moon, party_lvl_1, buddy_designer, alien_awakening (trails), best_buddy (acc_p*), gem_harvester_1, ascension, planets → cont_,
+  cont_ → snd_). `rep(id, level)` = what stands for id at a level; galaxy links are re-drawn between reps; inside, members sit on spiral arms
+  (`interior(L)`, map coords = root + offset) and only unlocked/available members + their links show. `stWorldEnter/Exit/View`, ‹ BACK pill
+  `#stWorldBack`, Escape / pinch-out exit; closing the map resets to the galaxy. stFocusNode is wrapped to focus the rep (or the interior spot).
+  Phones default to 3D again (`ab2_tree3dP2`). Old DOM map for testing: localStorage `ab2_treeDom='1'`. New tree visuals must be drawn in 99c.
 - Skill-tree descriptions: `gemsOnly` (js/20) strips any written "×N Alien Gems" and appends the node's REAL `gemMult`, so never hand-write gem amounts.
 
 ## Testing without a phone

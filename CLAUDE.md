@@ -1,8 +1,8 @@
 # Alien Buddies: notes for building
 
 <!-- ship:auto:start -->
-- Version: 0.2.360 · shipped 2026-12-04
-- Last change: Leaving Planet Hop puts your beat back the way it was: if the sequencer…
+- Version: 0.2.361 · shipped 2026-12-04
+- Last change: The four Quad Suns on the galaxy map are two and a half times bigger…
 <!-- ship:auto:end -->
 
 **In flight / next:** the Vault is EMPTY on purpose — Tyler is writing the entries and their recall questions himself in the
@@ -313,6 +313,7 @@ Open the Netlify usage page (build minutes / credits), then retrigger with an em
   (inside a minigame `ww-open` it only resumes, the clock is the game). An alarm/call never hides the page, so the old visibility path
   never ran. Test hook `__audioWake.state()` / `.breakIt()`.
 - v0.2.360: js/41 open() remembers `seqWasOn`; close() restarts the sequencer 120 ms later only if it was playing.
+- v0.2.361: js/99c draws suns at r = 27×2.5 (sprite, hit area and label offset follow r) and every map label ×`TXT` (1.35), wrap 150.
 - Skill-tree descriptions: `gemsOnly` (js/20) strips any written "×N Alien Gems" and appends the node's REAL `gemMult`, so never hand-write gem amounts.
 
 ## Testing without a phone

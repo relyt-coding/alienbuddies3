@@ -2,6 +2,10 @@
 
 Newest first. Maintained by sync-alienbuddies.ps1.
 
+## v0.2.361 - 2026-12-04 07:40
+- The four Quad Suns on the galaxy map are two and a half times bigger, so they look like suns next to your ship.
+- All the writing on the galaxy map (names, prices, path signs) is a third bigger and easier to read.
+
 ## v0.2.360 - 2026-12-04 07:25
 - Leaving Planet Hop puts your beat back the way it was: if the sequencer was playing when you started, it starts again when you come back; if it was stopped, it stays stopped.
 

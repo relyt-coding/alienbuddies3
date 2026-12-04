@@ -134,7 +134,8 @@
       const st=cl.contains('unlocked')?'unlocked':cl.contains('available')?'available':'locked';
       const kind=cl.contains('st-sun')?'sun':cl.contains('st-planet')?'planet':cl.contains('st-world')?'world':'bubble';
       const center=cl.contains('center'),hub=cl.contains('hub');
-      const r=center?36:hub?42:27;
+      // v0.2.361 (Tyler): the four Quad Suns are 2.5x bigger, so a sun reads as a sun next to your ship
+      const r=kind==='sun'?27*2.5:center?36:hub?42:27;
       const vars={};if(kind!=='bubble')['--c','--cl','--cd','--cg','--lite','--base','--dark','--atm','--ringc'].forEach(k=>{const v=el.style.getPropertyValue(k);if(v)vars[k]=v.trim();});
       const circ=el.querySelector('.st-node-circle');
       const border=circ&&circ.style.borderColor||'';
@@ -446,24 +447,26 @@
       drawLabel(o,p,k,(o.kind==='planet'?o.r*1.26+12:o.r)+7);
     });
   }
+  // v0.2.361 (Tyler): every word on the map is a third bigger (names, prices, branch signs)
+  const TXT=1.35;
   function drawLabel(o,p,k,below){
     const landmark=o.center||o.hub||/^sun_/.test(o.id)||o.ship;
     if(far&&!landmark)return;
     if(k<.22)return;
     const hub=o.hub,center=o.center;
-    const fs=(center?16:hub?17.3:14.1)*k;
+    const fs=(center?16:hub?17.3:14.1)*k*TXT;
     g.font=fs.toFixed(1)+'px '+FONT;g.textAlign='center';g.textBaseline='top';
     let col=o.ship?'#7fd8ff':o.st==='unlocked'?'#3a8a6a':center?'#4a8add':o.st==='available'?(hub?'#b89a3a':'#4466aa'):'#5b6d8f';
     if(hub&&o.st!=='unlocked')col='#b89a3a';
     g.fillStyle=col;
     try{g.letterSpacing=((hub?.12:o.ship?.14:.08)*fs).toFixed(1)+'px';}catch(e){}
-    const lines=wrapText(String(o.label).toUpperCase(),120*k);
+    const lines=wrapText(String(o.label).toUpperCase(),150*k);
     let y=p.Y+below*k;
     lines.forEach(L=>{g.fillText(L,p.X,y);y+=fs*1.2;});
     // price under the name (not once owned)
     if(o.st!=='unlocked'&&!o.ship&&!far){
       const c=costParts(o);
-      if(c){y+=2*k;const cs=13.6*k;g.font=cs.toFixed(1)+'px '+FONT;try{g.letterSpacing=(.04*cs).toFixed(1)+'px';}catch(e){}
+      if(c){y+=2*k;const cs=13.6*k*TXT;g.font=cs.toFixed(1)+'px '+FONT;try{g.letterSpacing=(.04*cs).toFixed(1)+'px';}catch(e){}
         g.fillStyle=o.st==='available'?'#44eebb':'#3f7a62';
         const us=c.unit?(cs*.78):0;g.font=cs.toFixed(1)+'px '+FONT;const nw=g.measureText(c.num).width;
         let uw=0;if(c.unit){g.font=us.toFixed(1)+'px '+MONO;uw=g.measureText(c.unit).width+3*k;}
@@ -510,7 +513,7 @@
     try{drawNodes(t);}catch(e){console.warn('tree canvas',e);}
     g.globalAlpha=1;
     // branch sign posts stand up like the bubbles
-    if(!far&&!view)branch.forEach(b=>{P(b.x,b.y,tmp);if(!onScreen(tmp,200))return;const fs=16*tmp.k;if(fs<5)return;
+    if(!far&&!view)branch.forEach(b=>{P(b.x,b.y,tmp);if(!onScreen(tmp,200))return;const fs=16*tmp.k*TXT;if(fs<5)return;
       g.font=fs.toFixed(1)+'px '+FONT;g.textAlign='center';g.textBaseline='top';g.fillStyle=b.c;try{g.letterSpacing=(.18*fs).toFixed(1)+'px';}catch(e){}
       g.fillText(b.t,tmp.X,tmp.Y);try{g.letterSpacing='0px';}catch(e){}});
   }

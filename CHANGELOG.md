@@ -2,6 +2,10 @@
 
 Newest first. Maintained by sync-alienbuddies.ps1.
 
+## v0.2.365 - 2026-12-04 14:40
+- Luna Moth fight: its attacks now land on the beat, so the best moment to jump over each one is right on the beat too.
+- The Luna Moth starts slowing down earlier, before the steps, and eases off smoothly until it reaches the spot where you land on its head.
+
 ## v0.2.364 - 2026-12-04 14:10
 - Luna Moth fight (level 1-3): the bar over the jump button is gone for the moth chase.
 - The Luna Moth no longer rushes to its last spot and waits there. It slows down while you climb the steps and arrives just as you land on its head.

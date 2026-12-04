@@ -1,8 +1,8 @@
 # Alien Buddies: notes for building
 
 <!-- ship:auto:start -->
-- Version: 0.2.364 · shipped 2026-12-04
-- Last change: Luna Moth fight (level 1-3): the bar over the jump button is gone for…
+- Version: 0.2.365 · shipped 2026-12-04
+- Last change: Luna Moth fight: its attacks now land on the beat, so the best moment…
 <!-- ship:auto:end -->
 
 **In flight / next:** the Vault is EMPTY on purpose — Tyler is writing the entries and their recall questions himself in the
@@ -328,6 +328,9 @@ Open the Netlify usage page (build minutes / credits), then retrigger with an em
   draws a crystal hall on the level's curve (`Q(s,h)` centred on W/2), the buddy flies out of a portal (0.35–1.15 s), lands, walks
   up to the vault crystal (tier colour), and at 2.25 s calls showCrystalRoom(w,null,cb,{scene:true}) — js/94's `.scene` mode is just
   the text + TAKE A SHARD over a bottom fade. The press sets `Rm.take`: a shard flies to the buddy, 1.5 s later the results.
+- v0.2.365: moth strikes use `hit:t+1` (thrown on a beat, land on the next; a low-grav jump pressed on the beat peaks on the hit).
+  drawBossArena's ring / projectile timing now keys off `a.hit` (hit-2.1 → hit, last .5 beat in flight), same look for the other bosses.
+  The moth's glide starts at mothF-3 from its frozen chase spot (`A.mothC0`) and eases to mothX over 9.1 beats (1-(1-x)^1.8).
 - Skill-tree descriptions: `gemsOnly` (js/20) strips any written "×N Alien Gems" and appends the node's REAL `gemMult`, so never hand-write gem amounts.
 
 ## Testing without a phone

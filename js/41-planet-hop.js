@@ -557,12 +557,14 @@ function phGemVal(b,L){return b&&b.cleared?(+L===1?1.5:((b.dust||0)>=.999?1:.5))
     const moth=A.step===3;
     while(A.nextAt<=ab+1){
       const t=A.at+A.nextAt;
-      if(moth&&lv.mothF!=null&&t+.5>lv.mothF-1)break;   // v0.2.356: the strikes stop before the climb
+      if(moth&&lv.mothF!=null&&t+1>lv.mothF-1)break;   // v0.2.356: the strikes stop before the climb
       const idx=Math.round(A.nextAt/A.step);
       if(moth){
         // v0.2.344 (Tyler): the MOTH only does the ground ring now. The triangle swoop is gone, so every strike is
         // the one you jump over; the fight is about five clean jumps, then the climb up and the bop on the head.
-        A.attacks.push({t,hit:t+.5,res:false,idx,high:false});
+        // v0.2.365 (Tyler): the strike lands a whole beat after it is thrown, ON the next beat. A low-gravity jump peaks one
+        //   beat after you press, so the press that clears it best is right on the beat too: the fight keeps the groove.
+        A.attacks.push({t,hit:t+1,res:false,idx,high:false});
       }else{
         A.attacks.push({t,hit:t+.5,res:false,idx});
         const half=Math.ceil(A.total/2)+1;
@@ -1446,8 +1448,11 @@ function phGemVal(b,L){return b&&b.cleared?(+L===1?1.5:((b.dust||0)>=.999?1:.5))
     // v0.2.356: in the finale the moth stops retreating and hangs just past the top of the stairs, low enough to land on
     // v0.2.364 (Tyler): it no longer races to the spot and waits. It slows down over the whole climb (6.1 beats, the
     //   moment your leap off the top step comes down) and reaches its spot exactly as you land on it
-    const fin=mothB&&lv.mothX!=null?Math.max(0,Math.min(1,(u-mEnd)/6.1)):0,fe=1-Math.pow(1-fin,1.6);
-    if(fin>0)ms=ms+(lv.mothX-ms)*fe;
+    // v0.2.365 (Tyler): it starts easing off 3 beats BEFORE the climb, at the speed it was already going, and slows evenly
+    //   all the way to its spot (9.1 beats, the 1.8 power keeps the starting speed equal to the chase's)
+    const fs0=mEnd-3,fin=mothB&&lv.mothX!=null?Math.max(0,Math.min(1,(u-fs0)/9.1)):0,fe=fin>0?1-Math.pow(1-fin,1.8):0;
+    if(fin>0){if(A.mothC0==null){const p0=Math.max(0,Math.min(1,(fs0-A.at)/Math.max(1,mEnd-A.at)));A.mothC0=Math.max(A.at+2.4,fs0+2.7+p0*1.4);}
+      ms=A.mothC0+(lv.mothX-A.mothC0)*fe;}else A.mothC0=null;
     let [bx,by,bf]=P(ms,0);const gbx=bx,gby=by;let enter=1;
     const sc=BP*(mothB?.40:.34);
     // v0.2.357: the moth flies in from the top right of the screen over the first 2.5 beats (a swoop: across fast, down late)
@@ -1458,9 +1463,9 @@ function phGemVal(b,L){return b&&b.cleared?(+L===1?1.5:((b.dust||0)>=.999?1:.5))
     const [px,py]=P(S.s,0);
     // ── the strike you can see coming: a ring on your feet that closes exactly on the impact ──
     A.attacks.forEach(a=>{
-      if(u<a.t-1.6||u>a.hit+.42)return;
+      if(u<a.hit-2.1||u>a.hit+.42)return;
       if(u<a.hit){
-        const k=Math.max(0,Math.min(1,(u-(a.t-1.6))/1.6));
+        const k=Math.max(0,Math.min(1,(u-(a.hit-2.1))/2.1));
         if(a.high){
           // v0.2.315: STOOP - a pale column over you with a chevron falling down it. Stay on the ground.
           const cg=g.createLinearGradient(px,py-UP*3.2,px,py);
@@ -1479,7 +1484,7 @@ function phGemVal(b,L){return b&&b.cleared?(+L===1?1.5:((b.dust||0)>=.999?1:.5))
         if(k>.7){g.fillStyle=`rgba(255,${Math.round(210*(1-k))},90,${.22*(k-.7)/.3})`;g.beginPath();g.ellipse(px,py,rx*1.06,ry*1.06,0,0,Math.PI*2);g.fill();}
         g.restore();
         // the attack itself, travelling in from the boss with a shadow under it
-        const p=Math.max(0,Math.min(1,(u-a.t)/.5));
+        const p=Math.max(0,Math.min(1,(u-(a.hit-.5))/.5));
         const mothA=lv.P.lvl===3;
         const s=ms-(ms-S.s)*p;
         const [ax,ay]=P(s,.15+Math.sin(p*Math.PI)*.6);

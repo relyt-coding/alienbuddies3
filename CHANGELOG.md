@@ -2,6 +2,10 @@
 
 Newest first. Maintained by sync-alienbuddies.ps1.
 
+## v0.2.351 - 2026-12-03 20:45
+- The cart button in the top right corner of the phone screen is gone (the Fusebox page it opened was retired).
+- On an upright phone the gem counter is now the 4th button of the bottom row, the same size as BUNKER. It fills up as you head for 25 gems, glows with HOLD at 25, and once the 25 gems are spent on the Galaxies it becomes the EXPLORE button.
+
 ## v0.2.350 - 2026-12-03 03:29
 - The round Alien Gem counter is a phone thing now. On a computer it is gone, and the Fusebox owns the top right of the drum pad screen.
 - On a phone it sits in the bottom right corner, in line with the EDIT PADS button, so the top right stays free for the Fusebox, the disco ball and the Vault.

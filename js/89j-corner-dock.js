@@ -19,6 +19,7 @@ body.store-open #cornerDock,body.bunker-open #cornerDock,body.cockpit-open #corn
   transition:transform .12s,border-color .2s,color .2s,box-shadow .2s;}
 #cornerDock button:active{transform:scale(.92);border-color:#4dff9e;color:#eafff3;}
 #cornerDock button.off{display:none;}
+#cornerDock #cdFuse{display:none!important;}   /* v0.2.351: the Fusebox page is gone (v0.2.323), so its cart button goes too */
 #cornerDock button svg{width:20px;height:20px;display:block;}
 #cornerDock #cdParty{border-color:rgba(255,120,200,.4);color:#ffa8d8;}
 #cornerDock #cdParty:active{border-color:#ff6fb5;color:#ffe4f2;}

@@ -36,7 +36,18 @@ body.desktop-mode #gemPill{top:14px;bottom:auto;right:12px;height:33px;}
 #gemPill .gp-hold{position:absolute;left:0;bottom:0;height:3px;width:0;background:#7dffc2;border-radius:3px;pointer-events:none;}
 #gemPill.holding{border-color:#b8ffdc;color:#eafff3;}
 /* the two old in-panel counters stand down (their job is the pill now) */
-#gemInfoShop,#gemCounterBunker{display:none!important;}`;
+#gemInfoShop,#gemCounterBunker{display:none!important;}
+/* v0.2.351 (Tyler): on an upright phone the pill is the 4th button of the bottom row, the same size as BUNKER. It fills
+   up towards the 25 gems; once they're spent on the Galaxies it is the EXPLORE button. */
+body.thumb-nav #gemPill{left:var(--tn-x3);right:auto;bottom:calc(1.1rem + env(safe-area-inset-bottom,0px));width:var(--tn-w);height:2.6rem;
+  box-sizing:border-box;justify-content:center;gap:.3rem;padding:0 .3rem;border-radius:14px;font-size:1.05rem;
+  border-color:rgba(68,238,187,.45);background:linear-gradient(90deg,rgba(68,238,187,.2) var(--gp,0%),rgba(6,20,14,.92) var(--gp,0%));}
+body.thumb-nav #gemPill.ready{border-color:#3ddc84;}
+body.thumb-nav #gemPill.ex{background:linear-gradient(180deg,#123b2a 0%,#0a1d13 55%,#07130d 100%);border-color:rgba(0,255,136,.55);color:#5dffb0;}
+body.thumb-nav #gemPill.ex .gp-n{display:none;}
+body.thumb-nav #gemPill.ex .gp-tag{display:inline;font-size:1.05rem;letter-spacing:.08em;color:inherit;margin:0;opacity:1;}
+body.thumb-nav #gemRing{display:none!important;}   /* the round counter: the bottom-row button does its job on an upright phone */
+body.thumb-nav.nav-locked #gemPill,body.thumb-nav.store-open #gemPill,body.thumb-nav.bunker-open #gemPill,body.thumb-nav.vault-open #gemPill,body.thumb-nav.cockpit-open #gemPill{display:none!important;}`;
   document.head.appendChild(css);
 
   const p=document.createElement('button');
@@ -100,7 +111,9 @@ body.desktop-mode #gemPill{top:14px;bottom:auto;right:12px;height:33px;}
     const r=ready()&&playing;
     p.classList.toggle('ready',r);
     p.classList.toggle('glow',r&&!unlocked());
-    tag.textContent=unlocked()?'GALAXY':'HOLD';
+    const ex=unlocked()&&B.contains('thumb-nav');p.classList.toggle('ex',ex);
+    tag.textContent=ex?'EXPLORE':unlocked()?'GALAXY':'HOLD';
+    p.style.setProperty('--gp',unlocked()?'0%':Math.min(100,n/COST*100).toFixed(1)+'%');
     p.title=unlocked()?'Open Explore the Galaxies':(n>=COST?'Hold to explore the galaxies':'Alien gems');
   }
   setInterval(tick,400);

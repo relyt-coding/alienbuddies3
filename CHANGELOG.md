@@ -2,6 +2,11 @@
 
 Newest first. Maintained by sync-alienbuddies.ps1.
 
+## v0.2.364 - 2026-12-04 14:10
+- Luna Moth fight (level 1-3): the bar over the jump button is gone for the moth chase.
+- The Luna Moth no longer rushes to its last spot and waits there. It slows down while you climb the steps and arrives just as you land on its head.
+- Finishing a world now takes you through the portal into a crystal hall drawn like the levels: your buddy jumps out of a portal on the other side, walks up to the vault crystal, and the reward rises underneath. Take a shard and watch it fly to your buddy.
+
 ## v0.2.363 - 2026-12-04 13:20
 - New NEXT UP button in the top left of the galaxy map: it flies your ship to the cheapest thing you can buy and rings it. Press again for the next one up in price, all the way to the most expensive, then it starts over. It flies into bubbles too (Drum Pad, Buddy Keys and so on) when the next upgrade is inside one.
 - The EXPLORE button is blue now.

@@ -52,8 +52,9 @@
       roomPending=null;
       room.classList.remove('open');const d=roomDone;roomDone=null;if(d)d();});
   }
-  window.showCrystalRoom=function(w,c,onDone){
+  window.showCrystalRoom=function(w,c,onDone,opts){
     if(!room)buildRoom();
+    room.classList.toggle('scene',!!(opts&&opts.scene));   // v0.2.364: over Planet Hop's own crystal-room scene (js/41 drawRoom)
     roomDone=onDone;roomPending=c?null:w;
     const info=c||phCrystalInfo(w),tier=info.tier,avg=info.avg;
     room.dataset.tier=String(tier);
@@ -123,6 +124,11 @@
   #phCrystalRoom{position:fixed;inset:0;z-index:9600;display:none;flex-direction:column;align-items:center;justify-content:center;gap:.5rem;padding:18px;text-align:center;font-family:'Bebas Neue',sans-serif;
     background:radial-gradient(ellipse at 50% 32%,#0a1830 0,#02040a 70%);opacity:0;transition:opacity .35s;}
   #phCrystalRoom.open{display:flex;opacity:1;}
+  #phCrystalRoom.scene{background:linear-gradient(to top,rgba(3,5,16,.94) 0,rgba(3,5,16,.78) 30%,rgba(3,5,16,0) 52%);justify-content:flex-end;gap:.3rem;
+    padding-bottom:max(26px,calc(env(safe-area-inset-bottom,0px) + 18px));pointer-events:none;}
+  #phCrystalRoom.scene .pcr-go{pointer-events:auto;}
+  #phCrystalRoom.scene .pcr-hall,#phCrystalRoom.scene .pcr-glow,#phCrystalRoom.scene .pcr-rig{display:none;}
+  #phCrystalRoom.scene .pcr-title{font-size:2.4rem;}
   #phCrystalRoom[data-tier="0"]{--cc:#5a6270;--cg:rgba(90,98,112,.25);}
   #phCrystalRoom[data-tier="1"]{--cc:#3ddc84;--cg:rgba(61,220,132,.32);}
   #phCrystalRoom[data-tier="2"]{--cc:#4aa8ff;--cg:rgba(74,168,255,.34);}

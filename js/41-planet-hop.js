@@ -381,7 +381,7 @@ function phGemVal(b,L){return b&&b.cleared?(+L===1?1.5:((b.dust||0)>=.999?1:.5))
       phFx(lowG,lv.P.cave&&!outside?(phCaveH(lv,S.s)-3.6)/3.6:false);}catch(e){}
     if(R.state==='play'&&!R.dead&&!R.won){
       try{padHud(tau());}catch(e){}
-      bossHud.classList.toggle('on',!!(R.arena&&!R.arena.stomp&&!R.dead&&!R.won&&tau()>=R.arena.at-.001));
+      bossHud.classList.toggle('on',!!(R.arena&&R.arena.step!==3&&!R.arena.stomp&&!R.dead&&!R.won&&tau()>=R.arena.at-.001));   // v0.2.364: no meter for the moth chase
       // v0.2.314: the level 3 boss is fought before the antenna shot exists, so no dead ZAP button
       bossHud.classList.toggle('nozap',!!(R.arena&&!(R.lv.P.lvl===11||(R.lv.P.lvl===7&&bossShot))));
       // count-in hops (with double jump) run on their own little physics; if you're still in the air when the
@@ -451,7 +451,11 @@ function phGemVal(b,L){return b&&b.cleared?(+L===1?1.5:((b.dust||0)>=.999?1:.5))
       if(!worldEnd||typeof showCrystalRoom!=='function'){go();return;}
       const w=L<=3?0:L<=7?1:2;
       // v0.2.273: the room opens the moment the portal/exit run finishes, and the crystal is only banked when you TAKE it
-      showCrystalRoom(w,null,go);
+      // v0.2.364 (Tyler): the room is now a place in the game itself: your buddy jumps out of a portal on the other side into
+      //   a hall of crystals (drawn like the levels), walks up to the vault crystal, and the reward card rises under it.
+      //   TAKE A SHARD breaks a shard off, it flies to your buddy, then the results.
+      if(!R)return;
+      R.room={w,t0:performance.now(),info:typeof phCrystalInfo==='function'?phCrystalInfo(w):{col:'#4aa8ff'},take:0,shown:false,go};
     },R.lv.P.finish==='portal'?700:(R.lv.bossS<Infinity?1900:1200));
   }
   // ── BOSS ARENA (v0.2.241; v0.2.261 second pass) ────────────────────────────────────────────────
@@ -1440,7 +1444,9 @@ function phGemVal(b,L){return b&&b.cleared?(+L===1?1.5:((b.dust||0)>=.999?1:.5))
     const prog=mothB?Math.max(0,Math.min(1,(u-A.at)/Math.max(1,mEnd-A.at))):0;
     let ms=mothB?Math.max(A.at+2.4,S.s+2.7+prog*1.4):A.at+2.5;
     // v0.2.356: in the finale the moth stops retreating and hangs just past the top of the stairs, low enough to land on
-    const fin=mothB&&lv.mothX!=null?Math.max(0,Math.min(1,(u-mEnd)/2)):0,fe=fin*fin*(3-2*fin);
+    // v0.2.364 (Tyler): it no longer races to the spot and waits. It slows down over the whole climb (6.1 beats, the
+    //   moment your leap off the top step comes down) and reaches its spot exactly as you land on it
+    const fin=mothB&&lv.mothX!=null?Math.max(0,Math.min(1,(u-mEnd)/6.1)):0,fe=1-Math.pow(1-fin,1.6);
     if(fin>0)ms=ms+(lv.mothX-ms)*fe;
     let [bx,by,bf]=P(ms,0);const gbx=bx,gby=by;let enter=1;
     const sc=BP*(mothB?.40:.34);
@@ -1540,8 +1546,79 @@ function phGemVal(b,L){return b&&b.cleared?(+L===1?1.5:((b.dust||0)>=.999?1:.5))
       g.beginPath();g.ellipse(bx,by,BP*(.5+2*k),BP*(.16+.7*k),0,0,Math.PI*2);g.stroke();g.restore();
     }
   }
+  // ── THE CRYSTAL ROOM (v0.2.364) ──────────────────────────────────────────────────────────────
+  //  Same camera and curve as a level: a floor that bends like a little planet, crystals standing up from it at its angle.
+  //  s = beats along the floor from the middle of the screen, h = height in the level's units.
+  const ROOM_TINT=['#b9a8ff','#9ee7ff','#ff9f73'];
+  function drawCrystal(x,y,f,w,h,col,a,edge){
+    g.save();g.translate(x,y);g.rotate(f);g.globalAlpha=a;
+    const cg=g.createLinearGradient(-w,0,w,0);cg.addColorStop(0,'rgba(255,255,255,.55)');cg.addColorStop(.35,col);cg.addColorStop(1,'rgba(10,12,30,.85)');
+    g.fillStyle=cg;g.beginPath();g.moveTo(-w,0);g.lineTo(-w*.92,-h*.62);g.lineTo(-w*.1,-h);g.lineTo(w*.15,-h*.97);g.lineTo(w*.92,-h*.6);g.lineTo(w,0);g.closePath();g.fill();
+    g.strokeStyle='rgba(255,255,255,'+(edge==null?.55:edge)+')';g.lineWidth=1.2;g.stroke();
+    g.strokeStyle='rgba(255,255,255,.28)';g.beginPath();g.moveTo(-w*.1,-h);g.lineTo(-w*.25,0);g.moveTo(-w*.92,-h*.62);g.lineTo(w*.92,-h*.6);g.stroke();
+    g.restore();g.globalAlpha=1;
+  }
+  function drawRoom(dt){
+    const Rm=R.room,now=performance.now(),rt=(now-Rm.t0)/1000,t=now/1000,tint=ROOM_TINT[Rm.w]||ROOM_TINT[0],gem=Rm.info.col||'#4aa8ff';
+    const CX=W/2,CY=GY+RP;
+    const Q=(s,h)=>{const f=s*BP/RP,r=RP+h*UP;return[CX+r*Math.sin(f),CY-r*Math.cos(f),f];};
+    g.setTransform(DPR,0,0,DPR,0,0);
+    // the hall: dark, lit from the vault crystal
+    const bgG=g.createLinearGradient(0,0,0,H);bgG.addColorStop(0,'#05071a');bgG.addColorStop(.6,'#0c1030');bgG.addColorStop(1,'#141a3c');g.fillStyle=bgG;g.fillRect(0,0,W,H);
+    const [vx,vy]=Q(1,1.6),vg=g.createRadialGradient(vx,vy,0,vx,vy,Math.max(W,H)*.6);vg.addColorStop(0,rgbaHex(gem,.32));vg.addColorStop(.5,rgbaHex(gem,.08));vg.addColorStop(1,'rgba(0,0,0,0)');g.fillStyle=vg;g.fillRect(0,0,W,H);
+    // back wall of tall crystals (fainter = further back), and crystals hanging from the ceiling
+    for(let k=-7;k<=7;k++){const s=k*.95+hsh(k,2)*.4,hh=2.6+hsh(k,4)*3.4,[x,y,f]=Q(s,-.3);drawCrystal(x,y,f,UP*(.35+hsh(k,5)*.35),UP*hh,tint,.34+hsh(k,6)*.18,.35);}
+    for(let k=0;k<9;k++){const x=W*(k+.5)/9+(hsh(k,8)-.5)*W*.06,hh=UP*(.8+hsh(k,9)*1.8);g.save();g.translate(x,0);g.rotate(Math.PI);drawCrystal(0,0,0,UP*(.22+hsh(k,1)*.2),hh,tint,.35,.3);g.restore();}
+    // the floor
+    const fg=g.createRadialGradient(CX,CY,RP*.85,CX,CY,RP);fg.addColorStop(0,'#0a0c22');fg.addColorStop(.9,'#262a5a');fg.addColorStop(1,rgbaHex(tint,.85));
+    g.fillStyle=fg;g.beginPath();g.arc(CX,CY,RP,0,Math.PI*2);g.fill();
+    g.strokeStyle=rgbaHex(tint,.55+.2*Math.sin(t*2));g.lineWidth=2;g.beginPath();g.arc(CX,CY,RP,-Math.PI/2-1.2,-Math.PI/2+1.2);g.stroke();
+    [.3,.7].forEach(d=>{g.strokeStyle='rgba(255,255,255,.06)';g.beginPath();g.arc(CX,CY,RP-d*UP,-Math.PI/2-1.2,-Math.PI/2+1.2);g.stroke();});
+    // little clusters growing out of the floor at the front
+    [-3.6,-2.05,2.35,3.4].forEach((s0,i)=>{[[-.18,.55],[0,.9],[.2,.45]].forEach(([d,hh],j)=>{const [x,y,f]=Q(s0+d,0);drawCrystal(x,y,f+(j-1)*.25,UP*.13,UP*hh*(.8+hsh(i,j)*.5),tint,.95,.7);});});
+    // the pedestal and the vault crystal, floating and turning slowly
+    const [px,py,pf]=Q(1,0);g.save();g.translate(px,py);g.rotate(pf);
+    const pg2=g.createLinearGradient(0,-UP*.5,0,0);pg2.addColorStop(0,'#3a3f78');pg2.addColorStop(1,'#151838');g.fillStyle=pg2;
+    g.beginPath();g.moveTo(-UP*.55,0);g.lineTo(-UP*.4,-UP*.45);g.lineTo(UP*.4,-UP*.45);g.lineTo(UP*.55,0);g.closePath();g.fill();
+    g.fillStyle=rgbaHex(gem,.5);g.beginPath();g.ellipse(0,-UP*.45,UP*.4,UP*.08,0,0,Math.PI*2);g.fill();g.restore();
+    const bob=Math.sin(t*1.8)*.08,took=Rm.take?Math.min(1,(now-Rm.take)/900):0;
+    const [cx2,cy2,cf]=Q(1,.75+bob),gl=g.createRadialGradient(cx2,cy2-UP*.8,0,cx2,cy2-UP*.8,UP*2.2);gl.addColorStop(0,rgbaHex(gem,.65));gl.addColorStop(1,'rgba(0,0,0,0)');
+    g.fillStyle=gl;g.beginPath();g.arc(cx2,cy2-UP*.8,UP*2.2,0,Math.PI*2);g.fill();
+    drawCrystal(cx2,cy2,cf+Math.sin(t*.9)*.05,UP*.55,UP*1.75,gem,1,.95);
+    // the portal you come out of (fades once you are through)
+    const [ox,oy,of]=Q(-2.7,1),po=Math.max(0,Math.min(1,rt/.3))*Math.max(0,1-Math.max(0,rt-1.6)/.6);
+    if(po>0){g.save();g.translate(ox,oy);g.rotate(of);g.globalAlpha=po;
+      for(let i=0;i<3;i++){g.strokeStyle=i?'rgba(0,229,255,'+(.5-i*.15)+')':'#bff6ff';g.lineWidth=i?3:4;g.beginPath();g.ellipse(0,0,UP*(.38+i*.12)*(.85+.15*Math.sin(t*6+i)),UP*(1+i*.14),0,0,Math.PI*2);g.stroke();}
+      const pgz=g.createRadialGradient(0,0,0,0,0,UP);pgz.addColorStop(0,'rgba(190,250,255,.75)');pgz.addColorStop(1,'rgba(0,229,255,0)');g.fillStyle=pgz;g.beginPath();g.ellipse(0,0,UP*.38,UP,0,0,Math.PI*2);g.fill();g.restore();g.globalAlpha=1;}
+    // your buddy: out of the portal in an arc, a landing squash, then a short walk up to the crystal
+    let bs,bh,air=false,spin=0,scl=1,land=0,walk=0;
+    if(rt<.35){bs=-2.7;bh=1;scl=0;}
+    else if(rt<1.15){const k=(rt-.35)/.8;bs=-2.7+1.4*k;bh=1+1.2*Math.sin(k*Math.PI)-1*k;air=true;spin=(1-k)*-6;scl=Math.min(1,k*2.5);}
+    else if(rt<1.45){bs=-1.3;bh=0;land=1-(rt-1.15)/.3;if(!Rm.landed){Rm.landed=1;R.fx.length=0;}}
+    else{const k=Math.min(1,(rt-1.45)/.75);bs=-1.3+.85*(k*(2-k));bh=Math.abs(Math.sin(k*Math.PI*3))*.08*(1-k);walk=k<1?1:0;}
+    if(took>=1&&Rm.hop==null)Rm.hop=now;
+    if(Rm.hop){const k=(now-Rm.hop)/1000;if(k<.6)bh+=Math.sin(k/.6*Math.PI)*.7;}
+    const as=Math.max(26,UP*.85),[ax,ay,af]=Q(bs,bh);
+    if(scl>0){g.fillStyle='rgba(0,0,0,.3)';const [sx,sy]=Q(bs,0);g.beginPath();g.ellipse(sx,sy,as*.4*scl,as*.1,af,0,Math.PI*2);g.fill();
+      g.save();g.translate(ax,ay-as*.48);g.rotate(af+spin);g.scale(scl*(1+land*.2),scl*(1-land*.2));
+      if(typeof drawBuddy==='function')drawBuddy(g,0,0,as*1.15,{idx:0,view:'side',face:1,run:rt*2.2,air,t,speed:walk,pulse:0});
+      g.restore();}
+    // the shard: breaks off the vault crystal and flies into your buddy
+    if(Rm.take&&took<1){const [sx0,sy0]=Q(1,2.2),[sx1,sy1]=Q(bs,.9),k=took*took*(3-2*took),x=sx0+(sx1-sx0)*k,y=sy0+(sy1-sy0)*k-Math.sin(k*Math.PI)*UP*1.1;
+      drawCrystal(x,y,k*8,UP*.13,UP*.38,gem,1,.95);if(Math.random()<.6)R.fx.push({s:0,h:0,x,y,vx:(Math.random()-.5)*60,vy:-Math.random()*60,life:1,z:2,col:gem});}
+    if(Rm.take&&took>=1&&!Rm.burst){Rm.burst=1;for(let i=0;i<26;i++)R.fx.push({x:ax,y:ay-as*.5,vx:(Math.random()-.5)*220,vy:-Math.random()*220,life:1,z:2+Math.random()*2,col:i%2?gem:'#ffffff'});}
+    // sparkles (screen space here)
+    R.fx=R.fx.filter(p=>p.x!=null&&(p.life-=dt*1.2)>0);R.fx.forEach(p=>{p.x+=p.vx*dt;p.y+=p.vy*dt;p.vy+=260*dt;g.globalAlpha=p.life;g.fillStyle=p.col;g.beginPath();g.arc(p.x,p.y,p.z,0,Math.PI*2);g.fill();});g.globalAlpha=1;
+    // the white flash of coming through
+    if(rt<.45){g.fillStyle='rgba(235,250,255,'+(1-rt/.45)+')';g.fillRect(0,0,W,H);}
+    // once your buddy stands by the crystal, the reward card rises under it
+    if(rt>2.25&&!Rm.shown){Rm.shown=true;const go=Rm.go;
+      showCrystalRoom(Rm.w,null,()=>{if(!R||R.room!==Rm){go();return;}Rm.take=performance.now();setTimeout(()=>{if(R&&R.room===Rm)go();},1500);},{scene:true});}
+  }
+  const rgbaHex=(hex,a)=>{const h=String(hex).replace('#','');const n=parseInt(h.length===3?h.split('').map(c=>c+c).join(''):h,16);return 'rgba('+(n>>16&255)+','+(n>>8&255)+','+(n&255)+','+a+')';};
   function draw(dt){
     if(!R)return;geo();makeBg();
+    if(R.room){drawRoom(dt);return;}
     const lv=R.lv,S=R.S,pl=PH_PLANETS[lv.P.planet],t=performance.now()/1000;
     const beatPh=((R.state==='play'&&!R.dead)?tau():S.s)%1,pulse=Math.pow(1-Math.max(0,beatPh),3);
     g.setTransform(DPR,0,0,DPR,0,0);

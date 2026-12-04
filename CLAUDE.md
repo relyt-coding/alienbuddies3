@@ -1,8 +1,8 @@
 # Alien Buddies: notes for building
 
 <!-- ship:auto:start -->
-- Version: 0.2.363 · shipped 2026-12-04
-- Last change: New NEXT UP button in the top left of the galaxy map: it flies your…
+- Version: 0.2.364 · shipped 2026-12-04
+- Last change: Luna Moth fight (level 1-3): the bar over the jump button is gone for…
 <!-- ship:auto:end -->
 
 **In flight / next:** the Vault is EMPTY on purpose — Tyler is writing the entries and their recall questions himself in the
@@ -323,6 +323,11 @@ Open the Netlify usage page (build minutes / credits), then retrigger with an em
   (loops). `nuGo` exits/enters worlds along `chainOf(id)` (ship flies to the outer world first), then shipFlyTo + stFocusNode in the
   galaxy or a glide inside a world, and `nuMark` draws a 5 s pulsing ring. Hooks `stNextUp()`, `__stNextList()`.
   EXPLORE (#gemPill.ex on thumb-nav) is blue; the settings button + panel title read FUSEBOX (ids unchanged).
+- v0.2.364: moth chase hides #bossHud (`A.step!==3`); the finale moth eases from its chase spot to `lv.mothX` over 6.1 beats
+  (fe = 1-(1-x)^1.6) so it arrives as you land. World ends (L 3/7/11) set `R.room` instead of opening the DOM room: js/41 `drawRoom()`
+  draws a crystal hall on the level's curve (`Q(s,h)` centred on W/2), the buddy flies out of a portal (0.35–1.15 s), lands, walks
+  up to the vault crystal (tier colour), and at 2.25 s calls showCrystalRoom(w,null,cb,{scene:true}) — js/94's `.scene` mode is just
+  the text + TAKE A SHARD over a bottom fade. The press sets `Rm.take`: a shard flies to the buddy, 1.5 s later the results.
 - Skill-tree descriptions: `gemsOnly` (js/20) strips any written "×N Alien Gems" and appends the node's REAL `gemMult`, so never hand-write gem amounts.
 
 ## Testing without a phone

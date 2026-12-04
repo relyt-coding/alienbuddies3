@@ -43,7 +43,7 @@ body.thumb-nav #gemPill{left:var(--tn-x3);right:auto;bottom:calc(1.1rem + env(sa
   box-sizing:border-box;justify-content:center;gap:.3rem;padding:0 .3rem;border-radius:14px;font-size:1.05rem;
   border-color:rgba(68,238,187,.45);background:linear-gradient(90deg,rgba(68,238,187,.2) var(--gp,0%),rgba(6,20,14,.92) var(--gp,0%));}
 body.thumb-nav #gemPill.ready{border-color:#3ddc84;}
-body.thumb-nav #gemPill.ex{background:linear-gradient(180deg,#123b2a 0%,#0a1d13 55%,#07130d 100%);border-color:rgba(0,255,136,.55);color:#5dffb0;}
+body.thumb-nav #gemPill.ex{background:linear-gradient(180deg,#12305e 0%,#0a1a38 55%,#071226 100%);border-color:rgba(90,170,255,.65);color:#8cc8ff;box-shadow:0 0 16px -4px rgba(90,170,255,.7),0 4px 14px -6px rgba(0,0,0,.9);}   /* v0.2.363 (Tyler): EXPLORE is blue */
 body.thumb-nav #gemPill.ex .gp-n{display:none;}
 body.thumb-nav #gemPill.ex .gp-tag{display:inline;font-size:1.05rem;letter-spacing:.08em;color:inherit;margin:0;opacity:1;}
 body.thumb-nav #gemRing{display:none!important;}   /* the round counter: the bottom-row button does its job on an upright phone */

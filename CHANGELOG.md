@@ -2,6 +2,11 @@
 
 Newest first. Maintained by sync-alienbuddies.ps1.
 
+## v0.2.363 - 2026-12-04 13:20
+- New NEXT UP button in the top left of the galaxy map: it flies your ship to the cheapest thing you can buy and rings it. Press again for the next one up in price, all the way to the most expensive, then it starts over. It flies into bubbles too (Drum Pad, Buddy Keys and so on) when the next upgrade is inside one.
+- The EXPLORE button is blue now.
+- The SETTINGS button is now called FUSEBOX.
+
 ## v0.2.362 - 2026-12-04 11:45
 - Inside a galaxy-map bubble (Drum Pad, Sequencer, Buddy Keys and the rest), every upgrade now grows out of the centre bubble as one connected tree: each branch keeps its own slice around the centre and every bubble sits next to the one it comes from, so nothing floats on its own.
 

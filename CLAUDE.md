@@ -1,8 +1,8 @@
 # Alien Buddies: notes for building
 
 <!-- ship:auto:start -->
-- Version: 0.2.362 · shipped 2026-12-04
-- Last change: Inside a galaxy-map bubble (Drum Pad, Sequencer, Buddy Keys and the…
+- Version: 0.2.363 · shipped 2026-12-04
+- Last change: New NEXT UP button in the top left of the galaxy map: it flies your…
 <!-- ship:auto:end -->
 
 **In flight / next:** the Vault is EMPTY on purpose — Tyler is writing the entries and their recall questions himself in the
@@ -318,6 +318,11 @@ Open the Netlify usage page (build minutes / credits), then retrigger with an em
   (`tips`), a run of single children snakes back and forth across its slice (ARC 120 along a row, ROW 125 outward at the slice edge),
   splits share the slice; siblings are pushed out so their arc gap is >= MINARC. Parents still come from `requires` (first in-world one,
   else the centre). Test hook `__stInterior(L)` = {pos, par, R}.
+- v0.2.363: js/99c **NEXT UP** (`#stNextUp`, top-left of #skillTreeCanvas; #stWorldBack moved to top:60px). `nuList()` = every 'available'
+  node, ranked by cost ÷ what you hold of its money (skillPayJ → score, else alienGems); each press = the next one after the last pick
+  (loops). `nuGo` exits/enters worlds along `chainOf(id)` (ship flies to the outer world first), then shipFlyTo + stFocusNode in the
+  galaxy or a glide inside a world, and `nuMark` draws a 5 s pulsing ring. Hooks `stNextUp()`, `__stNextList()`.
+  EXPLORE (#gemPill.ex on thumb-nav) is blue; the settings button + panel title read FUSEBOX (ids unchanged).
 - Skill-tree descriptions: `gemsOnly` (js/20) strips any written "×N Alien Gems" and appends the node's REAL `gemMult`, so never hand-write gem amounts.
 
 ## Testing without a phone

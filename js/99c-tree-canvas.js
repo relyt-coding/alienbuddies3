@@ -537,6 +537,7 @@
     if(!far&&!view)branch.forEach(b=>{P(b.x,b.y,tmp);if(!onScreen(tmp,200))return;const fs=16*tmp.k*TXT;if(fs<5)return;
       g.font=fs.toFixed(1)+'px '+FONT;g.textAlign='center';g.textBaseline='top';g.fillStyle=b.c;try{g.letterSpacing=(.18*fs).toFixed(1)+'px';}catch(e){}
       g.fillText(b.t,tmp.X,tmp.Y);try{g.letterSpacing='0px';}catch(e){}});
+    try{drawNuMark(t);}catch(e){}
   }
   function kick(){dirty=true;if(!raf&&modal.classList.contains('open'))raf=requestAnimationFrame(frame);}
   window.stCanvasKick=kick;
@@ -571,6 +572,80 @@
     if(typeof openStDetail==='function')openStDetail(d.o.id,fake);
   });
   cv.addEventListener('mousemove',e=>{if(e.buttons)return;const d=hit(e.clientX,e.clientY);cv.style.cursor=d?'pointer':'';});
+  // ── NEXT UP (v0.2.363, Tyler) ──
+  //  A button in the top-left corner. Each press flies your ship to the next thing you can buy, cheapest first, then the
+  //  next price up, and so on to the most expensive; after the top it loops back to the cheapest. Things inside a bubble
+  //  count too: the map flies into that bubble (and a bubble inside it) and the upgrade's card opens so you can buy it.
+  const nu=document.createElement('button');nu.type='button';nu.id='stNextUp';nu.innerHTML='NEXT UP <i>›</i>';
+  const nucss=document.createElement('style');nucss.textContent=`
+#stNextUp{position:absolute;left:max(12px,env(safe-area-inset-left,0px));top:12px;z-index:6;display:inline-flex;align-items:center;gap:.45rem;
+  font-family:'Bebas Neue',sans-serif;font-size:1.2rem;letter-spacing:.14em;padding:.45rem 1rem .45rem 1.05rem;border-radius:999px;
+  border:1px solid #2f6b55;background:rgba(6,18,14,.9);color:#7dffc8;cursor:pointer;touch-action:manipulation;box-shadow:0 0 14px -4px rgba(80,255,180,.55);}
+#stNextUp i{font-style:normal;font-size:1.4rem;line-height:1;}
+#stNextUp.nope{animation:nuNope .4s ease-in-out;}
+@keyframes nuNope{0%,100%{transform:translateX(0)}25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+#stWorldBack{top:60px!important;}`;
+  document.head.appendChild(nucss);cv.appendChild(nu);
+  let nuLast=null,nuBusy=0,nuMark=null;
+  // the target gets a pulsing ring for a few seconds once you arrive (tap it for its card, as usual)
+  function drawNuMark(t){
+    if(!nuMark)return;const age=(performance.now()-nuMark.t0)/1000;if(age>5){nuMark=null;return;}
+    const d=drawn.find(q=>q.o.id===nuMark.id);dirty=true;if(!d)return;
+    const a=Math.min(1,age*2)*Math.min(1,(5-age)/1.2),p=(age*1.4)%1;
+    g.save();g.strokeStyle='rgba(125,255,200,'+(.9*a).toFixed(3)+')';g.lineWidth=3;g.beginPath();g.arc(d.X,d.Y,d.R*1.28,0,7);g.stroke();
+    g.strokeStyle='rgba(125,255,200,'+(.6*a*(1-p)).toFixed(3)+')';g.lineWidth=2;g.beginPath();g.arc(d.X,d.Y,d.R*(1.3+p*.9),0,7);g.stroke();g.restore();
+  }
+  const priceOf=n=>{try{return typeof skillCost==='function'?skillCost(n):n.cost||0;}catch(e){return n.cost||0;}};
+  function nuList(){
+    if(builtStamp!==mapStamp)readNodes();
+    buildWorlds();refreshWorldSet();
+    // some upgrades cost gems and some cost energy, so they are ranked by how much of your wallet each one takes
+    //   right now (cost ÷ what you hold of that money): the one closest to bought comes first, then on up
+    const gemsHave=Math.max(1e-9,typeof alienGems==='number'?alienGems:0),jHave=Math.max(1e-9,typeof score==='number'?score:0);
+    return nodes.filter(o=>!o.ship&&o.st==='available').map(o=>{const raw=+priceOf(o.n)||0,payJ=typeof skillPayJ==='function'&&skillPayJ(o.n);
+      return {id:o.id,c:raw/(payJ?jHave:gemsHave),raw,payJ:!!payJ};})
+      .sort((a,b)=>a.c-b.c||(a.id<b.id?-1:a.id>b.id?1:0));
+  }
+  function nuPick(){
+    const L=nuList();if(!L.length)return null;
+    if(!nuLast)return L[0];
+    const i=L.findIndex(x=>x.id===nuLast.id);
+    if(i>=0)return L[(i+1)%L.length];
+    // the last one was bought (or changed): carry on from its price
+    const j=L.findIndex(x=>x.c>nuLast.c||(x.c===nuLast.c&&x.id>nuLast.id));
+    return L[j>=0?j:0];
+  }
+  function nuCard(id){
+    const d=drawn.find(q=>q.o.id===id);if(!d||typeof openStDetail!=='function')return;
+    const r=cv.getBoundingClientRect(),X=r.left+d.X,Y=r.top+d.Y,R=d.R;
+    openStDetail(id,{querySelector:()=>({getBoundingClientRect:()=>({left:X-R,top:Y-R,width:R*2,height:R*2,right:X+R,bottom:Y+R})})});
+  }
+  function nuGo(id,tok){
+    if(tok!==nuBusy||!modal.classList.contains('open'))return;
+    const path=chainOf(id).slice(1).reverse();                 // the bubbles to fly into, outermost first
+    const cur=stack.map(x=>x.view).filter(Boolean).concat(view?[view]:[]);
+    const ok=cur.every((w,i)=>path[i]===w);
+    if(!ok){exit();setTimeout(()=>nuGo(id,tok),700);return;}
+    if(cur.length<path.length){
+      const next=path[cur.length];
+      if(!view&&typeof window.shipFlyTo==='function'){try{window.shipFlyTo(next);}catch(e){}setTimeout(()=>{if(tok!==nuBusy)return;enter(next);setTimeout(()=>nuGo(id,tok),950);},850);}
+      else{enter(next);setTimeout(()=>nuGo(id,tok),950);}
+      return;
+    }
+    if(!view){
+      if(typeof window.shipFlyTo==='function'){try{window.shipFlyTo(id);}catch(e){}}
+      if(typeof window.stFocusNode==='function'){try{window.stFocusNode(id);}catch(e){}}
+    }else{const q=where(id);if(q)glide(panFor(q.x,q.y,Math.max(stScale,.85)),600);}
+    nuMark={id,t0:performance.now()};dirty=true;
+  }
+  nu.addEventListener('click',e=>{e.stopPropagation();
+    const t=nuPick();
+    if(!t){nu.classList.remove('nope');void nu.offsetWidth;nu.classList.add('nope');return;}
+    nuLast=t;if(typeof closeStDetail==='function')closeStDetail();
+    nuGo(t.id,++nuBusy);
+  });
+  window.stNextUp=()=>nu.click();window.__stNextList=()=>nuList();
+
   window.stCanvasHit=hit;   // test hooks
   window.stCanvasProject=(x,y)=>{camera();return P(x,y,{});};
 })();

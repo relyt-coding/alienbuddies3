@@ -2,6 +2,10 @@
 
 Newest first. Maintained by sync-alienbuddies.ps1.
 
+## v0.2.352 - 2026-12-03 20:55
+- Fixed: pressing TRACK 2 took your joules but the track never switched on. The ALIEN PARTY (disco ball) now comes first in the line, then tracks 2 and 3, the same order the game expects.
+- If a job ever fails to switch on, your joules are given back.
+
 ## v0.2.351 - 2026-12-03 20:45
 - The cart button in the top right corner of the phone screen is gone (the Fusebox page it opened was retired).
 - On an upright phone the gem counter is now the 4th button of the bottom row, the same size as BUNKER. It fills up as you head for 25 gems, glows with HOLD at 25, and once the 25 gems are spent on the Galaxies it becomes the EXPLORE button.

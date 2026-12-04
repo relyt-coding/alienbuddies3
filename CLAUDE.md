@@ -1,8 +1,8 @@
 # Alien Buddies: notes for building
 
 <!-- ship:auto:start -->
-- Version: 0.2.350 · shipped 2026-12-03
-- Last change: The round Alien Gem counter is a phone thing now. On a computer it is…
+- Version: 0.2.352 · shipped 2026-12-03
+- Last change: Fixed: pressing TRACK 2 took your joules but the track never switched…
 <!-- ship:auto:end -->
 
 **In flight / next:** the Vault is EMPTY on purpose — Tyler is writing the entries and their recall questions himself in the
@@ -280,6 +280,7 @@ Open the Netlify usage page (build minutes / credits), then retrigger with an em
 - v0.2.228 (js/92): matching-game cursor (`.mk-cur`; arrows move to the nearest card in that direction, Space/Enter clicks it; capture listener, skips the win screen so js/91 still claims). CONTROLLERS: gamepad polling turns D-pad/stick → arrow keys (repeat), A/Y → Space, X → Enter, B → Escape as synthetic KeyboardEvents (`fromPad`), so any keyboard feature works on a controller. `__padSend(type,code)` test hook.
 - v0.2.229: js/91 candidates add #alienBuyBtn and skip `.cornerEgg.full`; the matching game never starts while a buddy is affordable (totalAliens<99, score>=alienCost). js/48 `ribbon` has a rounded nose; the shooting star's profile starts narrow inside the star.
 - v0.2.351: js/89j hides #cdFuse (cart). js/89i: on `thumb-nav` #gemPill takes the bottom row's 4th slot (--tn-x3 / --tn-w, 2.6rem tall), fill --gp = gems/25; after skillTreeUnlocked it gets `.ex` and reads EXPLORE; #gemRing is hidden on thumb-nav.
+- v0.2.352: js/89g STEPS start with party1 (buySeqTrack refuses track 2 before the party, v0.2.336), and press() refunds the cost when `s.have()` is still false after `s.buy()`.
 - Skill-tree descriptions: `gemsOnly` (js/20) strips any written "×N Alien Gems" and appends the node's REAL `gemMult`, so never hand-write gem amounts.
 
 ## Testing without a phone

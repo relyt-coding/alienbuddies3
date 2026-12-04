@@ -34,10 +34,12 @@
   //  v0.2.327 (Tyler): this line ENDS at the Vault. It is the last job the drum screen ever names: once the Vault is
   //  in, the corner fusebox goes and the Vault's book takes that corner for good. Everything that used to come after
   //  it (the later party styles, 64 steps, tracks 6-10) is bought on the skill tree now, where it is also shown.
+  // v0.2.352: ALIEN PARTY comes FIRST. Since v0.2.336 buySeqTrack refuses track 2 until the party is bought, so with
+  //   the old order the TRACK 2 job took your joules and nothing switched on.
   const STEPS=[
+    {id:'party1',name:'ALIEN PARTY',  sub:'Your buddies dance to the beat',  have:()=>(shop.partyLevel||0)>=1, buy:()=>window.buyPartyNext(true)},
     {id:'trk2',  name:'TRACK 2',      sub:'A second sequencer track',        have:()=>drum.seqTracks>=2,  buy:()=>buySeqTrack(true)},
     {id:'trk3',  name:'TRACK 3',      sub:'A third sequencer track',         have:()=>drum.seqTracks>=3,  buy:()=>buySeqTrack(true)},
-    {id:'party1',name:'ALIEN PARTY',  sub:'Your buddies dance to the beat',  have:()=>(shop.partyLevel||0)>=1, buy:()=>window.buyPartyNext(true)},
     {id:'trk4',  name:'TRACK 4',      sub:'A fourth sequencer track',        have:()=>drum.seqTracks>=4,  buy:()=>buySeqTrack(true)},
     {id:'trk5',  name:'TRACK 5',      sub:'A fifth sequencer track',         have:()=>drum.seqTracks>=5,  buy:()=>buySeqTrack(true)},
     {id:'bpm',   name:'BPM CONTROL',  sub:'Speed the beat up or down',       have:()=>seqFeatHas('bpm'),     buy:()=>tuneGrantFeat('bpm')},
@@ -156,6 +158,8 @@
     spark(()=>{
       try{
         if(typeof s.buy==='function')s.buy();
+        // v0.2.352: if the job did not actually switch on, give the joules back (never pay for nothing)
+        if(typeof s.have==='function'&&!s.have()){if(s.cost)score+=s.cost;busy=false;paint();if(typeof autoSave==='function')autoSave();return;}
         // v0.2.311: the jobs that are not obvious get one sentence with a picture, once, right here
         if(typeof window.tuneCard==='function')setTimeout(()=>window.tuneCard(s.id),260);
       }catch(e){}

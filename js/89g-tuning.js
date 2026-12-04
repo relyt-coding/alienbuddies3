@@ -179,7 +179,8 @@
     //   is a sequencer track. For every other job (the party, BPM, the Vault, the wifi) it stays away until the line
     //   comes back to a track: the corner activator (fusebox, or the disco ball for the party) carries the price,
     //   the fill and the press instead.
-    if(!isTrack(s)||!playing||!started||!mount()){card.classList.remove('on','ready');return;}
+    // v0.2.358 (Tyler): the corner fusebox is gone, so the outline names EVERY job except the party (the disco ball's)
+    if(!s||/^party/.test(s.id||'')||!playing||!started||!mount()){card.classList.remove('on','ready');return;}
     card.classList.add('on');
     card.querySelector('.tn-name').textContent=s.name;
     card.querySelector('.tn-price').innerHTML=s.cost?fmtJh(s.cost):'FREE';

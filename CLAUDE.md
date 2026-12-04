@@ -1,8 +1,8 @@
 # Alien Buddies: notes for building
 
 <!-- ship:auto:start -->
-- Version: 0.2.357 · shipped 2026-12-04
-- Last change: The Luna Moth chase (level 1-3) is longer: you chase it through the…
+- Version: 0.2.358 · shipped 2026-12-04
+- Last change: The disco ball now lives in the top right corner for the whole game. It…
 <!-- ship:auto:end -->
 
 **In flight / next:** the Vault is EMPTY on purpose — Tyler is writing the entries and their recall questions himself in the
@@ -303,6 +303,11 @@ Open the Netlify usage page (build minutes / credits), then retrigger with an em
 - v0.2.357: level 3 course gained 3 bars (`C rF D2 rA rF D2 rA`, end 56, mothF 46) so the chase fires exactly 5 strikes (at+4+3n, the last
   must land by mothF-1; `A.total` counts to mothF for the moth). drawBossArena flies the moth in from the top right over 2.5 beats
   (`enter`; its ground shadow stays at `gbx/gby` and fades in).
+- v0.2.358 **DISCO BALL CORNER** (Tyler: bunker BL, egg TL, disco ball TR, EXPLORE BR — nothing else up there). js/69 `#partyTeaser`
+  shows once a buddy exists and nav-locked / buddy-hold are gone (+3 s), carrying party1's price; once `shop.partyLevel>=1` it gets
+  `.owned` (no tag) and stays: tap = openPartyMenu placed under the ball, double tap (<340 ms) or hold (520 ms) = `discoShowOff()` =
+  playPartyUnlockFx. js/99d hides #fuseTeaser, #partyBtn.pb-corner, #cornerDock, #vaultBtn and makes playVaultScene a no-op; js/89's
+  fuse tick returns early. js/89g's dotted #tuneNext now names EVERY non-party job (was tracks only); js/91 Space presses it.
 - Skill-tree descriptions: `gemsOnly` (js/20) strips any written "×N Alien Gems" and appends the node's REAL `gemMult`, so never hand-write gem amounts.
 
 ## Testing without a phone

@@ -86,7 +86,7 @@
     if(score<VAULT_COST){card.classList.remove('nope');void card.offsetWidth;card.classList.add('nope');return;}
     score-=VAULT_COST;vaultUnlocked=true;syncVault();
     const b=$('tipsBtn');if(b){b.classList.add('vault-new','vault-arrive');setTimeout(()=>b.classList.remove('vault-arrive'),2600);}
-    vaultScene(()=>openNew('vault'));
+    window.playVaultScene(()=>openNew('vault'));
     if(typeof renderUI==='function')renderUI();if(typeof autoSave==='function')autoSave();
   });
 
@@ -264,6 +264,9 @@ body.phone-land #partyTeaser .pt-string,body.phone-land #fuseTeaser .ft-wire{dis
     else{tz.classList.remove('on','ready');cancelAnimationFrame(raf);raf=0;if(typeof tzRelease==='function')tzRelease('R');}
   }
   function tick(){
+    // v0.2.358 (Tyler): no fusebox on screen any more. The disco ball owns the top-right corner and the dotted outline in
+    //   the sequencer names every other job, so this activator never shows.
+    if(window.FUSE_TEASER_OFF!==false){show(false);return;}
     const active=B.contains('game-active'),seq=typeof drum!=='undefined'&&drum.seqTracks>=1;
     // v0.2.324: the corner fusebox is the activator now. It shows while there is a next thing to tune, and
     // it carries THAT price and fill, not its own 15-joule breaker (that step bought nothing once the shop

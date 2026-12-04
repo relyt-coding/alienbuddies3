@@ -435,7 +435,7 @@
       const hl=g.createRadialGradient(bx-br*.35,by-br*.4,0,bx-br*.35,by-br*.4,br*.8);hl.addColorStop(0,'rgba(255,255,255,.55)');hl.addColorStop(1,'rgba(255,255,255,0)');g.fillStyle=hl;g.fillRect(bx-br,by-br,br*2,br*2);g.restore();
       for(let i=0;i<5;i++){const a=t*2+i*1.3,s=(Math.sin(t*6+i*2)+1)/2;if(s<.6)continue;const x=bx+Math.cos(a)*br*1.05,y=by+Math.sin(a)*br*1.05;g.fillStyle=`rgba(255,255,255,${s})`;g.beginPath();g.moveTo(x,y-6*s);g.lineTo(x+1.5,y);g.lineTo(x,y+6*s);g.lineTo(x-1.5,y);g.fill();g.beginPath();g.moveTo(x-6*s,y);g.lineTo(x,y+1.5);g.lineTo(x+6*s,y);g.lineTo(x,y-1.5);g.fill();}}
     // the ALIEN PARTY button lands
-    if(t>P.land&&!P.landed){P.landed=true;const b=document.getElementById('partyBtn');if(b){b.classList.remove('pb-land');void b.offsetWidth;b.classList.add('pb-land');setTimeout(()=>b.classList.remove('pb-land'),3200);}}
+    if(t>P.land&&!P.landed){P.landed=true;{const z=document.getElementById('partyTeaser');if(z){z.classList.remove('pt-land');void z.offsetWidth;z.classList.add('pt-land');setTimeout(()=>z.classList.remove('pt-land'),900);}}const b=document.getElementById('partyBtn');if(b){b.classList.remove('pb-land');void b.offsetWidth;b.classList.add('pb-land');setTimeout(()=>b.classList.remove('pb-land'),3200);}}
     if(t>P.dur)endParty();
   }
   function endParty(){

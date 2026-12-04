@@ -31,12 +31,14 @@
     //   the tuning script's next price, so Space must read that price, not the old 15-joule breaker card
     const tuneCost=(function(){try{const j=typeof window.tuneNextJob==='function'?window.tuneNextJob():null;return j&&isFinite(j.cost)?j.cost:Infinity;}catch(e){return Infinity;}})();
     add($('fuseTeaser'),tuneCost,'click');
-    add($('partyTeaser'),tuneCost,'click');
+    // v0.2.358: once the party is bought the disco ball opens a menu instead, and the dotted outline carries every other job
+    if(!(typeof shop!=='undefined'&&(shop.partyLevel||0)>=1))add($('partyTeaser'),tuneCost,'click');
+    add($('tuneNext'),tuneCost,'down');
     // v0.2.215: the Vault card in the Fusebox counts even when it's scrolled out of view
     const vc=$('vaultBuyCard');
     if(vc&&vc.offsetParent!==null&&typeof vaultUnlocked!=='undefined'&&!vaultUnlocked&&typeof VAULT_COST!=='undefined')L.push({el:vc,cost:VAULT_COST,how:'click'});
     // v0.2.224: one unlock per press, and a big unlock (sequencer, Fusebox, disco ball, Vault) goes before an egg
-    L.forEach(c=>{c.big=/^(seqTeaser|fuseTeaser|partyTeaser|vaultBuyCard)$/.test(c.el.id||'');});
+    L.forEach(c=>{c.big=/^(seqTeaser|fuseTeaser|partyTeaser|vaultBuyCard|tuneNext)$/.test(c.el.id||'');});
     return L.sort((a,b)=>a.cost-b.cost);
   }
   // v0.2.223: the press that closes the hatch screen never also starts the matching game: it waits for the NEXT press

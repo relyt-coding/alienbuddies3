@@ -2,6 +2,11 @@
 
 Newest first. Maintained by sync-alienbuddies.ps1.
 
+## v0.2.358 - 2026-12-04 06:55
+- The disco ball now lives in the top right corner for the whole game. It first appears after your first buddy's Bunker scene, with its price. Once the Alien Party is bought it stays there: tap it for the party menu, double tap or hold it to replay its light show in time with your beat.
+- The little fusebox in the corner is gone. The next thing to switch on (Track 2, BPM control and the rest) is the dotted row inside the sequencer.
+- The GLOW party button in the top left is gone (the disco ball does its job), and so are the small round corner buttons and the Vault's door scene.
+
 ## v0.2.357 - 2026-12-04 06:20
 - The Luna Moth chase (level 1-3) is longer: you chase it through the low-gravity stretch while it fires five attacks, and only then climb the steps and land on its head.
 - The Luna Moth swoops in from the top right of the screen instead of just appearing.

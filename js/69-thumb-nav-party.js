@@ -64,6 +64,9 @@ body.thumb-nav.nav-reveal #openStoreBtn{animation-delay:.45s!important;}
 #partyTeaser.ready .pt-tag{color:#fff;border-color:#ff66ff;box-shadow:0 0 12px -2px rgba(255,80,220,.9);}
 #partyTeaser.ready canvas{filter:drop-shadow(0 0 10px rgba(255,120,240,.85));}
 #partyTeaser.nope{animation:ptNope .45s ease-in-out!important;}
+#partyTeaser.owned .pt-tag{display:none;}
+#partyTeaser.owned{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;}
+#partyTeaser.owned.live canvas{filter:drop-shadow(0 0 10px rgba(255,120,240,.75));}
 body.phone-land #partyTeaser .pt-tag{font-size:12px;padding:2px 6px 1px;}
 @keyframes ptDrop{0%{opacity:0;transform:translateY(-70px);}60%{opacity:1;}100%{opacity:1;transform:none;}}
 @keyframes ptSway{0%,100%{transform:rotate(-5deg);}50%{transform:rotate(5deg);}}
@@ -133,7 +136,7 @@ body.phone-land #partyTeaser .pt-tag{font-size:12px;padding:2px 6px 1px;}
     raf=requestAnimationFrame(paint);
     if((++frame)%2)return;                 // ~30 fps is plenty (and kind to old iPhones)
     const dt=Math.min(.1,(now-(lastT||now))/1000);lastT=now;
-    const ready=tz.classList.contains('ready');spin+=dt*(ready?1.6:.45);
+    const ready=tz.classList.contains('ready')||tz.classList.contains('live');spin+=dt*(ready?1.6:.45);
     const S=size(),k=Math.min(2,devicePixelRatio||1);
     if(cv.width!==Math.round(S*k)){cv.width=cv.height=Math.round(S*k);cv.style.width=cv.style.height=S+'px';}
     const g=cv.getContext('2d');g.setTransform(k,0,0,k,0,0);g.clearRect(0,0,S,S);
@@ -176,10 +179,19 @@ body.phone-land #partyTeaser .pt-tag{font-size:12px;padding:2px 6px 1px;}
       try{const k=window.US_KIT;if(k&&k.mixer&&!(typeof sfxOn!=='undefined'&&!sfxOn)){const S=k.mixer(.5);if(S)[0,.12,.24,.36].forEach((d,i)=>k.tone(S,S.t+.5+d,[1568,1976,2349,3136][i],{type:'triangle',a:.03,d:.35,rv:.6}));}}catch(e){}}
     else{tz.classList.remove('on','ready');cancelAnimationFrame(raf);raf=0;if(typeof tzRelease==='function')tzRelease('L');}
   }
+  // v0.2.358 (Tyler): the disco ball is the top-right corner for the rest of the game. It first hangs there once the
+  //   first buddy's Bunker cutscene is over (price + fill, press = buy the party). Once the party is bought it stays,
+  //   with no price: tap = the ALIEN PARTY menu, double tap or hold = its light show in time with the sequencer.
+  const owned=()=>typeof shop!=='undefined'&&(shop.partyLevel||0)>=1;
   function tick(){
-    const active=B.contains('game-active'),job=partyJob();
-    if(!active||!job){readyAt=0;show(false);return;}
-    if(cutting()){readyAt=0;show(false);return;}   // wait for the Fusebox cutscene
+    const active=B.contains('game-active'),own=owned(),job=own?null:partyJob();
+    const early=B.contains('nav-locked')||B.contains('buddy-hold')||!(typeof totalAliens==='number'&&totalAliens>=1);
+    tz.classList.toggle('owned',own);
+    if(!active||(!own&&(!job||early))){readyAt=0;show(false);return;}
+    if(cutting()||document.getElementById('partyFx')&&document.getElementById('partyFx').classList.contains('on')){if(!own)readyAt=0;show(false);return;}
+    if(own){const want=!(typeof overlayUp==='function'&&overlayUp())&&!B.contains('roll-full')&&!B.contains('vox-full');
+      show(want);if(!want)return;tz.classList.remove('ready');tz.classList.toggle('live',typeof partyMode!=='undefined'&&!!partyMode);
+      if((++tf)%5===0)place();return;}
     if(!readyAt){readyAt=performance.now()+(seqWasLoaded?0:3000);seqWasLoaded=false;}   // loaded with the sequencer already: no wait
     const want=performance.now()>=readyAt&&!(typeof overlayUp==='function'&&overlayUp())&&!B.contains('roll-full')&&!B.contains('vox-full');
     show(want);if(!want)return;
@@ -190,7 +202,36 @@ body.phone-land #partyTeaser .pt-tag{font-size:12px;padding:2px 6px 1px;}
   }
   let seqWasLoaded=false;
   if(typeof startGame==='function'){const sg=window.startGame;window.startGame=function(){const r=sg.apply(this,arguments);readyAt=0;seqWasLoaded=typeof drum!=='undefined'&&drum.seqTracks>=1&&!(typeof fuseboxOwned!=='undefined'&&!fuseboxOwned);show(false);thumbNav();return r;};}
+  // ── owned: tap = menu, double tap / hold = the light show ──
+  let holdT=0,held=false,lastTap=0,menuWas=false;
+  function showOff(){
+    if(menu.classList.contains('open'))closeMenu();
+    if(typeof window.playPartyUnlockFx==='function')window.playPartyUnlockFx(()=>{try{
+      if(typeof partyMode!=='undefined'&&!partyMode&&typeof startParty==='function')startParty();
+      if(typeof paintPartyBtn==='function')paintPartyBtn();}catch(e){}});
+  }
+  function menuAtBall(){
+    window.openPartyMenu();
+    if(!menu.classList.contains('open'))return;
+    const r=tz.getBoundingClientRect(),mw=menu.offsetWidth,mh=menu.offsetHeight;
+    let x=Math.min(innerWidth-mw-8,Math.max(8,r.right-mw)),y=r.bottom+6;if(y+mh>innerHeight-8)y=Math.max(8,r.top-mh-6);
+    menu.style.left=x+'px';menu.style.top=y+'px';
+  }
+  addEventListener('pointerdown',e=>{if(tz.contains(e.target))menuWas=menu.classList.contains('open');},true);
+  tz.addEventListener('pointerdown',e=>{if(!owned())return;held=false;clearTimeout(holdT);
+    holdT=setTimeout(()=>{held=true;lastTap=0;showOff();},520);});
+  ['pointerup','pointercancel','pointerleave'].forEach(k=>tz.addEventListener(k,()=>clearTimeout(holdT)));
+  tz.addEventListener('contextmenu',e=>e.preventDefault());
+  window.discoShowOff=showOff;
   tz.addEventListener('click',e=>{e.stopPropagation();
+    if(owned()){
+      if(held){held=false;return;}
+      const now=performance.now();
+      if(now-lastTap<340){lastTap=0;showOff();return;}
+      lastTap=now;
+      if(menuWas){closeMenu();menuWas=false;return;}
+      menuAtBall();return;
+    }
     const job=partyJob();if(!job)return;
     if((job.cost||0)>0&&score<job.cost){tz.classList.remove('nope');void tz.offsetWidth;tz.classList.add('nope');setTimeout(()=>tz.classList.remove('nope'),500);return;}
     // the same press the card and the fusebox make: charge, spark, switch the party on

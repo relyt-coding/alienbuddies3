@@ -254,7 +254,7 @@ function phGemVal(b,L){return b&&b.cleared?(+L===1?1.5:((b.dust||0)>=.999?1:.5))
     const step3=R.lv.P.lvl===3?3:2;
     R.arena=R.lv.arena!=null?{at:R.lv.arena,energy:0,hp:R.lv.P.lvl===11?3:null,attacks:[],shots:[],nextAt:4,lastClick:-9,hitT:0,won:false,
       // v0.2.261: a fight now has a shape: waves count up, the boss winds up before every strike, and the last stretch sends pairs
-      dodged:0,total:Math.max(1,Math.floor((R.lv.end-R.lv.arena-4)/step3)+1),step:step3,wind:0,recoil:0,downT:0}:null;
+      dodged:0,total:R.lv.mothF!=null?Math.max(1,Math.floor((R.lv.mothF-1.5-R.lv.arena-4)/step3)+1):Math.max(1,Math.floor((R.lv.end-R.lv.arena-4)/step3)+1),step:step3,wind:0,recoil:0,downT:0}:null;
     if(fromCp){const k=R.cpSnap;R.S.s=cp;R.got=new Set(k.got);R.graded=new Set(k.graded);R.combo=0;R.maxCombo=k.maxCombo;R.timing=R.timing.slice(0,k.timing);R.onBeat=Object.assign({},k.onBeat);
       // restart the music from the checkpoint crystal, with a two-click count-in
       R.T0=c.currentTime+.25+2*R.beat-cp*R.beat;const at=cp*R.beat-1e-6;while(R.ei<R.lv.song.events.length&&R.lv.song.events[R.ei].t<at)R.ei++;
@@ -1438,8 +1438,11 @@ function phGemVal(b,L){return b&&b.cleared?(+L===1?1.5:((b.dust||0)>=.999?1:.5))
     // v0.2.356: in the finale the moth stops retreating and hangs just past the top of the stairs, low enough to land on
     const fin=mothB&&lv.mothX!=null?Math.max(0,Math.min(1,(u-mEnd)/2)):0,fe=fin*fin*(3-2*fin);
     if(fin>0)ms=ms+(lv.mothX-ms)*fe;
-    const [bx,by,bf]=P(ms,0);
+    let [bx,by,bf]=P(ms,0);const gbx=bx,gby=by;let enter=1;
     const sc=BP*(mothB?.40:.34);
+    // v0.2.357: the moth flies in from the top right of the screen over the first 2.5 beats (a swoop: across fast, down late)
+    if(mothB){const e=Math.max(0,Math.min(1,(u-A.at)/2.5));enter=e;if(e<1){const ex=1-Math.pow(1-e,2),ey=e*e*(3-2*e);
+      bx=bx+(1-ex)*(W+sc*2.5-bx);by=by-(1-ey)*(by+sc*2.5);}}
     const air=mothB?UP*((1.5-.25*fe)+Math.sin(t*2.1)*.13*(1-fe*.6)):0;
     const downT=A.downT?(performance.now()-A.downT)/1000:0,sink=Math.max(0,Math.min(1,downT/1.2));
     const [px,py]=P(S.s,0);
@@ -1489,8 +1492,8 @@ function phGemVal(b,L){return b&&b.cleared?(+L===1?1.5:((b.dust||0)>=.999?1:.5))
     // ── the boss: rears back before every strike, recoils when zapped, sinks when beaten ──
     // v0.2.334: the moth hovers, so its shadow stays on the ground and shrinks as it rises
     if(air>0){
-      g.save();g.fillStyle='rgba(0,0,0,.30)';g.beginPath();
-      g.ellipse(bx,by,sc*1.25,sc*.26,0,0,Math.PI*2);g.fill();g.restore();
+      g.save();g.fillStyle=`rgba(0,0,0,${.30*enter})`;g.beginPath();
+      g.ellipse(gbx,gby,sc*1.25,sc*.26,0,0,Math.PI*2);g.fill();g.restore();
     }
     g.save();
     g.translate(bx,by+sink*sc*1.9-air);

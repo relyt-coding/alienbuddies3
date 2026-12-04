@@ -1,8 +1,8 @@
 # Alien Buddies: notes for building
 
 <!-- ship:auto:start -->
-- Version: 0.2.356 · shipped 2026-12-03
-- Last change: The Luna Moth fight (level 1-3) now has a real ending: the strikes…
+- Version: 0.2.357 · shipped 2026-12-04
+- Last change: The Luna Moth chase (level 1-3) is longer: you chase it through the…
 <!-- ship:auto:end -->
 
 **In flight / next:** the Vault is EMPTY on purpose — Tyler is writing the entries and their recall questions himself in the
@@ -300,6 +300,9 @@ Open the Netlify usage page (build minutes / credits), then retrigger with an em
   js/41: the moth chase now steps real physics (PH_DT, deaths = arenaHit); `mothStomp()` = touch near mothX at h .95–2.7 → `A.stomp`
   (bounce, moth sinks), passing it = a hit; after the stomp you run to lv.end and `win()` plays the portal jump (`bossEnd` false).
   The level-end dive crater is 9 deep and fades to black (no lit floor). Level 2 course: `C P p2 k rE`. #crystalHall box max-height 100%.
+- v0.2.357: level 3 course gained 3 bars (`C rF D2 rA rF D2 rA`, end 56, mothF 46) so the chase fires exactly 5 strikes (at+4+3n, the last
+  must land by mothF-1; `A.total` counts to mothF for the moth). drawBossArena flies the moth in from the top right over 2.5 beats
+  (`enter`; its ground shadow stays at `gbx/gby` and fades in).
 - Skill-tree descriptions: `gemsOnly` (js/20) strips any written "×N Alien Gems" and appends the node's REAL `gemMult`, so never hand-write gem amounts.
 
 ## Testing without a phone

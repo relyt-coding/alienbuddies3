@@ -123,7 +123,7 @@ const PH_DEBUT={s:[1,''],p:[1,''],st:[1,''],k:[2,''],rE:[1,''],P:[2,''],
 const PH_COURSE=[
   /* 1 First Steps   */ 'rA rE s rE | C p st',
   /* 2 Under the Crater*/ 'rE k s2 k | C P p2 k rE',
-  /* 3 Moonbeam Bounce*/ 'rA s Lr P D2 | C rF D2 rA',
+  /* 3 Moonbeam Bounce*/ 'rA s Lr P D2 | C rF D2 rA rF D2 rA',   // v0.2.357: 3 more bars = the chase has room for five strikes before the climb
   /* 4 Glacia Glide  */ 'rA s Bf rF p2 B2 | C D2 B2 k Lg rA',
   /* 5 Frostbite Funk*/ 'rB i2 B2 rD P B1 | Bb C k i B1 D2 Lg | rE P i2 rA',
   /* 6 Ice Spire Hop */ 'rA k f DD f s3 B2 | C f kk s3 Bb P f | D2 f p2 s3 rA',

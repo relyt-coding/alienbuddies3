@@ -2,6 +2,10 @@
 
 Newest first. Maintained by sync-alienbuddies.ps1.
 
+## v0.2.357 - 2026-12-04 06:20
+- The Luna Moth chase (level 1-3) is longer: you chase it through the low-gravity stretch while it fires five attacks, and only then climb the steps and land on its head.
+- The Luna Moth swoops in from the top right of the screen instead of just appearing.
+
 ## v0.2.356 - 2026-12-03 22:40
 - The Luna Moth fight (level 1-3) now has a real ending: the strikes stop, the low gravity wears off, you climb three steps, leap off the top and land on the moth's head, then run on and jump through the portal.
 - The crater at the end of level 1-1 is bottomless now: no glowing floor, just dark all the way down.

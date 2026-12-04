@@ -147,7 +147,9 @@ function stTurn(dYaw, dTilt){
       // v0.2.279: turning the camera used to re-face every single node on every frame; on a phone that is 30 layers
       // thrown at the GPU per frame while the ground is being rotated too. One update every 80 ms is invisible.
       const now = performance.now();
-      if(now - bbT >= 80){ bbT = now; lastBB = bb; modal.style.setProperty('--st-bb', bb); }
+      if(now - bbT >= 80){ bbT = now; lastBB = bb; modal.style.setProperty('--st-bb', bb);
+        // v0.2.353: the CSS uses this one (a plain transform, which every Safari composes in 3D)
+        modal.style.setProperty('--st-bbt', 'rotateZ(' + (-stYaw).toFixed(2) + 'deg) rotateX(' + (-stTilt).toFixed(2) + 'deg)'); }
     }
     // the compass is cheap: it follows every camera move exactly
     comp.firstChild.style.transform = 'rotate(' + stYaw.toFixed(1) + 'deg)';

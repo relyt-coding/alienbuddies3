@@ -2,6 +2,9 @@
 
 Newest first. Maintained by sync-alienbuddies.ps1.
 
+## v0.2.353 - 2026-12-03 21:20
+- The galaxy map on iPhone should stand up again: the bubbles, their names and your ship were lying flat on the ground. They now turn to face you a different way that Safari handles properly.
+
 ## v0.2.352 - 2026-12-03 20:55
 - Fixed: pressing TRACK 2 took your joules but the track never switched on. The ALIEN PARTY (disco ball) now comes first in the line, then tracks 2 and 3, the same order the game expects.
 - If a job ever fails to switch on, your joules are given back.

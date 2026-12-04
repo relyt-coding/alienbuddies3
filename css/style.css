@@ -1845,7 +1845,9 @@ body.phone-land .bunker-grid{max-width:480px;margin:0 auto;}
 .st-node > *{pointer-events:auto;}
 .st-node-cost{white-space:nowrap;}
 /* 3D: nodes and labels stand up off the disc and face the camera (--st-bb = the camera's turn, undone; set by js/35) */
-#skillTreeModal.st-3d .st-node,#skillTreeModal.st-3d .st-branch-label{rotate:x -52deg;rotate:var(--st-bb,1 0 0 -52deg);}
+#skillTreeModal.st-3d .st-node,#skillTreeModal.st-3d .st-branch-label{transform:rotateX(-52deg);transform:var(--st-bbt,rotateX(-52deg));}
+/* v0.2.353: the facing turn is a plain `transform` now (rotateZ(-yaw) rotateX(-tilt)), not the newer `rotate` property with an
+   axis + angle. On Tyler's iPhone Safari the whole tree drew flat on the ground (bubbles, names and the ship lying down). */
 /* v0.2.279 — WHY THIS LINE EXISTS. Every node used to run its own endless float animation (transform) while ALSO
    carrying the 3D rotate above, inside #skillTreeInner's preserve-3d perspective camera. Safari cannot compose an
    animated transform with that rotate: it drops the node out of 3D (the whole tree draws flat on the disc) and then

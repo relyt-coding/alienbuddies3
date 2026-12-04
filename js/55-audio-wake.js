@@ -51,4 +51,33 @@
   const tap=()=>{if(!audioCtx)return;if(audioCtx.state!=='running'||performance.now()-lastWake<8000){_userTapped=true;wake(true);}};
   ['touchstart','pointerdown','keydown','mousedown'].forEach(n=>window.addEventListener(n,tap,{capture:true,passive:true}));
   window.audioWakeRebuild=rebuild;
+
+  // ── v0.2.359: interruptions while the page stays on screen (an iPhone alarm, a call, Siri) ──
+  //  None of those hide the page, so nothing above ever ran: the context went 'interrupted', came back 'running' when
+  //  the alarm was dismissed, and stayed silent until a refresh. Now every context is watched: the moment it leaves
+  //  'running' without the game asking (Planet Hop's pause suspends it on purpose), it is marked broken, and the next
+  //  tap anywhere rebuilds the sound engine on a fresh context inside that tap, which is what iOS needs.
+  let hooked=null,broken=false,onPurpose=false;
+  function hook(){
+    const c=audioCtx;if(!c||c===hooked)return;hooked=c;broken=false;onPurpose=false;
+    const sus=c.suspend&&c.suspend.bind(c);
+    if(sus)c.suspend=function(){onPurpose=true;return sus();};
+    const res=c.resume&&c.resume.bind(c);
+    if(res)c.resume=function(){const p=res();try{if(p&&p.then)p.then(()=>{onPurpose=false;}).catch(()=>{});else onPurpose=false;}catch(e){}return p;};
+    try{c.addEventListener('statechange',()=>{
+      if(audioCtx!==c||_exporting)return;
+      if(c.state!=='running'&&!onPurpose)broken=true;
+    });}catch(e){}
+  }
+  setInterval(hook,700);
+  const mendTap=()=>{
+    hook();
+    if(!broken||!audioCtx||_exporting)return;
+    // inside a minigame the clock IS the game: just ask it to resume rather than swapping the clock under it
+    if(document.body.classList.contains('ww-open')){wake(true);if(audioCtx.state==='running')broken=false;return;}
+    broken=false;rebuild();
+  };
+  ['touchend','pointerup','keydown','mouseup'].forEach(n=>window.addEventListener(n,mendTap,{capture:true,passive:true}));
+  window.__audioWake={state:()=>({broken,onPurpose,state:audioCtx&&audioCtx.state,rebuilds:window._audioRebuilds||0}),
+    breakIt:()=>{hook();const c=audioCtx;if(c)AudioContext.prototype.suspend.call(c);}};
 })();

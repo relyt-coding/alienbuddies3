@@ -2,6 +2,9 @@
 
 Newest first. Maintained by sync-alienbuddies.ps1.
 
+## v0.2.359 - 2026-12-04 07:15
+- Sound comes back after an iPhone alarm, a phone call or Siri cuts in while the game is open: your next tap turns it back on, no refresh needed.
+
 ## v0.2.358 - 2026-12-04 06:55
 - The disco ball now lives in the top right corner for the whole game. It first appears after your first buddy's Bunker scene, with its price. Once the Alien Party is bought it stays there: tap it for the party menu, double tap or hold it to replay its light show in time with your beat.
 - The little fusebox in the corner is gone. The next thing to switch on (Track 2, BPM control and the rest) is the dotted row inside the sequencer.

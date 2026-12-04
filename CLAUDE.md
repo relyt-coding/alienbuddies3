@@ -1,8 +1,8 @@
 # Alien Buddies: notes for building
 
 <!-- ship:auto:start -->
-- Version: 0.2.358 · shipped 2026-12-04
-- Last change: The disco ball now lives in the top right corner for the whole game. It…
+- Version: 0.2.359 · shipped 2026-12-04
+- Last change: Sound comes back after an iPhone alarm, a phone call or Siri cuts in…
 <!-- ship:auto:end -->
 
 **In flight / next:** the Vault is EMPTY on purpose — Tyler is writing the entries and their recall questions himself in the
@@ -308,6 +308,10 @@ Open the Netlify usage page (build minutes / credits), then retrigger with an em
   `.owned` (no tag) and stays: tap = openPartyMenu placed under the ball, double tap (<340 ms) or hold (520 ms) = `discoShowOff()` =
   playPartyUnlockFx. js/99d hides #fuseTeaser, #partyBtn.pb-corner, #cornerDock, #vaultBtn and makes playVaultScene a no-op; js/89's
   fuse tick returns early. js/89g's dotted #tuneNext now names EVERY non-party job (was tracks only); js/91 Space presses it.
+- v0.2.359: js/55 also watches every AudioContext (`hook()`): leaving 'running' without the game asking (instance suspend() is wrapped to
+  flag `onPurpose`, e.g. Planet Hop's pause) marks it `broken`, and the next touchend / pointerup / keydown / mouseup rebuilds the engine
+  (inside a minigame `ww-open` it only resumes, the clock is the game). An alarm/call never hides the page, so the old visibility path
+  never ran. Test hook `__audioWake.state()` / `.breakIt()`.
 - Skill-tree descriptions: `gemsOnly` (js/20) strips any written "×N Alien Gems" and appends the node's REAL `gemMult`, so never hand-write gem amounts.
 
 ## Testing without a phone

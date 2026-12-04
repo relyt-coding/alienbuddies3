@@ -2,6 +2,9 @@
 
 Newest first. Maintained by sync-alienbuddies.ps1.
 
+## v0.2.360 - 2026-12-04 07:25
+- Leaving Planet Hop puts your beat back the way it was: if the sequencer was playing when you started, it starts again when you come back; if it was stopped, it stays stopped.
+
 ## v0.2.359 - 2026-12-04 07:15
 - Sound comes back after an iPhone alarm, a phone call or Siri cuts in while the game is open: your next tap turns it back on, no refresh needed.
 

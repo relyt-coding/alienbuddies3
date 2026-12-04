@@ -59,6 +59,8 @@ function phGemVal(b,L){return b&&b.cleared?(+L===1?1.5:((b.dust||0)>=.999?1:.5))
 
   // ── open / close ──
   function open(){
+    // v0.2.360: remember whether the sequencer was playing, so closing Planet Hop puts it back the way it was
+    seqWasOn=typeof seqPlaying!=='undefined'&&!!seqPlaying;
     if(typeof seqPlaying!=='undefined'&&seqPlaying&&typeof stopSeq==='function')stopSeq();
     if(typeof partyMode!=='undefined'&&partyMode&&typeof stopParty==='function')stopParty();
     ov.classList.add('open');document.body.classList.add('ww-open');
@@ -66,7 +68,9 @@ function phGemVal(b,L){return b&&b.cleared?(+L===1?1.5:((b.dust||0)>=.999?1:.5))
     // v0.2.225: the very first time, straight into level 1 (no level select yet)
     if(typeof phProgress!=='undefined'&&!phProgress.seen&&!Object.keys(phProgress.best||{}).length&&!(typeof TEST_MODE!=='undefined'&&TEST_MODE)){phProgress.seen=1;sel=1;start(1);}
   }
-  function close(){stop();ov.classList.remove('open');document.body.classList.remove('ww-open');const pc=$('phPause');if(pc)pc.classList.remove('open');if(typeof autoSave==='function')autoSave();}
+  let seqWasOn=false;
+  function close(){stop();ov.classList.remove('open');document.body.classList.remove('ww-open');
+    if(seqWasOn){seqWasOn=false;setTimeout(()=>{try{if(typeof seqPlaying!=='undefined'&&!seqPlaying&&typeof startSeq==='function')startSeq();}catch(e){}},120);}const pc=$('phPause');if(pc)pc.classList.remove('open');if(typeof autoSave==='function')autoSave();}
   window.openPlanetHop=open;window.closePlanetHop=close;
   window.__phStart=start;window.__phR=()=>R;   // test hooks
   $('phClose').addEventListener('click',close);

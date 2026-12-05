@@ -2,6 +2,13 @@
 
 Newest first. Maintained by sync-alienbuddies.ps1.
 
+## v0.2.370 - 2026-12-05 13:20
+- Planet Hop rocks are real rocks now: lumpy, faceted and lit from one side, in three kinds (flat slabs, boulders, gravel). The asteroid belt tumbles, and the edges of chasms are broken and craggy.
+- The crystal vault room shines: glassy highlights, twinkles on the crystal tips, light rays and a floor reflection under the vault crystal, and glitter in the air. The crystals at the bottom now grow up from off screen instead of floating.
+- The energy zap lands right on the thing it is unlocking.
+- EXPLORE shows your gems out of 25 (like 12/25) and unlocks with one press once you have them. Hold it any time to see your gem math.
+- After the last level of a world, the pop-up's button takes you back to your drum pads.
+
 ## v0.2.369 - 2026-12-05 13:05
 - The crystal vault room has depth now: a far wall of dim crystals behind the hall, and big dark crystals in front framing both sides.
 

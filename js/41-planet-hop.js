@@ -623,18 +623,25 @@ function phGemVal(b,L){return b&&b.cleared?(+L===1?1.5:((b.dust||0)>=.999?1:.5))
     let o=document.getElementById('phWorldHint');
     if(!o){
       o=document.createElement('div');o.id='phWorldHint';
-      o.innerHTML='<div class="pwh-box"><div class="pwh-kicker">PLANET HOP</div><div class="pwh-big"></div><div class="pwh-sub"></div><div class="pwh-btns"><button class="ww-btn ww-play" id="pwhGo">OPEN EXPLORE</button><button class="ww-btn" id="pwhStay">GOT IT</button></div></div>';
+      // v0.2.370 (Tyler): ONE button, and it takes you back to your drum pads (it used to open Explore, even before
+      //   Explore was unlocked). Tapping outside the box does the same.
+      o.innerHTML='<div class="pwh-box"><div class="pwh-kicker">PLANET HOP</div><div class="pwh-big"></div><div class="pwh-sub"></div><div class="pwh-btns"><button class="ww-btn ww-play" id="pwhGo">BACK TO THE PADS</button></div></div>';
       document.body.appendChild(o);
-      o.addEventListener('click',e=>{if(e.target===o)o.classList.remove('open');});
-      document.getElementById('pwhStay').addEventListener('click',()=>o.classList.remove('open'));
-      document.getElementById('pwhGo').addEventListener('click',()=>{o.classList.remove('open');
-        if(typeof openSkillTree==='function')openSkillTree();
-        else if(typeof showToast==='function')showToast('Find more planets in the Explore tab.');});
+      const toPads=()=>{o.classList.remove('open');
+        const Bc=document.body.classList;
+        if(!Bc.contains('desktop-mode')&&typeof swipeNavGo==='function'){
+          // pages left of the pads (bunker, cockpit, best buddy, vault) slide in from the right; the fusebox from the left
+          if(Bc.contains('bunker-open')||Bc.contains('cockpit-open')||Bc.contains('bestbuddy-open')||Bc.contains('vault-open'))swipeNavGo(0,-1);
+          else if(Bc.contains('store-open'))swipeNavGo(0,1);
+        }else{
+          try{if(typeof closeCockpit==='function')closeCockpit();}catch(e){}
+          try{if(typeof closeBunker==='function')closeBunker();}catch(e){}
+        }};
+      o.addEventListener('click',e=>{if(e.target===o)toPads();});
+      document.getElementById('pwhGo').addEventListener('click',toPads);
     }
     o.querySelector('.pwh-big').textContent='FIND MORE PLANETS TO HOP THROUGH';
     o.querySelector('.pwh-sub').textContent='They are in the EXPLORE tab. Light up new worlds there, then come back and hop them.';
-    document.getElementById('pwhGo').textContent='OPEN EXPLORE';
-    document.getElementById('pwhStay').textContent='GOT IT';
     o.classList.add('open');
   }
 
@@ -882,7 +889,8 @@ function phGemVal(b,L){return b&&b.cleared?(+L===1?1.5:((b.dust||0)>=.999?1:.5))
         g.strokeStyle=dark;g.lineWidth=U*.03;g.beginPath();g.moveTo(0,0);g.lineTo(0,-U*.55);g.stroke();g.fillStyle=`rgba(127,232,255,${blink})`;g.beginPath();g.arc(0,-U*.58,U*.05,0,Math.PI*2);g.fill();g.restore();break;}
       case 'arch':case 'iarch':{const c1=kind==='iarch'?'#2f6a92':dark,c2=kind==='iarch'?'#bfe9ff':'#3d3a60';g.fillStyle=c1;g.beginPath();g.moveTo(-U*1.1,0);g.quadraticCurveTo(-U*1.2,-U*1.6,-U*.2,-U*1.9);g.quadraticCurveTo(U*1.1,-U*2,U*1.15,0);g.lineTo(U*.7,0);g.quadraticCurveTo(U*.6,-U*1.25,0,-U*1.35);g.quadraticCurveTo(-U*.62,-U*1.2,-U*.65,0);g.closePath();g.fill();
         g.strokeStyle=c2;g.globalAlpha=.5;g.lineWidth=U*.05;g.beginPath();g.moveTo(-U*1.1,-U*.2);g.quadraticCurveTo(-U*1.2,-U*1.6,-U*.2,-U*1.9);g.quadraticCurveTo(U*.8,-U*1.98,U*1.0,-U*1.2);g.stroke();g.globalAlpha=.75;break;}
-      case 'rocks':{g.fillStyle=dark;[[-.85,.55,.7],[-.15,.9,.85],[.6,.45,.6]].forEach(([x,s,w])=>{g.beginPath();g.ellipse(x*U,-U*s*.5,U*w*.6,U*s*.5,0,0,Math.PI*2);g.fill();});
+      case 'rocks':{g.fillStyle=dark;[[-.85,.55,.7],[-.15,.9,.85],[.6,.45,.6]].forEach(([x,s,w],j)=>{const pts=rockPts(v*13+j*5.1,7);   // v0.2.370: lumpy boulders, not ovals
+          g.beginPath();pts.forEach(([px,py],i)=>{const X=x*U+px*U*w*.62,Y=py*U*s*.95;i?g.lineTo(X,Y):g.moveTo(X,Y);});g.closePath();g.fill();});
         g.fillStyle=dk2;g.globalAlpha=.6;g.beginPath();g.ellipse(-U*.15,-U*.12,U*.95,U*.28,0,0,Math.PI*2);g.fill();g.globalAlpha=.55;break;}
       case 'crys':{const cc=C.glow;const gg=g.createRadialGradient(0,-U*.4,0,0,-U*.4,U*1.3);gg.addColorStop(0,cc+'44');gg.addColorStop(1,cc+'00');g.fillStyle=gg;g.beginPath();g.arc(0,-U*.4,U*1.3,0,Math.PI*2);g.fill();
         [[-.35,1,-.25],[0,1.5,0],[.32,1.1,.22],[.6,.6,.45]].forEach(([x,hh,a])=>{g.save();g.translate(x*U,0);g.rotate(a);g.fillStyle=cc;g.globalAlpha=.55+.25*Math.sin(t*2+k+x*5);tri(-U*.14,0,0,-U*hh,U*.14,0);g.fillStyle='rgba(255,255,255,.5)';tri(-U*.03,0,0,-U*hh*.9,U*.05,0);g.restore();});g.globalAlpha=.75;break;}
@@ -915,12 +923,55 @@ function phGemVal(b,L){return b&&b.cleared?(+L===1?1.5:((b.dust||0)>=.999?1:.5))
       case 'obsid':{g.fillStyle='#120606';tri(-U*.3,0,-U*.05,-U*1.6,U*.25,0);tri(U*.1,0,U*.4,-U*1.0,U*.6,0);g.strokeStyle=`rgba(255,110,30,${.4+.3*Math.sin(t*2.5+k)})`;g.lineWidth=U*.03;g.beginPath();g.moveTo(-U*.05,-U*1.6);g.lineTo(-U*.12,-U*.5);g.stroke();break;}
     }
   }
+  // ── v0.2.370 (Tyler: the rocks looked round and sloppy) ─────────────────────────────────────────
+  //  One irregular rock for everywhere: 6-9 corners at uneven angles and radii (seeded, so a rock keeps its shape as
+  //  the planet turns), a flat-ish base pressed into the ground, lit from the upper left with a darker lower right, a
+  //  lighter top facet, a bright rim only along the top edges and a contact shadow. No shadowBlur (old iPhones).
+  const ROCK_CACHE={};
+  function rockPts(seed,n){
+    const key=seed+'|'+n;if(ROCK_CACHE[key])return ROCK_CACHE[key];
+    const pts=[];let a=-Math.PI+hsh(seed,31)*.4;
+    for(let i=0;i<n;i++){const r=.72+hsh(seed+i*7.3,32)*.38;pts.push([Math.cos(a)*r,Math.sin(a)*r]);a+=(Math.PI*2/n)*(.65+hsh(seed+i*3.1,33)*.7);}
+    // squash the lower half into a base that sits in the ground
+    // and flatten the very top a little, so rocks read as weathered chunks instead of little pyramids
+    const out=pts.map(([x,y])=>[x,y>0?y*.25:(y<-.7?-.7+(y+.7)*.35:y)]);
+    if(Object.keys(ROCK_CACHE).length>600)for(const k in ROCK_CACHE)delete ROCK_CACHE[k];
+    return ROCK_CACHE[key]=out;
+  }
+  function drawRock(x,y,w,h,seed,col,rot){
+    // col = [lit, mid, dark]; w,h = half width / height in px; (x,y) = the middle of its base
+    const n=6+Math.floor(hsh(seed,34)*4),pts=rockPts(seed,n);
+    g.save();g.translate(x,y);if(rot)g.rotate(rot);
+    g.fillStyle='rgba(0,0,0,.28)';g.beginPath();g.ellipse(w*.12,h*.06,w*1.12,Math.max(1.2,h*.16),0,0,Math.PI*2);g.fill();
+    g.beginPath();pts.forEach(([px,py],i)=>{const X=px*w,Y=py*h;i?g.lineTo(X,Y):g.moveTo(X,Y);});g.closePath();
+    const gr=g.createLinearGradient(-w*.7,-h,w*.8,h*.2);gr.addColorStop(0,col[0]);gr.addColorStop(.45,col[1]);gr.addColorStop(1,col[2]);
+    g.fillStyle=gr;g.fill();
+    g.save();g.clip();
+    // the top facet: a lighter plane catching the light, and a dark plane on the shadow side
+    const top=pts.filter(q=>q[1]<-.2);
+    if(top.length>=2){const cx=(hsh(seed,35)-.5)*.3*w,cy=-h*.32;
+      g.fillStyle='rgba(255,255,255,.16)';g.beginPath();g.moveTo(cx,cy);top.forEach(([px,py])=>{if(px<.35)g.lineTo(px*w,py*h);});g.closePath();g.fill();
+      g.fillStyle='rgba(0,0,0,.22)';g.beginPath();g.moveTo(cx,cy);pts.forEach(([px,py])=>{if(px>.2)g.lineTo(px*w,py*h);});g.lineTo(cx+w*.3,h*.3);g.closePath();g.fill();
+      // a crack or two
+      g.strokeStyle='rgba(0,0,0,.28)';g.lineWidth=Math.max(.8,w*.05);g.beginPath();g.moveTo(cx,cy);g.lineTo(cx+(hsh(seed,36)-.5)*w*.6,h*.1);g.stroke();}
+    g.restore();
+    // rim light along the upper edges only
+    g.strokeStyle='rgba(255,255,255,.42)';g.lineWidth=Math.max(.8,Math.min(1.6,w*.07));g.beginPath();let on=false;
+    pts.forEach(([px,py])=>{const X=px*w,Y=py*h;if(py<-.3&&px<.55){on?g.lineTo(X,Y):g.moveTo(X,Y);on=true;}else on=false;});g.stroke();
+    g.restore();
+  }
   // pebbles, craters, snow drifts, ice cracks, lava veins…
   function drawDecor(pl,k,sx,t){
     const r1=hsh(k,2),r2=hsh(k,3),[x,y,f]=P(sx,0);g.save();g.translate(x,y);g.rotate(f);
     if(pl===0){
       if(r1<.45){const w=BP*(.08+r2*.12);g.fillStyle='rgba(0,0,0,.25)';g.beginPath();g.ellipse(0,UP*.06,w,w*.32,0,0,Math.PI*2);g.fill();g.strokeStyle='rgba(255,255,255,.22)';g.lineWidth=1.5;g.beginPath();g.ellipse(0,UP*.06,w,w*.32,0,.1,Math.PI-.1);g.stroke();}
-      else{const w=BP*(.03+r2*.05);g.fillStyle='#6a6a7a';g.beginPath();g.ellipse(0,-w*.35,w,w*.7,0,0,Math.PI*2);g.fill();g.fillStyle='rgba(255,255,255,.35)';g.beginPath();g.ellipse(-w*.3,-w*.6,w*.4,w*.22,0,0,Math.PI*2);g.fill();}
+      else{// v0.2.370: an irregular rock half pressed into the dust, sometimes with a small one beside it
+        //   three kinds so no two stretches look alike: low flat slabs, chunky boulders, and a scatter of gravel
+        const kind=hsh(k,4),C=['#d4d2de','#8a8898','#3a3946'];
+        if(kind<.34){const w=BP*(.09+r2*.08);drawRock(0,UP*.05,w,w*(.36+hsh(k,5)*.2),k*1.7+.3,C,(hsh(k,6)-.5)*.12);}
+        else if(kind<.72){const w=BP*(.06+r2*.08),hh=w*(.75+hsh(k,5)*.45);drawRock(0,UP*.05,w,hh,k*1.7+.3,C,(hsh(k,6)-.5)*.3);
+          if(hsh(k,7)<.6)drawRock(w*(1.2+hsh(k,8)*.4),UP*.05,w*(.38+hsh(k,9)*.2),hh*(.35+hsh(k,10)*.25),k*2.9+.7,C,.2);}
+        else{for(let j=0;j<4;j++){const w=BP*(.018+hsh(k*3+j,11)*.024);drawRock((hsh(k*3+j,12)-.5)*BP*.28,UP*.05,w,w*(.6+hsh(k+j,13)*.4),k*3.7+j,C,(hsh(k+j,14)-.5)*.3);}}}
     }else if(pl===1){
       if(r1<.4){const w=BP*(.12+r2*.18);g.fillStyle='#f6fdff';g.beginPath();g.ellipse(0,0,w,UP*(.07+r2*.08),0,Math.PI,Math.PI*2);g.fill();}
       else if(r1<.75){g.strokeStyle='rgba(30,90,140,.45)';g.lineWidth=1.4;g.beginPath();g.moveTo(0,0);g.lineTo(BP*.03,UP*.18);g.lineTo(-BP*.02,UP*.32);g.lineTo(BP*.04,UP*.5);g.stroke();}
@@ -967,8 +1018,16 @@ function phGemVal(b,L){return b&&b.cleared?(+L===1?1.5:((b.dust||0)>=.999?1:.5))
     g.restore();
     // rounded lips on both edges so the ground curls over into the pit
     [[p.a-V,-1],[p.b+V,1]].forEach(([e0,dir])=>{const [x,y,f]=P(e0,0);g.save();g.translate(x,y);g.rotate(f);const rw=BP*.16,rh=UP*.17;
-      const lg2=g.createLinearGradient(0,-rh,0,rh*1.6);lg2.addColorStop(0,T.top);lg2.addColorStop(.45,T.crust);lg2.addColorStop(1,T.body);g.fillStyle=lg2;g.beginPath();g.ellipse(dir*rw*.15,rh*.2,rw,rh*1.2,0,0,Math.PI*2);g.fill();
-      g.strokeStyle=pl===1?'rgba(240,252,255,.9)':pl===2?'rgba(255,130,50,.6)':'rgba(255,255,255,.35)';g.lineWidth=1.6;g.beginPath();g.ellipse(dir*rw*.15,rh*.2,rw,rh*1.2,0,Math.PI*1.05,Math.PI*1.95);g.stroke();g.restore();
+      // v0.2.370 (Tyler): broken, craggy edges instead of a round bead: a jagged lip with a chunk or two of rock on it
+      const sd=e0*17.3+dir;
+      const lip=[[-dir*rw*1.25,0]];for(let i=1;i<=6;i++){const u=i/6;lip.push([-dir*rw*1.25+dir*rw*1.5*u,-rh*(.12+hsh(sd+i,41)*.38)*Math.sin(u*Math.PI*.9+.15)]);}
+      lip.push([dir*rw*.35,rh*.6],[dir*rw*.05,rh*1.5],[-dir*rw*.2,rh*2.2],[-dir*rw*1.25,rh*1.2]);
+      const lg2=g.createLinearGradient(0,-rh,0,rh*2);lg2.addColorStop(0,T.top);lg2.addColorStop(.4,T.crust);lg2.addColorStop(1,T.body);g.fillStyle=lg2;
+      g.beginPath();lip.forEach(([X,Y],i)=>i?g.lineTo(X,Y):g.moveTo(X,Y));g.closePath();g.fill();
+      g.strokeStyle=pl===1?'rgba(240,252,255,.9)':pl===2?'rgba(255,130,50,.6)':'rgba(255,255,255,.38)';g.lineWidth=1.4;g.beginPath();lip.slice(0,7).forEach(([X,Y],i)=>i?g.lineTo(X,Y):g.moveTo(X,Y));g.stroke();
+      g.strokeStyle='rgba(0,0,0,.3)';g.lineWidth=1;g.beginPath();g.moveTo(dir*rw*.3,rh*.4);g.lineTo(-dir*rw*.1,rh*1.3);g.stroke();
+      if(pl===0){const C=['#d4d2de','#8a8898','#3a3946'];drawRock(-dir*rw*(1.6+hsh(sd,42)*.5),rh*.05,rw*(.3+hsh(sd,43)*.2),rh*(.45+hsh(sd,44)*.35),sd,C,0);}
+      g.restore();
       if(pl===1)for(let k=0;k<3;k++){const ss=e0-dir*(.03+k*.06),len=.18+hsh(e0+k,2)*.22,[x1,y1]=P(ss-.022,-.12),[x2,y2]=P(ss+.022,-.12),[x3,y3]=P(ss,-.12-len);
         g.fillStyle='rgba(225,248,255,.9)';g.beginPath();g.moveTo(x1,y1);g.quadraticCurveTo(x3,y3,x2,y2);g.fill();}});
     if(pl===2){const [hx,hy]=P((p.a+p.b)/2,.2),hr=Math.min(BP*1.6,BP*(p.b-p.a)*.5+20),hg=g.createRadialGradient(hx,hy,2,hx,hy,hr);hg.addColorStop(0,'rgba(255,120,30,.22)');hg.addColorStop(1,'rgba(255,80,20,0)');g.fillStyle=hg;g.beginPath();g.arc(hx,hy,hr,0,Math.PI*2);g.fill();}
@@ -1131,7 +1190,15 @@ function phGemVal(b,L){return b&&b.cleared?(+L===1?1.5:((b.dust||0)>=.999?1:.5))
   function drawSky(lv,S,t){
     const pl=lv.P.planet;
     if(lv.P.cave){const C=PH_CAVE[pl];g.fillStyle=C.mote;for(let i=0;i<34;i++){const x=((hsh(i,4)*W-S.s*BP*.12+Math.sin(t*.4+i)*20)%W+W)%W,y=((hsh(i,6)*H*.75+(pl===2?-1:1)*t*(6+hsh(i,7)*10))%(H*.75)+H*.75)%(H*.75);g.globalAlpha=.4+.6*Math.abs(Math.sin(t+i));g.beginPath();g.arc(x,y,1+hsh(i,8)*1.8,0,Math.PI*2);g.fill();}g.globalAlpha=1;return;}
-    if(pl===0){for(let i=0;i<46;i++){const u=((hsh(i,1)+t*.006+S.s*.002)%1),x=u*(W+60)-30,y=H*.1+u*H*.18+Math.sin(i)*H*.05,z=1+hsh(i,2)*2.6;g.fillStyle=`rgba(170,165,190,${.35+hsh(i,3)*.4})`;g.beginPath();g.ellipse(x,y,z,z*.7,i,0,Math.PI*2);g.fill();}}
+    // v0.2.370 (Tyler): the belt is made of real-looking little asteroids now: lumpy, tumbling, lit on one side
+    if(pl===0){for(let i=0;i<46;i++){const u=((hsh(i,1)+t*.006+S.s*.002)%1),x=u*(W+60)-30,y=H*.1+u*H*.18+Math.sin(i)*H*.05,
+        big=hsh(i,9),z=(1.2+hsh(i,2)*2.4)*(big>.88?2.1:1),a=.4+hsh(i,3)*.45,n=5+(i%4),rot=i+t*(hsh(i,10)-.5)*.6;
+        const pts=[];for(let j=0;j<n;j++){const ang=rot+j/n*Math.PI*2+(hsh(i*7+j,11)-.5)*.6,r=z*(.65+hsh(i*5+j,12)*.5);pts.push([x+Math.cos(ang)*r,y+Math.sin(ang)*r*.8]);}
+        g.globalAlpha=a;g.fillStyle='#4a4760';g.beginPath();pts.forEach(([X,Y],j)=>j?g.lineTo(X,Y):g.moveTo(X,Y));g.closePath();g.fill();
+        // the sunlit side (the star sits up and to the right)
+        g.fillStyle='#bdb8d4';g.beginPath();g.moveTo(x-z*.15,y+z*.1);pts.forEach(([X,Y])=>{if(X>x-z*.2&&Y<y+z*.25)g.lineTo(X,Y);});g.closePath();g.fill();
+        if(z>3.5){g.fillStyle='rgba(30,28,44,.6)';g.beginPath();g.arc(x-z*.25,y+z*.15,z*.22,0,Math.PI*2);g.fill();}}
+      g.globalAlpha=1;}
     if(pl===1){for(let k=0;k<3;k++){g.beginPath();const y0=H*(.12+k*.08),amp=H*.05;for(let i=0;i<=24;i++){const x=i/24*W,y=y0+Math.sin(i*.45+t*.5+k*2)*amp;i?g.lineTo(x,y):g.moveTo(x,y);}
         for(let i=24;i>=0;i--){const x=i/24*W,y=y0+Math.sin(i*.45+t*.5+k*2)*amp+H*(.06+.03*Math.sin(i*.3+t+k));g.lineTo(x,y);}g.closePath();
         const ag=g.createLinearGradient(0,y0-amp,0,y0+amp+H*.09);ag.addColorStop(0,'rgba(80,255,190,0)');ag.addColorStop(.5,k===1?'rgba(140,120,255,.14)':'rgba(80,255,190,.14)');ag.addColorStop(1,'rgba(80,255,190,0)');g.fillStyle=ag;g.fill();}
@@ -1555,43 +1622,72 @@ function phGemVal(b,L){return b&&b.cleared?(+L===1?1.5:((b.dust||0)>=.999?1:.5))
   //  Same camera and curve as a level: a floor that bends like a little planet, crystals standing up from it at its angle.
   //  s = beats along the floor from the middle of the screen, h = height in the level's units.
   const ROOM_TINT=['#b9a8ff','#9ee7ff','#ff9f73'];
-  function drawCrystal(x,y,f,w,h,col,a,edge){
-    g.save();g.translate(x,y);g.rotate(f);g.globalAlpha=a;
-    const cg=g.createLinearGradient(-w,0,w,0);cg.addColorStop(0,'rgba(255,255,255,.55)');cg.addColorStop(.35,col);cg.addColorStop(1,'rgba(10,12,30,.85)');
-    g.fillStyle=cg;g.beginPath();g.moveTo(-w,0);g.lineTo(-w*.92,-h*.62);g.lineTo(-w*.1,-h);g.lineTo(w*.15,-h*.97);g.lineTo(w*.92,-h*.6);g.lineTo(w,0);g.closePath();g.fill();
-    g.strokeStyle='rgba(255,255,255,'+(edge==null?.55:edge)+')';g.lineWidth=1.2;g.stroke();
-    g.strokeStyle='rgba(255,255,255,.28)';g.beginPath();g.moveTo(-w*.1,-h);g.lineTo(-w*.25,0);g.moveTo(-w*.92,-h*.62);g.lineTo(w*.92,-h*.6);g.stroke();
-    g.restore();g.globalAlpha=1;
-  }
-  function frontCrystal(x,y,f,w,h,tint,gem){
-    g.save();g.translate(x,y);g.rotate(f);
-    const fg=g.createLinearGradient(0,-h,0,0);fg.addColorStop(0,'#2a2658');fg.addColorStop(.45,'#14122f');fg.addColorStop(1,'#07061a');
-    g.fillStyle=fg;g.beginPath();g.moveTo(-w,0);g.lineTo(-w*.9,-h*.64);g.lineTo(-w*.08,-h);g.lineTo(w*.18,-h*.96);g.lineTo(w*.9,-h*.6);g.lineTo(w,0);g.closePath();g.fill();
-    g.strokeStyle=rgbaHex(tint,.55);g.lineWidth=2;g.stroke();
-    // a lit facet on the side facing the vault crystal, and one inner edge
-    g.fillStyle=rgbaHex(gem,.12);g.beginPath();g.moveTo(-w*.08,-h);g.lineTo(w*.18,-h*.96);g.lineTo(w*.9,-h*.6);g.lineTo(w*.25,-h*.55);g.closePath();g.fill();
-    g.strokeStyle='rgba(255,255,255,.16)';g.lineWidth=1.2;g.beginPath();g.moveTo(-w*.08,-h);g.lineTo(-w*.3,0);g.stroke();
+  // v0.2.370 (Tyler: "a bit shinier"): every crystal gets a glassy highlight band down its lit face, a bright edge where
+  //   two facets meet, and a little star glint on its tip that twinkles now and then. All plain fills ('lighter' only
+  //   for the glints), no shadowBlur, so old iPhones keep their frame rate.
+  let crT=0;
+  function glint(x,y,r,a){
+    if(a<=.02||r<=.5)return;
+    g.save();g.globalCompositeOperation='lighter';g.globalAlpha=Math.min(1,a);
+    const gg=g.createRadialGradient(x,y,0,x,y,r*1.6);gg.addColorStop(0,'rgba(255,255,255,.9)');gg.addColorStop(.3,'rgba(220,235,255,.35)');gg.addColorStop(1,'rgba(200,220,255,0)');
+    g.fillStyle=gg;g.beginPath();g.arc(x,y,r*1.6,0,Math.PI*2);g.fill();
+    g.fillStyle='#ffffff';g.beginPath();g.moveTo(x,y-r*2.4);g.lineTo(x+r*.18,y);g.lineTo(x,y+r*2.4);g.lineTo(x-r*.18,y);g.closePath();g.fill();
+    g.beginPath();g.moveTo(x-r*2.4,y);g.lineTo(x,y-r*.18);g.lineTo(x+r*2.4,y);g.lineTo(x,y+r*.18);g.closePath();g.fill();
     g.restore();
+  }
+  function drawCrystal(x,y,f,w,h,col,a,edge,seed){
+    g.save();g.translate(x,y);g.rotate(f);g.globalAlpha=a;
+    const cg=g.createLinearGradient(-w,0,w,0);cg.addColorStop(0,'rgba(255,255,255,.7)');cg.addColorStop(.22,col);cg.addColorStop(.6,col);cg.addColorStop(1,'rgba(10,12,30,.85)');
+    g.fillStyle=cg;g.beginPath();g.moveTo(-w,0);g.lineTo(-w*.92,-h*.62);g.lineTo(-w*.1,-h);g.lineTo(w*.15,-h*.97);g.lineTo(w*.92,-h*.6);g.lineTo(w,0);g.closePath();g.fill();
+    // the glassy band: a bright stripe down the lit face, fading toward the base
+    const sh=g.createLinearGradient(0,-h,0,0);sh.addColorStop(0,'rgba(255,255,255,.55)');sh.addColorStop(.5,'rgba(255,255,255,.18)');sh.addColorStop(1,'rgba(255,255,255,0)');
+    g.fillStyle=sh;g.beginPath();g.moveTo(-w*.62,-h*.7);g.lineTo(-w*.38,-h*.86);g.lineTo(-w*.42,0);g.lineTo(-w*.7,0);g.closePath();g.fill();
+    // the shaded right face
+    g.fillStyle='rgba(6,8,26,.28)';g.beginPath();g.moveTo(w*.15,-h*.97);g.lineTo(w*.92,-h*.6);g.lineTo(w,0);g.lineTo(w*.3,0);g.closePath();g.fill();
+    g.strokeStyle='rgba(255,255,255,'+(edge==null?.6:edge)+')';g.lineWidth=1.2;g.beginPath();g.moveTo(-w,0);g.lineTo(-w*.92,-h*.62);g.lineTo(-w*.1,-h);g.lineTo(w*.15,-h*.97);g.lineTo(w*.92,-h*.6);g.lineTo(w,0);g.stroke();
+    g.strokeStyle='rgba(255,255,255,.5)';g.lineWidth=1.4;g.beginPath();g.moveTo(-w*.1,-h);g.lineTo(-w*.25,0);g.stroke();
+    g.strokeStyle='rgba(255,255,255,.22)';g.lineWidth=1;g.beginPath();g.moveTo(-w*.92,-h*.62);g.lineTo(w*.92,-h*.6);g.stroke();
+    g.restore();g.globalAlpha=1;
+    // a twinkle on the tip (each crystal has its own rhythm)
+    if(seed!=null){const ph=(crT*.45+hsh(seed,51))%1,tw=ph<.12?Math.sin(ph/.12*Math.PI):0;
+      if(tw>0){const tx=x+Math.sin(f)*h*.98-Math.cos(f)*w*.05,ty=y-Math.cos(f)*h*.98-Math.sin(f)*w*.05;glint(tx,ty,Math.max(1.6,w*.22),tw*a*1.4);}}
+  }
+  function frontCrystal(x,y,f,w,h,tint,gem,seed){
+    g.save();g.translate(x,y);g.rotate(f);
+    // v0.2.370 (Tyler: no floating crystals): the body carries on down past the bottom of the screen, so every one is
+    //   rooted off screen instead of ending in a flat base in mid-air
+    const ext=Math.max(0,(H-y)/Math.max(.5,Math.cos(f)))+w+12;
+    const fg=g.createLinearGradient(0,-h,0,ext);fg.addColorStop(0,'#332e6c');fg.addColorStop(.3,'#17143a');fg.addColorStop(1,'#050414');
+    g.fillStyle=fg;g.beginPath();g.moveTo(-w*1.06,ext);g.lineTo(-w,0);g.lineTo(-w*.9,-h*.64);g.lineTo(-w*.08,-h);g.lineTo(w*.18,-h*.96);g.lineTo(w*.9,-h*.6);g.lineTo(w,0);g.lineTo(w*1.06,ext);g.closePath();g.fill();
+    g.strokeStyle=rgbaHex(tint,.6);g.lineWidth=2;g.stroke();
+    // a lit facet on the side facing the vault crystal, a glassy sheen on the other, and one inner edge
+    g.fillStyle=rgbaHex(gem,.16);g.beginPath();g.moveTo(-w*.08,-h);g.lineTo(w*.18,-h*.96);g.lineTo(w*.9,-h*.6);g.lineTo(w*.25,-h*.55);g.closePath();g.fill();
+    const sh=g.createLinearGradient(0,-h,0,h*.4);sh.addColorStop(0,rgbaHex(tint,.32));sh.addColorStop(1,rgbaHex(tint,0));
+    g.fillStyle=sh;g.beginPath();g.moveTo(-w*.82,-h*.66);g.lineTo(-w*.5,-h*.82);g.lineTo(-w*.55,h*.4);g.lineTo(-w*.88,h*.4);g.closePath();g.fill();
+    g.strokeStyle='rgba(255,255,255,.26)';g.lineWidth=1.4;g.beginPath();g.moveTo(-w*.08,-h);g.lineTo(-w*.3,ext);g.stroke();
+    g.restore();
+    if(seed!=null){const ph=(crT*.35+hsh(seed,52))%1,tw=ph<.1?Math.sin(ph/.1*Math.PI):0;
+      if(tw>0)glint(x+Math.sin(f)*h*.98,y-Math.cos(f)*h*.98,Math.max(2,w*.12),tw*.9);}
   }
   function drawFront(tint,gem,t,drift){
     const base=GY+UP*3.2,dx=-drift*1.6;
     // left side: a big one leaning in, two smaller in front of it
-    frontCrystal(W*.01+dx,base+UP*.6,-.22,UP*1.7,UP*8.6,tint,gem);
-    frontCrystal(W*.15+dx,base+UP*1.2,-.1,UP*.75,UP*4.4,tint,gem);
-    frontCrystal(-W*.04+dx,base+UP*1.6,.2,UP*.9,UP*4.0,tint,gem);
+    frontCrystal(W*.01+dx,base+UP*.6,-.22,UP*1.7,UP*8.6,tint,gem,1);
+    frontCrystal(W*.15+dx,base+UP*1.2,-.1,UP*.75,UP*4.4,tint,gem,2);
+    frontCrystal(-W*.04+dx,base+UP*1.6,.2,UP*.9,UP*4.0,tint,gem,3);
     // right side
-    frontCrystal(W*.99+dx,base+UP*.4,.24,UP*1.8,UP*9.6,tint,gem);
-    frontCrystal(W*.86+dx,base+UP*1.3,.12,UP*.7,UP*4.0,tint,gem);
-    frontCrystal(W*1.05+dx,base+UP*1.8,-.22,UP*.95,UP*4.6,tint,gem);
-    // a low row along the front edge, below the floor line
+    frontCrystal(W*.99+dx,base+UP*.4,.24,UP*1.8,UP*9.6,tint,gem,4);
+    frontCrystal(W*.86+dx,base+UP*1.3,.12,UP*.7,UP*4.0,tint,gem,5);
+    frontCrystal(W*1.05+dx,base+UP*1.8,-.22,UP*.95,UP*4.6,tint,gem,6);
+    // a low row along the front edge, rooted below the bottom of the screen
     for(let k=0;k<7;k++){const x=W*(.24+k*.09)+dx+(hsh(k,21)-.5)*W*.04;
-      frontCrystal(x,base+UP*(1.9+hsh(k,22)*.6),(hsh(k,23)-.5)*.5,UP*(.3+hsh(k,24)*.25),UP*(.9+hsh(k,25)*1.1),tint,gem);}
+      frontCrystal(x,base+UP*(1.9+hsh(k,22)*.6),(hsh(k,23)-.5)*.5,UP*(.3+hsh(k,24)*.25),UP*(.9+hsh(k,25)*1.1),tint,gem,10+k);}
     // the closest edge melts into darkness so it reads as near the lens
     const ve=g.createLinearGradient(0,base-UP,0,H);ve.addColorStop(0,'rgba(3,3,14,0)');ve.addColorStop(1,'rgba(3,3,14,.55)');g.fillStyle=ve;g.fillRect(0,base-UP,W,H-base+UP);
   }
   function drawRoom(dt){
     const Rm=R.room,now=performance.now(),rt=(now-Rm.t0)/1000,t=now/1000,tint=ROOM_TINT[Rm.w]||ROOM_TINT[0],gem=Rm.info.col||'#4aa8ff';
-    const CX=W/2,CY=GY+RP;
+    const CX=W/2,CY=GY+RP;crT=t;
     const Q=(s,h)=>{const f=s*BP/RP,r=RP+h*UP;return[CX+r*Math.sin(f),CY-r*Math.cos(f),f];};
     g.setTransform(DPR,0,0,DPR,0,0);
     // the hall: dark, lit from the vault crystal
@@ -1605,15 +1701,15 @@ function phGemVal(b,L){return b&&b.cleared?(+L===1?1.5:((b.dust||0)>=.999?1:.5))
     {const hz=g.createLinearGradient(0,GY-UP*7,0,GY);hz.addColorStop(0,'rgba(8,10,34,0)');hz.addColorStop(.55,rgbaHex(tint,.07));hz.addColorStop(1,'rgba(12,16,48,.55)');
       g.fillStyle=hz;g.fillRect(0,GY-UP*7,W,UP*7+2);}
     // back wall of tall crystals (fainter = further back), and crystals hanging from the ceiling
-    for(let k=-7;k<=7;k++){const s=k*.95+hsh(k,2)*.4,hh=2.6+hsh(k,4)*3.4,[x,y,f]=Q(s,-.3);drawCrystal(x,y,f,UP*(.35+hsh(k,5)*.35),UP*hh,tint,.34+hsh(k,6)*.18,.35);}
-    for(let k=0;k<9;k++){const x=W*(k+.5)/9+(hsh(k,8)-.5)*W*.06,hh=UP*(.8+hsh(k,9)*1.8);g.save();g.translate(x,0);g.rotate(Math.PI);drawCrystal(0,0,0,UP*(.22+hsh(k,1)*.2),hh,tint,.35,.3);g.restore();}
+    for(let k=-7;k<=7;k++){const s=k*.95+hsh(k,2)*.4,hh=2.6+hsh(k,4)*3.4,[x,y,f]=Q(s,-.3);drawCrystal(x,y,f,UP*(.35+hsh(k,5)*.35),UP*hh,tint,.34+hsh(k,6)*.18,.35,100+k);}
+    for(let k=0;k<9;k++){const x=W*(k+.5)/9+(hsh(k,8)-.5)*W*.06,hh=UP*(.8+hsh(k,9)*1.8);g.save();g.translate(x,0);g.rotate(Math.PI);drawCrystal(0,0,0,UP*(.22+hsh(k,1)*.2),hh,tint,.42,.35,200+k);g.restore();}
     // the floor
     const fg=g.createRadialGradient(CX,CY,RP*.85,CX,CY,RP);fg.addColorStop(0,'#0a0c22');fg.addColorStop(.9,'#262a5a');fg.addColorStop(1,rgbaHex(tint,.85));
     g.fillStyle=fg;g.beginPath();g.arc(CX,CY,RP,0,Math.PI*2);g.fill();
     g.strokeStyle=rgbaHex(tint,.55+.2*Math.sin(t*2));g.lineWidth=2;g.beginPath();g.arc(CX,CY,RP,-Math.PI/2-1.2,-Math.PI/2+1.2);g.stroke();
     [.3,.7].forEach(d=>{g.strokeStyle='rgba(255,255,255,.06)';g.beginPath();g.arc(CX,CY,RP-d*UP,-Math.PI/2-1.2,-Math.PI/2+1.2);g.stroke();});
     // little clusters growing out of the floor at the front
-    [-3.6,-2.05,2.35,3.4].forEach((s0,i)=>{[[-.18,.55],[0,.9],[.2,.45]].forEach(([d,hh],j)=>{const [x,y,f]=Q(s0+d,0);drawCrystal(x,y,f+(j-1)*.25,UP*.13,UP*hh*(.8+hsh(i,j)*.5),tint,.95,.7);});});
+    [-3.6,-2.05,2.35,3.4].forEach((s0,i)=>{[[-.18,.55],[0,.9],[.2,.45]].forEach(([d,hh],j)=>{const [x,y,f]=Q(s0+d,0);drawCrystal(x,y,f+(j-1)*.25,UP*.13,UP*hh*(.8+hsh(i,j)*.5),tint,.95,.75,300+i*3+j);});});
     // the pedestal and the vault crystal, floating and turning slowly
     const [px,py,pf]=Q(1,0);g.save();g.translate(px,py);g.rotate(pf);
     const pg2=g.createLinearGradient(0,-UP*.5,0,0);pg2.addColorStop(0,'#3a3f78');pg2.addColorStop(1,'#151838');g.fillStyle=pg2;
@@ -1622,7 +1718,25 @@ function phGemVal(b,L){return b&&b.cleared?(+L===1?1.5:((b.dust||0)>=.999?1:.5))
     const bob=Math.sin(t*1.8)*.08,took=Rm.take?Math.min(1,(now-Rm.take)/900):0;
     const [cx2,cy2,cf]=Q(1,.75+bob),gl=g.createRadialGradient(cx2,cy2-UP*.8,0,cx2,cy2-UP*.8,UP*2.2);gl.addColorStop(0,rgbaHex(gem,.65));gl.addColorStop(1,'rgba(0,0,0,0)');
     g.fillStyle=gl;g.beginPath();g.arc(cx2,cy2-UP*.8,UP*2.2,0,Math.PI*2);g.fill();
+    // v0.2.370: slow light rays fanning out from it, and its reflection in the polished floor
+    g.save();g.translate(cx2,cy2-UP*.9);g.globalCompositeOperation='lighter';
+    for(let i=0;i<7;i++){const a=t*.12+i*Math.PI*2/7,L=UP*(3.2+1.2*Math.sin(t*.8+i*1.7)),wd=.07+.03*Math.sin(t+i);
+      const rg=g.createLinearGradient(0,0,Math.cos(a)*L,Math.sin(a)*L);rg.addColorStop(0,rgbaHex(gem,.22));rg.addColorStop(1,rgbaHex(gem,0));
+      g.fillStyle=rg;g.beginPath();g.moveTo(0,0);g.lineTo(Math.cos(a-wd)*L,Math.sin(a-wd)*L);g.lineTo(Math.cos(a+wd)*L,Math.sin(a+wd)*L);g.closePath();g.fill();}
+    g.restore();
+    {const [rx,ry]=Q(1,0);g.save();g.translate(rx,ry+UP*.05);g.scale(1,-.4);
+      drawCrystal(0,UP*.0,0,UP*.5,UP*1.6,gem,.16,.15);g.restore();g.globalAlpha=1;
+      const fl=g.createRadialGradient(rx,ry+UP*.15,0,rx,ry+UP*.15,UP*1.6);fl.addColorStop(0,rgbaHex(gem,.35));fl.addColorStop(1,rgbaHex(gem,0));
+      g.fillStyle=fl;g.beginPath();g.ellipse(rx,ry+UP*.15,UP*1.6,UP*.35,0,0,Math.PI*2);g.fill();}
     drawCrystal(cx2,cy2,cf+Math.sin(t*.9)*.05,UP*.55,UP*1.75,gem,1,.95);
+    // its own sparkle: a glint that walks over its facets
+    {const ph=(t*.7)%1,tw=Math.sin(ph*Math.PI);glint(cx2+Math.sin(t*1.3)*UP*.22,cy2-UP*(.6+.8*ph),UP*.11,tw*.95);
+      glint(cx2-UP*.05,cy2-UP*1.72,UP*.14,.35+.35*Math.sin(t*3));}
+    // glitter drifting in the air of the hall
+    g.save();g.globalCompositeOperation='lighter';
+    for(let i=0;i<22;i++){const x=((hsh(i,61)*W+Math.sin(t*.3+i)*30)%W+W)%W,y=GY-UP*(.5+((hsh(i,62)+t*.04*(1+hsh(i,63)))%1)*7),tw=.5+.5*Math.sin(t*(2+hsh(i,64)*3)+i);
+      g.globalAlpha=.25+.55*tw;g.fillStyle=i%3?rgbaHex(tint,1):'#ffffff';g.beginPath();g.arc(x,y,.8+tw*1.2,0,Math.PI*2);g.fill();}
+    g.restore();g.globalAlpha=1;
     // the portal you come out of (fades once you are through)
     const [ox,oy,of]=Q(-2.7,1),po=Math.max(0,Math.min(1,rt/.3))*Math.max(0,1-Math.max(0,rt-1.6)/.6);
     if(po>0){g.save();g.translate(ox,oy);g.rotate(of);g.globalAlpha=po;

@@ -851,7 +851,7 @@ function updateSkillTreeBtn(){
   } else {
     const canAfford = Math.floor(alienGems) >= GEM_UNLOCK_COST;
     btn.className = canAfford ? 'can-afford' : '';
-    if(costEl) costEl.textContent = canAfford ? `HOLD TO LAUNCH — ${SKILL_TREE_COST_STR}` : `UNLOCK — ${SKILL_TREE_COST_STR}`;
+    if(costEl) costEl.textContent = canAfford ? `LAUNCH — ${SKILL_TREE_COST_STR}` : `UNLOCK — ${SKILL_TREE_COST_STR}`;
   }  if(typeof window.refreshPageDots==='function') window.refreshPageDots();
 }
 

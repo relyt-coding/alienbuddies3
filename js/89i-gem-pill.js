@@ -35,6 +35,8 @@ body.desktop-mode #gemPill{top:14px;bottom:auto;right:12px;height:33px;}
 @keyframes gemPillGlow{0%,100%{box-shadow:0 0 12px -3px rgba(61,220,132,.6),0 4px 14px -6px rgba(0,0,0,.9);}50%{box-shadow:0 0 22px 1px rgba(61,220,132,.95),0 4px 14px -6px rgba(0,0,0,.9);}}
 #gemPill .gp-hold{position:absolute;left:0;bottom:0;height:3px;width:0;background:#7dffc2;border-radius:3px;pointer-events:none;}
 #gemPill.holding{border-color:#b8ffdc;color:#eafff3;}
+#gemPill.nope{animation:gemPillNope .35s ease-in-out;}
+@keyframes gemPillNope{0%,100%{translate:0 0;}25%{translate:-4px 0;}75%{translate:4px 0;}}
 /* the two old in-panel counters stand down (their job is the pill now) */
 #gemInfoShop,#gemCounterBunker{display:none!important;}
 /* v0.2.351 (Tyler): on an upright phone the pill is the 4th button of the bottom row, the same size as BUNKER. It fills
@@ -52,7 +54,7 @@ body.thumb-nav.nav-locked #gemPill,body.thumb-nav.store-open #gemPill,body.thumb
 
   const p=document.createElement('button');
   p.id='gemPill';p.type='button';p.title='Alien gems';
-  p.innerHTML='<span class="gp-ico">💎</span><span class="gp-n">0</span><span class="gp-tag">HOLD</span><span class="gp-hold"></span>';
+  p.innerHTML='<span class="gp-ico">💎</span><span class="gp-n">0</span><span class="gp-tag"></span><span class="gp-hold"></span>';
   document.body.appendChild(p);
   const num=p.querySelector('.gp-n'), bar=p.querySelector('.gp-hold'), tag=p.querySelector('.gp-tag');
 
@@ -60,45 +62,36 @@ body.thumb-nav.nav-locked #gemPill,body.thumb-nav.store-open #gemPill,body.thumb
   function unlocked(){return typeof skillTreeUnlocked!=='undefined'&&!!skillTreeUnlocked;}
   function ready(){return unlocked()||gems()>=COST;}
 
-  // ── press and hold: at 25 gems this is the way into the Galaxies ──
-  let holdTimer=0, didHold=false;
+  // ── v0.2.370 (Tyler): ONE press unlocks Explore once you have 25 gems (no more hold-to-unlock).
+  //    A long hold, any time, opens your gem math (the multiplier pop-up). After the unlock a tap opens the map.
+  let holdTimer=0, didHold=false, t0=0;
   function stopHold(){
     if(holdTimer){clearInterval(holdTimer);holdTimer=0;}
     bar.style.width='0';p.classList.remove('holding');
   }
-  function launch(){
-    if(unlocked()){
-      if(typeof openSkillTree==='function')openSkillTree();
-      return;
-    }
-    if(typeof window.doSkillTreeUnlock==='function')window.doSkillTreeUnlock();
-  }
   function startHold(e){
-    if(!ready())return;
-    if(e&&e.cancelable)e.preventDefault();
     didHold=false;stopHold();
-    p.classList.add('holding');
-    const t0=performance.now();
+    if(e&&e.cancelable&&e.pointerType!=='mouse')e.preventDefault();
+    t0=performance.now();
     holdTimer=setInterval(function(){
-      const k=Math.min(1,(performance.now()-t0)/HOLD_MS);
-      bar.style.width=(k*100)+'%';
-      if(k>=1){ stopHold(); didHold=true; launch(); }
+      const k=Math.min(1,(performance.now()-t0-120)/(HOLD_MS-120));
+      if(k>0){p.classList.add('holding');bar.style.width=(k*100)+'%';}
+      if(k>=1){ stopHold(); didHold=true; if(navigator.vibrate)try{navigator.vibrate(15);}catch(er){}
+        if(typeof openGemStats==='function')openGemStats(); }
     },33);
   }
+  function shake(){p.classList.remove('nope');void p.offsetWidth;p.classList.add('nope');setTimeout(()=>p.classList.remove('nope'),420);}
   p.addEventListener('pointerdown',startHold);
   p.addEventListener('pointerup',stopHold);
   p.addEventListener('pointercancel',stopHold);
   p.addEventListener('pointerleave',stopHold);
-  p.addEventListener('contextmenu',e=>{if(ready())e.preventDefault();});
+  p.addEventListener('contextmenu',e=>e.preventDefault());
   p.addEventListener('click',e=>{
     e.stopPropagation();
     if(didHold){didHold=false;return;}
     if(unlocked()){ if(typeof openSkillTree==='function')openSkillTree(); return; }
-    if(gems()>=COST){
-      if(typeof showToast==='function')showToast('Hold the gem button to explore the galaxies!');
-      return;
-    }
-    if(typeof openGemStats==='function')openGemStats();
+    if(gems()>=COST){ if(typeof window.doSkillTreeUnlock==='function')window.doSkillTreeUnlock(); return; }
+    shake();
   });
 
   let last=-1;
@@ -107,14 +100,16 @@ body.thumb-nav.nav-locked #gemPill,body.thumb-nav.store-open #gemPill,body.thumb
     const n=gems();
     const show=playing&&(n>0||(typeof totalAliens==='number'&&totalAliens>0));
     p.classList.toggle('on',!!show);
-    if(show&&n!==last){ last=n; num.textContent=typeof fmtGems==='function'?fmtGems(n):String(n); }
+    // v0.2.370 (Tyler): before Explore is unlocked the button reads  n / 25
+    const key=n+(unlocked()?'u':'l');
+    if(show&&key!==last){ last=key; const f=typeof fmtGems==='function'?fmtGems(n):String(n); num.textContent=unlocked()?f:f+'/'+COST; }
     const r=ready()&&playing;
     p.classList.toggle('ready',r);
     p.classList.toggle('glow',r&&!unlocked());
     const ex=unlocked()&&B.contains('thumb-nav');p.classList.toggle('ex',ex);
-    tag.textContent=ex?'EXPLORE':unlocked()?'GALAXY':'HOLD';
+    tag.textContent=ex?'EXPLORE':unlocked()?'GALAXY':'';
     p.style.setProperty('--gp',unlocked()?'0%':Math.min(100,n/COST*100).toFixed(1)+'%');
-    p.title=unlocked()?'Open Explore the Galaxies':(n>=COST?'Hold to explore the galaxies':'Alien gems');
+    p.title=unlocked()?'Open Explore the Galaxies':(n>=COST?'Press to explore the galaxies (hold: gem math)':'Alien gems (hold: gem math)');
   }
   setInterval(tick,400);
   setTimeout(tick,0);

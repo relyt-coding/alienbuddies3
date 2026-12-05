@@ -1,8 +1,8 @@
 # Alien Buddies: notes for building
 
 <!-- ship:auto:start -->
-- Version: 0.2.369 · shipped 2026-12-05
-- Last change: The crystal vault room has depth now: a far wall of dim crystals behind…
+- Version: 0.2.370 · shipped 2026-12-05
+- Last change: Planet Hop rocks are real rocks now: lumpy, faceted and lit from one…
 <!-- ship:auto:end -->
 
 **In flight / next:** the Vault is EMPTY on purpose — Tyler is writing the entries and their recall questions himself in the
@@ -350,6 +350,12 @@ Open the Netlify usage page (build minutes / credits), then retrigger with an em
   #seqPatternView; party jobs skip it. js/48 battery + gem redrawn.
 - v0.2.369: js/41 drawRoom has a FAR layer (slim dark crystals + haze, before the back wall) and a FOREGROUND (`drawFront` / `frontCrystal`:
   dark rim-lit crystals rising from below the floor at both sides + a low front row, drawn after the buddy); both drift a little (`drift`).
+- v0.2.370: js/41 `drawRock(x,y,w,h,seed,[lit,mid,dark],rot)` / `rockPts(seed,n)` = the one irregular-rock drawer (Luna pebbles in 3 kinds, chasm
+  lips, mid 'rocks'); the Luna sky belt is tumbling polygons. Crystal room: `drawCrystal(...,seed)` adds a glassy band + `glint()` twinkles
+  (`crT` = room time), the vault crystal has rays + a floor reflection, `frontCrystal` bodies run off the bottom of the screen (never floating).
+  js/89g spark lands on #tuneNext's centre (the unlock), sequencer middle is only the fallback. **No hold-to-unlock for the galaxies**: js/59
+  `holdMode` is replay-only and `wireHold`'s click unlocks when armed; js/89i #gemPill reads `n/25` until unlocked, one press unlocks, a long
+  hold (650 ms) = openGemStats. js/41 findNextWorld has one button, BACK TO THE PADS.
 - Skill-tree descriptions: `gemsOnly` (js/20) strips any written "×N Alien Gems" and appends the node's REAL `gemMult`, so never hand-write gem amounts.
 
 ## Testing without a phone

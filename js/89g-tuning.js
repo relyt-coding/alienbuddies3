@@ -129,8 +129,11 @@
     const sq=e=>{const r=e&&e.getBoundingClientRect();return r&&r.width?r:null;};
     // v0.2.368 (Tyler): it lands in the MIDDLE of the sequencer (it used to land on the outline under the last track,
     //   which sat below the sequencer and looked off). Falls back to the outline, then mid-screen.
+    // v0.2.370 (Tyler): it lands dead centre ON the outline it is unlocking (the new track row appears right there), so
+    //   it reads as intentional. The middle of the sequencer is only the fallback now.
     const sa=$('seqArea'),seqOn=sa&&sa.classList.contains('visible');
-    const b=(seqOn&&(sq($('seqPatternView'))||sq(sa)))||(card.classList.contains('on')&&sq(card))||{left:innerWidth*.5,top:innerHeight*.6,width:0,height:0};
+    const cr=card.classList.contains('on')&&sq(card);
+    const b=(cr&&cr.bottom>0&&cr.top<innerHeight&&cr)||(seqOn&&(sq($('seqPatternView'))||sq(sa)))||{left:innerWidth*.5,top:innerHeight*.6,width:0,height:0};
     const sc=sq($('scoreEl'))||sq($('scoreRow'));
     const x1=b.left+b.width/2,y1=b.top+b.height/2;
     const x0=x1,y0=sc?sc.bottom-4:Math.max(40,y1-260);   // straight down: same x as where it lands
@@ -160,7 +163,7 @@
         if(!landed){const hg=g.createRadialGradient(x0,head,0,x0,head,16);hg.addColorStop(0,'rgba(255,255,255,1)');hg.addColorStop(.25,'rgba(170,255,215,.9)');hg.addColorStop(1,'rgba(0,255,136,0)');
           g.fillStyle=hg;g.beginPath();g.arc(x0,head,16,0,Math.PI*2);g.fill();}
         // the landing flash
-        if(el>DUR){const q=(el-DUR)/FADE,r=10+40*q;g.strokeStyle='rgba(160,255,210,'+(.8*(1-q))+')';g.lineWidth=3;g.beginPath();g.ellipse(x1,y1,r,r*.45,0,0,Math.PI*2);g.stroke();}
+        if(el>DUR){const q=(el-DUR)/FADE,r=10+Math.max(40,b.width*.3)*q;g.strokeStyle='rgba(160,255,210,'+(.8*(1-q))+')';g.lineWidth=3;g.beginPath();g.ellipse(x1,y1,r,r*.45,0,0,Math.PI*2);g.stroke();}
         g.globalAlpha=1;
       }
       if(p>=1&&!landed){landed=true;if(done)done();}

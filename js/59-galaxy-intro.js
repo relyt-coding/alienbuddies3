@@ -99,7 +99,8 @@
   function armed(){return typeof skillTreeUnlocked!=='undefined'&&!skillTreeUnlocked&&typeof alienGems!=='undefined'&&Math.floor(alienGems)>=GEM_UNLOCK_COST;}
   // once the galaxies are unlocked a tap just opens them, and holding the button replays the launch — exactly like
   // the first time: the same charge-up, rumble and hum from the moment you press, the same 1.2 s, the same intro
-  function holdMode(){if(armed())return 'unlock';if(typeof skillTreeUnlocked!=='undefined'&&skillTreeUnlocked)return 'replay';return null;}
+  // v0.2.370 (Tyler): no more hold-to-unlock: ONE press unlocks when you have the gems (see wireHold's click). Holding only replays.
+  function holdMode(){if(typeof skillTreeUnlocked!=='undefined'&&skillTreeUnlocked)return 'replay';return null;}
   function setP(btn,p){btn.style.setProperty('--hp',p.toFixed(3));btn.classList.toggle('charging',p>0);
     const sh=p>.15?(p*p*2.2):0;btn.style.transform=sh?`translate(${(Math.random()-.5)*sh}px,${(Math.random()-.5)*sh}px)`:'';}
   function holdTick(now){if(!hold)return;const p=Math.max(0,Math.min(1,(now-hold.t0)/1000/HOLD));
@@ -130,7 +131,11 @@
   function wireHold(b){if(!b||b._holdWired)return;b._holdWired=true;
     b.addEventListener('pointerdown',holdStart);['pointerup','pointercancel','pointerleave'].forEach(ev=>b.addEventListener(ev,holdEnd));
     b.addEventListener('contextmenu',e=>{if(holdMode())e.preventDefault();});
-    b.addEventListener('click',e=>{if(b._skipOpen){b._skipOpen=false;e.stopImmediatePropagation();e.preventDefault();}},true);}
+    b.addEventListener('click',e=>{if(b._skipOpen){b._skipOpen=false;e.stopImmediatePropagation();e.preventDefault();return;}
+      if(armed()){e.stopImmediatePropagation();e.preventDefault();
+        b.classList.add('launched');setTimeout(()=>b.classList.remove('launched'),600);
+        if(navigator.vibrate)try{navigator.vibrate(30);}catch(er){}
+        window.doSkillTreeUnlock&&window.doSkillTreeUnlock();}},true);}
   window.wireGalaxyHold=wireHold;
   window.galaxyHoldBusy=()=>!!hold;
   function wire(){wireHold(document.getElementById('skillTreeUnlockBtn'));}

@@ -1,8 +1,8 @@
 # Alien Buddies: notes for building
 
 <!-- ship:auto:start -->
-- Version: 0.2.367 · shipped 2026-12-05
-- Last change: Arrangements can use CURRENT: whatever is in your sequencer right now…
+- Version: 0.2.368 · shipped 2026-12-05
+- Last change: Folders now go three levels deep, and arrangements and songs have…
 <!-- ship:auto:end -->
 
 **In flight / next:** the Vault is EMPTY on purpose — Tyler is writing the entries and their recall questions himself in the
@@ -340,6 +340,14 @@ Open the Netlify usage page (build minutes / credits), then retrigger with an em
   `patFolders`, `pattern.folder` (js/02). js/99e: `arrSeedCurrent()` (first arrange visit: empty bars → 'cur'), `openArrBarPicker`
   (CURRENT / EMPTY / MAIN + folders, LOOP ×n | PLAY ONCE toggle when short), `openPatLibrary` (js/06's SAVE/LOAD button defers to it),
   `patSettings(pi)` (name + folder, + NEW FOLDER). One folder level, inside MAIN; deleting a folder moves its patterns to MAIN.
+- v0.2.368: **FOLDERS 3 DEEP + ARR/SONG LIBRARIES** (js/99e): a folder is a path 'A/B/C' (max 3, `MAXD`), items keep `.folder`;
+  `K.pat/arr/song` = savedPatterns+patFolders / savedArrangements+arrFolders / savedSongs+songFolders (new saves in js/02, `let` in js/06).
+  One library window (`lib(k,…)`, the #loadPatModal re-titled): `openPatLibrary` / `openArrLibrary` (seqSaveArrBtn, js/06 `openSaveArrModal`)
+  / `openSongLibrary` (#seqSongLibBtn added by 99e). Deleting an arrangement fixes songSlots + savedSongs indices; deleting a folder moves its
+  contents up one level. `openSongAddPicker` / `openSongSlotPicker` show arrangement folders. Party menu (js/69) has `.pm-next` = buy the next
+  style (buyPartyNext(true,true) + unlockedSkills + playPartyUnlockFx; no toast). party_lvl_n requires party_lvl_(n-1) (js/37: a chain).
+  js/99f: `--bsz` on #alienLayer scales `.bouncer` via the CSS `scale` property (6+ .95, 8+ .9, 13+ .85). js/89g spark lands mid
+  #seqPatternView; party jobs skip it. js/48 battery + gem redrawn.
 - Skill-tree descriptions: `gemsOnly` (js/20) strips any written "×N Alien Gems" and appends the node's REAL `gemMult`, so never hand-write gem amounts.
 
 ## Testing without a phone

@@ -12,6 +12,9 @@ function patLen(p){return p?(p.stepCount||16):16;}
 //  pattern if it is longer). A shorter pattern LOOPs to fill its bar (default) or plays ONCE then rests, per bar
 //  (arrFit[i] = 'loop' | 'once'; saved arrangements keep their own .fit).
 let arrFit=[],arrSeeded=false,patFolders=[];
+// v0.2.368: folders for arrangements and songs too, and a library of saved songs ({name,color,slots,folder}).
+//   A folder is a path 'A/B/C' (up to 3 levels inside MAIN); an item's .folder is that path.
+let arrFolders=[],songFolders=[],savedSongs=[];
 function curPatObj(){return{name:'CURRENT',color:'#00ff88',stepCount:STEPS,cur:true,
   layers:seqLayers.map(l=>({soundId:l.soundId,steps:l.steps,vols:l.vols,muted:!(typeof layerAudible==='function'?layerAudible(l):!l.muted)})),
   roll:typeof pianoRoll!=='undefined'?pianoRoll:null};}
@@ -960,6 +963,7 @@ function openSongSlotPicker(si){
 document.getElementById('seqAddArrToSongBtn')&&document.getElementById('seqAddArrToSongBtn').addEventListener('click',()=>{
   if(songSlots.length>=16){showToast('Maximum 16 arrangements in a song');return;}
   if(!savedArrangements.length){showToast('Save an arrangement first in ARR mode');return;}
+  if(typeof window.openSongAddPicker==='function'){window.openSongAddPicker();return;}   // v0.2.368: with folders (js/99e)
   // Open picker to choose which arrangement to add
   const modal=document.getElementById('arrBarPickerModal');
   document.getElementById('arrBarPickerTitle').textContent='ADD ARRANGEMENT TO SONG';
@@ -980,7 +984,12 @@ document.getElementById('seqAddArrToSongBtn')&&document.getElementById('seqAddAr
 const SAV_ARR_COLORS=['#a0a8ff','#00ff88','#ff44aa','#ffaa00','#44aaff','#ff6644','#cc44ff','#ffee44','#44ffcc','#ff4444'];
 let saveArrColor=SAV_ARR_COLORS[0];
 
+// v0.2.368: SAVE ARRANGEMENT opens the arrangement library (js/99e: save, load, folders); its SAVE button comes back here
 document.getElementById('seqSaveArrBtn')&&document.getElementById('seqSaveArrBtn').addEventListener('click',()=>{
+  if(typeof window.openArrLibrary==='function'){window.openArrLibrary();return;}
+  openSaveArrModal();
+});
+function openSaveArrModal(){
   document.getElementById('saveArrModal').style.display='flex';
   const inp=document.getElementById('saveArrNameInput');
   if(inp){inp.value='Arrangement '+(savedArrangements.length+1);inp.select();}
@@ -992,12 +1001,13 @@ document.getElementById('seqSaveArrBtn')&&document.getElementById('seqSaveArrBtn
     s.addEventListener('click',()=>{saveArrColor=col;sw.querySelectorAll('div').forEach(x=>x.style.borderColor='transparent');s.style.borderColor='#fff';});
     sw.appendChild(s);
   });
-});
+}
 
 document.getElementById('saveArrConfirm')&&document.getElementById('saveArrConfirm').addEventListener('click',()=>{
   const inp=document.getElementById('saveArrNameInput');
   const name=(inp?inp.value.trim():'')||'Arrangement '+(savedArrangements.length+1);
   savedArrangements.push({name,color:saveArrColor,bars:arrangeBars,arrangement:[...arrangement],fit:[...arrFit]});
+  if(typeof window.arrSavedHook==='function')window.arrSavedHook(savedArrangements.length-1);
   document.getElementById('saveArrModal').style.display='none';
   showToast('Arrangement "'+name+'" saved!');
   autoSave();

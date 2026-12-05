@@ -64,7 +64,7 @@ function partyOwnedStyles(){return PARTY_LADDER.slice(0,Math.max(0,shop.partyLev
       name:i===0?'Alien Party':lvl.main,
       desc:lvl.sub,
       cost:lvl.cost,
-      requires:[i===0?'sun_aliens':'party_lvl_1'],   // v0.2.328: ALIEN PARTY first, then the styles SPLIT (any order)
+      requires:[i===0?'sun_aliens':'party_lvl_'+i],   // v0.2.368 (Tyler): one straight line, each style unlocks the next (was a split since v0.2.328)
       x:x,y:y,branch:'aliens',mult:0,gemMult:0,pay:'j',gear:'party'
     };
     SKILL_TREE_NODES.push(node);SKILL_MAP[node.id]=node;
@@ -155,7 +155,7 @@ function partyOwnedStyles(){return PARTY_LADDER.slice(0,Math.max(0,shop.partyLev
     paint('seqUpCard',sf,SEQ_FEATS.length,'UPGRADES',SEQ_FEATS[sf],'ALL UPGRADES','BPM, 32 / 64 steps, Arrangement and Song tabs');
   };
 
-  function buyParty(free){
+  function buyParty(free,quiet){
     const pl=shop.partyLevel||0,next=PARTY_LADDER[pl];if(!next)return;
     if(!free){if(score<next.cost)return;score-=next.cost;}
     shop.partyLevel=pl+1;
@@ -163,7 +163,7 @@ function partyOwnedStyles(){return PARTY_LADDER.slice(0,Math.max(0,shop.partyLev
     // v0.2.174: unlocking the party starts it right away in the GLOW style (the party button is how you change or stop it)
     if(pl===0){const go=()=>{try{if(typeof setPartyStyle==='function')setPartyStyle('glow');if(!partyMode&&typeof startParty==='function')startParty();if(typeof paintPartyBtn==='function')paintPartyBtn();}catch(e){}};
       if(typeof playPartyUnlockFx==='function'){const fx=playPartyUnlockFx;setTimeout(()=>fx(go),60);}else go();}
-    else{showToast(next.main+' unlocked! Pick it from the PARTY menu.');if(typeof setPartyStyle==='function'&&partyMode)setPartyStyle(next.style);}
+    else{if(!quiet)showToast(next.main+' unlocked! Pick it from the PARTY menu.');if(typeof setPartyStyle==='function'&&partyMode)setPartyStyle(next.style);}
     if(typeof refreshPartyAccess==='function')refreshPartyAccess();
     if(typeof renderUI==='function')renderUI();else renderStoreUnlocks();
     if(typeof autoSave==='function')autoSave();

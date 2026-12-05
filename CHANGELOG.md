@@ -2,6 +2,15 @@
 
 Newest first. Maintained by sync-alienbuddies.ps1.
 
+## v0.2.368 - 2026-12-05 13:40
+- Folders now go three levels deep, and arrangements and songs have folders too: SAVE/LOAD ARRANGEMENT and a new SAVE/LOAD SONG let you save, load, rename and sort them.
+- Picking an arrangement for your song shows your arrangement folders.
+- The disco ball's party menu now has the NEXT party style to buy, with its price.
+- On the skill tree the Alien Party styles unlock one after another in a straight line.
+- Floating buddies get a little smaller as more of them fill the screen (6+, 8+ and 13+).
+- The electric spark now lands in the middle of the sequencer, and party unlocks skip the spark: the disco ball's lights and music celebrate them.
+- New matching-card art for the battery and the diamond.
+
 ## v0.2.367 - 2026-12-05 10:50
 - Arrangements can use CURRENT: whatever is in your sequencer right now, live, so edits are heard in the arrangement straight away. The first time you open the arrangement tab, all four bars start as CURRENT.
 - Tap a bar to pick CURRENT, empty, or any saved pattern, now sorted into MAIN and folders.

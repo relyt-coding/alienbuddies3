@@ -127,9 +127,12 @@
   //   core, little side forks, a bright head, and a flash when it lands. Drawn on a throwaway canvas over the page.
   function spark(done){
     const sq=e=>{const r=e&&e.getBoundingClientRect();return r&&r.width?r:null;};
-    const b=(card.classList.contains('on')&&sq(card))||sq($('partyTeaser'))||{left:innerWidth*.5,top:innerHeight*.6,width:0,height:0};
+    // v0.2.368 (Tyler): it lands in the MIDDLE of the sequencer (it used to land on the outline under the last track,
+    //   which sat below the sequencer and looked off). Falls back to the outline, then mid-screen.
+    const sa=$('seqArea'),seqOn=sa&&sa.classList.contains('visible');
+    const b=(seqOn&&(sq($('seqPatternView'))||sq(sa)))||(card.classList.contains('on')&&sq(card))||{left:innerWidth*.5,top:innerHeight*.6,width:0,height:0};
     const sc=sq($('scoreEl'))||sq($('scoreRow'));
-    const x1=b.left+b.width/2,y1=b.top+Math.min(b.height*.5,14);
+    const x1=b.left+b.width/2,y1=b.top+b.height/2;
     const x0=x1,y0=sc?sc.bottom-4:Math.max(40,y1-260);   // straight down: same x as where it lands
     const cv=document.createElement('canvas'),k=Math.min(2,window.devicePixelRatio||1);
     cv.style.cssText='position:fixed;left:0;top:0;width:100vw;height:100vh;z-index:80;pointer-events:none;';
@@ -180,7 +183,9 @@
     busy=true;
     if(s.cost)score-=s.cost;
     if(typeof autoSave==='function')autoSave();
-    spark(()=>{
+    // v0.2.368 (Tyler): no electric spark for ALIEN PARTY: the disco ball celebrates with its lights and music
+    const go=/^party/.test(s.id||'')?(f=>f()):spark;
+    go(()=>{
       try{
         if(typeof s.buy==='function')s.buy();
         // v0.2.352: if the job did not actually switch on, give the joules back (never pay for nothing)

@@ -50,6 +50,14 @@ body.thumb-nav.nav-reveal #openStoreBtn{animation-delay:.45s!important;}
 #partyMenu button .pm-dot{width:9px;height:9px;border-radius:50%;border:1px solid #ff7ae0;flex-shrink:0;}
 #partyMenu button.on .pm-dot{background:#ff7ae0;box-shadow:0 0 8px #ff7ae0;}
 #partyMenu button.pm-end{color:#ff8a8a;border-top:1px solid #3a1236;border-radius:0 0 9px 9px;margin-top:.2rem;}
+#partyMenu button.pm-next{position:relative;overflow:hidden;justify-content:space-between;font-size:1rem;color:#c79ac0;margin-top:.25rem;
+  border:1px dashed rgba(255,122,224,.4);}
+#partyMenu button.pm-next .pm-nfill{position:absolute;left:0;top:0;bottom:0;background:rgba(255,80,220,.16);pointer-events:none;}
+#partyMenu button.pm-next span{position:relative;}
+#partyMenu button.pm-next .pm-np{color:#ff9ae8;white-space:nowrap;}
+#partyMenu button.pm-next.can{color:#fff;border:1px solid #ff66ff;box-shadow:0 0 12px -3px rgba(255,80,220,.9);}
+#partyMenu button.pm-next.nope{animation:pmNope .35s ease-in-out;}
+@keyframes pmNope{25%{transform:translateX(-5px)}65%{transform:translateX(4px)}}
 #partyMenu .pm-more{font-family:'Bebas Neue',sans-serif;font-size:.9rem;letter-spacing:.1em;color:#7a5a76;padding:.3rem .7rem .4rem;}
 /* ── level 3 teaser: the disco ball ── */
 #partyTeaser{position:absolute;z-index:6;display:none;flex-direction:column;align-items:center;gap:2px;cursor:pointer;touch-action:manipulation;
@@ -104,6 +112,23 @@ body.phone-land #partyTeaser .pt-tag{font-size:12px;padding:2px 6px 1px;}
       menu.appendChild(b);});
     const total=typeof PARTY_LADDER!=='undefined'?PARTY_LADDER.length:list.length;
     // (v0.2.174: no "N more styles in the shop" line: new styles just appear here when you buy them)
+    // v0.2.368 (Tyler): the NEXT party style can be bought right here, one at a time in order (same price and the same
+    //   purchase as its skill-tree bubble). The disco ball's own lights and music celebrate it, never the spark.
+    {const pl=(typeof shop!=='undefined'&&shop.partyLevel)||0,nx=typeof PARTY_LADDER!=='undefined'&&pl>=1?PARTY_LADDER[pl]:null;
+      if(nx){const nd=typeof SKILL_MAP!=='undefined'&&SKILL_MAP['party_lvl_'+(pl+1)];
+        const c=nd&&typeof skillCost==='function'?skillCost(nd):nx.cost,can=score>=c;
+        const b=document.createElement('button');b.type='button';b.className='pm-next'+(can?' can':'');
+        b.innerHTML='<i class="pm-nfill" style="width:'+(Math.min(1,score/c)*100).toFixed(1)+'%"></i><span class="pm-nt">NEXT: '+nx.main+'</span><span class="pm-np">'+fmtJh(c)+'</span>';
+        b.addEventListener('click',e=>{e.stopPropagation();
+          if(score<c){b.classList.remove('nope');void b.offsetWidth;b.classList.add('nope');return;}
+          closeMenu();score-=c;
+          if(typeof buyPartyNext==='function')buyPartyNext(true,true);
+          if(((shop.partyLevel||0))===pl){score+=c;return;}   // nothing switched on: give it back
+          if(typeof unlockedSkills!=='undefined')unlockedSkills['party_lvl_'+(pl+1)]=true;
+          const go=()=>{try{if(typeof setPartyStyle==='function')setPartyStyle(nx.style);if(!partyMode&&typeof startParty==='function')startParty();if(typeof paintPartyBtn==='function')paintPartyBtn();}catch(err){}};
+          if(typeof window.playPartyUnlockFx==='function')window.playPartyUnlockFx(go);else go();
+          if(typeof autoSave==='function')autoSave();});
+        menu.appendChild(b);}}
     if(partyMode){const e=document.createElement('button');e.type='button';e.className='pm-end';e.textContent='END PARTY';
       e.addEventListener('click',ev=>{ev.stopPropagation();closeMenu();if(typeof stopParty==='function')stopParty();if(typeof paintPartyBtn==='function')paintPartyBtn();});menu.appendChild(e);}
     menu.classList.add('open');

@@ -113,14 +113,32 @@
       g.beginPath();g.arc(50,40,26,Math.PI*.82,Math.PI*.18);g.lineTo(60,70);g.lineTo(40,70);g.closePath();g.fillStyle=rg(g,50,40,30,['#fffbe0','#ffe14d','#e0a020']);g.fill();ink(g);
       g.strokeStyle='#c9811a';g.lineWidth=2.4;g.beginPath();g.moveTo(44,68);g.lineTo(46,48);g.lineTo(50,54);g.lineTo(54,48);g.lineTo(56,68);g.stroke();
       [70,77,84].forEach((y,i)=>{rr(g,40+i,y,20-i*2,7,3);g.fillStyle=lg(g,0,y,0,y+7,['#eef1f8','#9aa3bb']);g.fill();ink(g,2.4);});shine(g,38,30,5);},
-    battery(g){glow(g,50,52,44,'rgb(120,255,140)',.3);
-      rr(g,24,24,52,64,8);g.fillStyle=lg(g,24,0,76,0,['#9dffb0','#3ddc84','#1a8a4a']);g.fill();ink(g);rr(g,40,15,20,10,3);g.fillStyle='#c7ccd8';g.fill();ink(g,2.6);
-      g.beginPath();g.moveTo(54,32);g.lineTo(40,58);g.lineTo(50,58);g.lineTo(46,80);g.lineTo(62,50);g.lineTo(52,50);g.closePath();g.fillStyle=rg(g,50,50,24,['#fffbe0','#ffe14d','#e0a020']);g.fill();ink(g,2.6);
-      g.fillStyle='rgba(255,255,255,.5)';g.fillRect(30,30,5,50);},
-    gem(g){glow(g,50,52,46,'rgb(90,230,255)',.4);
-      const P=[[30,30],[70,30],[86,46],[50,90],[14,46]];g.beginPath();P.forEach(([x,y],i)=>i?g.lineTo(x,y):g.moveTo(x,y));g.closePath();g.fillStyle=lg(g,14,30,86,90,['#e8fdff','#5ad1ff','#1f6fb0']);g.fill();
-      g.fillStyle='rgba(255,255,255,.45)';g.beginPath();g.moveTo(30,30);g.lineTo(50,46);g.lineTo(14,46);g.closePath();g.fill();g.fillStyle='rgba(20,60,140,.3)';g.beginPath();g.moveTo(86,46);g.lineTo(50,46);g.lineTo(50,90);g.closePath();g.fill();
-      g.beginPath();g.moveTo(14,46);g.lineTo(86,46);g.moveTo(30,30);g.lineTo(50,46);g.lineTo(70,30);g.moveTo(50,46);g.lineTo(50,90);ink(g,2);g.beginPath();P.forEach(([x,y],i)=>i?g.lineTo(x,y):g.moveTo(x,y));g.closePath();ink(g);},
+    // v0.2.368 (Tyler didn't love the old two): a chunky battery with a glass window of three glowing charge cells
+    //   and a big bolt across it, and a real brilliant-cut diamond (table, crown and pavilion facets, sparkles)
+    battery(g){glow(g,50,54,48,'rgb(120,255,140)',.4);
+      rr(g,39,7,22,11,4);g.fillStyle=lg(g,39,0,61,0,['#ffffff','#c7ccd8','#6d7488']);g.fill();ink(g,2.6);
+      rr(g,20,15,60,80,12);g.fillStyle=lg(g,20,0,80,0,['#ffffff','#c3cadb','#6a7389']);g.fill();ink(g);
+      rr(g,28,31,44,56,7);g.fillStyle='#08160f';g.fill();ink(g,2.4);
+      [[71,'#ffe14d'],[53,'#7dff9c'],[35,'#3ddc84']].forEach(([y,c],i)=>{rr(g,32,y,36,13,4);
+        g.fillStyle=lg(g,0,y,0,y+13,['#e9fff0',i?c:'#c8ff9a',i?'#14874a':'#1f9a4a']);g.fill();
+        g.fillStyle='rgba(255,255,255,.55)';g.fillRect(35,y+2,30,3);});
+      g.fillStyle='rgba(255,255,255,.5)';rr(g,24,30,5,56,2.5);g.fill();
+      g.beginPath();g.moveTo(58,20);g.lineTo(33,60);g.lineTo(48,60);g.lineTo(41,93);g.lineTo(69,46);g.lineTo(53,46);g.lineTo(62,20);g.closePath();
+      g.fillStyle=lg(g,40,20,62,93,['#fffbe0','#ffe14d','#ff9a1f']);g.fill();ink(g,3);
+      g.fillStyle='rgba(255,255,255,.85)';g.beginPath();g.moveTo(57,25);g.lineTo(42,54);g.lineTo(46,54);g.lineTo(59,25);g.closePath();g.fill();},
+    gem(g){glow(g,50,54,48,'rgb(90,230,255)',.5);
+      const GY=42,TY=22,C=[50,92],Gp=[8,22,36,50,64,78,92].map(x=>[x,GY]),Z=[[8,GY],[28,TY],[39,GY],[50,TY],[61,GY],[72,TY],[92,GY]];
+      const tri=(a,b,c,col)=>{g.beginPath();g.moveTo(a[0],a[1]);g.lineTo(b[0],b[1]);g.lineTo(c[0],c[1]);g.closePath();g.fillStyle=col;g.fill();};
+      // the pavilion (the point underneath): long facets, light on the left, deep on the right
+      ['#bff4ff','#5ad1ff','#e8fdff','#2a9be0','#1f6fb0','#3fb6f0'].forEach((col,i)=>tri(Gp[i],Gp[i+1],C,col));
+      // the crown: a zig-zag of facets between the table and the girdle
+      ['#e8fdff','#ffffff','#8fe6ff','#5ad1ff','#2a8fd0'].forEach((col,i)=>tri(Z[i],Z[i+1],Z[i+2],col));
+      g.beginPath();g.moveTo(...Z[0]);for(let i=1;i<7;i++)g.lineTo(...Z[i]);
+      g.moveTo(8,GY);g.lineTo(92,GY);for(let i=1;i<6;i++){g.moveTo(...Gp[i]);g.lineTo(...C);}
+      g.strokeStyle='#1d4f8f';g.lineWidth=1.8;g.lineJoin='round';g.stroke();
+      g.beginPath();g.moveTo(8,GY);g.lineTo(28,TY);g.lineTo(72,TY);g.lineTo(92,GY);g.lineTo(...C);g.closePath();ink(g);
+      // sparkles
+      g.fillStyle='#ffffff';star(g,24,30,10,2.4,4,0);g.fill();star(g,80,64,7,1.8,4,0);g.fill();star(g,60,13,5,1.4,4,0);g.fill();},
     // v0.2.172: a fuller spiral: solid glowing arms, a bright core, twinkles
     galaxy(g){glow(g,50,50,48,'rgb(190,110,255)',.5);
       g.save();g.translate(50,50);g.scale(1,.74);

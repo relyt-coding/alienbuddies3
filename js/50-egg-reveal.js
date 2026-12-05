@@ -253,7 +253,9 @@
     const t=(performance.now()-st.t0)/1000;
     // v0.2.270: a press while the egg is still dropping lands it at once and counts — before, the first press waited for
     //   the drop (up to 0.6 s) before anything visible happened, which felt like the click had been missed.
-    if(t<.6)st.t0=performance.now()-.65;
+    // v0.2.366 (Tyler): the egg always plays its drop and bounce first (about a second) and presses are ignored until it
+    //   has landed. Fast presses during the drop used to hatch an egg you never saw, or make it vanish.
+    if(t<1.0)return;
     hit();
   }
   function hit(){
@@ -290,7 +292,7 @@
     const oo=window.__eggOpenOpts||{};window.__eggOpenOpts=null;
     const info0=typeof buddySpecialInfo==='function'?buddySpecialInfo(idx):null,special=!!info0;
     const L=typeof buddyLookSpec==='function'?buddyLookSpec(idx):{body:'#7fe3c0',tip:'#ff9ccf',eye:'#9fc5ff'};
-    st={idx,special,info:info0,pal:[L.body,L.tip,L.eye,L.foot||L.body],phase:'egg',t0:performance.now()-(oo.landed?1000:0),taps:0,shake:0,fx:[],lampT0:performance.now()-(oo.lampOn?1700:0),hideUntil:oo.hideMs?performance.now()+oo.hideMs:0};
+    st={idx,special,info:info0,pal:[L.body,L.tip,L.eye,L.foot||L.body],phase:'egg',t0:performance.now()-(oo.landed&&oo.hideMs?1000:0),taps:0,shake:0,fx:[],lampT0:performance.now()-(oo.lampOn?1700:0),hideUntil:oo.hideMs?performance.now()+oo.hideMs:0};
     dpr=Math.min(2,window.devicePixelRatio||1);S=Math.round(Math.min(340,window.innerWidth*.86,window.innerHeight*.5));
     cv.width=S*dpr;cv.height=Math.round(S*1.12)*dpr;cv.style.width=S+'px';cv.style.height=Math.round(S*1.12)+'px';
     root.className=special?'special':'';root.classList.add('on');

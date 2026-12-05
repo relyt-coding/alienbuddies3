@@ -1,8 +1,8 @@
 # Alien Buddies: notes for building
 
 <!-- ship:auto:start -->
-- Version: 0.2.365 · shipped 2026-12-04
-- Last change: Luna Moth fight: its attacks now land on the beat, so the best moment…
+- Version: 0.2.366 · shipped 2026-12-05
+- Last change: Switching on a new track (or the next sequencer upgrade) now sends a…
 <!-- ship:auto:end -->
 
 **In flight / next:** the Vault is EMPTY on purpose — Tyler is writing the entries and their recall questions himself in the
@@ -331,6 +331,9 @@ Open the Netlify usage page (build minutes / credits), then retrigger with an em
 - v0.2.365: moth strikes use `hit:t+1` (thrown on a beat, land on the next; a low-grav jump pressed on the beat peaks on the hit).
   drawBossArena's ring / projectile timing now keys off `a.hit` (hit-2.1 → hit, last .5 beat in flight), same look for the other bosses.
   The moth's glide starts at mothF-3 from its frozen chase spot (`A.mothC0`) and eases to mothX over 9.1 beats (1-(1-x)^1.8).
+- v0.2.366: js/89g `spark()` draws an electric bolt on a throwaway full-screen canvas from #scoreEl's bottom straight down (same x) to
+  #tuneNext (jagged line re-randomised every frame, glow + white core, flickering forks, landing ring; 560 ms + 260 ms fade).
+  js/50 egg reveal: taps are ignored for the first 1.0 s (the drop + bounce always plays; `landed` only skips it when `hideMs` is set).
 - Skill-tree descriptions: `gemsOnly` (js/20) strips any written "×N Alien Gems" and appends the node's REAL `gemMult`, so never hand-write gem amounts.
 
 ## Testing without a phone

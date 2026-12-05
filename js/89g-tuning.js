@@ -122,23 +122,48 @@
   const isTrack=s=>!!s&&/^trk/.test(s.id||'');
 
   // ── the spark: energy runs from the corner activator to the thing it switches on ─────────
+  // v0.2.366 (Tyler): it now starts at the score in the middle (the energy itself) and runs STRAIGHT DOWN to the outline,
+  //   drawn as a crackling electric bolt: a jagged line re-drawn every frame (so it buzzes), a soft glow around a white
+  //   core, little side forks, a bright head, and a flash when it lands. Drawn on a throwaway canvas over the page.
   function spark(done){
     const sq=e=>{const r=e&&e.getBoundingClientRect();return r&&r.width?r:null;};
-    // the start: whichever activator is in the corner, the little fusebox or the disco ball (js/69)
-    const a=sq($('fuseTeaser'))||sq($('partyTeaser'))||{left:innerWidth-40,top:40,width:0,height:0};
-    // the landing: the outline when it is on screen (track rows), otherwise the thing the job brings in
-    const b=(card.classList.contains('on')&&sq(card))||sq($('partyBtn'))||{left:innerWidth*.5,top:innerHeight*.6,width:0,height:0};
-    const x0=a.left+a.width/2,y0=a.top+a.height/2,x1=b.left+b.width/2,y1=b.top+b.height*.5;
-    const dot=document.createElement('div');dot.id='tuneSpark';document.body.appendChild(dot);
-    const t0=performance.now(),DUR=620;
+    const b=(card.classList.contains('on')&&sq(card))||sq($('partyTeaser'))||{left:innerWidth*.5,top:innerHeight*.6,width:0,height:0};
+    const sc=sq($('scoreEl'))||sq($('scoreRow'));
+    const x1=b.left+b.width/2,y1=b.top+Math.min(b.height*.5,14);
+    const x0=x1,y0=sc?sc.bottom-4:Math.max(40,y1-260);   // straight down: same x as where it lands
+    const cv=document.createElement('canvas'),k=Math.min(2,window.devicePixelRatio||1);
+    cv.style.cssText='position:fixed;left:0;top:0;width:100vw;height:100vh;z-index:80;pointer-events:none;';
+    cv.width=Math.round(innerWidth*k);cv.height=Math.round(innerHeight*k);document.body.appendChild(cv);
+    const g=cv.getContext('2d');g.setTransform(k,0,0,k,0,0);g.lineCap='round';g.lineJoin='round';
+    const t0=performance.now(),DUR=560,FADE=260;let landed=false;
+    function bolt(ya,yb,amp){   // a jagged vertical line from ya to yb around x0
+      const pts=[[x0,ya]],n=Math.max(3,Math.round((yb-ya)/14));
+      for(let i=1;i<n;i++)pts.push([x0+(Math.random()-.5)*2*amp,ya+(yb-ya)*i/n]);pts.push([x0,yb]);return pts;
+    }
+    function stroke(pts,w,col){g.strokeStyle=col;g.lineWidth=w;g.beginPath();pts.forEach((q,i)=>i?g.lineTo(q[0],q[1]):g.moveTo(q[0],q[1]));g.stroke();}
     const step=now=>{
-      const p=Math.min(1,(now-t0)/DUR),e=p<.5?2*p*p:1-Math.pow(-2*p+2,2)/2;
-      const x=x0+(x1-x0)*e,y=y0+(y1-y0)*e-Math.sin(e*Math.PI)*34;   // a small arc
-      dot.style.left=x+'px';dot.style.top=y+'px';
-      if(p<1)requestAnimationFrame(step);
-      else{dot.style.transform='scale(2.2)';dot.style.opacity='0';dot.style.transition='transform .18s,opacity .18s';
-        setTimeout(()=>dot.remove(),200);if(done)done();}
+      const el=now-t0,p=Math.min(1,el/DUR),e=p*p*(3-2*p),head=y0+(y1-y0)*e;
+      const fade=el>DUR?Math.max(0,1-(el-DUR)/FADE):1;
+      g.clearRect(0,0,innerWidth,innerHeight);
+      if(fade>0){
+        const pts=bolt(y0,head,5+3*Math.random());
+        g.globalAlpha=fade;
+        stroke(pts,9,'rgba(0,255,136,.16)');stroke(pts,4,'rgba(80,255,190,.5)');stroke(pts,1.6,'#f2fff8');
+        // forks: short crooked branches that flicker on and off
+        for(let f=0;f<3;f++){if(Math.random()<.45||pts.length<3)continue;const i=1+Math.floor(Math.random()*(pts.length-2)),[fx,fy]=pts[i],dir=Math.random()<.5?-1:1;
+          const fp=[[fx,fy],[fx+dir*(6+Math.random()*8),fy+5+Math.random()*6],[fx+dir*(12+Math.random()*10),fy+12+Math.random()*8]];
+          stroke(fp,3,'rgba(80,255,190,.35)');stroke(fp,1,'#e8fff4');}
+        // the head: a hot white point with a green halo
+        if(!landed){const hg=g.createRadialGradient(x0,head,0,x0,head,16);hg.addColorStop(0,'rgba(255,255,255,1)');hg.addColorStop(.25,'rgba(170,255,215,.9)');hg.addColorStop(1,'rgba(0,255,136,0)');
+          g.fillStyle=hg;g.beginPath();g.arc(x0,head,16,0,Math.PI*2);g.fill();}
+        // the landing flash
+        if(el>DUR){const q=(el-DUR)/FADE,r=10+40*q;g.strokeStyle='rgba(160,255,210,'+(.8*(1-q))+')';g.lineWidth=3;g.beginPath();g.ellipse(x1,y1,r,r*.45,0,0,Math.PI*2);g.stroke();}
+        g.globalAlpha=1;
+      }
+      if(p>=1&&!landed){landed=true;if(done)done();}
+      if(el<DUR+FADE)requestAnimationFrame(step);else cv.remove();
     };
+    try{const kit=window.US_KIT;if(kit&&kit.mixer&&!(typeof sfxOn!=='undefined'&&!sfxOn)){const S=kit.mixer(.35);if(S)kit.noise(S,S.t,{type:'bandpass',f0:2400,f1:900,q:2,a:.01,d:.5});}}catch(e){}
     requestAnimationFrame(step);
   }
 

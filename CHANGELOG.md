@@ -2,6 +2,10 @@
 
 Newest first. Maintained by sync-alienbuddies.ps1.
 
+## v0.2.366 - 2026-12-05 10:10
+- Switching on a new track (or the next sequencer upgrade) now sends a crackling bolt of electricity straight down from your energy score to the sequencer, instead of a little dot from the corner.
+- The hatch screen always shows the egg dropping in and landing first; taps during that second are ignored, so an egg can no longer hatch before you have even seen it.
+
 ## v0.2.365 - 2026-12-04 14:40
 - Luna Moth fight: its attacks now land on the beat, so the best moment to jump over each one is right on the beat too.
 - The Luna Moth starts slowing down earlier, before the steps, and eases off smoothly until it reaches the spot where you land on its head.

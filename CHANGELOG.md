@@ -2,6 +2,9 @@
 
 Newest first. Maintained by sync-alienbuddies.ps1.
 
+## v0.2.371 - 2026-12-05 16:05
+- The electric spark now lands right in the middle of what it unlocks on iPhone too (it was landing too low there).
+
 ## v0.2.370 - 2026-12-05 13:20
 - Planet Hop rocks are real rocks now: lumpy, faceted and lit from one side, in three kinds (flat slabs, boulders, gravel). The asteroid belt tumbles, and the edges of chasms are broken and craggy.
 - The crystal vault room shines: glassy highlights, twinkles on the crystal tips, light rays and a floor reflection under the vault crystal, and glitter in the air. The crystals at the bottom now grow up from off screen instead of floating.

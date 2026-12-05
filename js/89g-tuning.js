@@ -138,7 +138,9 @@
     const x1=b.left+b.width/2,y1=b.top+b.height/2;
     const x0=x1,y0=sc?sc.bottom-4:Math.max(40,y1-260);   // straight down: same x as where it lands
     const cv=document.createElement('canvas'),k=Math.min(2,window.devicePixelRatio||1);
-    cv.style.cssText='position:fixed;left:0;top:0;width:100vw;height:100vh;z-index:80;pointer-events:none;';
+    // v0.2.371: sized in px to the VISIBLE window. It was 100vh, which on iPhone Safari is taller than innerHeight (it counts
+    //   the toolbar space), so the drawing was stretched down and the bolt landed below its target.
+    cv.style.cssText='position:fixed;left:0;top:0;width:'+innerWidth+'px;height:'+innerHeight+'px;z-index:80;pointer-events:none;';
     cv.width=Math.round(innerWidth*k);cv.height=Math.round(innerHeight*k);document.body.appendChild(cv);
     const g=cv.getContext('2d');g.setTransform(k,0,0,k,0,0);g.lineCap='round';g.lineJoin='round';
     const t0=performance.now(),DUR=560,FADE=260;let landed=false;

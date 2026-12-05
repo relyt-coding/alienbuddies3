@@ -2,6 +2,9 @@
 
 Newest first. Maintained by sync-alienbuddies.ps1.
 
+## v0.2.369 - 2026-12-05 13:05
+- The crystal vault room has depth now: a far wall of dim crystals behind the hall, and big dark crystals in front framing both sides.
+
 ## v0.2.368 - 2026-12-05 13:40
 - Folders now go three levels deep, and arrangements and songs have folders too: SAVE/LOAD ARRANGEMENT and a new SAVE/LOAD SONG let you save, load, rename and sort them.
 - Picking an arrangement for your song shows your arrangement folders.

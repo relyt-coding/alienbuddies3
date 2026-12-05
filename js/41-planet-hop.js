@@ -1563,6 +1563,32 @@ function phGemVal(b,L){return b&&b.cleared?(+L===1?1.5:((b.dust||0)>=.999?1:.5))
     g.strokeStyle='rgba(255,255,255,.28)';g.beginPath();g.moveTo(-w*.1,-h);g.lineTo(-w*.25,0);g.moveTo(-w*.92,-h*.62);g.lineTo(w*.92,-h*.6);g.stroke();
     g.restore();g.globalAlpha=1;
   }
+  function frontCrystal(x,y,f,w,h,tint,gem){
+    g.save();g.translate(x,y);g.rotate(f);
+    const fg=g.createLinearGradient(0,-h,0,0);fg.addColorStop(0,'#2a2658');fg.addColorStop(.45,'#14122f');fg.addColorStop(1,'#07061a');
+    g.fillStyle=fg;g.beginPath();g.moveTo(-w,0);g.lineTo(-w*.9,-h*.64);g.lineTo(-w*.08,-h);g.lineTo(w*.18,-h*.96);g.lineTo(w*.9,-h*.6);g.lineTo(w,0);g.closePath();g.fill();
+    g.strokeStyle=rgbaHex(tint,.55);g.lineWidth=2;g.stroke();
+    // a lit facet on the side facing the vault crystal, and one inner edge
+    g.fillStyle=rgbaHex(gem,.12);g.beginPath();g.moveTo(-w*.08,-h);g.lineTo(w*.18,-h*.96);g.lineTo(w*.9,-h*.6);g.lineTo(w*.25,-h*.55);g.closePath();g.fill();
+    g.strokeStyle='rgba(255,255,255,.16)';g.lineWidth=1.2;g.beginPath();g.moveTo(-w*.08,-h);g.lineTo(-w*.3,0);g.stroke();
+    g.restore();
+  }
+  function drawFront(tint,gem,t,drift){
+    const base=GY+UP*3.2,dx=-drift*1.6;
+    // left side: a big one leaning in, two smaller in front of it
+    frontCrystal(W*.01+dx,base+UP*.6,-.22,UP*1.7,UP*8.6,tint,gem);
+    frontCrystal(W*.15+dx,base+UP*1.2,-.1,UP*.75,UP*4.4,tint,gem);
+    frontCrystal(-W*.04+dx,base+UP*1.6,.2,UP*.9,UP*4.0,tint,gem);
+    // right side
+    frontCrystal(W*.99+dx,base+UP*.4,.24,UP*1.8,UP*9.6,tint,gem);
+    frontCrystal(W*.86+dx,base+UP*1.3,.12,UP*.7,UP*4.0,tint,gem);
+    frontCrystal(W*1.05+dx,base+UP*1.8,-.22,UP*.95,UP*4.6,tint,gem);
+    // a low row along the front edge, below the floor line
+    for(let k=0;k<7;k++){const x=W*(.24+k*.09)+dx+(hsh(k,21)-.5)*W*.04;
+      frontCrystal(x,base+UP*(1.9+hsh(k,22)*.6),(hsh(k,23)-.5)*.5,UP*(.3+hsh(k,24)*.25),UP*(.9+hsh(k,25)*1.1),tint,gem);}
+    // the closest edge melts into darkness so it reads as near the lens
+    const ve=g.createLinearGradient(0,base-UP,0,H);ve.addColorStop(0,'rgba(3,3,14,0)');ve.addColorStop(1,'rgba(3,3,14,.55)');g.fillStyle=ve;g.fillRect(0,base-UP,W,H-base+UP);
+  }
   function drawRoom(dt){
     const Rm=R.room,now=performance.now(),rt=(now-Rm.t0)/1000,t=now/1000,tint=ROOM_TINT[Rm.w]||ROOM_TINT[0],gem=Rm.info.col||'#4aa8ff';
     const CX=W/2,CY=GY+RP;
@@ -1571,6 +1597,13 @@ function phGemVal(b,L){return b&&b.cleared?(+L===1?1.5:((b.dust||0)>=.999?1:.5))
     // the hall: dark, lit from the vault crystal
     const bgG=g.createLinearGradient(0,0,0,H);bgG.addColorStop(0,'#05071a');bgG.addColorStop(.6,'#0c1030');bgG.addColorStop(1,'#141a3c');g.fillStyle=bgG;g.fillRect(0,0,W,H);
     const [vx,vy]=Q(1,1.6),vg=g.createRadialGradient(vx,vy,0,vx,vy,Math.max(W,H)*.6);vg.addColorStop(0,rgbaHex(gem,.32));vg.addColorStop(.5,rgbaHex(gem,.08));vg.addColorStop(1,'rgba(0,0,0,0)');g.fillStyle=vg;g.fillRect(0,0,W,H);
+    // v0.2.369 (Tyler): a FAR layer behind the back wall: many slimmer, darker crystals, then a haze over them, so the
+    //   hall has depth. It drifts a touch slower than the front layer (parallax).
+    const drift=Math.sin(t*.35)*UP*.12;
+    for(let k=-12;k<=12;k++){const s=k*.62+hsh(k,11)*.3,hh=3.2+hsh(k,12)*4.2,[x,y,f]=Q(s,-.3);
+      drawCrystal(x-drift*.4,y,f,UP*(.18+hsh(k,13)*.22),UP*hh,'#4a4588',.22+hsh(k,14)*.14,.18);}
+    {const hz=g.createLinearGradient(0,GY-UP*7,0,GY);hz.addColorStop(0,'rgba(8,10,34,0)');hz.addColorStop(.55,rgbaHex(tint,.07));hz.addColorStop(1,'rgba(12,16,48,.55)');
+      g.fillStyle=hz;g.fillRect(0,GY-UP*7,W,UP*7+2);}
     // back wall of tall crystals (fainter = further back), and crystals hanging from the ceiling
     for(let k=-7;k<=7;k++){const s=k*.95+hsh(k,2)*.4,hh=2.6+hsh(k,4)*3.4,[x,y,f]=Q(s,-.3);drawCrystal(x,y,f,UP*(.35+hsh(k,5)*.35),UP*hh,tint,.34+hsh(k,6)*.18,.35);}
     for(let k=0;k<9;k++){const x=W*(k+.5)/9+(hsh(k,8)-.5)*W*.06,hh=UP*(.8+hsh(k,9)*1.8);g.save();g.translate(x,0);g.rotate(Math.PI);drawCrystal(0,0,0,UP*(.22+hsh(k,1)*.2),hh,tint,.35,.3);g.restore();}
@@ -1612,6 +1645,10 @@ function phGemVal(b,L){return b&&b.cleared?(+L===1?1.5:((b.dust||0)>=.999?1:.5))
     if(Rm.take&&took<1){const [sx0,sy0]=Q(1,2.2),[sx1,sy1]=Q(bs,.9),k=took*took*(3-2*took),x=sx0+(sx1-sx0)*k,y=sy0+(sy1-sy0)*k-Math.sin(k*Math.PI)*UP*1.1;
       drawCrystal(x,y,k*8,UP*.13,UP*.38,gem,1,.95);if(Math.random()<.6)R.fx.push({s:0,h:0,x,y,vx:(Math.random()-.5)*60,vy:-Math.random()*60,life:1,z:2,col:gem});}
     if(Rm.take&&took>=1&&!Rm.burst){Rm.burst=1;for(let i=0;i<26;i++)R.fx.push({x:ax,y:ay-as*.5,vx:(Math.random()-.5)*220,vy:-Math.random()*220,life:1,z:2+Math.random()*2,col:i%2?gem:'#ffffff'});}
+    // v0.2.369: the FOREGROUND: big dark crystals right in front of the camera, rising from below the floor at both
+    //   sides (rim-lit in the hall's colour, a little parallax the other way) so the room is framed, never covering the
+    //   buddy or the vault crystal.
+    drawFront(tint,gem,t,drift);
     // sparkles (screen space here)
     R.fx=R.fx.filter(p=>p.x!=null&&(p.life-=dt*1.2)>0);R.fx.forEach(p=>{p.x+=p.vx*dt;p.y+=p.vy*dt;p.vy+=260*dt;g.globalAlpha=p.life;g.fillStyle=p.col;g.beginPath();g.arc(p.x,p.y,p.z,0,Math.PI*2);g.fill();});g.globalAlpha=1;
     // the white flash of coming through

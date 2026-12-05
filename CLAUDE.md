@@ -1,8 +1,8 @@
 # Alien Buddies: notes for building
 
 <!-- ship:auto:start -->
-- Version: 0.2.368 · shipped 2026-12-05
-- Last change: Folders now go three levels deep, and arrangements and songs have…
+- Version: 0.2.369 · shipped 2026-12-05
+- Last change: The crystal vault room has depth now: a far wall of dim crystals behind…
 <!-- ship:auto:end -->
 
 **In flight / next:** the Vault is EMPTY on purpose — Tyler is writing the entries and their recall questions himself in the
@@ -348,6 +348,8 @@ Open the Netlify usage page (build minutes / credits), then retrigger with an em
   style (buyPartyNext(true,true) + unlockedSkills + playPartyUnlockFx; no toast). party_lvl_n requires party_lvl_(n-1) (js/37: a chain).
   js/99f: `--bsz` on #alienLayer scales `.bouncer` via the CSS `scale` property (6+ .95, 8+ .9, 13+ .85). js/89g spark lands mid
   #seqPatternView; party jobs skip it. js/48 battery + gem redrawn.
+- v0.2.369: js/41 drawRoom has a FAR layer (slim dark crystals + haze, before the back wall) and a FOREGROUND (`drawFront` / `frontCrystal`:
+  dark rim-lit crystals rising from below the floor at both sides + a low front row, drawn after the buddy); both drift a little (`drift`).
 - Skill-tree descriptions: `gemsOnly` (js/20) strips any written "×N Alien Gems" and appends the node's REAL `gemMult`, so never hand-write gem amounts.
 
 ## Testing without a phone

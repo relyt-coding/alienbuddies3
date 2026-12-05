@@ -76,10 +76,15 @@ function buildArrangementHits(arr){
   if(!arr)return{hits:[],duration:0,bars:[]};
   const sd=60/seqBpm/4,hits=[],bars=[];let cursor=0;
   for(let bar=0;bar<arr.bars;bar++){
-    const pat=arr.arrangement[bar]!=null?savedPatterns[arr.arrangement[bar]]:null;
-    const len=patLen(pat);
-    if(pat)pat.layers.forEach((l,ch)=>{if(l.muted)return;l.steps.forEach((on,i)=>{if(on&&i<len)hits.push({time:cursor+i*sd,soundId:l.soundId,vel:_vel(l,i),ch});});});
-    if(pat&&pat.roll)hits.push(...rollHits(pat.roll,cursor,len));
+    // v0.2.367: CURRENT bars, every bar as long as the sequencer, short patterns loop (or play once) to fill it
+    const pat=typeof arrPat==='function'?arrPat(arr.arrangement[bar]):(arr.arrangement[bar]!=null?savedPatterns[arr.arrangement[bar]]:null);
+    const plen=patLen(pat),len=typeof arrBarLen==='function'?arrBarLen(pat):plen,fit=(arr.fit||[])[bar];
+    for(let rep=0;rep*plen<len;rep++){
+      if(rep>0&&fit==='once')break;
+      const base=cursor+rep*plen*sd,n=Math.min(plen,len-rep*plen);
+      if(pat)pat.layers.forEach((l,ch)=>{if(l.muted)return;l.steps.forEach((on,i)=>{if(on&&i<n)hits.push({time:base+i*sd,soundId:l.soundId,vel:_vel(l,i),ch});});});
+      if(pat&&pat.roll)hits.push(...rollHits(pat.roll,base,n));
+    }
     _barsFor(cursor,len,sd,bars);
     cursor+=len*sd;
   }
@@ -178,7 +183,7 @@ document.getElementById('seqExportPatBtn')&&document.getElementById('seqExportPa
   renderHitsToWAV(buildPatternHits(seqLayers),'alien_buddies_pattern.wav');
 });
 document.getElementById('seqExportArrBtn')&&document.getElementById('seqExportArrBtn').addEventListener('click',()=>{
-  renderHitsToWAV(_withVox(buildArrangementHits({bars:arrangeBars,arrangement:arrangement})),'alien_buddies_arrangement.wav');
+  renderHitsToWAV(_withVox(buildArrangementHits({bars:arrangeBars,arrangement:arrangement,fit:arrFit})),'alien_buddies_arrangement.wav');
 });
 document.getElementById('seqExportSongBtn')&&document.getElementById('seqExportSongBtn').addEventListener('click',()=>{
   renderHitsToWAV(_withVox(buildSongHits()),'alien_buddies_song.wav');

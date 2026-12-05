@@ -2,6 +2,12 @@
 
 Newest first. Maintained by sync-alienbuddies.ps1.
 
+## v0.2.367 - 2026-12-05 10:50
+- Arrangements can use CURRENT: whatever is in your sequencer right now, live, so edits are heard in the arrangement straight away. The first time you open the arrangement tab, all four bars start as CURRENT.
+- Tap a bar to pick CURRENT, empty, or any saved pattern, now sorted into MAIN and folders.
+- A short pattern in a longer loop (16 steps in a 32 or 64) repeats to fill the bar. Tap the bar to switch it to PLAY ONCE instead, which plays it once and then rests.
+- The pattern window has + NEW FOLDER, folders that open and close, and a settings button on every pattern to rename it or move it to a folder.
+
 ## v0.2.366 - 2026-12-05 10:10
 - Switching on a new track (or the next sequencer upgrade) now sends a crackling bolt of electricity straight down from your energy score to the sequencer, instead of a little dot from the corner.
 - The hatch screen always shows the egg dropping in and landing first; taps during that second are ignored, so an egg can no longer hatch before you have even seen it.

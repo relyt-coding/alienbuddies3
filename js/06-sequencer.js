@@ -6,6 +6,26 @@ let STEPS=16;            // steps in the current loop (16 / 32 / 64 — unlocked
 const MAX_STEPS=64;      // every layer always stores 64 slots so nothing is lost when switching back to a shorter loop
 function padSteps(a,fill){const o=a?Array.prototype.slice.call(a):[];while(o.length<MAX_STEPS)o.push(fill);return o;}
 function patLen(p){return p?(p.stepCount||16):16;}
+// ── v0.2.367 (Tyler): arrangement upgrades ──
+//  An arrangement bar can hold 'cur' = CURRENT: whatever is in the sequencer right now, read live every step, so edits
+//  are heard in the arrangement straight away. Every bar is as long as the sequencer (16 / 32 / 64 steps, or the
+//  pattern if it is longer). A shorter pattern LOOPs to fill its bar (default) or plays ONCE then rests, per bar
+//  (arrFit[i] = 'loop' | 'once'; saved arrangements keep their own .fit).
+let arrFit=[],arrSeeded=false,patFolders=[];
+function curPatObj(){return{name:'CURRENT',color:'#00ff88',stepCount:STEPS,cur:true,
+  layers:seqLayers.map(l=>({soundId:l.soundId,steps:l.steps,vols:l.vols,muted:!(typeof layerAudible==='function'?layerAudible(l):!l.muted)})),
+  roll:typeof pianoRoll!=='undefined'?pianoRoll:null};}
+function arrPat(v){return v==='cur'?curPatObj():v!=null?(savedPatterns[v]||null):null;}
+function arrBarLen(pat){return pat?Math.max(STEPS,patLen(pat)):STEPS;}
+function arrStepOf(pat,as,fit){const L=patLen(pat);if(as<L)return as;return fit==='once'?-1:as%L;}
+function arrPlayBar(pat,as,fit,_at){
+  if(!pat)return;const k=arrStepOf(pat,as,fit);if(k<0)return;
+  pat.layers.forEach((layer,_li)=>{
+    if(layer.steps[k]&&!layer.muted){getCtx();const v=(layer.vols&&layer.vols[k]!=null)?layer.vols[k]/100:1;playSound(layer.soundId,v,_at,_li);}
+  });
+  if(typeof rollPlayStep==='function'&&pat.roll)rollPlayStep(pat.roll,k,_at,!!pat.cur);
+  if(k%16===0&&typeof fxBeatSync==='function')fxBeatSync(_at);
+}
 let seqLayers=[]; // [{soundId, steps:[bool×16], muted, stepEls[], fullStepEls[]}]
 let seqPlaying=false,seqStep=0,seqBpm=100; // base BPM is 100: scoring is normalized around it
 let seqHasAutoMutedAmbience=false;
@@ -499,6 +519,7 @@ function setSeqMode(mode){
   if(seqPatternView)seqPatternView.style.display=mode==='pattern'?'':'none';
   if(seqArrangeView)seqArrangeView.style.display=mode==='arrange'?'':'none';
   document.body.classList.toggle('arr-mode',mode==='arrange');
+  if(mode==='arrange'&&typeof arrSeedCurrent==='function')arrSeedCurrent();
   if(seqSongView)seqSongView.style.display=mode==='song'?'':'none';
   if(typeof placeViewButtons==='function')placeViewButtons();
   if(seqPlaying){stopSeq();startSeq();}
@@ -576,7 +597,7 @@ document.getElementById('seqBpmUp')&&document.getElementById('seqBpmUp').addEven
 })();
 
 // Bars
-function ensureArrangement(){while(arrangement.length<arrangeBars)arrangement.push(null);arrangement.length=arrangeBars;}
+function ensureArrangement(){while(arrangement.length<arrangeBars)arrangement.push(null);arrangement.length=arrangeBars;while(arrFit.length<arrangeBars)arrFit.push('loop');arrFit.length=arrangeBars;}
 function updateBarsDisplay(){
   const d=document.getElementById('seqBarsDisplay');if(d)d.textContent=arrangeBars;
   const l=document.getElementById('seqArrangeLabel');if(l)l.textContent=`arrangement · ${arrangeBars} bars`;
@@ -609,21 +630,24 @@ function buildArrGrid(){
   const ratio=(1.6+(rows-1)*0.65).toFixed(2);
   for(let i=0;i<arrangeBars;i++){
     const bar=document.createElement('div');
-    const pat=arrangement[i]!=null?savedPatterns[arrangement[i]]:null;
+    const pat=arrPat(arrangement[i]);
     bar.className='seq-arr-bar'+(pat?'':' empty');
     bar.style.aspectRatio=ratio;
     if(pat){bar.style.setProperty('--bc',pat.color);bar.style.borderColor=pat.color;bar.style.background=pat.color+'22';}
     const idxEl=document.createElement('div');idxEl.className='seq-arr-bar-idx';idxEl.textContent=i+1;
     const nm=document.createElement('div');nm.className='seq-arr-bar-name';nm.style.color=pat?pat.color:'#333';nm.textContent=pat?pat.name:'—';
-    bar.appendChild(idxEl);bar.appendChild(nm);
+    const fitEl=document.createElement('div');fitEl.className='seq-arr-bar-fit';fitEl.textContent=arrFitLabel(pat,arrFit[i]);
+    bar.appendChild(idxEl);bar.appendChild(nm);bar.appendChild(fitEl);
     const bi=i;bar.addEventListener('click',()=>openArrBarPicker(bi));
     seqArrGrid.appendChild(bar);arrBarEls.push(bar);
   }
 }
+function arrFitLabel(pat,fit){if(!pat)return'';const L=patLen(pat);if(L>=STEPS)return'';return fit==='once'?'ONCE':'LOOP ×'+Math.ceil(STEPS/L);}
 function refreshArrBar(i){
   const bar=arrBarEls[i];if(!bar)return;
-  const pat=arrangement[i]!=null?savedPatterns[arrangement[i]]:null;
+  const pat=arrPat(arrangement[i]);
   bar.className='seq-arr-bar'+(pat?'':' empty');
+  const fe=bar.querySelector('.seq-arr-bar-fit');if(fe)fe.textContent=arrFitLabel(pat,arrFit[i]);
   bar.style.setProperty('--bc',pat?pat.color:'#a0a8ff');
   bar.style.borderColor=pat?pat.color:'';
   bar.style.background=pat?pat.color+'22':'';
@@ -635,7 +659,7 @@ function refreshArrBar(i){
 // remove a saved pattern and keep every arrangement's pattern indexes pointing at the right ones
 function deleteSavedPattern(pi){
   savedPatterns.splice(pi,1);
-  const fix=a=>a.map(v=>v==null?null:v===pi?null:v>pi?v-1:v);
+  const fix=a=>a.map(v=>v==null||v==='cur'?v:v===pi?null:v>pi?v-1:v);
   arrangement=fix(arrangement);
   try{(savedArrangements||[]).forEach(a=>{if(a&&Array.isArray(a.arrangement))a.arrangement=fix(a.arrangement);});}catch(e){}
   buildPatLibrary();buildArrGrid();autoSave();
@@ -812,19 +836,10 @@ function seqRunStep(quiet,delayMs,audioAt){
         arrPhEls.forEach((c,i)=>c.classList.toggle('lit',i===ab));
         arrBarEls.forEach((b,i)=>b.classList.toggle('playing',i===ab));
       });
-      const pat=arrangement[ab]!=null?savedPatterns[arrangement[ab]]:null;
-      if(pat){
-        pat.layers.forEach((layer,_li)=>{
-          if(layer.steps[as]&&!layer.muted){
-            getCtx();const _av=(layer.vols&&layer.vols[as]!=null)?layer.vols[as]/100:1;playSound(layer.soundId,_av,_at,_li);
-          }
-        });
-        typeof rollPlayStep==='function'&&rollPlayStep(pat.roll,as,_at);
-        if(as%16===0&&typeof fxBeatSync==='function')fxBeatSync(_at);
-      }
+      arrPlayBar(arrPat(arrangement[ab]),as,arrFit[ab],_at);
     }
     arrBarStep++;
-    if(arrBarStep>=patLen(arrangement[arrBar]!=null?savedPatterns[arrangement[arrBar]]:null)){
+    if(arrBarStep>=arrBarLen(arrPat(arrangement[arrBar]))){
       arrBarStep=0;
       arrBar=(arrBar+1)%arrangeBars;
       if(!quiet){
@@ -845,19 +860,10 @@ function seqRunStep(quiet,delayMs,audioAt){
           songSlotEls.forEach((el,i)=>el.classList.toggle('playing',i===ss));
           songPhEls.forEach((c,i)=>c.classList.toggle('lit',i===sb));
         });
-        const pat=arr.arrangement[sb]!=null?savedPatterns[arr.arrangement[sb]]:null;
-        if(pat){
-          pat.layers.forEach((layer,_li)=>{
-            if(layer.steps[sst]&&!layer.muted){
-              getCtx();const _sv=(layer.vols&&layer.vols[sst]!=null)?layer.vols[sst]/100:1;playSound(layer.soundId,_sv,_at,_li);
-            }
-          });
-          typeof rollPlayStep==='function'&&rollPlayStep(pat.roll,sst,_at);
-          if(sst%16===0&&typeof fxBeatSync==='function')fxBeatSync(_at);
-        }
+        arrPlayBar(arrPat(arr.arrangement[sb]),sst,(arr.fit||[])[sb],_at);
       }
       songArrBarStep++;
-      if(songArrBarStep>=patLen(arr.arrangement[songArrBar]!=null?savedPatterns[arr.arrangement[songArrBar]]:null)){
+      if(songArrBarStep>=arrBarLen(arrPat(arr.arrangement[songArrBar]))){
         songArrBarStep=0;songArrBar++;
         if(songArrBar>=totalBars){
           songArrBar=0;
@@ -991,7 +997,7 @@ document.getElementById('seqSaveArrBtn')&&document.getElementById('seqSaveArrBtn
 document.getElementById('saveArrConfirm')&&document.getElementById('saveArrConfirm').addEventListener('click',()=>{
   const inp=document.getElementById('saveArrNameInput');
   const name=(inp?inp.value.trim():'')||'Arrangement '+(savedArrangements.length+1);
-  savedArrangements.push({name,color:saveArrColor,bars:arrangeBars,arrangement:[...arrangement]});
+  savedArrangements.push({name,color:saveArrColor,bars:arrangeBars,arrangement:[...arrangement],fit:[...arrFit]});
   document.getElementById('saveArrModal').style.display='none';
   showToast('Arrangement "'+name+'" saved!');
   autoSave();
@@ -1054,6 +1060,7 @@ document.getElementById('savePatConfirm')&&document.getElementById('savePatConfi
   if(!modal)return;
   const close=()=>{modal.style.display='none';};
   document.getElementById('seqSavePatBtn').addEventListener('click',()=>{
+    if(typeof window.openPatLibrary==='function'){window.openPatLibrary();return;}   // v0.2.367: folders (js/99e)
     list.innerHTML='';
     // one button for both: save the current pattern as a new one, or pick a saved one to load
     const sv=document.createElement('button');sv.className='confirm-btn';sv.textContent='SAVE CURRENT PATTERN';

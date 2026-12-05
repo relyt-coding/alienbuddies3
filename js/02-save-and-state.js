@@ -90,7 +90,7 @@ function autoSave(){
     seqMode,
     trailsOn,alienSpeed:alienSpeedMult,
     incEggs,incRacers,incLampsBought,incAllow,founderEggGiven,spliceCount,goldRecords,raceStats,bunkersOwned,bunkerMeta,vaultUnlocked,fuseboxOwned,
-    arrangement:[...arrangement],
+    arrangement:[...arrangement],arrFit:[...arrFit],arrSeeded,patFolders:[...patFolders],
     arrangeBars,
     seqLayersSnap,
     pianoRoll:(typeof pianoRoll!=='undefined')?{layers:pianoRoll.layers.map(L=>({soundId:L.soundId,muted:L.muted,notes:L.notes.map(n=>{const o={s:n.s,l:n.l,m:n.m};if(n.v!=null)o.v=n.v;return o;})}))}:undefined,
@@ -395,6 +395,7 @@ updateMatchingBtn();
   _seqEnergyWait=false;
   seqMode=data.seqMode||'pattern';
   arrangement=data.arrangement?[...data.arrangement]:[];
+  arrFit=Array.isArray(data.arrFit)?[...data.arrFit]:[];arrSeeded=!!data.arrSeeded;patFolders=Array.isArray(data.patFolders)?[...data.patFolders]:[];
   arrangeBars=data.arrangeBars||4;
   seqHasAutoMutedAmbience=!!data.seqHasAutoMutedAmbience;
   rebuildPadGrid();

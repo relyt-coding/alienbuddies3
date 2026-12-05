@@ -1,8 +1,8 @@
 # Alien Buddies: notes for building
 
 <!-- ship:auto:start -->
-- Version: 0.2.366 · shipped 2026-12-05
-- Last change: Switching on a new track (or the next sequencer upgrade) now sends a…
+- Version: 0.2.367 · shipped 2026-12-05
+- Last change: Arrangements can use CURRENT: whatever is in your sequencer right now…
 <!-- ship:auto:end -->
 
 **In flight / next:** the Vault is EMPTY on purpose — Tyler is writing the entries and their recall questions himself in the
@@ -334,6 +334,12 @@ Open the Netlify usage page (build minutes / credits), then retrigger with an em
 - v0.2.366: js/89g `spark()` draws an electric bolt on a throwaway full-screen canvas from #scoreEl's bottom straight down (same x) to
   #tuneNext (jagged line re-randomised every frame, glow + white core, flickering forks, landing ring; 560 ms + 260 ms fade).
   js/50 egg reveal: taps are ignored for the first 1.0 s (the drop + bounce always plays; `landed` only skips it when `hideMs` is set).
+- v0.2.367 **ARRANGEMENT + FOLDERS**: js/06 top: `arrPat(v)` ('cur' = live `curPatObj()` from seqLayers/pianoRoll, else savedPatterns[v]),
+  `arrBarLen(pat)` = max(STEPS, pattern), `arrStepOf` (short pattern: loop, or -1 after its end when `arrFit[i]==='once'`), `arrPlayBar`.
+  Arrange + Song playback and js/19's WAV export all go through them; saved arrangements carry `.fit`. Saved: `arrFit`, `arrSeeded`,
+  `patFolders`, `pattern.folder` (js/02). js/99e: `arrSeedCurrent()` (first arrange visit: empty bars → 'cur'), `openArrBarPicker`
+  (CURRENT / EMPTY / MAIN + folders, LOOP ×n | PLAY ONCE toggle when short), `openPatLibrary` (js/06's SAVE/LOAD button defers to it),
+  `patSettings(pi)` (name + folder, + NEW FOLDER). One folder level, inside MAIN; deleting a folder moves its patterns to MAIN.
 - Skill-tree descriptions: `gemsOnly` (js/20) strips any written "×N Alien Gems" and appends the node's REAL `gemMult`, so never hand-write gem amounts.
 
 ## Testing without a phone

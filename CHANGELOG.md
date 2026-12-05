@@ -2,6 +2,9 @@
 
 Newest first. Maintained by sync-alienbuddies.ps1.
 
+## v0.2.372 - 2026-12-05 16:05
+- Your buddies fly around the bunker on phones too. Taps go right through them to the bunker.
+
 ## v0.2.371 - 2026-12-05 16:05
 - The electric spark now lands right in the middle of what it unlocks on iPhone too (it was landing too low there).
 

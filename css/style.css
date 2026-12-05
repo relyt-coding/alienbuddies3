@@ -2940,8 +2940,10 @@ body.phone-land #eggArea .inc-card{max-width:118px;}
 /* v0.2.184+ polish: on phones the floating buddies fade out over full pages (bunker, shop, vault) so they never cover what you tap;
    on every device they hide behind the egg page and the racer card. They keep floating underneath and fade back in on the main screen. */
 #alienLayer{transition:opacity .3s,visibility 0s;}
-body:not(.desktop-mode).bunker-open #alienLayer,body:not(.desktop-mode).store-open #alienLayer,body:not(.desktop-mode).vault-open #alienLayer,
+body:not(.desktop-mode).store-open #alienLayer,body:not(.desktop-mode).vault-open #alienLayer,
 body.egg-page-open #alienLayer,body.racer-open #alienLayer{opacity:0;visibility:hidden;transition:opacity .3s,visibility 0s .3s;}
+/* v0.2.372 (Tyler): the buddies DO fly around the bunker on phones too; taps go straight through them to the bunker underneath */
+body:not(.desktop-mode).bunker-open #alienLayer .bouncer{pointer-events:none!important;}
 
 /* v0.2.186 DNA Splice (js/78) */
 #eggArea .inc-splice-btn{display:flex;align-items:center;justify-content:center;gap:.45rem;width:100%;margin-top:.5rem;font-family:'Bebas Neue',sans-serif;font-size:1rem;letter-spacing:.16em;padding:.55rem;border-radius:12px;border:1px solid #3a6a1f;background:#0a1a06;color:#9dff3f;cursor:pointer;touch-action:manipulation;}

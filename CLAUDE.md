@@ -1,8 +1,8 @@
 # Alien Buddies: notes for building
 
 <!-- ship:auto:start -->
-- Version: 0.2.371 · shipped 2026-12-05
-- Last change: The electric spark now lands right in the middle of what it unlocks on…
+- Version: 0.2.372 · shipped 2026-12-05
+- Last change: Your buddies fly around the bunker on phones too. Taps go right through…
 <!-- ship:auto:end -->
 
 **In flight / next:** the Vault is EMPTY on purpose — Tyler is writing the entries and their recall questions himself in the
@@ -358,6 +358,8 @@ Open the Netlify usage page (build minutes / credits), then retrigger with an em
   hold (650 ms) = openGemStats. js/41 findNextWorld has one button, BACK TO THE PADS.
 - v0.2.371: js/89g spark canvas is sized in px (innerWidth × innerHeight), not 100vw/100vh: iPhone Safari's 100vh is taller than the
   visible window, which stretched the drawing down so the bolt landed low. Full-screen canvases drawn in innerHeight units must use px too.
+- v0.2.372: buddies float over the BUNKER on phones again (css: bunker-open dropped from the v0.2.185 fade list; `.bouncer` gets
+  pointer-events:none while bunker-open on phones so taps reach the grid). Fusebox / Vault still fade them out.
 - Skill-tree descriptions: `gemsOnly` (js/20) strips any written "×N Alien Gems" and appends the node's REAL `gemMult`, so never hand-write gem amounts.
 
 ## Testing without a phone

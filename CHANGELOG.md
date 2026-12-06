@@ -2,6 +2,10 @@
 
 Newest first. Maintained by sync-alienbuddies.ps1.
 
+## v0.2.376 - 2026-12-05 17:45
+- The dot trackers stay full size until you buy your second sequencer track. After that they always show 2½ rows (the newest two, with the one before fading in at the top). Tap them to see every row.
+- The Explore button's hint now says to press it, not hold it.
+
 ## v0.2.375 - 2026-12-05 17:30
 - On phones the dot trackers under the score show just the row that's filling now, so the sequencer has room for more tracks.
 - Tap the dots to see every row in a window, with a BACK button.

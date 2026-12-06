@@ -10,10 +10,9 @@
   const $=id=>document.getElementById(id);
   const css=document.createElement('style');
   css.textContent=`
-body.thumb-nav:not(.dots-full) #scoreRow .tiers-container .tier-row:not(:last-child){display:none!important;}
-body.thumb-nav:not(.dots-full) #scoreRow .tiers-container{max-height:none!important;overflow:visible!important;}
-body.thumb-nav:not(.dots-full) #scoreRow .tiers-col-label{margin-bottom:2px;}
-body.thumb-nav #tiersWrap{cursor:pointer;}
+body.dots-compact:not(.dots-full) #scoreRow .tiers-container.dc-cap{max-height:var(--dc-h)!important;overflow:hidden!important;
+  -webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 30%);mask-image:linear-gradient(to bottom,transparent 0,#000 30%);}
+body.dots-compact #tiersWrap{cursor:pointer;}
 #dotsFull{position:fixed;inset:0;z-index:240;display:none;align-items:center;justify-content:center;background:rgba(0,0,0,.78);
   -webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);padding:16px;}
 #dotsFull.on{display:flex;}
@@ -59,8 +58,23 @@ body.thumb-nav #tiersWrap{cursor:pointer;}
   }
   window.openDotsFull=open;window.closeDotsFull=close;
 
+  // v0.2.376 (Tyler): only once you buy extra sequencer tracks (2+), and never less than 2½ rows: the newest rows show,
+  //   the third-newest peeks in half-faded at the top. Below that the trackers stay exactly as they were.
+  function compactNow(){return document.body.classList.contains('thumb-nav')&&typeof drum!=='undefined'&&(drum.seqTracks||0)>=2;}
+  function cap(){
+    const on=compactNow();document.body.classList.toggle('dots-compact',on);
+    [$('tiersContainer'),$('autoTiersContainer')].forEach(c=>{
+      if(!c)return;const rows=c.querySelectorAll('.tier-row');
+      if(!on||rows.length<3||document.body.classList.contains('dots-full')){c.classList.remove('dc-cap');return;}
+      const a=rows[rows.length-1],b=rows[rows.length-2];if(!a.offsetHeight)return;
+      const pitch=a.offsetTop-b.offsetTop||a.offsetHeight;
+      c.style.setProperty('--dc-h',Math.ceil(pitch*2.5+6)+'px');c.classList.add('dc-cap');
+      c.scrollTop=c.scrollHeight;
+    });
+  }
+  setInterval(cap,400);
   document.addEventListener('click',e=>{
-    if(!document.body.classList.contains('thumb-nav'))return;
+    if(!document.body.classList.contains('dots-compact'))return;
     const tw=e.target.closest&&e.target.closest('#tiersWrap');if(!tw||tw.closest('#dotsFull'))return;
     if(e.target.closest('button'))return;          // ACTIVATE buttons (New Game+) keep working
     open();

@@ -1,8 +1,8 @@
 # Alien Buddies: notes for building
 
 <!-- ship:auto:start -->
-- Version: 0.2.375 · shipped 2026-12-05
-- Last change: On phones the dot trackers under the score show just the row that's…
+- Version: 0.2.376 · shipped 2026-12-05
+- Last change: The dot trackers stay full size until you buy your second sequencer…
 <!-- ship:auto:end -->
 
 **In flight / next:** the Vault is EMPTY on purpose — Tyler is writing the entries and their recall questions himself in the
@@ -369,6 +369,8 @@ Open the Netlify usage page (build minutes / credits), then retrigger with an em
   `#dotsFull` (all rows, BACK, Escape/outside closes; a placeholder keeps the header height) — `openDotsFull` / `closeDotsFull`, body
   class `dots-full`. js/06 fitSeqScroll now finds the visible bottom-row button like js/18 (soundboardBtn is hidden on thumb-nav,
   which pinned the track list at 2½ rows).
+- v0.2.376: js/99g compact dots only when thumb-nav AND drum.seqTracks>=2 (body `dots-compact`); a capped container (`.dc-cap`, 3+ rows)
+  is --dc-h = 2.5 row pitches, pinned to the bottom with a top fade mask; tap opens #dotsFull. js/89d Explore toast says press (not hold).
 - Skill-tree descriptions: `gemsOnly` (js/20) strips any written "×N Alien Gems" and appends the node's REAL `gemMult`, so never hand-write gem amounts.
 
 ## Testing without a phone

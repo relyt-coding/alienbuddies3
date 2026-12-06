@@ -192,7 +192,7 @@ body.explore-docked #exploreDock{display:flex;}
       }else{
         // v0.2.323: no shop page any more. Before the tree, this button IS the gem launch: hold it.
         const g=(typeof alienGems==='number')?Math.floor(alienGems):0;
-        if(typeof showToast==='function')showToast(g>=25?'Hold this button to launch the galaxies!':'Earn 25 alien gems, then hold this button to launch the galaxies.');
+        if(typeof showToast==='function')showToast(g>=25?'Press this button to launch the galaxies!':'Earn 25 alien gems, then press this button to launch the galaxies.');   // v0.2.376: one press since v0.2.370
         if(typeof window.stHoldNudge==='function')try{window.stHoldNudge();}catch(e){}
         return;
       }

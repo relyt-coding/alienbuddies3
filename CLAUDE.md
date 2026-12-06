@@ -1,8 +1,8 @@
 # Alien Buddies: notes for building
 
 <!-- ship:auto:start -->
-- Version: 0.2.374 · shipped 2026-12-05
-- Last change: On phones the disco ball no longer slides around with the pages: it…
+- Version: 0.2.375 · shipped 2026-12-05
+- Last change: On phones the dot trackers under the score show just the row that's…
 <!-- ship:auto:end -->
 
 **In flight / next:** the Vault is EMPTY on purpose — Tyler is writing the entries and their recall questions himself in the
@@ -365,6 +365,10 @@ Open the Netlify usage page (build minutes / credits), then retrigger with an em
   (was 3) after you're back on the pads.
 - v0.2.374: js/69 disco ball on phones: hidden while bunker / store / vault / tree / cockpit / stats is open, then re-shown ~450 ms after you're
   back (`backAt`) so `ptDrop` replays from the top; the shimmer sound is skipped for those re-drops (`wasAway`).
+- v0.2.375: js/99g COMPACT DOTS: on thumb-nav only the newest `.tier-row` of each tracker shows; tapping #tiersWrap moves it into
+  `#dotsFull` (all rows, BACK, Escape/outside closes; a placeholder keeps the header height) — `openDotsFull` / `closeDotsFull`, body
+  class `dots-full`. js/06 fitSeqScroll now finds the visible bottom-row button like js/18 (soundboardBtn is hidden on thumb-nav,
+  which pinned the track list at 2½ rows).
 - Skill-tree descriptions: `gemsOnly` (js/20) strips any written "×N Alien Gems" and appends the node's REAL `gemMult`, so never hand-write gem amounts.
 
 ## Testing without a phone

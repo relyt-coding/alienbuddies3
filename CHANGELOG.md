@@ -2,6 +2,11 @@
 
 Newest first. Maintained by sync-alienbuddies.ps1.
 
+## v0.2.375 - 2026-12-05 17:30
+- On phones the dot trackers under the score show just the row that's filling now, so the sequencer has room for more tracks.
+- Tap the dots to see every row in a window, with a BACK button.
+- The sequencer's track list now uses all the free space on upright phones (it was stuck at about 2½ rows).
+
 ## v0.2.374 - 2026-12-05 17:15
 - On phones the disco ball no longer slides around with the pages: it hides while you are on another page and drops in fresh from the top when you come back to the drum pads.
 

@@ -1231,7 +1231,9 @@ function fitSeqScroll(){
   // PHONE LAYOUT: the track list fills whatever vertical space the drum pads leave over
   // (few pads = more rows visible, 8 pads = fewer), scrolling when there are more tracks than fit.
   if(!document.body.classList.contains('desktop-mode')&&document.body.classList.contains('seq-on')&&rows.length&&c.offsetParent!==null){
-    const sb=document.getElementById('soundboardBtn'),grid=document.getElementById('padGrid'),area=seqArea;
+    // v0.2.375: the bottom limit is the bottom-row button that is really on screen (on an upright phone the old
+    //   soundboard button is hidden, so the room came out negative and the list was stuck at 2½ rows)
+    const sb=['soundboardBtn','settingsOpenBtn','openBunkerBtn','padEditToggleBtn'].map(id=>document.getElementById(id)).find(e=>{if(!e)return false;const r=e.getBoundingClientRect();return r.width>0&&r.top>innerHeight*.5;})||null,grid=document.getElementById('padGrid'),area=seqArea;
     if(sb&&grid&&area&&!document.body.classList.contains('store-open')&&!document.body.classList.contains('bunker-open')){
       const pitch=rows.length>1?rows[1].offsetTop-rows[0].offsetTop:rows[0].offsetHeight+6;
       const full=sc.scrollHeight;

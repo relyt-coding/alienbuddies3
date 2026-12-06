@@ -2,6 +2,9 @@
 
 Newest first. Maintained by sync-alienbuddies.ps1.
 
+## v0.2.374 - 2026-12-05 17:15
+- On phones the disco ball no longer slides around with the pages: it hides while you are on another page and drops in fresh from the top when you come back to the drum pads.
+
 ## v0.2.373 - 2026-12-05 17:05
 - The gem counter stays hidden during the cutscene after your first buddy hatches.
 - The gem counter now shows in the Bunker too (bottom right), since your gems come from your buddies.

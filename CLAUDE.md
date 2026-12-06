@@ -1,8 +1,8 @@
 # Alien Buddies: notes for building
 
 <!-- ship:auto:start -->
-- Version: 0.2.373 · shipped 2026-12-05
-- Last change: The gem counter stays hidden during the cutscene after your first buddy…
+- Version: 0.2.374 · shipped 2026-12-05
+- Last change: On phones the disco ball no longer slides around with the pages: it…
 <!-- ship:auto:end -->
 
 **In flight / next:** the Vault is EMPTY on purpose — Tyler is writing the entries and their recall questions himself in the
@@ -363,6 +363,8 @@ Open the Netlify usage page (build minutes / credits), then retrigger with an em
 - v0.2.373: js/89i #gemPill hides during `intro-run` / `buddy-hold` (cutscenes) and now SHOWS while bunker-open on thumb-nav.
   js/69 disco ball (unowned): on phones it never appears while bunker-open until it has shown once this file (`shownOnce`), and waits 5 s
   (was 3) after you're back on the pads.
+- v0.2.374: js/69 disco ball on phones: hidden while bunker / store / vault / tree / cockpit / stats is open, then re-shown ~450 ms after you're
+  back (`backAt`) so `ptDrop` replays from the top; the shimmer sound is skipped for those re-drops (`wasAway`).
 - Skill-tree descriptions: `gemsOnly` (js/20) strips any written "×N Alien Gems" and appends the node's REAL `gemMult`, so never hand-write gem amounts.
 
 ## Testing without a phone

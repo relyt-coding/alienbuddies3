@@ -200,8 +200,8 @@ body.phone-land #partyTeaser .pt-tag{font-size:12px;padding:2px 6px 1px;}
     if(on===tzOn)return;tzOn=on;
     if(on){tz.classList.add('on');place();if(!raf){lastT=0;raf=requestAnimationFrame(paint);}
       setTimeout(place,60);
-      // a little shimmer as it lowers in
-      try{const k=window.US_KIT;if(k&&k.mixer&&!(typeof sfxOn!=='undefined'&&!sfxOn)){const S=k.mixer(.5);if(S)[0,.12,.24,.36].forEach((d,i)=>k.tone(S,S.t+.5+d,[1568,1976,2349,3136][i],{type:'triangle',a:.03,d:.35,rv:.6}));}}catch(e){}}
+      // a little shimmer as it lowers in (not when it is only dropping back in after another page)
+      if(wasAway){wasAway=false;}else try{const k=window.US_KIT;if(k&&k.mixer&&!(typeof sfxOn!=='undefined'&&!sfxOn)){const S=k.mixer(.5);if(S)[0,.12,.24,.36].forEach((d,i)=>k.tone(S,S.t+.5+d,[1568,1976,2349,3136][i],{type:'triangle',a:.03,d:.35,rv:.6}));}}catch(e){}}
     else{tz.classList.remove('on','ready');cancelAnimationFrame(raf);raf=0;if(typeof tzRelease==='function')tzRelease('L');}
   }
   // v0.2.358 (Tyler): the disco ball is the top-right corner for the rest of the game. It first hangs there once the
@@ -213,6 +213,13 @@ body.phone-land #partyTeaser .pt-tag{font-size:12px;padding:2px 6px 1px;}
     const early=B.contains('nav-locked')||B.contains('buddy-hold')||!(typeof totalAliens==='number'&&totalAliens>=1);
     tz.classList.toggle('owned',own);
     if(!active||(!own&&(!job||early))){readyAt=0;show(false);return;}
+    // v0.2.374 (Tyler): on a phone the ball is never carried along while you slide between pages. It hides as soon as
+    //   another page is up and drops in fresh from the top once you are back on the drum pads (after the slide ends).
+    if(!B.contains('desktop-mode')){
+      const away=B.contains('bunker-open')||B.contains('store-open')||B.contains('vault-open')||B.contains('tree-open')||B.contains('cockpit-open')||B.contains('stats-open');
+      if(away){backAt=performance.now()+450;if(tzOn){show(false);wasAway=true;}return;}
+      if(performance.now()<backAt){show(false);return;}
+    }
     if(cutting()||document.getElementById('partyFx')&&document.getElementById('partyFx').classList.contains('on')){if(!own)readyAt=0;show(false);return;}
     if(own){const want=!(typeof overlayUp==='function'&&overlayUp())&&!B.contains('roll-full')&&!B.contains('vox-full');
       show(want);if(!want)return;tz.classList.remove('ready');tz.classList.toggle('live',typeof partyMode!=='undefined'&&!!partyMode);
@@ -228,7 +235,7 @@ body.phone-land #partyTeaser .pt-tag{font-size:12px;padding:2px 6px 1px;}
     fill.style.width=(c?Math.min(1,score/c):1)*100+'%';
     if((++tf)%5===0)place();
   }
-  let seqWasLoaded=false,shownOnce=false;
+  let seqWasLoaded=false,shownOnce=false,backAt=0,wasAway=false;
   if(typeof startGame==='function'){const sg=window.startGame;window.startGame=function(){const r=sg.apply(this,arguments);readyAt=0;shownOnce=false;seqWasLoaded=typeof drum!=='undefined'&&drum.seqTracks>=1&&!(typeof fuseboxOwned!=='undefined'&&!fuseboxOwned);show(false);thumbNav();return r;};}
   // ── owned: tap = menu, double tap / hold = the light show ──
   let holdT=0,held=false,lastTap=0,menuWas=false;

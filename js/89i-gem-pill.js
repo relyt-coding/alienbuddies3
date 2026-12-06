@@ -49,7 +49,7 @@ body.thumb-nav #gemPill.ex{background:linear-gradient(180deg,#12305e 0%,#0a1a38 
 body.thumb-nav #gemPill.ex .gp-n{display:none;}
 body.thumb-nav #gemPill.ex .gp-tag{display:inline;font-size:1.05rem;letter-spacing:.08em;color:inherit;margin:0;opacity:1;}
 body.thumb-nav #gemRing{display:none!important;}   /* the round counter: the bottom-row button does its job on an upright phone */
-body.thumb-nav.nav-locked #gemPill,body.thumb-nav.store-open #gemPill,body.thumb-nav.bunker-open #gemPill,body.thumb-nav.vault-open #gemPill,body.thumb-nav.cockpit-open #gemPill{display:none!important;}`;
+body.thumb-nav.nav-locked #gemPill,body.thumb-nav.buddy-hold #gemPill,body.intro-run #gemPill,body.thumb-nav.store-open #gemPill,body.thumb-nav.vault-open #gemPill,body.thumb-nav.cockpit-open #gemPill{display:none!important;}`;
   document.head.appendChild(css);
 
   const p=document.createElement('button');

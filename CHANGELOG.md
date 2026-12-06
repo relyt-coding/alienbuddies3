@@ -2,6 +2,11 @@
 
 Newest first. Maintained by sync-alienbuddies.ps1.
 
+## v0.2.373 - 2026-12-05 17:05
+- The gem counter stays hidden during the cutscene after your first buddy hatches.
+- The gem counter now shows in the Bunker too (bottom right), since your gems come from your buddies.
+- The disco ball first drops in 5 seconds after you come back from the Bunker to the drum pads.
+
 ## v0.2.372 - 2026-12-05 16:05
 - Your buddies fly around the bunker on phones too. Taps go right through them to the bunker.
 

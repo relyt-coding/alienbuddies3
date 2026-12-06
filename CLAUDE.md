@@ -1,8 +1,8 @@
 # Alien Buddies: notes for building
 
 <!-- ship:auto:start -->
-- Version: 0.2.372 · shipped 2026-12-05
-- Last change: Your buddies fly around the bunker on phones too. Taps go right through…
+- Version: 0.2.373 · shipped 2026-12-05
+- Last change: The gem counter stays hidden during the cutscene after your first buddy…
 <!-- ship:auto:end -->
 
 **In flight / next:** the Vault is EMPTY on purpose — Tyler is writing the entries and their recall questions himself in the
@@ -360,6 +360,9 @@ Open the Netlify usage page (build minutes / credits), then retrigger with an em
   visible window, which stretched the drawing down so the bolt landed low. Full-screen canvases drawn in innerHeight units must use px too.
 - v0.2.372: buddies float over the BUNKER on phones again (css: bunker-open dropped from the v0.2.185 fade list; `.bouncer` gets
   pointer-events:none while bunker-open on phones so taps reach the grid). Fusebox / Vault still fade them out.
+- v0.2.373: js/89i #gemPill hides during `intro-run` / `buddy-hold` (cutscenes) and now SHOWS while bunker-open on thumb-nav.
+  js/69 disco ball (unowned): on phones it never appears while bunker-open until it has shown once this file (`shownOnce`), and waits 5 s
+  (was 3) after you're back on the pads.
 - Skill-tree descriptions: `gemsOnly` (js/20) strips any written "×N Alien Gems" and appends the node's REAL `gemMult`, so never hand-write gem amounts.
 
 ## Testing without a phone

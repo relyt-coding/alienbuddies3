@@ -217,16 +217,19 @@ body.phone-land #partyTeaser .pt-tag{font-size:12px;padding:2px 6px 1px;}
     if(own){const want=!(typeof overlayUp==='function'&&overlayUp())&&!B.contains('roll-full')&&!B.contains('vox-full');
       show(want);if(!want)return;tz.classList.remove('ready');tz.classList.toggle('live',typeof partyMode!=='undefined'&&!!partyMode);
       if((++tf)%5===0)place();return;}
-    if(!readyAt){readyAt=performance.now()+(seqWasLoaded?0:3000);seqWasLoaded=false;}   // loaded with the sequencer already: no wait
+    // v0.2.373 (Tyler): the first time, it waits until you have seen the Bunker (the first buddy's cutscene leaves it
+    //   open) and are back on the drum pads, then drops in 5 s later. Phones only: on a computer the bunker is a side panel.
+    if(!shownOnce&&!seqWasLoaded&&!B.contains('desktop-mode')&&B.contains('bunker-open')){readyAt=0;show(false);return;}
+    if(!readyAt){readyAt=performance.now()+(seqWasLoaded?0:5000);seqWasLoaded=false;}   // loaded with the sequencer already: no wait
     const want=performance.now()>=readyAt&&!(typeof overlayUp==='function'&&overlayUp())&&!B.contains('roll-full')&&!B.contains('vox-full');
-    show(want);if(!want)return;
+    show(want);if(!want)return;shownOnce=true;
     const c=job.cost||0,ready=c>0?score>=c:true;tz.classList.toggle('ready',ready);
     const h=c?fmtJh(c):'FREE';if(tagTxt._h!==h){tagTxt._h=h;tagTxt.innerHTML=h;}
     fill.style.width=(c?Math.min(1,score/c):1)*100+'%';
     if((++tf)%5===0)place();
   }
-  let seqWasLoaded=false;
-  if(typeof startGame==='function'){const sg=window.startGame;window.startGame=function(){const r=sg.apply(this,arguments);readyAt=0;seqWasLoaded=typeof drum!=='undefined'&&drum.seqTracks>=1&&!(typeof fuseboxOwned!=='undefined'&&!fuseboxOwned);show(false);thumbNav();return r;};}
+  let seqWasLoaded=false,shownOnce=false;
+  if(typeof startGame==='function'){const sg=window.startGame;window.startGame=function(){const r=sg.apply(this,arguments);readyAt=0;shownOnce=false;seqWasLoaded=typeof drum!=='undefined'&&drum.seqTracks>=1&&!(typeof fuseboxOwned!=='undefined'&&!fuseboxOwned);show(false);thumbNav();return r;};}
   // ── owned: tap = menu, double tap / hold = the light show ──
   let holdT=0,held=false,lastTap=0,menuWas=false;
   function showOff(){

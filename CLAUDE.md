@@ -1,8 +1,8 @@
 # Alien Buddies: notes for building
 
 <!-- ship:auto:start -->
-- Version: 0.2.376 · shipped 2026-12-05
-- Last change: The dot trackers stay full size until you buy your second sequencer…
+- Version: 0.2.377 · shipped 2026-12-12
+- Last change: Planet buddies! Every continent you unlock on the Planet Atlas has an…
 <!-- ship:auto:end -->
 
 **In flight / next:** the Vault is EMPTY on purpose — Tyler is writing the entries and their recall questions himself in the
@@ -371,6 +371,14 @@ Open the Netlify usage page (build minutes / credits), then retrigger with an em
   which pinned the track list at 2½ rows).
 - v0.2.376: js/99g compact dots only when thumb-nav AND drum.seqTracks>=2 (body `dots-compact`); a capped container (`.dc-cap`, 3+ rows)
   is --dc-h = 2.5 row pitches, pinned to the bottom with a top fade mask; tap opens #dotsFull. js/89d Explore toast says press (not hold).
+- v0.2.377 **PLANET RESCUE (js/99h)**: one buddy per continent (`cont_*` of Mantra…Zephyr), rescued with a music game per planet
+  (`GAME`: mantra/zephyr echo, hyphae/808 beat, timbra tune, alloy warm; `diff` 0..1 from planet order + continent index). Owned continent
+  with its buddy out there = beacon arcs on the map (js/99c new hook `window.stDrawExtras(g,drawn,t)`, falls back to the planet / Quad Sun II
+  bubble when the continent isn't drawn) + `#stRescueBtn` on its card (openStDetail wrapped). Win → `bringHome` = free buddy (look from
+  `LOOK[pid]` in `alienData[i].look`, `.snd` = continent's first sound, `.planet`, name = continent) + openEggReveal. Bunker full →
+  `planetRescued[id]='wait'`, it comes home on its own when there's room. Saved `planetRescued` (let in js/06, js/02 save/load).
+  `#prView` (z 380) pauses the sequencer and restarts it on close; keys 1-4 / D F J K = pads, arrows = dial, Escape = back
+  (capture listener swallows keys). Test hooks `openPlanetRescue(id)`, `__pr.{info,waiting,win,dbg,state}`.
 - Skill-tree descriptions: `gemsOnly` (js/20) strips any written "×N Alien Gems" and appends the node's REAL `gemMult`, so never hand-write gem amounts.
 
 ## Testing without a phone

@@ -2,6 +2,12 @@
 
 Newest first. Maintained by sync-alienbuddies.ps1.
 
+## v0.2.377 - 2026-12-12 19:40
+- Planet buddies! Every continent you unlock on the Planet Atlas has an alien buddy hiding on it. Rescue it with a little music game and it hatches into your bunker for free.
+- Each planet has its own game: Mantra and Zephyr play ECHO (listen to the buddy's tune, then play it back), Hyphae and 808 play FIX THE BEAT (fill in the missing steps to free the buddy from its broken loop), Timbra plays TUNE IN (turn the dial until your note matches the buddy's call, three notes make a chord), and Alloy plays WARM IT UP (play along with the pulse to hatch its egg).
+- A pulsing signal on the map shows where a buddy is calling. Tap the continent and press its rescue button.
+- Later continents and planets are a little harder. No fails: a wrong answer just means try again.
+
 ## v0.2.376 - 2026-12-05 17:45
 - The dot trackers stay full size until you buy your second sequencer track. After that they always show 2½ rows (the newest two, with the one before fading in at the top). Tap them to see every row.
 - The Explore button's hint now says to press it, not hold it.

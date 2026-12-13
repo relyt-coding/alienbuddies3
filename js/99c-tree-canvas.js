@@ -538,6 +538,8 @@
       g.font=fs.toFixed(1)+'px '+FONT;g.textAlign='center';g.textBaseline='top';g.fillStyle=b.c;try{g.letterSpacing=(.18*fs).toFixed(1)+'px';}catch(e){}
       g.fillText(b.t,tmp.X,tmp.Y);try{g.letterSpacing='0px';}catch(e){}});
     try{drawNuMark(t);}catch(e){}
+    // v0.2.377: other files can draw on top of the bubbles (js/99h: planet-buddy beacons); return true to keep animating
+    try{if(typeof window.stDrawExtras==='function'&&window.stDrawExtras(g,drawn,t))dirty=true;}catch(e){}
   }
   function kick(){dirty=true;if(!raf&&modal.classList.contains('open'))raf=requestAnimationFrame(frame);}
   window.stCanvasKick=kick;

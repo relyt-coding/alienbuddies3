@@ -15,6 +15,8 @@ let arrFit=[],arrSeeded=false,patFolders=[];
 // v0.2.368: folders for arrangements and songs too, and a library of saved songs ({name,color,slots,folder}).
 //   A folder is a path 'A/B/C' (up to 3 levels inside MAIN); an item's .folder is that path.
 let arrFolders=[],songFolders=[],savedSongs=[];
+// v0.2.377: planet buddies you rescued with the planet games (js/99h): {cont_id: 1 = home, 'wait' = waiting for bunker room}
+let planetRescued={};
 function curPatObj(){return{name:'CURRENT',color:'#00ff88',stepCount:STEPS,cur:true,
   layers:seqLayers.map(l=>({soundId:l.soundId,steps:l.steps,vols:l.vols,muted:!(typeof layerAudible==='function'?layerAudible(l):!l.muted)})),
   roll:typeof pianoRoll!=='undefined'?pianoRoll:null};}

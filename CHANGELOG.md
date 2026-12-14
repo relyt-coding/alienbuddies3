@@ -2,6 +2,10 @@
 
 Newest first. Maintained by sync-alienbuddies.ps1.
 
+## v0.2.378 - 2026-12-13 17:10
+- The Bunker starts small and grows with your buddies: 4×4 at first, 5×5 once you have 8, then bigger and bigger until all 99 slots are there.
+- Zoom in and out of the Bunker with the − / + buttons (FIT goes back), pinch on phones, or ctrl + scroll / trackpad pinch on computers. When you're zoomed in, drag to look around.
+
 ## v0.2.377 - 2026-12-12 19:40
 - Planet buddies! Every continent you unlock on the Planet Atlas has an alien buddy hiding on it. Rescue it with a little music game and it hatches into your bunker for free.
 - Each planet has its own game: Mantra and Zephyr play ECHO (listen to the buddy's tune, then play it back), Hyphae and 808 play FIX THE BEAT (fill in the missing steps to free the buddy from its broken loop), Timbra plays TUNE IN (turn the dial until your note matches the buddy's call, three notes make a chord), and Alloy plays WARM IT UP (play along with the pulse to hatch its egg).

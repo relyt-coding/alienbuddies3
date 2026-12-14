@@ -41,6 +41,8 @@ function updateIncubatorVisibility(){
 }
 // ── Bunker Pinch-to-Zoom + Pan ──
 let bZoom=1, bPanX=0, bPanY=0;
+// v0.2.378: you can zoom OUT too (js/99i adds − / + buttons, ctrl+wheel and the growing grid)
+const BZ_MIN=.5,BZ_MAX=4;
 let bPinchStart=null, bDragStart=null;
 const bunkerGridWrap=document.querySelector('.bunker-grid-wrap');
 function getBunkerGrid(){return document.getElementById('bunkerGrid');}
@@ -59,6 +61,7 @@ function clampPan(){
 function applyBunkerTransform(){
   const g=getBunkerGrid();if(!g)return;
   g.style.transform=`translate(${bPanX}px,${bPanY}px) scale(${bZoom})`;
+  if(typeof window.bunkerZoomed==='function')window.bunkerZoomed();
 }
 
 function resetBunkerView(){bZoom=1;bPanX=0;bPanY=0;applyBunkerTransform();}
@@ -90,7 +93,7 @@ bunkerGridWrap&&bunkerGridWrap.addEventListener('touchmove',e=>{
   if(e.touches.length===2&&bPinchStart){
     const t0=e.touches[0],t1=e.touches[1];
     const dist=Math.hypot(t0.clientX-t1.clientX,t0.clientY-t1.clientY);
-    const newZoom=Math.min(5,Math.max(1,bPinchStart.zoom*(dist/bPinchStart.dist)));
+    const newZoom=Math.min(BZ_MAX,Math.max(BZ_MIN,bPinchStart.zoom*(dist/bPinchStart.dist)));
     // Zoom toward the pinch midpoint
     const scale=newZoom/bPinchStart.zoom;
     bPanX=bPinchStart.cx-(bPinchStart.cx-bPinchStart.panX)*scale;
@@ -326,7 +329,9 @@ function renderAlienProfile(){
 // ── buddy pictures outside the playfield ──
 function paintCellBuddy(cv,idx){
   if(typeof drawBuddy!=='function')return;
-  const cw=cv.parentNode&&cv.parentNode.clientWidth;cv._w=cw||0;const w=Math.max(18,cw||36)*.9,h=w*.8,dpr=Math.min(2,window.devicePixelRatio||1);
+  const cw=cv.parentNode&&cv.parentNode.clientWidth;cv._w=cw||0;const w=Math.max(18,cw||36)*.9,h=w*.8;
+  // v0.2.378: sharper when zoomed in, but never more than 3 pixels per point or 256 pixels wide (99 canvases on an old iPhone)
+  const dpr=Math.min(3,(window.devicePixelRatio||1)*Math.max(1,typeof bZoom==='number'?bZoom:1),256/w);cv._z=typeof bZoom==='number'?bZoom:1;
   cv.width=Math.round(w*dpr);cv.height=Math.round(h*dpr);cv.style.width=w+'px';cv.style.height=h+'px';
   const g=cv.getContext('2d');g.setTransform(dpr,0,0,dpr,0,0);g.clearRect(0,0,w,h);
   drawBuddy(g,w/2,h*.56,w*.68,{view:'turn',angle:18,idx,lite:true,antenna:1,t:1});

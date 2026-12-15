@@ -1,8 +1,8 @@
 # Alien Buddies: notes for building
 
 <!-- ship:auto:start -->
-- Version: 0.2.378 · shipped 2026-12-13
-- Last change: The Bunker starts small and grows with your buddies: 4×4 at first, 5×5…
+- Version: 0.2.379 · shipped 2026-12-14
+- Last change: The Bunker's BACK button now says PADS, with a little drum-pad icon, so…
 <!-- ship:auto:end -->
 
 **In flight / next:** the Vault is EMPTY on purpose — Tyler is writing the entries and their recall questions himself in the
@@ -383,6 +383,8 @@ Open the Netlify usage page (build minutes / credits), then retrigger with an em
   7×7 (18) → 8×8 (25) → 9×9 (32) → 9×11 (41+), i.e. the next size once half full; extra cells get display:none (still 99 in the DOM).
   js/12: BZ_MIN .5 / BZ_MAX 4 (pinch), applyBunkerTransform calls `window.bunkerZoomed`, paintCellBuddy draws at dpr×bZoom (cap 3, 256px).
   `#bkZoomBar` (− % + FIT) sits above `.bunker-grid-wrap`; ctrl+wheel zooms at the pointer, mouse drag pans when zoomed; `bunkerZoomTo(z,cx,cy)`.
+- v0.2.379: #closeBunkerBtn / #closeStoreBtn read PADS with an inline 2×2 `.pads-ico` SVG (index.html; css end). The Vault's BACK → still goes to the
+  Bunker, so it keeps its word; minigame / Cockpit BACKs go back to where they came from.
 - Skill-tree descriptions: `gemsOnly` (js/20) strips any written "×N Alien Gems" and appends the node's REAL `gemMult`, so never hand-write gem amounts.
 
 ## Testing without a phone

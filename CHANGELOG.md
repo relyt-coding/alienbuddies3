@@ -2,6 +2,9 @@
 
 Newest first. Maintained by sync-alienbuddies.ps1.
 
+## v0.2.379 - 2026-12-14 22:35
+- The Bunker's BACK button now says PADS, with a little drum-pad icon, so you know it takes you back to your drum pads. The Fusebox's does too.
+
 ## v0.2.378 - 2026-12-13 17:10
 - The Bunker starts small and grows with your buddies: 4×4 at first, 5×5 once you have 8, then bigger and bigger until all 99 slots are there.
 - Zoom in and out of the Bunker with the − / + buttons (FIT goes back), pinch on phones, or ctrl + scroll / trackpad pinch on computers. When you're zoomed in, drag to look around.

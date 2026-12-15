@@ -3416,3 +3416,5 @@ body.seq-tall .pad-name{font-size:.72rem;}
   body.seq-tall .pad{height:38px;}
   body.seq-tall .score{font-size:1.2rem;}
 }
+/* v0.2.379: the Bunker / Fusebox back buttons read PADS with a little 2×2 pad icon (top-left pad lit) */
+.back-btn .pads-ico{width:1.05em;height:1.05em;vertical-align:-.12em;margin-right:.35em;}

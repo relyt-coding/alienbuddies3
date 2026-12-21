@@ -251,7 +251,7 @@ function phDress(lv,bot,custom){
       const z=lv.zones.some(z=>s>=z.a-1&&s<z.b+1),pad=lv.pads.some(p=>s>=p.s-.5&&s<=p.next+.5);
       need[i]=Math.max(need[i],top+(z?4:2),pad?4.2:0)+1.05;
       const sec=Math.floor((s-4)/32),wig=Math.sin(s*.43)*.45+Math.sin(s*1.21+1)*.25;
-      tgt[i]=(s<4+24?3.6:sec%2?7.2:4.9)+wig;                  // first section: a narrow tunnel; then caverns and passages take turns
+      tgt[i]=(s<8?8.6:s<4+24?4.2:sec%2?7.2:4.9)+wig;          // v0.2.380: a tall landing hall under the hole you fell through, then a tunnel; then caverns and passages take turns
       if(s>lv.end-6)tgt[i]=4.9;}                               // back to the cave mouth's height for the exit
     const maxF=(a,r)=>{const o=new Float32Array(N);for(let i=0;i<N;i++){let m=0;for(let j=Math.max(0,i-r);j<=Math.min(N-1,i+r);j++)m=Math.max(m,a[j]);o[i]=m;}return o;};
     const avg=(a,r)=>{const o=new Float32Array(N);for(let i=0;i<N;i++){let m=0,n=0;for(let j=Math.max(0,i-r);j<=Math.min(N-1,i+r);j++){m+=a[j];n++;}o[i]=m/n;}return o;};

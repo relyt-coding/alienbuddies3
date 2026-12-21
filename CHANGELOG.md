@@ -2,6 +2,13 @@
 
 Newest first. Maintained by sync-alienbuddies.ps1.
 
+## v0.2.380 - 2026-12-20 12:00
+- Planet Hop: the top bar is gone. Your stardust now sits in the top right as "got / total", and the ✕ stays top left
+- Planet Hop: the hole at the end of level 1 now has jagged rock walls going down, instead of two smooth flaps
+- Planet Hop: small gaps are drawn wider, so they read clearly next to the rocks
+- Planet Hop: the light at the cave exit fades in softly, with no hard lines
+- Planet Hop: cave levels now start in a tall hall under the hole you dove through, with a soft beam of light, dust in the air and glowing crystals
+
 ## v0.2.379 - 2026-12-14 22:35
 - The Bunker's BACK button now says PADS, with a little drum-pad icon, so you know it takes you back to your drum pads. The Fusebox's does too.
 

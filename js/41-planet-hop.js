@@ -24,10 +24,8 @@ function phGemVal(b,L){return b&&b.cleared?(+L===1?1.5:((b.dust||0)>=.999?1:.5))
     <div class="ww-hud">
       <button class="ww-x" id="phQuit" title="Back">✕</button>
       <div class="ww-title" id="phTitle" style="color:#7fe8ff">PLANET HOP</div>
-      <div class="ww-stat"><span id="phPct">0%</span><small>PROGRESS</small></div>
-      <div class="ww-stat"><span id="phDust">0</span><small>STARDUST</small></div>
-      <div class="ww-stat"><span id="phAtt">1</span><small>ATTEMPT</small></div>
-      <div class="ww-prog"><div id="phProg" style="background:linear-gradient(90deg,#7fe8ff,#ff66ff)"></div></div>
+      <div class="ph-dust" title="Stardust"><svg viewBox="0 0 24 24"><path d="M12 1.5l2.6 7.9 7.9 2.6-7.9 2.6L12 22.5l-2.6-7.9L1.5 12l7.9-2.6z"/></svg><span id="phDust">0</span><i>/</i><span id="phDustT">0</span></div>
+      <div class="ph-hidden-stats"><span id="phPct"></span><span id="phAtt"></span><div id="phProg"></div></div>
     </div>
     <div class="ww-arena"><canvas id="phCanvas"></canvas></div>
     <div class="ww-pads ph-pads" id="phPads">
@@ -271,7 +269,7 @@ function phGemVal(b,L){return b&&b.cleared?(+L===1?1.5:((b.dust||0)>=.999?1:.5))
     R.lv.falls=R.lv.falls||R.lv.spikes.filter(sp=>sp.lt!=null).sort((a,b)=>a.lt-b.lt);R.fi=0;while(R.fi<R.lv.falls.length&&R.lv.falls[R.fi].lt<cp+.01)R.fi++;R.landed=new Set();
     phLoopsOff();if(R.lv.P.planet===1&&!MG_LITE)R.wind=sWindStart(R.T0-(fromCp?2:first?4:0)*R.beat);
     R.sched=setInterval(schedule,25);schedule();
-    $('phAtt').textContent=R.attempt;$('phDust').textContent='0';
+    $('phAtt').textContent=R.attempt;$('phDust').textContent='0';$('phDustT').textContent=R.lv.dust.length;
   }
   function schedule(){
     if(!R||R.dead||R.state!=='play')return;
@@ -732,6 +730,47 @@ function phGemVal(b,L){return b&&b.cleared?(+L===1?1.5:((b.dust||0)>=.999?1:.5))
       if(hsh(k,14)<.3){const gl=.5+.5*Math.sin(t*2+k),[gx,gy]=P(ss+.25,CH-.15),gg=g.createRadialGradient(gx,gy,0,gx,gy,UP*.6);gg.addColorStop(0,C.glow+'88');gg.addColorStop(1,C.glow+'00');
         g.globalAlpha=.5+.5*gl;g.fillStyle=gg;g.beginPath();g.arc(gx,gy,UP*.6,0,Math.PI*2);g.fill();g.fillStyle=C.glow;g.beginPath();g.moveTo(gx-3,gy-2);g.lineTo(gx,gy+UP*.28);g.lineTo(gx+3,gy-2);g.fill();g.globalAlpha=1;}}
   }
+  // v0.2.380 (Tyler: level 2 started in a narrow, plain tunnel): a cave level now opens in a tall hall under the hole you
+  //   just dove through - sky and stars up through a jagged gap in the roof, a soft beam of light (an elliptical gradient,
+  //   so it has no edges anywhere), a pool of light on the floor, dust drifting in the beam, and big glowing crystals behind
+  const BEAM={};
+  function beamImg(L){if(BEAM[L])return BEAM[L];
+    const c=document.createElement('canvas'),w=96,h=96;c.width=w;c.height=h;const x2=c.getContext('2d'),d=x2.createImageData(w,h),[r,gg,bb]=L.split(',').map(Number);
+    for(let y=0;y<h;y++){const v=y/(h-1),hw=.22+.78*v,fade=.68*(1-v)+.14;
+      for(let x=0;x<w;x++){const u=Math.abs((x+.5)/w*2-1)/hw,a=u>=1?0:Math.pow(1-u*u,1.6)*fade*Math.min(1,v*12+.35),i=(y*w+x)*4;d.data[i]=r;d.data[i+1]=gg;d.data[i+2]=bb;d.data[i+3]=Math.round(a*255);}}
+    x2.putImageData(d,0,0);return BEAM[L]=c;}
+  function drawLanding(lv,S,CX,CY,ang,s0,s1,t){
+    const HS=.9;if(s0>HS+9||s1<HS-3)return;
+    const pl=lv.P.planet,C=PH_CAVE[pl],pp=PH_PLANETS[pl],L=PH_DAY[pl],CH=phCaveH(lv,HS);
+    // crystals growing up from the floor at the back of the hall (behind the runner)
+    [[3.4,1.5,-.12],[4.05,2.3,.05],[4.6,1.1,.22],[6.2,1.25,-.08],[6.65,.75,.18]].forEach(([ss,hh,tl],k)=>{if(ss<s0-1||ss>s1+1)return;
+      const [x,y,f]=P(ss,-.05),w=UP*(.2+hh*.09),h=UP*hh,gl=.65+.35*Math.sin(t*1.6+k*1.7);g.save();g.translate(x,y);g.rotate(f+tl);
+      const hg=g.createRadialGradient(0,-h*.55,0,0,-h*.55,h*1.1);hg.addColorStop(0,C.glow+'55');hg.addColorStop(1,C.glow+'00');g.globalAlpha=gl;g.fillStyle=hg;g.beginPath();g.arc(0,-h*.55,h*1.1,0,Math.PI*2);g.fill();g.globalAlpha=1;
+      const cg=g.createLinearGradient(-w,0,w,0);cg.addColorStop(0,C.glow);cg.addColorStop(.5,'#ffffff');cg.addColorStop(.55,C.glow);cg.addColorStop(1,C.ceil[0]);
+      g.globalAlpha=.85;g.fillStyle=cg;g.beginPath();g.moveTo(-w,0);g.lineTo(-w*.8,-h*.78);g.lineTo(0,-h);g.lineTo(w*.8,-h*.78);g.lineTo(w,0);g.closePath();g.fill();
+      g.globalAlpha=.35;g.fillStyle='#ffffff';g.beginPath();g.moveTo(-w*.5,0);g.lineTo(-w*.42,-h*.75);g.lineTo(0,-h*.95);g.lineTo(-w*.1,0);g.closePath();g.fill();g.globalAlpha=1;g.restore();});
+    // the gap in the roof: a jagged hole up to the sky
+    const hole=[],N=9;for(let i=0;i<=N;i++){const u=i/N;hole.push(P(HS-1.05+2.1*u,CH-.1-Math.sin(u*Math.PI)*.35+(hsh(i,81)-.5)*.3));}
+    // the shaft walls are broken rock too, opening a little wider as they rise
+    const side=(dir)=>{const o=[];for(let i=1;i<=7;i++){const hh=CH+i*.7;o.push(P(HS+dir*(1.05+i*.12+((i&1)?.18:-.05)+(hsh(i*3+dir,82)-.5)*.12),hh));}return o;};
+    const R0=side(1),L0=side(-1).reverse();
+    const hp=hole.concat(R0,L0).map(q=>[q[0],q[1]]);
+    const [sx0,sy0]=P(HS,CH+3),[sx1,sy1]=P(HS,CH),skg=g.createLinearGradient(sx0,sy0,sx1,sy1);skg.addColorStop(0,pp.sky[0]);skg.addColorStop(1,pp.sky[1]);
+    g.fillStyle=skg;poly(hp);g.fill();
+    g.save();poly(hp);g.clip();g.fillStyle='rgba(255,255,255,.8)';for(let k=0;k<9;k++){const [x,y]=P(HS-.8+hsh(k,83)*1.6,CH+.4+hsh(k,84)*2.4);g.globalAlpha=.4+.6*Math.abs(Math.sin(t*1.3+k));g.beginPath();g.arc(x,y,.8+hsh(k,85)*1.1,0,Math.PI*2);g.fill();}g.globalAlpha=1;
+    const rg=g.createRadialGradient(sx1,sy1,0,sx1,sy1,UP*2.2);rg.addColorStop(0,`rgba(${L},.45)`);rg.addColorStop(1,`rgba(${L},0)`);g.fillStyle=rg;g.fillRect(sx1-UP*3,sy1-UP*4,UP*6,UP*5);g.restore();
+    g.strokeStyle=C.glow+'66';g.lineWidth=1.6;g.beginPath();hole.forEach((q,i)=>i?g.lineTo(q[0],q[1]):g.moveTo(q[0],q[1]));g.stroke();
+    // the beam: one elliptical radial gradient from the hole to the floor, tilted along the planet's radius
+    // (painted once per world into a small canvas pixel by pixel, then stretched: smooth sides, no banding, no edges)
+    {const img=beamImg(L),[bx,by,bf]=P(HS,CH),bw=UP*2.1,len=CH*UP;
+     g.save();g.globalCompositeOperation='lighter';g.translate(bx,by);g.rotate(bf);g.drawImage(img,-bw,0,bw*2,len);g.restore();}
+    // the pool of light on the floor
+    const [fx,fy,ff]=P(HS+.05,0);g.save();g.globalCompositeOperation='lighter';g.translate(fx,fy);g.rotate(ff);g.scale(1,.28);
+    const fp=g.createRadialGradient(0,0,0,0,0,UP*1.5);fp.addColorStop(0,`rgba(${L},.35)`);fp.addColorStop(1,`rgba(${L},0)`);g.fillStyle=fp;g.beginPath();g.arc(0,0,UP*1.5,0,Math.PI*2);g.fill();g.restore();
+    // dust turning slowly in the light
+    for(let k=0;k<14;k++){const u=(t*.04+hsh(k,86))%1,hh=CH*(1-u),sp=(1-hh/CH)*.55+.15,[x,y]=P(HS+(hsh(k,87)-.5)*2*sp+Math.sin(t*.7+k)*.06,hh);
+      g.fillStyle=`rgba(${L},${(.55*Math.sin(u*Math.PI)).toFixed(3)})`;g.beginPath();g.arc(x,y,.9+hsh(k,88)*1.3,0,Math.PI*2);g.fill();}
+  }
   // an icicle: hangs from the roof, shakes, snaps off a quarter-beat before it lands, then sticks in the ground as an ice shard
   function drawIcicle(lv,sp,S,t){
     const CH=phCaveH(lv,sp.s),len=Math.min(1.5,CH*.32),dropT=.25,k=(S.s-(sp.lt-dropT))/dropT;
@@ -753,26 +792,38 @@ function phGemVal(b,L){return b&&b.cleared?(+L===1?1.5:((b.dust||0)>=.999?1:.5))
     const e=lv.end,f=lv.P.finish,pl=lv.P.planet,C=PH_CAVE[pl];
     if(e>s1+4||e<s0-6)return;
     if(f==='dive'){
-      // a bottomless crater: shaded walls and low rounded rims, then nothing but dark
-      const a=e+.75,b=e+3.05,m=(a+b)/2,T=PH_THEME[pl],D=9.0,N=24,sL=[],sR=[],dd=[];   // v0.2.356: bottomless - 9 deep, runs off the bottom of the screen and fades to black (no lit floor)
-      for(let i=0;i<=N;i++){const u=i/N,fl=Math.pow(u,1.3)*.34;dd.push(u*D);sL.push(a-fl);sR.push(b+fl);}   // the walls open OUT with depth</
+      // a bottomless crater. v0.2.380 (Tyler): the walls are jagged rock all the way down (broken ledges and chunks), with
+      //   craggy lips like the chasms - the old smooth wall bands and rounded rims read as two flap doors
+      const a=e+.75,b=e+3.05,m=(a+b)/2,T=PH_THEME[pl],D=9.0,N=24,sL=[],sR=[],dd=[];
+      const jag=(i,side)=>i===0?0:((i&1)?.16:-.02)*(.6+hsh(i*7+side,71))+(hsh(i*3+side,72)-.5)*.1;   // ledges stick out on every other step
+      for(let i=0;i<=N;i++){const u=i/N,fl=Math.pow(u,1.3)*.34;dd.push(u*D);sL.push(a-fl+jag(i,1));sR.push(b+fl-jag(i,2));}
       const top=[];for(let i=1;i<24;i++){const q=P(b-(b-a)*i/24,.02);top.push([q[0],q[1]]);}
       const wallL=sL.map((x,i)=>P(x,-dd[i])),wallR=sR.map((x,i)=>P(x,-dd[i]));
       const out=wallL.concat([...wallR].reverse()).map(q=>[q[0],q[1]]).concat(top);
-      const wg=g.createRadialGradient(CX,CY,Math.max(1,RP-D*UP),CX,CY,RP);wg.addColorStop(0,'#000');wg.addColorStop(.8,'#000');wg.addColorStop(.9,pl===2?'#1a0906':'#0b0b16');wg.addColorStop(.97,T.deep);wg.addColorStop(1,T.crust);   // v0.2.287: a lit rim, so a crater read as a hole instead of a black slab
+      const wg=g.createRadialGradient(CX,CY,Math.max(1,RP-D*UP),CX,CY,RP);wg.addColorStop(0,'#000');wg.addColorStop(.8,'#000');wg.addColorStop(.9,pl===2?'#1a0906':'#0b0b16');wg.addColorStop(.97,T.deep);wg.addColorStop(1,T.deep);
       g.fillStyle=wg;poly(out);g.fill();
       g.save();poly(out);g.clip();
-      // shaded wall faces down both sides
-      [wallL.slice(0,8),wallR.slice(0,8)].forEach(pts=>{for(let k=0;k<3;k++){g.beginPath();pts.forEach((q,i)=>i?g.lineTo(q[0],q[1]):g.moveTo(q[0],q[1]));g.lineWidth=BP*(.26-k*.08);g.strokeStyle=k===2?'rgba(255,255,255,.14)':k?T.crust:T.body;g.globalAlpha=k?.5:.75;g.stroke();}g.globalAlpha=1;});
-      // a few faint rock layers following the bowl
-      g.lineWidth=1.5;g.strokeStyle=T.strata;[.5,1.1,1.7].forEach(d=>{const i0=Math.round(d/D*N),[x0,y0]=P(sL[i0],-d),[x1,y1]=P(m,-d-.12),[x2,y2]=P(sR[i0],-d);g.beginPath();g.moveTo(x0,y0);g.quadraticCurveTo(x1,y1,x2,y2);g.stroke();});
+      // rock faces down both walls: each ledge is its own faceted slab, lit on top, dark underneath
+      [[sL,1,1],[sR,-1,2]].forEach(([sx,dir,sd])=>{for(let i=0;i<10;i++){const d0=dd[i],d1=dd[i+1],x0=sx[i],x1=sx[i+1];
+          const w0=.2+hsh(i*5+sd,73)*.16,w1=.12+hsh(i*5+sd,74)*.12;
+          const q=[P(x0-dir*.05,-d0+.02),P(x0+dir*w0,-d0-.04),P(x0+dir*w0*.7,-d0-(d1-d0)*.55),P(x1+dir*w1,-d1+.02),P(x1-dir*.05,-d1)];
+          const sg2=g.createLinearGradient(q[1][0],q[1][1],q[3][0],q[3][1]);sg2.addColorStop(0,i<2?T.crust:T.body);sg2.addColorStop(.5,T.body);sg2.addColorStop(1,T.deep);
+          g.fillStyle=sg2;poly(q.map(v=>[v[0],v[1]]));g.fill();
+          g.strokeStyle='rgba(255,255,255,'+(i<3?.22:.1)+')';g.lineWidth=1.2;g.beginPath();g.moveTo(q[0][0],q[0][1]);g.lineTo(q[1][0],q[1][1]);g.stroke();   // lit ledge top
+          g.strokeStyle='rgba(0,0,0,.35)';g.lineWidth=1;g.beginPath();g.moveTo(q[2][0],q[2][1]);g.lineTo(q[3][0],q[3][1]);g.stroke();}});
       // the dark swallowing the walls: nothing to see down there
-      const [wx,wy]=P(m,-1.2),[bx,by]=P(m,-3.2),dk=g.createLinearGradient(wx,wy,bx,by);dk.addColorStop(0,'rgba(0,0,0,0)');dk.addColorStop(1,'#000');g.fillStyle=dk;poly(out);g.fill();
+      const [wx,wy]=P(m,-.9),[bx,by]=P(m,-3.4),dk=g.createLinearGradient(wx,wy,bx,by);dk.addColorStop(0,'rgba(0,0,0,0)');dk.addColorStop(1,'#000');g.fillStyle=dk;poly(out);g.fill();
       g.restore();
-      // low, smooth rims curling over the edge
-      [[a-.5,a+.06],[b-.06,b+.5]].forEach(([u,v])=>{const pts=[];for(let i=0;i<=16;i++){const ss=u+(v-u)*i/16;pts.push(P(ss,Math.pow(Math.sin(i/16*Math.PI),1.3)*.28));}pts.push(P(v,-.12),P(u,-.12));
-        const rg=g.createLinearGradient(0,pts[8][1],0,pts[8][1]+UP*.45);rg.addColorStop(0,T.top);rg.addColorStop(.4,T.crust);rg.addColorStop(1,T.body);g.fillStyle=rg;poly(pts.map(q=>[q[0],q[1]]));g.fill();
-        g.strokeStyle=T.top;g.globalAlpha=.8;g.lineWidth=1.8;g.beginPath();pts.slice(0,17).forEach((q,i)=>i?g.lineTo(q[0],q[1]):g.moveTo(q[0],q[1]));g.stroke();g.globalAlpha=1;});
+      // craggy lips on both edges, with a loose rock or two (same as the chasms)
+      [[a,-1],[b,1]].forEach(([e0,dir])=>{const [x,y,f]=P(e0,0);g.save();g.translate(x,y);g.rotate(f);const rw=BP*.2,rh=UP*.2,sd=e0*17.3+dir*5;
+        const lip=[[-dir*rw*1.6,0]];for(let i=1;i<=7;i++){const u=i/7;lip.push([-dir*rw*1.6+dir*rw*1.85*u,-rh*(.12+hsh(sd+i,41)*.42)*Math.sin(u*Math.PI*.9+.15)]);}
+        lip.push([dir*rw*.3,rh*.7],[dir*rw*.02,rh*1.6],[-dir*rw*.3,rh*2.3],[-dir*rw*1.6,rh*1.3]);
+        const lg2=g.createLinearGradient(0,-rh,0,rh*2);lg2.addColorStop(0,T.top);lg2.addColorStop(.4,T.crust);lg2.addColorStop(1,T.body);g.fillStyle=lg2;
+        g.beginPath();lip.forEach(([X,Y],i)=>i?g.lineTo(X,Y):g.moveTo(X,Y));g.closePath();g.fill();
+        g.strokeStyle=pl===1?'rgba(240,252,255,.9)':pl===2?'rgba(255,130,50,.6)':'rgba(255,255,255,.38)';g.lineWidth=1.4;g.beginPath();lip.slice(0,8).forEach(([X,Y],i)=>i?g.lineTo(X,Y):g.moveTo(X,Y));g.stroke();
+        g.strokeStyle='rgba(0,0,0,.3)';g.lineWidth=1;g.beginPath();g.moveTo(dir*rw*.25,rh*.5);g.lineTo(-dir*rw*.15,rh*1.5);g.stroke();
+        drawRock(-dir*rw*(1.9+hsh(sd,42)*.5),rh*.05,rw*(.32+hsh(sd,43)*.2),rh*(.55+hsh(sd,44)*.35),sd,[T.top,T.crust,T.body],0);
+        g.restore();});
       // bobbing arrows: dive in here
       const bob=Math.sin(t*4)*.12;g.strokeStyle=C.glow;g.lineWidth=3;g.lineCap='round';g.lineJoin='round';
       for(let k=0;k<2;k++){const hh=1.25+bob-k*.32,[l1x,l1y]=P(m-.22,hh+.16),[cx2,cy2]=P(m,hh),[r1x,r1y]=P(m+.22,hh+.16);g.globalAlpha=.85-k*.3;g.beginPath();g.moveTo(l1x,l1y);g.lineTo(cx2,cy2);g.lineTo(r1x,r1y);g.stroke();}
@@ -781,21 +832,18 @@ function phGemVal(b,L){return b&&b.cleared?(+L===1?1.5:((b.dust||0)>=.999?1:.5))
       // the world outside the cave mouth: sky, a sun low on the horizon, and lit hills
       const pp=PH_PLANETS[pl],T=PH_THEME[pl],A0=ang(e+1),A1=ang(s1+8);if(A1>A0){
         const sgx=P(e+1,0)[0];
-        const sg=g.createLinearGradient(sgx-2,0,sgx+UP*2.4,0);
-        sg.addColorStop(0,'rgba(10,14,24,0)');sg.addColorStop(.3,`rgba(${PH_DAY[pl]},.35)`);sg.addColorStop(.62,pp.glow);sg.addColorStop(1,pp.sky[1]);
+        const sg=g.createLinearGradient(sgx+UP*.15,0,sgx+UP*5,0);
+        sg.addColorStop(0,'rgba(10,14,24,0)');sg.addColorStop(.3,`rgba(${PH_DAY[pl]},.22)`);sg.addColorStop(.62,pp.glow+'66');sg.addColorStop(1,pp.sky[1]);   // v0.2.380: no bright band
         g.fillStyle=sg;g.beginPath();g.arc(CX,CY,RP-2,A0,A1);g.arc(CX,CY,RP+40*UP,A1,A0,true);g.closePath();g.fill();
         g.save();g.beginPath();g.arc(CX,CY,RP-2,A0,A1);g.arc(CX,CY,RP+40*UP,A1,A0,true);g.closePath();g.clip();
         const [sx,sy]=P(e+2.6,3.2),sr=UP*.7,sun=g.createRadialGradient(sx,sy,0,sx,sy,sr*3.2);sun.addColorStop(0,'#ffffff');sun.addColorStop(.28,'rgba(255,248,220,.95)');sun.addColorStop(.32,'rgba(255,236,190,.45)');sun.addColorStop(1,'rgba(255,236,190,0)');
         g.fillStyle=sun;g.beginPath();g.arc(sx,sy,sr*3.2,0,Math.PI*2);g.fill();
         [[.55,1.1,'ridge',.55],[.2,.7,'near',.8]].forEach(([base,amp,_,al],j)=>{g.beginPath();for(let i=0;i<=30;i++){const ss=e+1+i*.4,hh=base+amp*(.5+.5*Math.sin(ss*(.9+j*.7)+j*2))*(.6+.4*Math.sin(ss*2.3+j));const [x,y]=P(ss,hh);i?g.lineTo(x,y):g.moveTo(x,y);}
-          for(let i=30;i>=0;i--){const [x,y]=P(e+1+i*.4,-.2);g.lineTo(x,y);}g.closePath();g.globalAlpha=al;g.fillStyle=j?T.ridge[0]:pp.glow+'66';g.fill();g.globalAlpha=1;});
+          for(let i=30;i>=0;i--){const [x,y]=P(e+1+i*.4,-.2);g.lineTo(x,y);}g.closePath();g.globalAlpha=al;{const hc=j?T.ridge[0]:pp.glow,hg=g.createLinearGradient(sgx+UP*.15,0,sgx+UP*2.6,0);hg.addColorStop(0,hc+'00');hg.addColorStop(1,hc+(j?'ff':'66'));g.fillStyle=hg;}g.fill();g.globalAlpha=1;});   // v0.2.380: hills fade in at the mouth (their cut-off edge was a hard line)
         g.restore();}
       // v0.2.275: feather the day into the cave at the mouth edge — the sky's arc started at full brightness there, which
       //   drew a hard bright line where the opening is
-      {const ex0=P(e+1,0)[0];
-       const fg3=g.createLinearGradient(ex0-2,0,ex0+UP*1.9,0);
-       fg3.addColorStop(0,'rgba(6,10,20,.9)');fg3.addColorStop(.35,'rgba(6,10,20,.55)');fg3.addColorStop(1,'rgba(6,10,20,0)');
-       g.fillStyle=fg3;g.fillRect(ex0-2,0,UP*1.9,GY);}
+      // v0.2.380 (Tyler): that dark feather started with a hard left edge of its own; the sky gradient now starts clear instead
       const [mx,my]=P(e+1.2,2.2),lg=g.createRadialGradient(mx,my,0,mx,my,UP*4.5);lg.addColorStop(0,'rgba(255,250,225,.75)');lg.addColorStop(1,'rgba(255,250,225,0)');g.fillStyle=lg;g.beginPath();g.arc(mx,my,UP*4.5,0,Math.PI*2);g.fill();
     }else{
       const nxt=pl===0?'#7fe8ff':pl===1?'#ff7a33':'#ffd166',[px,py,pf]=P(e+1.6,1.4),rr=UP*1.25;g.save();g.translate(px,py);g.rotate(pf);
@@ -812,7 +860,7 @@ function phGemVal(b,L){return b&&b.cleared?(+L===1?1.5:((b.dust||0)>=.999?1:.5))
     const [fx,fy]=P(m+1.5,0),fg=g.createRadialGradient(fx,fy,0,fx,fy,BP*4);fg.addColorStop(0,`rgba(${L},.55)`);fg.addColorStop(1,`rgba(${L},0)`);
     g.fillStyle=fg;g.beginPath();g.arc(CX,CY,RP+2,ang(m-3),ang(s1+3));g.arc(CX,CY,RP-.8*UP,ang(s1+3),ang(m-3),true);g.closePath();g.fill();
     // god rays slanting in from the opening
-    const [ox,oy]=P(m+.7,CH*.8);g.save();g.beginPath();g.arc(CX,CY,RP,ang(s0-3),ang(m+.15));g.arc(CX,CY,RP+CH*UP,ang(m+.15),ang(s0-3),true);g.closePath();g.clip();g.globalCompositeOperation='lighter';
+    const [ox,oy]=P(m+.7,CH*.8);g.save();g.beginPath();g.arc(CX,CY,RP,ang(s0-3),ang(s1+3));g.arc(CX,CY,RP+40*UP,ang(s1+3),ang(s0-3),true);g.closePath();g.clip();g.globalCompositeOperation='lighter';   // v0.2.380: the wash is no longer cut off at the mouth (that cut was a hard line of light)
     // v0.2.275: the light is a soft wash now. The old four hard-edged wedges read as a bright slab with straight sides.
     const wash=g.createRadialGradient(ox,oy,UP*.15,ox,oy,CH*UP*1.7);
     wash.addColorStop(0,`rgba(${L},.46)`);wash.addColorStop(.3,`rgba(${L},.22)`);wash.addColorStop(.65,`rgba(${L},.07)`);wash.addColorStop(1,`rgba(${L},0)`);
@@ -989,7 +1037,8 @@ function phGemVal(b,L){return b&&b.cleared?(+L===1?1.5:((b.dust||0)>=.999?1:.5))
     const T=PH_THEME[lv.P.planet],pl=lv.P.planet,D=Math.max(2.6,(H-GY)/UP+.8),N=14,L=[],Rr=[],sl=[],sr=[];
     // v0.2.271: a chasm, not a slot. The mouth is a touch wider than the fall zone (it is painted over the ground, so this
     // is only how it looks) and the walls open OUT with depth instead of pinching shut.
-    const V=.06,open=Math.min(.7,(p.b-p.a)*1.1);
+    // v0.2.380 (Tyler): narrow gaps looked like slits next to the rocks - their mouth is drawn wider (up to ~.1 beat more each side)
+    const V=.06+Math.max(0,(.9-(p.b-p.a))*.2),open=Math.min(.7,Math.max(.4,(p.b-p.a)*1.1));
     const A=p.a-V,B=p.b+V;
     for(let i=0;i<=N;i++){const u=i/N,d=u*D,f=open*Math.pow(u,1.2);
       sl.push(A-f+(hsh(p.a*13+i,4)-.5)*.025);sr.push(B+f+(hsh(p.b*13+i,5)-.5)*.025);L.push(P(sl[i],-d));Rr.push(P(sr[i],-d));}
@@ -1019,14 +1068,14 @@ function phGemVal(b,L){return b&&b.cleared?(+L===1?1.5:((b.dust||0)>=.999?1:.5))
     // rounded lips on both edges so the ground curls over into the pit
     [[p.a-V,-1],[p.b+V,1]].forEach(([e0,dir])=>{const [x,y,f]=P(e0,0);g.save();g.translate(x,y);g.rotate(f);const rw=BP*.16,rh=UP*.17;
       // v0.2.370 (Tyler): broken, craggy edges instead of a round bead: a jagged lip with a chunk or two of rock on it
-      const sd=e0*17.3+dir;
-      const lip=[[-dir*rw*1.25,0]];for(let i=1;i<=6;i++){const u=i/6;lip.push([-dir*rw*1.25+dir*rw*1.5*u,-rh*(.12+hsh(sd+i,41)*.38)*Math.sin(u*Math.PI*.9+.15)]);}
-      lip.push([dir*rw*.35,rh*.6],[dir*rw*.05,rh*1.5],[-dir*rw*.2,rh*2.2],[-dir*rw*1.25,rh*1.2]);
+      const sd=e0*17.3+dir,ov=Math.max(.5,Math.min(1.25,(p.b-p.a)*1.1));   // how far the lip leans over the hole (less on narrow gaps)
+      const lip=[[-dir*rw*ov,0]];for(let i=1;i<=6;i++){const u=i/6;lip.push([-dir*rw*ov+dir*rw*(ov+.25)*u,-rh*(.12+hsh(sd+i,41)*.38)*Math.sin(u*Math.PI*.9+.15)]);}
+      lip.push([dir*rw*.35,rh*.6],[dir*rw*.05,rh*1.5],[-dir*rw*.2,rh*2.2],[-dir*rw*ov,rh*1.2]);
       const lg2=g.createLinearGradient(0,-rh,0,rh*2);lg2.addColorStop(0,T.top);lg2.addColorStop(.4,T.crust);lg2.addColorStop(1,T.body);g.fillStyle=lg2;
       g.beginPath();lip.forEach(([X,Y],i)=>i?g.lineTo(X,Y):g.moveTo(X,Y));g.closePath();g.fill();
       g.strokeStyle=pl===1?'rgba(240,252,255,.9)':pl===2?'rgba(255,130,50,.6)':'rgba(255,255,255,.38)';g.lineWidth=1.4;g.beginPath();lip.slice(0,7).forEach(([X,Y],i)=>i?g.lineTo(X,Y):g.moveTo(X,Y));g.stroke();
       g.strokeStyle='rgba(0,0,0,.3)';g.lineWidth=1;g.beginPath();g.moveTo(dir*rw*.3,rh*.4);g.lineTo(-dir*rw*.1,rh*1.3);g.stroke();
-      if(pl===0){const C=['#d4d2de','#8a8898','#3a3946'];drawRock(-dir*rw*(1.6+hsh(sd,42)*.5),rh*.05,rw*(.3+hsh(sd,43)*.2),rh*(.45+hsh(sd,44)*.35),sd,C,0);}
+      if(pl===0){const C=['#d4d2de','#8a8898','#3a3946'];drawRock(dir*rw*(.7+hsh(sd,42)*.5),rh*.05,rw*(.3+hsh(sd,43)*.2),rh*(.45+hsh(sd,44)*.35),sd,C,0);}
       g.restore();
       if(pl===1)for(let k=0;k<3;k++){const ss=e0-dir*(.03+k*.06),len=.18+hsh(e0+k,2)*.22,[x1,y1]=P(ss-.022,-.12),[x2,y2]=P(ss+.022,-.12),[x3,y3]=P(ss,-.12-len);
         g.fillStyle='rgba(225,248,255,.9)';g.beginPath();g.moveTo(x1,y1);g.quadraticCurveTo(x3,y3,x2,y2);g.fill();}});
@@ -1808,6 +1857,7 @@ function phGemVal(b,L){return b&&b.cleared?(+L===1?1.5:((b.dust||0)>=.999?1:.5))
     if(lv.P.finish==='dive'||lv.P.finish==='portal')drawFinish(lv,S,CX,CY,ang,s0,s1,t);
     if(lv.P.cave)drawCeiling(lv,S,CX,CY,ang,s0,s1,t,lv.P.finish==='exit'?lv.end+1:Infinity);
     if(lv.P.cave&&lv.P.finish==='exit')drawExitFront(lv,S,CX,CY,ang,s0,s1,t);
+    if(lv.P.cave&&!R.custom)drawLanding(lv,S,CX,CY,ang,s0,s1,t);
     // ── pits: real chasms ──
     lv.pits.forEach(p=>{if(p.b<s0-.2||p.a>s1+.2)return;drawPit(lv,p,t,CX,CY,ang);});
     // ── blocks + floating platforms ──

@@ -1,8 +1,8 @@
 # Alien Buddies: notes for building
 
 <!-- ship:auto:start -->
-- Version: 0.2.379 · shipped 2026-12-14
-- Last change: The Bunker's BACK button now says PADS, with a little drum-pad icon, so…
+- Version: 0.2.380 · shipped 2026-12-20
+- Last change: Planet Hop: the top bar is gone. Your stardust now sits in the top…
 <!-- ship:auto:end -->
 
 **In flight / next:** the Vault is EMPTY on purpose — Tyler is writing the entries and their recall questions himself in the
@@ -385,6 +385,11 @@ Open the Netlify usage page (build minutes / credits), then retrigger with an em
   `#bkZoomBar` (− % + FIT) sits above `.bunker-grid-wrap`; ctrl+wheel zooms at the pointer, mouse drag pans when zoomed; `bunkerZoomTo(z,cx,cy)`.
 - v0.2.379: #closeBunkerBtn / #closeStoreBtn read PADS with an inline 2×2 `.pads-ico` SVG (index.html; css end). The Vault's BACK → still goes to the
   Bunker, so it keeps its word; minigame / Cockpit BACKs go back to where they came from.
+- v0.2.380: Planet Hop HUD = ✕ + `.ph-dust` (`#phDust` / `#phDustT` = got / lv.dust.length) floating over the canvas; title, PROGRESS,
+  ATTEMPT and the progress line are hidden (`.ph-hidden-stats` keeps the ids alive). js/41: the dive crater has jagged ledge walls + craggy lips (no
+  smooth wall bands / rounded rims); drawPit widens narrow mouths (V grows under .9 beat, lip overhang `ov` shrinks); exit light: sky / hills
+  gradients start clear just past the mouth and the wash is not clipped at it. `drawLanding` (cave levels, not custom): roof hole + beam from
+  `beamImg(L)` (per-pixel canvas, stretched, so no banding or edges) + floor pool + dust + crystals; js/40 caveH starts at 8.6 for s<8, tunnel 4.2.
 - Skill-tree descriptions: `gemsOnly` (js/20) strips any written "×N Alien Gems" and appends the node's REAL `gemMult`, so never hand-write gem amounts.
 
 ## Testing without a phone

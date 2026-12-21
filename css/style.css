@@ -3418,3 +3418,17 @@ body.seq-tall .pad-name{font-size:.72rem;}
 }
 /* v0.2.379: the Bunker / Fusebox back buttons read PADS with a little 2×2 pad icon (top-left pad lit) */
 .back-btn .pads-ico{width:1.05em;height:1.05em;vertical-align:-.12em;margin-right:.35em;}
+
+/* v0.2.380 (Tyler): Planet Hop has no top bar now - just the close button top-left and STARDUST got / total top-right,
+   floating over the game (the level title, PROGRESS, ATTEMPT and the thin progress line are gone) */
+#phOverlay>.ww-hud{position:absolute;top:0;left:0;right:0;z-index:5;background:none;border:0;justify-content:space-between;
+  padding:calc(.45rem + env(safe-area-inset-top,0px)) .6rem .4rem;pointer-events:none;}
+#phOverlay>.ww-hud>*{pointer-events:auto;}
+#phOverlay>.ww-hud .ww-title,#phOverlay .ph-hidden-stats{display:none;}
+#phOverlay .ph-dust{display:flex;align-items:center;gap:.3rem;padding:.28rem .7rem .22rem .55rem;border-radius:999px;background:rgba(6,8,18,.55);
+  border:1px solid rgba(255,214,102,.35);font-size:1.35rem;letter-spacing:.06em;line-height:1;color:#fff;}
+#phOverlay .ph-dust svg{width:1.05rem;height:1.05rem;fill:#ffd166;filter:drop-shadow(0 0 4px rgba(255,209,102,.7));margin-top:-.1rem;}
+#phOverlay .ph-dust i{font-style:normal;color:#9aa0b8;font-size:1.05rem;}
+#phOverlay .ph-dust #phDustT{color:#9aa0b8;}
+body.desktop-mode #phOverlay .ph-dust{font-size:1.7rem;padding:.35rem .9rem .3rem .7rem;}
+body.desktop-mode #phOverlay .ph-dust svg{width:1.3rem;height:1.3rem;}

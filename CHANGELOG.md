@@ -2,6 +2,9 @@
 
 Newest first. Maintained by sync-alienbuddies.ps1.
 
+## v0.2.381 - 2026-12-21 09:55
+- Planet Hop: the cave's opening hall is closed in again: no hole in the roof and no beam of light, just the tall hall and its glowing crystals
+
 ## v0.2.380 - 2026-12-20 12:00
 - Planet Hop: the top bar is gone. Your stardust now sits in the top right as "got / total", and the ✕ stays top left
 - Planet Hop: the hole at the end of level 1 now has jagged rock walls going down, instead of two smooth flaps

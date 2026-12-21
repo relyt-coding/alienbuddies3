@@ -730,18 +730,11 @@ function phGemVal(b,L){return b&&b.cleared?(+L===1?1.5:((b.dust||0)>=.999?1:.5))
       if(hsh(k,14)<.3){const gl=.5+.5*Math.sin(t*2+k),[gx,gy]=P(ss+.25,CH-.15),gg=g.createRadialGradient(gx,gy,0,gx,gy,UP*.6);gg.addColorStop(0,C.glow+'88');gg.addColorStop(1,C.glow+'00');
         g.globalAlpha=.5+.5*gl;g.fillStyle=gg;g.beginPath();g.arc(gx,gy,UP*.6,0,Math.PI*2);g.fill();g.fillStyle=C.glow;g.beginPath();g.moveTo(gx-3,gy-2);g.lineTo(gx,gy+UP*.28);g.lineTo(gx+3,gy-2);g.fill();g.globalAlpha=1;}}
   }
-  // v0.2.380 (Tyler: level 2 started in a narrow, plain tunnel): a cave level now opens in a tall hall under the hole you
-  //   just dove through - sky and stars up through a jagged gap in the roof, a soft beam of light (an elliptical gradient,
-  //   so it has no edges anywhere), a pool of light on the floor, dust drifting in the beam, and big glowing crystals behind
-  const BEAM={};
-  function beamImg(L){if(BEAM[L])return BEAM[L];
-    const c=document.createElement('canvas'),w=96,h=96;c.width=w;c.height=h;const x2=c.getContext('2d'),d=x2.createImageData(w,h),[r,gg,bb]=L.split(',').map(Number);
-    for(let y=0;y<h;y++){const v=y/(h-1),hw=.22+.78*v,fade=.68*(1-v)+.14;
-      for(let x=0;x<w;x++){const u=Math.abs((x+.5)/w*2-1)/hw,a=u>=1?0:Math.pow(1-u*u,1.6)*fade*Math.min(1,v*12+.35),i=(y*w+x)*4;d.data[i]=r;d.data[i+1]=gg;d.data[i+2]=bb;d.data[i+3]=Math.round(a*255);}}
-    x2.putImageData(d,0,0);return BEAM[L]=c;}
+  // v0.2.380 (Tyler: level 2 started in a narrow, plain tunnel): a cave level opens in a tall hall with big glowing crystals
+  //   at the back. v0.2.381: the roof stays closed (no hole, beam or dust - Tyler: "just keep it enclosed")
   function drawLanding(lv,S,CX,CY,ang,s0,s1,t){
     const HS=.9;if(s0>HS+9||s1<HS-3)return;
-    const pl=lv.P.planet,C=PH_CAVE[pl],pp=PH_PLANETS[pl],L=PH_DAY[pl],CH=phCaveH(lv,HS);
+    const pl=lv.P.planet,C=PH_CAVE[pl];
     // crystals growing up from the floor at the back of the hall (behind the runner)
     [[3.4,1.5,-.12],[4.05,2.3,.05],[4.6,1.1,.22],[6.2,1.25,-.08],[6.65,.75,.18]].forEach(([ss,hh,tl],k)=>{if(ss<s0-1||ss>s1+1)return;
       const [x,y,f]=P(ss,-.05),w=UP*(.2+hh*.09),h=UP*hh,gl=.65+.35*Math.sin(t*1.6+k*1.7);g.save();g.translate(x,y);g.rotate(f+tl);
@@ -749,27 +742,6 @@ function phGemVal(b,L){return b&&b.cleared?(+L===1?1.5:((b.dust||0)>=.999?1:.5))
       const cg=g.createLinearGradient(-w,0,w,0);cg.addColorStop(0,C.glow);cg.addColorStop(.5,'#ffffff');cg.addColorStop(.55,C.glow);cg.addColorStop(1,C.ceil[0]);
       g.globalAlpha=.85;g.fillStyle=cg;g.beginPath();g.moveTo(-w,0);g.lineTo(-w*.8,-h*.78);g.lineTo(0,-h);g.lineTo(w*.8,-h*.78);g.lineTo(w,0);g.closePath();g.fill();
       g.globalAlpha=.35;g.fillStyle='#ffffff';g.beginPath();g.moveTo(-w*.5,0);g.lineTo(-w*.42,-h*.75);g.lineTo(0,-h*.95);g.lineTo(-w*.1,0);g.closePath();g.fill();g.globalAlpha=1;g.restore();});
-    // the gap in the roof: a jagged hole up to the sky
-    const hole=[],N=9;for(let i=0;i<=N;i++){const u=i/N;hole.push(P(HS-1.05+2.1*u,CH-.1-Math.sin(u*Math.PI)*.35+(hsh(i,81)-.5)*.3));}
-    // the shaft walls are broken rock too, opening a little wider as they rise
-    const side=(dir)=>{const o=[];for(let i=1;i<=7;i++){const hh=CH+i*.7;o.push(P(HS+dir*(1.05+i*.12+((i&1)?.18:-.05)+(hsh(i*3+dir,82)-.5)*.12),hh));}return o;};
-    const R0=side(1),L0=side(-1).reverse();
-    const hp=hole.concat(R0,L0).map(q=>[q[0],q[1]]);
-    const [sx0,sy0]=P(HS,CH+3),[sx1,sy1]=P(HS,CH),skg=g.createLinearGradient(sx0,sy0,sx1,sy1);skg.addColorStop(0,pp.sky[0]);skg.addColorStop(1,pp.sky[1]);
-    g.fillStyle=skg;poly(hp);g.fill();
-    g.save();poly(hp);g.clip();g.fillStyle='rgba(255,255,255,.8)';for(let k=0;k<9;k++){const [x,y]=P(HS-.8+hsh(k,83)*1.6,CH+.4+hsh(k,84)*2.4);g.globalAlpha=.4+.6*Math.abs(Math.sin(t*1.3+k));g.beginPath();g.arc(x,y,.8+hsh(k,85)*1.1,0,Math.PI*2);g.fill();}g.globalAlpha=1;
-    const rg=g.createRadialGradient(sx1,sy1,0,sx1,sy1,UP*2.2);rg.addColorStop(0,`rgba(${L},.45)`);rg.addColorStop(1,`rgba(${L},0)`);g.fillStyle=rg;g.fillRect(sx1-UP*3,sy1-UP*4,UP*6,UP*5);g.restore();
-    g.strokeStyle=C.glow+'66';g.lineWidth=1.6;g.beginPath();hole.forEach((q,i)=>i?g.lineTo(q[0],q[1]):g.moveTo(q[0],q[1]));g.stroke();
-    // the beam: one elliptical radial gradient from the hole to the floor, tilted along the planet's radius
-    // (painted once per world into a small canvas pixel by pixel, then stretched: smooth sides, no banding, no edges)
-    {const img=beamImg(L),[bx,by,bf]=P(HS,CH),bw=UP*2.1,len=CH*UP;
-     g.save();g.globalCompositeOperation='lighter';g.translate(bx,by);g.rotate(bf);g.drawImage(img,-bw,0,bw*2,len);g.restore();}
-    // the pool of light on the floor
-    const [fx,fy,ff]=P(HS+.05,0);g.save();g.globalCompositeOperation='lighter';g.translate(fx,fy);g.rotate(ff);g.scale(1,.28);
-    const fp=g.createRadialGradient(0,0,0,0,0,UP*1.5);fp.addColorStop(0,`rgba(${L},.35)`);fp.addColorStop(1,`rgba(${L},0)`);g.fillStyle=fp;g.beginPath();g.arc(0,0,UP*1.5,0,Math.PI*2);g.fill();g.restore();
-    // dust turning slowly in the light
-    for(let k=0;k<14;k++){const u=(t*.04+hsh(k,86))%1,hh=CH*(1-u),sp=(1-hh/CH)*.55+.15,[x,y]=P(HS+(hsh(k,87)-.5)*2*sp+Math.sin(t*.7+k)*.06,hh);
-      g.fillStyle=`rgba(${L},${(.55*Math.sin(u*Math.PI)).toFixed(3)})`;g.beginPath();g.arc(x,y,.9+hsh(k,88)*1.3,0,Math.PI*2);g.fill();}
   }
   // an icicle: hangs from the roof, shakes, snaps off a quarter-beat before it lands, then sticks in the ground as an ice shard
   function drawIcicle(lv,sp,S,t){

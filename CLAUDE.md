@@ -1,8 +1,8 @@
 # Alien Buddies: notes for building
 
 <!-- ship:auto:start -->
-- Version: 0.2.380 · shipped 2026-12-20
-- Last change: Planet Hop: the top bar is gone. Your stardust now sits in the top…
+- Version: 0.2.381 · shipped 2026-12-21
+- Last change: Planet Hop: the cave's opening hall is closed in again: no hole in the…
 <!-- ship:auto:end -->
 
 **In flight / next:** the Vault is EMPTY on purpose — Tyler is writing the entries and their recall questions himself in the
@@ -390,6 +390,7 @@ Open the Netlify usage page (build minutes / credits), then retrigger with an em
   smooth wall bands / rounded rims); drawPit widens narrow mouths (V grows under .9 beat, lip overhang `ov` shrinks); exit light: sky / hills
   gradients start clear just past the mouth and the wash is not clipped at it. `drawLanding` (cave levels, not custom): roof hole + beam from
   `beamImg(L)` (per-pixel canvas, stretched, so no banding or edges) + floor pool + dust + crystals; js/40 caveH starts at 8.6 for s<8, tunnel 4.2.
+- v0.2.381: `drawLanding` (js/41) only draws the back crystals now: the roof hole, beam (`beamImg`), floor pool and dust are removed (Tyler: keep the hall enclosed).
 - Skill-tree descriptions: `gemsOnly` (js/20) strips any written "×N Alien Gems" and appends the node's REAL `gemMult`, so never hand-write gem amounts.
 
 ## Testing without a phone

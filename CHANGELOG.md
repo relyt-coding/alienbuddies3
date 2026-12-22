@@ -2,6 +2,17 @@
 
 Newest first. Maintained by sync-alienbuddies.ps1.
 
+## v0.2.382 - 2026-12-21 20:12
+- Restoring a save code works now. Before, the game saved your old file back over the restored one
+- My Account: tapping the words SAVE CODE, RESTORE A SAVE and THE VAULT works, not just the space beside them
+- Save codes are cleaned before they load, so a tampered code from a stranger can't do anything sneaky
+- If your device runs out of storage, the game now tells you it can't save
+- Phones: the EXPLORE and ACCOUNT buttons no longer sit on top of BACK, CLOSE and other buttons
+- Computers: the Matching Game uses the whole window, so the Explore panel no longer hides cards and the CLOSE button
+- The Vault's lesson row has its proper look from the start
+- Buddy accessories: the lashes sit on the outside of the eyes, the cowboy hat has a real brim, and the winged shoes keep their wings closer
+- Very small phones: the bottom buttons fit their words
+
 ## v0.2.381 - 2026-12-21 09:55
 - Planet Hop: the cave's opening hall is closed in again: no hole in the roof and no beam of light, just the tall hall and its glowing crystals
 

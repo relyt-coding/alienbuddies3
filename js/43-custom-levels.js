@@ -46,7 +46,7 @@ function mgRenderCustom(box,opts){
   const paint=()=>{
     if(!srcs.length){box.innerHTML=`<div class="ww-d-meta" style="padding:18px 8px;text-align:center">Your saved beats show up here.<br>Save a pattern (SAVE in the sequencer), an arrangement (ARR → SAVE) or build a song, then come back and play it.</div>`;return;}
     const best=opts.best||{};
-    box.innerHTML=`<div class="mg-src-list">${srcs.map(s=>{const b=best[s.key+'|'+diff];return`<button class="mg-src ${s.key===pick?'sel':''}" data-k="${encodeURIComponent(s.key)}" style="--c:${s.color||'#a0a8ff'}"><span class="kd">${s.kind}</span><span class="nm">${s.name.replace(/</g,'&lt;')}</span><span class="bs">${b?(b.stars?'★'.repeat(b.stars):Math.round((b.acc??b.pct??0)*100)+'%'):''}</span></button>`;}).join('')}</div>
+    box.innerHTML=`<div class="mg-src-list">${srcs.map(s=>{const b=best[s.key+'|'+diff];return`<button class="mg-src ${s.key===pick?'sel':''}" data-k="${encodeURIComponent(s.key)}" style="--c:${/^#[0-9a-f]{3,8}$/i.test(s.color||'')?s.color:'#a0a8ff'}"><span class="kd">${s.kind}</span><span class="nm">${s.name.replace(/</g,'&lt;')}</span><span class="bs">${b?(b.stars?'★'.repeat(b.stars):Math.round((b.acc??b.pct??0)*100)+'%'):''}</span></button>`;}).join('')}</div>
       <div class="mg-diffs">${Object.keys(MG_DIFFS).map(k=>`<button class="mg-diff ${k===diff?'sel':''}" data-d="${k}">${MG_DIFFS[k].label}</button>`).join('')}</div>
       <div class="ww-d-meta">Plays at your sequencer BPM (${typeof seqBpm!=='undefined'?seqBpm:'?'}) with your sounds and effects${opts.note?' · '+opts.note:''}</div>
       <button class="ww-play" id="${opts.id}Play" style="${opts.playStyle||''}">PLAY</button>`;

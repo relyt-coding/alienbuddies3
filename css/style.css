@@ -3432,3 +3432,16 @@ body.seq-tall .pad-name{font-size:.72rem;}
 #phOverlay .ph-dust #phDustT{color:#9aa0b8;}
 body.desktop-mode #phOverlay .ph-dust{font-size:1.7rem;padding:.35rem .9rem .3rem .7rem;}
 body.desktop-mode #phOverlay .ph-dust svg{width:1.3rem;height:1.3rem;}
+
+/* v0.2.382: floating buttons stay under pop-ups and off screens that have their own buttons in that spot */
+body.thumb-nav #gemPill,body:not(.desktop-mode) #accountBtn{z-index:51;}
+body.vault-open:not(.desktop-mode) #accountBtn,body.cockpit-open:not(.desktop-mode) #accountBtn,body.bestbuddy-open:not(.desktop-mode) #accountBtn,
+body.bestbuddy-open:not(.desktop-mode) #gemPill,
+body.cockpit-open:not(.desktop-mode) #settingsOpenBtn,body.bestbuddy-open:not(.desktop-mode) #settingsOpenBtn{display:none!important;}
+/* the Matching Game takes the whole window on a computer too: the Explore panel covered its last cards and its CLOSE button */
+body.desktop-mode #matchingModal{z-index:310!important;}
+/* very narrow phones (a closed Galaxy Fold): the four bottom buttons fit their words */
+@media (max-width:330px){html body.thumb-nav #openBunkerBtn,html body.thumb-nav #settingsOpenBtn,html body.thumb-nav #padEditToggleBtn,html body.thumb-nav #gemPill,
+  html body.thumb-nav #gemPill.ex .gp-tag{font-size:.76rem!important;letter-spacing:.02em!important;}
+  html body.thumb-nav #openBunkerBtn .nb-ico,html body.thumb-nav #gemPill .gp-ico,html body.thumb-nav #settingsOpenBtn svg{display:none!important;}}
+body.phone-land #accountBtn{display:none!important;}   /* sideways phones: it sat on the pads (MY ACCOUNT is also in Settings) */

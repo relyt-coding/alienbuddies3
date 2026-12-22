@@ -96,6 +96,8 @@ body.thumb-nav.nav-locked #gemPill,body.thumb-nav.buddy-hold #gemPill,body.intro
 
   let last=-1;
   function tick(){
+    // v0.2.382: on phones the pill lives inside #gameScreen like the other bottom buttons, so pop-ups cover it (from <body> it sat on their CLOSE)
+    {const q=document.getElementById('gemPill'),home=(!document.body.classList.contains('desktop-mode')&&document.getElementById('gameScreen'))||document.body;if(q&&q.parentNode!==home)home.appendChild(q);}
     const playing=B.contains('game-active');
     const n=gems();
     const show=playing&&(n>0||(typeof totalAliens==='number'&&totalAliens>0));

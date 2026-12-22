@@ -147,7 +147,7 @@ function renderBunkerView(){
   document.getElementById('statBunkers').textContent=completed;
   document.getElementById('statCurrent').textContent=inThis;
   // two pieces that each stay whole, so on a narrow phone it wraps between them instead of running under BACK
-  document.getElementById('bunkerSubEl').innerHTML=`<span>${inThis} / ${BUNKER_SIZE} ALIENS ·</span> <span>${typeof bunkerName==='function'?bunkerName(idx):'BUNKER #'+(idx+1)}</span>`;
+  document.getElementById('bunkerSubEl').innerHTML=`<span>${inThis} / ${BUNKER_SIZE} ALIENS ·</span> <span>${(typeof bunkerName==='function'?bunkerName(idx):'BUNKER #'+(idx+1)).replace(/[<>&]/g,'')}</span>`;
   document.getElementById('bunkerNumberLabel').textContent=`BUNKER #${idx+1}`;
   const banner=document.getElementById('bunkerFullBanner');
   if(inThis>=BUNKER_SIZE){

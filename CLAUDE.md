@@ -1,8 +1,8 @@
 # Alien Buddies: notes for building
 
 <!-- ship:auto:start -->
-- Version: 0.2.381 · shipped 2026-12-21
-- Last change: Planet Hop: the cave's opening hall is closed in again: no hole in the…
+- Version: 0.2.382 · shipped 2026-12-21
+- Last change: Restoring a save code works now. Before, the game saved your old file…
 <!-- ship:auto:end -->
 
 **In flight / next:** the Vault is EMPTY on purpose — Tyler is writing the entries and their recall questions himself in the
@@ -391,6 +391,12 @@ Open the Netlify usage page (build minutes / credits), then retrigger with an em
   gradients start clear just past the mouth and the wash is not clipped at it. `drawLanding` (cave levels, not custom): roof hole + beam from
   `beamImg(L)` (per-pixel canvas, stretched, so no banding or edges) + floor pool + dust + crystals; js/40 caveH starts at 8.6 for s<8, tunnel 4.2.
 - v0.2.381: `drawLanding` (js/41) only draws the back crystals now: the roof hole, beam (`beamImg`), floor pool and dust are removed (Tyler: keep the hall enclosed).
+- v0.2.382 (bug + security sweep): `saveFrozen` (js/02) blocks writeSlot after a RESTORE until the reload (pagehide's autoSave used to overwrite the restored
+  file); writeSlot toasts when storage is full. js/89f `clean()` strips `<>"\`` from every string and forces colour fields to hex in a pasted save code: the
+  Vault editor's GitHub token lives in the same origin's localStorage, so any save string that reaches innerHTML must be escaped. On phones #gemPill and
+  #accountBtn are moved into #gameScreen (a z-index 10 stacking context) so pop-ups cover them; never append phone buttons to <body>.
+  KNOWN WALL: with every upgrade owned the next buddy takes ~10 min at 25, ~1,200 h at 30 and never at 40+ (`_alienCurve` vs Alien Power's 7 levels):
+  99 buddies, extra bunkers and NG+'s goal can't be reached by buying. Tyler to decide the pace.
 - Skill-tree descriptions: `gemsOnly` (js/20) strips any written "×N Alien Gems" and appends the node's REAL `gemMult`, so never hand-write gem amounts.
 
 ## Testing without a phone

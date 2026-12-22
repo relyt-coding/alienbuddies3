@@ -99,6 +99,7 @@ body.desktop-mode #accountBtn{top:98px;}
     // v0.2.327: the wifi step is gone (the tuning line ends at the Vault), so all four Quad Suns are the trigger now;
     //   a file that already bought the wifi signal keeps it.
     const show=(tuneWifi||allSuns())&&document.body.classList.contains('game-active');
+    {const home=(!document.body.classList.contains('desktop-mode')&&$('gameScreen'))||document.body;if(b.parentNode!==home)home.appendChild(b);}   // v0.2.382: under pop-ups on phones, like the gem pill
     b.classList.toggle('on',!!show);
     b.classList.toggle('new',!!show&&!accountSeen);
   }
@@ -150,12 +151,20 @@ body.desktop-mode #accountBtn{top:98px;}
     sheet.querySelector('.as-p').textContent='Paste a save code and press RESTORE. Your current file is kept as a backup first, and the game reloads.';
     const ta=sheet.querySelector('textarea');ta.value='';ta.readOnly=false;
     const msg=sheet.querySelector('.as-msg');msg.textContent='';msg.style.color='#ff9a6b';
-    const go=sheet.querySelector('[data-x=go]');go.textContent='RESTORE';
+    const go=sheet.querySelector('[data-x=go]');go.textContent='RESTORE';go.dataset.armed='';   // v0.2.382: always asks twice, every time
     go.onclick=()=>{
       if(go.dataset.armed!=='1'){go.dataset.armed='1';go.textContent='REPLACE MY FILE?';msg.textContent='Press again to replace the file you are playing.';return;}
       applyCode(ta.value,msg);
     };
     sheet.classList.add('on');
+  }
+  // v0.2.382: a save code can come from anyone, so nothing in it may be able to turn into HTML
+  function clean(v,k,d){
+    if(d>40)return null;
+    if(typeof v==='string')return /colou?r$/i.test(k)&&!/^#[0-9a-f]{3,8}$/i.test(v)?'#a0a8ff':v.replace(/[<>"`]/g,'');
+    if(Array.isArray(v))return v.map(x=>clean(x,k,d+1));
+    if(v&&typeof v==='object'){const o={};Object.keys(v).forEach(q=>{if(q!=='__proto__')o[q.replace(/[<>"`]/g,'')]=clean(v[q],q,d+1);});return o;}
+    return v;
   }
   function applyCode(code,msg){
     code=String(code||'').replace(/\s+/g,'');
@@ -164,19 +173,22 @@ body.desktop-mode #accountBtn{top:98px;}
     try{data=JSON.parse(dec(code.slice(PREFIX.length)));}catch(e){msg.textContent='That code is damaged.';return false;}
     if(!data||typeof data.score!=='number'||!data.drum||typeof data.totalAliens!=='number'){msg.textContent='That code is not one of our files.';return false;}
     if(typeof activeSlot==='undefined'||activeSlot<0){msg.textContent='Open a save file first.';return false;}
+    data=clean(data,'',0);
     try{
       const cur=localStorage.getItem(SAVE_KEYS[activeSlot]);
       if(cur)localStorage.setItem('ab2_restoreBackup_'+activeSlot,cur);
       localStorage.setItem(SAVE_KEYS[activeSlot],JSON.stringify(Object.assign({},data,{ts:Date.now()})));
+      saveFrozen=true;   // v0.2.382: the autosave on page close used to write the OLD file back over the restored one
     }catch(e){msg.textContent='Could not write the save.';return false;}
     msg.style.color='#7fe3c0';msg.textContent='RESTORED · reloading';
     setTimeout(()=>location.reload(),500);
     return true;
   }
   document.addEventListener('click',e=>{
-    if(e.target&&e.target.id==='amSaveCode')openExport();
-    if(e.target&&e.target.id==='amRestore')openRestore();
+    const row=e.target&&e.target.closest?e.target.closest('.am-row'):null,rid=row?row.id:'';   // v0.2.382: the words inside a row count as the row (tapping them did nothing)
+    if(rid==='amSaveCode')openExport();
+    if(rid==='amRestore')openRestore();
     // v0.2.312: the Vault lives in here now (it keeps its corner book until the account exists)
-    if(e.target&&e.target.id==='amVault'){close();if(typeof openVault==='function')openVault();}
+    if(rid==='amVault'){close();if(typeof openVault==='function')openVault();}
   });
 })();

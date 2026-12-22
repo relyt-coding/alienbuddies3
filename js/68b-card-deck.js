@@ -39,6 +39,15 @@
     return true;
   }
 
+  // v0.2.382: the chapter row is on screen before any deck was opened, so its look can't wait for build()
+  {const cs=document.createElement('style');cs.textContent=`/* the chapter row at the top of the Vault's DRUM PADS tab */
+.cd-chapter{display:flex;align-items:center;gap:.7rem;width:100%;text-align:left;cursor:pointer;
+  border:1px solid var(--c);border-radius:14px;background:linear-gradient(135deg,#15151f,#0b0b11);padding:.75rem .9rem;
+  box-shadow:0 0 18px -8px var(--c);}
+.cd-chapter .cdc-k{flex:1;font-family:'Bebas Neue',sans-serif;font-size:1.2rem;letter-spacing:.1em;color:var(--c);}
+.cd-chapter .cdc-b{font-family:'Bebas Neue',sans-serif;font-size:.82rem;letter-spacing:.12em;color:#7a7a8a;white-space:nowrap;}
+.cd-chapter .cdc-go{font-family:'Bebas Neue',sans-serif;font-size:.95rem;letter-spacing:.1em;color:#fff;white-space:nowrap;}
+.cd-chapter:active{transform:scale(.985);}`;document.head.appendChild(cs);}
   let cur=null,idx=0,built=false;
   function build(){
     if(built)return;built=true;
@@ -69,14 +78,7 @@
 #cardDeck .cdb-dot{width:9px;height:9px;padding:0;border-radius:50%;border:1px solid #3a3a4a;background:#191922;cursor:pointer;}
 #cardDeck .cdb-dot.read{border-color:var(--c);background:transparent;box-shadow:inset 0 0 0 2px var(--c);}
 #cardDeck .cdb-dot.on{background:var(--c);border-color:var(--c);}
-/* the chapter row at the top of the Vault's DRUM PADS tab */
-.cd-chapter{display:flex;align-items:center;gap:.7rem;width:100%;text-align:left;cursor:pointer;
-  border:1px solid var(--c);border-radius:14px;background:linear-gradient(135deg,#15151f,#0b0b11);padding:.75rem .9rem;
-  box-shadow:0 0 18px -8px var(--c);}
-.cd-chapter .cdc-k{flex:1;font-family:'Bebas Neue',sans-serif;font-size:1.2rem;letter-spacing:.1em;color:var(--c);}
-.cd-chapter .cdc-b{font-family:'Bebas Neue',sans-serif;font-size:.82rem;letter-spacing:.12em;color:#7a7a8a;white-space:nowrap;}
-.cd-chapter .cdc-go{font-family:'Bebas Neue',sans-serif;font-size:.95rem;letter-spacing:.1em;color:#fff;white-space:nowrap;}
-.cd-chapter:active{transform:scale(.985);}`;
+`;
     document.head.appendChild(css);
     const d=document.createElement('div');d.id='cardDeck';
     d.innerHTML='<div class="cdb">'+

@@ -17,7 +17,14 @@ function defaultSave(){
   };
 }
 function readSlot(i){try{const d=localStorage.getItem(SAVE_KEYS[i]);return d?JSON.parse(d):null;}catch(e){return null;}}
-function writeSlot(i,data){try{localStorage.setItem(SAVE_KEYS[i],JSON.stringify({...data,run:OFFICIAL_RUN,ts:Date.now()}));}catch(e){}}
+// v0.2.382: a failed write (storage full / blocked) is no longer silent: it says so, at most once a minute.
+//   `saveFrozen` stops every save while a restored file waits for its reload (js/89f), or the closing page overwrote it.
+let saveFrozen=false,_saveWarnAt=0;
+function writeSlot(i,data){
+  if(saveFrozen)return;
+  try{localStorage.setItem(SAVE_KEYS[i],JSON.stringify({...data,run:OFFICIAL_RUN,ts:Date.now()}));}
+  catch(e){if(Date.now()-_saveWarnAt>60000){_saveWarnAt=Date.now();try{showToast("Your game can't save right now. This device's storage may be full.");}catch(_){}}}
+}
 // ── THE OFFICIAL RUN (v0.2.182) ──
 // Every save written from now on is stamped run:OFFICIAL_RUN. A 0.2 save without the stamp comes from the test period
 // before the game settled (v0.2.0–181); it is moved to a hidden backup key (ab2_prerun_slotN, never shown, kept in case a

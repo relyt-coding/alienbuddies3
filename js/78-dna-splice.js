@@ -83,7 +83,7 @@ function spliceCost(n){return Math.round(1500*Math.pow(1.5,n==null?spliceCount:n
       row.innerHTML=html;gl.appendChild(row);});
     const ready=P[0]&&P[1],gen=ready?Math.max(genOf(P[0]),genOf(P[1]))+1:1,cost=spliceCost();
     const mins=Math.round(1500*Math.pow(1.5,gen-1)/60),pw=1+.5*(gen-1);
-    $('svNote').innerHTML=result?`<b style="color:${incKindOf({look:result.spec}).col}">${result.name}'S EGG</b> IS WAITING IN YOUR BUNKER`+(result.genes.fx?' · IT CAUGHT A SPECIAL SHINE!':''):
+    $('svNote').innerHTML=result?`<b style="color:${incKindOf({look:result.spec}).col}">${String(result.name).replace(/[<>&]/g,'')}'S EGG</b> IS WAITING IN YOUR BUNKER`+(result.genes.fx?' · IT CAUGHT A SPECIAL SHINE!':''):
       (ready?`EACH COLOUR COMES FROM ONE PARENT · SOMETIMES TWO BLEND<br>GENERATION ${gen} · ~${mins} MIN OF HEAT`+(pw>1?` · ×${pw} POWER`:''):'PICK TWO PARENTS');
     const go=$('svGo');go.innerHTML=(result?'SPLICE AGAIN · ':'SPLICE · ')+'💎 '+fmtGems(cost);go.disabled=!ready;go.classList.toggle('cant',!ready||alienGems<cost);
     if(typeof refreshAlienGems==='function')try{refreshAlienGems(go);}catch(e){}

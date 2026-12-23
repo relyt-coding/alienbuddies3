@@ -130,7 +130,7 @@ function buyCheapestGems(){
   if(!skillTreeUnlocked&&alienGems>=GEM_UNLOCK_COST){alienGems-=GEM_UNLOCK_COST;skillTreeUnlocked=true;n++;}
   if(!skillTreeUnlocked)return n;
   for(let k=0;k<20;k++){
-    const av=SKILL_TREE_NODES.filter(x=>!unlockedSkills[x.id]&&skillAvailable(x.id)&&(!x.placeholder||x.id==='memory_boost')&&!x.puzzle);
+    const av=SKILL_TREE_NODES.filter(x=>!x.retired&&!unlockedSkills[x.id]&&skillAvailable(x.id)&&(!x.placeholder||x.id==='memory_boost')&&!x.puzzle);
     if(!av.length)break;av.sort((a,b)=>skillCost(a)-skillCost(b));
     if(skillCost(av[0])>Math.floor(alienGems))break;
     window.__stQuietBuy=true;try{buySkill(av[0].id);}finally{window.__stQuietBuy=false;}n++;   // no cutscenes while fast-forwarding

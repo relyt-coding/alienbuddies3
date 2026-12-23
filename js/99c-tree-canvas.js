@@ -183,11 +183,15 @@
     if(typeof SKILL_TREE_NODES==='undefined')return;
     if(worldsBuilt===SKILL_TREE_NODES.length)return;worldsBuilt=SKILL_TREE_NODES.length;
     for(const k in WORLD)delete WORLD[k];
-    const ids=SKILL_TREE_NODES.map(n=>n.id),has=id=>!!SKILL_MAP[id];
+    const ids=SKILL_TREE_NODES.filter(n=>!n.retired).map(n=>n.id),has=id=>!!SKILL_MAP[id];
     const put=(root,test)=>{if(!has(root))return;ids.forEach(id=>{if(id!==root&&(Array.isArray(test)?test.includes(id):test(id)))WORLD[id]=root;});};
     put('pad_kit',id=>/^(pad_lvl_|dd_lvl_|mc_lvl_)/.test(id)||id==='pad_what'||id==='pad_hard');
-    put('seq_lvl_1',id=>/^(seq_lvl_|sf_lvl_|sd_lvl_|sm_lvl_)/.test(id));
-    put('key_lvl_1',id=>/^(kr_|key_lvl_)/.test(id));
+    // v0.2.384: the Sequencer, Buddy Keys and Party bubbles are off the map (js/97b); what is left has its own fronts
+    put('seq_lvl_6',id=>/^seq_lvl_/.test(id));
+    put('sf_lvl_5',id=>/^sd_lvl_/.test(id));
+    put('sm_lvl_1',id=>/^sm_lvl_/.test(id));
+    put('kr_reverb',id=>/^kr_/.test(id));
+    put('key_lvl_2',id=>/^key_lvl_/.test(id));
     put('ab_lvl_1',id=>/^ab_lvl_/.test(id));
     put('mt_effects',['mt_reverb','mt_echo','mt_pingpong','mt_filter','mt_distortion','mt_chorus','mt_bitcrusher','mt_flanger','mt_phaser','mt_tremolo']);
     put('mt_key',id=>/^mt_keys\d/.test(id));
@@ -196,7 +200,6 @@
     put('mt_vocals',['mt_vox4','mt_vox7','mt_vox10','mt_takes','mt_fades','mt_autotune','mt_harmonizer','mt_voicefx','mt_vocoder','mt_chops']);
     put('mt_chops',['mt_chopauto','mt_choptricks','mt_chopkeys','mt_chopbank']);
     put('ww_moon',['ww_deep','ww_t1','ww_t2','ww_t3','ww_t4']);
-    put('party_lvl_1',id=>/^party_lvl_/.test(id));
     put('buddy_designer',['pigment_lab','shape_shifter']);
     put('alien_awakening',id=>/^trail_/.test(id));
     put('best_buddy',id=>/^acc_p\d/.test(id));

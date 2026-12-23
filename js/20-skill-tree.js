@@ -744,7 +744,8 @@ function applySkillEffects(){
 function skillAvailable(id){
   const node = SKILL_MAP[id];
   if(!node) return false;
-  if(unlockedSkills[id]) return false;
+  if(unlockedSkills[id] || node.retired) return false;
+  if(node.needs && !node.needs.every(r => !!unlockedSkills[r])) return false;   // v0.2.384: steps taken off the map (js/97b)
   return node.requires.every(r => !!unlockedSkills[r]); // the Tucana Core itself now has to be bought first (50 gems)
 }
 
@@ -1059,7 +1060,7 @@ function renderSkillTree(){
 
   // Draw nodes
   SKILL_TREE_NODES.forEach(node=>{
-    if(node.retired) return;   // (nothing is retired since v0.2.327, the tree is the shop again)
+    if(node.retired) return;   // v0.2.384: drum-screen unlocks and freebies are off the map (js/97b)
     if(!sunOpen(node)) return; // hidden until its Quad Sun is lit
     const isCenter = node.id === 'core';
     const isUnlocked = !!unlockedSkills[node.id];

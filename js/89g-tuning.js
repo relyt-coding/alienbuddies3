@@ -115,7 +115,8 @@
     if(typeof drum==='undefined'||typeof shop==='undefined')return null;
     // v0.2.327: the Vault is the end of the line. Once it is in, the drum screen has nothing left to name — every
     //   later thing (styles, 64 steps, tracks 6-10) is bought on the skill tree.
-    if(typeof vaultUnlocked!=='undefined'&&vaultUnlocked)return null;
+    // v0.2.384: these jobs are ONLY sold here now (js/97b took them off the map), so a file that got the Vault early still
+    //   gets offered whatever it skipped. With nothing missing the loop finds nothing and the line ends as before.
     for(const s of STEPS){let has=false;try{has=!!s.have();}catch(e){has=true;}if(!has)return s;}
     return null;
   }
@@ -230,8 +231,8 @@
   window.tunePress=press;          // v0.2.324: the corner fusebox presses the same button the card does
 
   // ── RETIRED FROM THE SKILL TREE (v0.2.309) ───────────────────────────────
-  //  v0.2.327 (Tyler): the tree sells these now — the drum screen's line stops at the Vault, so the pads, tracks,
-  //  sequencer features, buddy keys and party styles have to be buyable on the map again. Nothing is retired.
+  //  v0.2.327 (Tyler): the tree sells these now — the drum screen's line stops at the Vault, v0.2.384: turned round again, js/97b takes
+  //  everything this screen sells off the map.
 
   // ── THE VAULT: the LAST job on the line (v0.2.327) ───────────────────────
   //  It used to be a 450 J card in the Fusebox, then one of the tuning jobs. Now it is the last one: once it is in,

@@ -1,8 +1,8 @@
 # Alien Buddies: notes for building
 
 <!-- ship:auto:start -->
-- Version: 0.2.383 · shipped 2026-12-22
-- Last change: Behind the scenes: cleared out old test screenshots. Nothing in the…
+- Version: 0.2.384 · shipped 2026-12-22
+- Last change: The galaxy map only shows things you unlock on the map. Everything you…
 <!-- ship:auto:end -->
 
 **In flight / next:** the Vault is EMPTY on purpose — Tyler is writing the entries and their recall questions himself in the
@@ -398,6 +398,11 @@ Open the Netlify usage page (build minutes / credits), then retrigger with an em
   KNOWN WALL: with every upgrade owned the next buddy takes ~10 min at 25, ~1,200 h at 30 and never at 40+ (`_alienCurve` vs Alien Power's 7 levels):
   99 buddies, extra bunkers and NG+'s goal can't be reached by buying. Tyler to decide the pace.
 - v0.2.383: the `audit/` screenshots (245 PNGs, 71 MB) are out of the repo and gitignored: Netlify publishes the whole folder. Keep test screenshots in /tmp.
+- v0.2.384 **THE MAP ONLY SHOWS WHAT IT SELLS (js/97b)**: drum-screen unlocks (pad_lvl_*, seq_lvl_1-5, sf_lvl_1-4, key_lvl_1, party_lvl_*) and
+  freebies (mg_matching, ph_luna, sd_lvl_1) are `retired`: never drawn / listed / sold, but still synced as owned in the save. Nodes that hung off them
+  have `requires` = nearest visible parent (the drawn link) and `needs` = the retired step really waited for (skillAvailable). A new drum-screen unlock
+  must NOT get a visible node: add it to `OFF`. Worlds (99c) now: seq_lvl_6 'More Tracks', sf_lvl_5 (step dots), sm_lvl_1, kr_reverb, key_lvl_2.
+  js/89g nextJob no longer stops at the Vault, because skipped jobs can't be bought anywhere else. Party styles 2-7 = disco ball menu only.
 - Skill-tree descriptions: `gemsOnly` (js/20) strips any written "×N Alien Gems" and appends the node's REAL `gemMult`, so never hand-write gem amounts.
 
 ## Testing without a phone

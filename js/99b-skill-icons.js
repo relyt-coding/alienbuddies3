@@ -425,7 +425,10 @@
   const cache={};
   // v0.2.292: the gear trails (pads, sequencer) reuse pictures that already exist
   for(let n=2;n<=8;n++)MAP['pad_lvl_'+n]='padgrid'+n;
-  for(let n=1;n<=6;n++)MAP['seq_lvl_'+n]='steps';
+  for(let n=1;n<=10;n++)MAP['seq_lvl_'+n]='steps';
+  // v0.2.384: these had no picture and fell back to the star
+  Object.assign(MAP,{kr_reverb:'keys',kr_echo:'notes',kr_chorus:'whale',kr_filter:'score',kr_tremolo:'wave'});
+  for(let n=1;n<=8;n++){MAP['mc_lvl_'+n]='padhit';MAP['dd_lvl_'+n]='drum';MAP['sd_lvl_'+n]='score';MAP['sm_lvl_'+n]='steps';}
   // v0.2.293: buddy keys and its voices
   for(let n=1;n<=12;n++)MAP['key_lvl_'+n]='keys';
   // v0.2.294: the alien party styles

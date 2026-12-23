@@ -2,6 +2,13 @@
 
 Newest first. Maintained by sync-alienbuddies.ps1.
 
+## v0.2.384 - 2026-12-22 21:02
+- The galaxy map only shows things you unlock on the map. Everything you get on the drum pad screen is off it: pads, the sequencer and its first five tracks, BPM, arrangement, song, 32 steps, Buddy Keys and the party
+- Things that arrive by themselves (Matching Game, Planet Hop's first world, the first sequencer dots) are off the map too
+- You keep everything you already own, and party styles are bought from the disco ball
+- Tracks 6 to 10, 64 steps and the keyboard effects are still on the map, closer to their sun and with their own pictures
+- If you got the Vault before finishing the drum screen's upgrades, it offers you the ones you skipped
+
 ## v0.2.383 - 2026-12-22 20:56
 - Behind the scenes: cleared out old test screenshots. Nothing in the game changes
 

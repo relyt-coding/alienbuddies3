@@ -2,6 +2,9 @@
 
 Newest first. Maintained by sync-alienbuddies.ps1.
 
+## v0.2.383 - 2026-12-22 20:56
+- Behind the scenes: cleared out old test screenshots. Nothing in the game changes
+
 ## v0.2.382 - 2026-12-21 20:12
 - Restoring a save code works now. Before, the game saved your old file back over the restored one
 - My Account: tapping the words SAVE CODE, RESTORE A SAVE and THE VAULT works, not just the space beside them

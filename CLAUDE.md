@@ -1,8 +1,8 @@
 # Alien Buddies: notes for building
 
 <!-- ship:auto:start -->
-- Version: 0.2.382 · shipped 2026-12-21
-- Last change: Restoring a save code works now. Before, the game saved your old file…
+- Version: 0.2.383 · shipped 2026-12-22
+- Last change: Behind the scenes: cleared out old test screenshots. Nothing in the…
 <!-- ship:auto:end -->
 
 **In flight / next:** the Vault is EMPTY on purpose — Tyler is writing the entries and their recall questions himself in the
@@ -397,6 +397,7 @@ Open the Netlify usage page (build minutes / credits), then retrigger with an em
   #accountBtn are moved into #gameScreen (a z-index 10 stacking context) so pop-ups cover them; never append phone buttons to <body>.
   KNOWN WALL: with every upgrade owned the next buddy takes ~10 min at 25, ~1,200 h at 30 and never at 40+ (`_alienCurve` vs Alien Power's 7 levels):
   99 buddies, extra bunkers and NG+'s goal can't be reached by buying. Tyler to decide the pace.
+- v0.2.383: the `audit/` screenshots (245 PNGs, 71 MB) are out of the repo and gitignored: Netlify publishes the whole folder. Keep test screenshots in /tmp.
 - Skill-tree descriptions: `gemsOnly` (js/20) strips any written "×N Alien Gems" and appends the node's REAL `gemMult`, so never hand-write gem amounts.
 
 ## Testing without a phone

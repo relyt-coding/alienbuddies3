@@ -2,6 +2,12 @@
 
 Newest first. Maintained by sync-alienbuddies.ps1.
 
+## v0.2.387 - 2026-12-24 09:41
+- One track at a time again: the sequencer starts with just the hi-hat, then you unlock the Alien Party, the kick and the snare one by one
+- They are much cheaper and closer together: 100 mJ for the party, 300 mJ for track 2, 800 mJ for track 3, 30 J for track 4 and 400 J for track 5
+- The kick and snare tracks arrive with their part of the beat already in them, so you hear what you just unlocked
+- No more message card covering the pads when you get track 2
+
 ## v0.2.386 - 2026-12-24 08:56
 - A real beat, much sooner: the sequencer now costs 60 mJ and arrives with hi-hat, kick and snare, joining one after the other
 - The Alien Party comes much earlier, and tracks 4 and 5 are cheaper too

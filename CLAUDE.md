@@ -1,8 +1,8 @@
 # Alien Buddies: notes for building
 
 <!-- ship:auto:start -->
-- Version: 0.2.386 · shipped 2026-12-24
-- Last change: A real beat, much sooner: the sequencer now costs 60 mJ and arrives…
+- Version: 0.2.387 · shipped 2026-12-24
+- Last change: One track at a time again: the sequencer starts with just the hi-hat…
 <!-- ship:auto:end -->
 
 **In flight / next:** the Vault is EMPTY on purpose — Tyler is writing the entries and their recall questions himself in the
@@ -414,6 +414,10 @@ Open the Netlify usage page (build minutes / credits), then retrigger with an em
   old prices, one track at a time, no snapping. `earlySnap(t,idx)` (called in js/05 firePad) delays a tap by up to 75 ms to the next 16th while seqTracks
   is 1-3 (late taps can't be moved earlier); the pad flash is never delayed. Bot timeline: full beat 21 s, party 32 s at 5 taps/s; 36 s / 59 s at ~2.5.
   NEXT (agreed): every hatched buddy adds its sound to the loop and bounces when it plays.
+- v0.2.387 **ONE TRACK PER UNLOCK** (Tyler: "I don't want multiple tracks to start at the same time"; replaces v0.2.386's auto-joining kick + snare).
+  Order stays sequencer (hi-hat) → party → kick → snare. js/66b `starterTrack()` gives buySeqTrack (js/16) the next missing one of kick / snare with its
+  steps; null in a run or past track 3. `EARLY` (js/89g): party1 100 mJ, trk2 300 mJ, trk3 800 mJ, trk4 30 J, trk5 400 J. No tune card for trk2 in
+  normal files. Bot: 19 / 26 / 31 / 34 / 61 / 122 s at 5 taps/s; 32 / 41 / 46 / 54 / 82 s at ~2.5. Never grant several tracks at once.
 - Skill-tree descriptions: `gemsOnly` (js/20) strips any written "×N Alien Gems" and appends the node's REAL `gemMult`, so never hand-write gem amounts.
 
 ## Testing without a phone

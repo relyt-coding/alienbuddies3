@@ -1,8 +1,10 @@
 // ══════════════════════════════════════════════
 //  THE FIRST BEAT (v0.2.386)
 //  Tyler: people drift off in the first two minutes, because it doesn't sound like music yet. In a normal file:
-//    · the SEQUENCER costs FIRST_SEQ_COST (it used to be 5 J, a minute of tapping) and arrives as a whole beat:
-//      hi-hat + kick straight away, the snare joins one bar later. Those are tracks 1-3; track 4 is the next to save for.
+//    · the SEQUENCER costs FIRST_SEQ_COST (it used to be 5 J, a minute of tapping) and starts with the hi-hat.
+//    · v0.2.387 (Tyler: "I don't want multiple tracks to start at the same time, keep them separate and cheaper"): then the
+//      party, then the KICK, then the SNARE, each its own cheap unlock (prices: EARLY in js/89g). Every track arrives with its
+//      part of the beat already in it, so you hear what you just bought.
 //    · while that beat is all you have (up to 3 tracks), a tap that is a hair early waits for the next step, so anyone
 //      sounds in time. Taps are never pulled further than SNAP seconds, and the pad lights up at once either way.
 //      From track 4 on your timing is your own.
@@ -10,7 +12,6 @@
 // ══════════════════════════════════════════════
 (function(){
   const KICK=[0,6,8,14],SNARE=[4,12];
-  window.STARTER_KICK=KICK;window.STARTER_SNARE=SNARE;
   const hard=()=>typeof runFile!=='undefined'&&runFile;
   const FIRST_SEQ_COST=600;   // 60 mJ
   if(typeof window.seqTrackCost==='function'){const f=window.seqTrackCost;window.seqTrackCost=function(n){return n===0&&!hard()?FIRST_SEQ_COST:f.apply(this,arguments);};}
@@ -20,27 +21,13 @@
 @keyframes seqRowIn{0%{transform:translateX(-26px) scale(.96);opacity:0;filter:brightness(3)}45%{opacity:1;filter:brightness(2)}100%{transform:none;filter:brightness(1)}}`;
   document.head.appendChild(st);
 
-  function join(id,steps){
-    drum.seqTracks++;
-    addSeqLayer(id,Array.from({length:16},(_,i)=>steps.includes(i)));
-    const L=seqLayers[seqLayers.length-1],row=L&&L.stepEls&&L.stepEls[0]&&L.stepEls[0].closest('.seq-layer-row');
-    if(row){row.classList.add('seq-row-in');setTimeout(()=>row.classList.remove('seq-row-in'),1000);}
-    if(typeof updateSeqAddBtn==='function')updateSeqAddBtn();
-    if(typeof fitPadAreaSoon==='function')fitPadAreaSoon();
-    if(typeof renderUI==='function')renderUI();if(typeof autoSave==='function')autoSave();
-  }
-  // reads the real state, so closing the game halfway through the build-up just carries on next time
-  let nextAt=0;
-  setInterval(()=>{
-    try{
-      if(typeof drum==='undefined'||hard()||!document.body.classList.contains('game-active'))return;
-      if(!(drum.seqTracks>=1&&drum.seqTracks<3)||(shop.partyLevel||0)>0||seqLayers.length<drum.seqTracks||!seqPlaying){nextAt=0;return;}
-      const now=performance.now();
-      if(drum.seqTracks===1){join('kick',KICK);nextAt=now+16*seqStepMs();return;}
-      if(!nextAt)nextAt=now+16*seqStepMs();
-      if(now>=nextAt){nextAt=0;join('snare',SNARE);}
-    }catch(e){}
-  },60);
+  // which sound the next track brings, and the beat already in it (js/16 buySeqTrack): the kick, then the snare. A file that
+  //   already has one of them (older saves got the snare first) gets the other. null = the usual empty row.
+  window.starterTrack=function(){
+    if(hard()||drum.seqTracks>3)return null;
+    const has=id=>seqLayers.some(l=>l.soundId===id),k=!has('kick')?['kick',KICK]:!has('snare')?['snare',SNARE]:null;
+    return k&&{id:k[0],steps:Array.from({length:16},(_,i)=>k[1].includes(i))};
+  };
 
   // ── taps that land on the beat ──
   const SNAP=.075,used={};

@@ -53,9 +53,9 @@
      buy:()=>{vaultUnlocked=true;if(typeof syncVault==='function')syncVault();}},
   ];
   // v0.2.386 (Tyler: "I'm having to grind for them at a time where it doesn't sound like music"): in a normal file the
-  //   party is cheap and tracks 2 and 3 come with the sequencer (js/66b), so the line is smooth again from there. A New
+  //   party and tracks 2-5 are cheap and close together (v0.2.387: one track per unlock, never several at once). A New
   //   Game+ run (the hard mode, from the Cockpit) keeps the old prices and buys every track.
-  const EARLY={party1:20000,trk2:50000,trk3:200000,trk4:2000000,trk5:20000000};
+  const EARLY={party1:1000,trk2:3000,trk3:8000,trk4:300000,trk5:4000000};
   STEPS.forEach((s,i)=>{const hard=s.free?0:price(i);
     Object.defineProperty(s,'cost',{get(){return !(typeof runFile!=='undefined'&&runFile)&&EARLY[s.id]!=null?EARLY[s.id]:hard;}});});
 
@@ -200,8 +200,9 @@
         if(typeof s.buy==='function')s.buy();
         // v0.2.352: if the job did not actually switch on, give the joules back (never pay for nothing)
         if(typeof s.have==='function'&&!s.have()){if(s.cost)score+=s.cost;busy=false;paint();if(typeof autoSave==='function')autoSave();return;}
+        // (v0.2.387: except track 2 in a normal file: it lands in the first minute, and the kick you hear explains it)
         // v0.2.311: the jobs that are not obvious get one sentence with a picture, once, right here
-        if(typeof window.tuneCard==='function')setTimeout(()=>window.tuneCard(s.id),260);
+        if(typeof window.tuneCard==='function'&&!(s.id==='trk2'&&!(typeof runFile!=='undefined'&&runFile)))setTimeout(()=>window.tuneCard(s.id),260);
       }catch(e){}
       busy=false;paint();
       if(typeof autoSave==='function')autoSave();

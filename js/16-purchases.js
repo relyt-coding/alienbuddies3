@@ -78,7 +78,8 @@ function buySeqTrack(free){
   }else{
     // Add another track — auto-add it immediately, no button press needed
     const defaults=['hihat','snare','kick','clap','sub','chord'];
-    addSeqLayer(defaults[drum.seqTracks-1]||unlockedSounds()[0]);
+    const st=typeof window.starterTrack==='function'?window.starterTrack():null;   // v0.2.387: kick, then snare, with their beat (js/66b)
+    if(st)addSeqLayer(st.id,st.steps);else addSeqLayer(defaults[drum.seqTracks-1]||unlockedSounds()[0]);
     updateSeqAddBtn();
     // (v0.2.386: no message: the new row lights up in the sequencer)
     {const L=seqLayers[seqLayers.length-1],r=L&&L.stepEls&&L.stepEls[0]&&L.stepEls[0].closest('.seq-layer-row');if(r){r.classList.add('seq-row-in');setTimeout(()=>r.classList.remove('seq-row-in'),1000);}}

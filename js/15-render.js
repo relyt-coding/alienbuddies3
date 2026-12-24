@@ -64,6 +64,7 @@ function renderUI(newlyLit){
   if(typeof updateSkillTreeBtn==='function')updateSkillTreeBtn();
   if(typeof updateGemDisplays==='function')updateGemDisplays();
   if(typeof checkContextualHints==='function')checkContextualHints();
+  if(!joulesSeen&&score>=100000&&document.body.classList.contains('game-active')&&!document.body.classList.contains('intro-run')){joulesSeen=true;if(typeof window.joulesArrive==='function')window.joulesArrive();}   // v0.2.385
   const mult=totalMultiplier();const cpt=clicksPerTap();
   // v0.2.180: the score is energy in joules: big number + unit (MILLIJOULES, JOULES, then kJ, MJ …), the exact joules underneath
   {/* sideways phones: the header row is short, so short units and fewer digits there */const wp=document.body.classList.contains('phone-land')?jParts(Math.floor(score),4):scoreParts(score),k=wp[0]+'|'+wp[1];if(scoreEl._wk!==k){scoreEl._wk=k;scoreEl.innerHTML=wp[0]+'<span class="w-unit'+(/^[A-Z]+$/.test(wp[1])?'':' ju')+'">'+wp[1]+'</span>';}}

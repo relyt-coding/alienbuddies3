@@ -113,7 +113,7 @@ function rebuildPadGrid(){
       `<div class="pad-edit-hint">✏</div>`+
       `<div class="pad-name">${snd?snd.name:'NO SOUND'}</div><div class="pad-key" data-pad="${i}">${keyHintFor(i)}</div>`+
       `<div class="pad-sub${snd?'':' empty'}">${snd?snd.tag:'tap to assign'}</div>`+
-      (i===0?'<div class="pad-click-hint" id="padClickHint" style="display:none;">CLICK FOR ENERGY</div>':'');
+      (i===0?'<div class="pad-click-hint" id="padClickHint" style="display:none;">'+(document.body.classList.contains('desktop-mode')?'CLICK':'TAP')+' FOR ENERGY</div>':'');
     const idx=i;
     el.addEventListener('pointerdown',e=>{
       e.preventDefault();
@@ -167,7 +167,7 @@ function updatePadClickHint(){
 function unlockGhostPad(){
   if(drum.pads<1||drum.pads>7)return;
   const cost=PAD_COSTS[drum.pads];
-  if(score<cost){showToast(`Need ${fmtJh(cost)} — keep tapping!`);return;}
+  if(score<cost){const g=document.getElementById('ghostPad');if(g){g.classList.remove('nope');void g.offsetWidth;g.classList.add('nope');}return;}   // v0.2.385: a shake (its price and bar are right there), no message
   buyNextPad();
 }
 function updateGhostPad(){

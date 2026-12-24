@@ -134,7 +134,7 @@ function startGame(slotIndex){
   let introOn=false;
   {const isMobile=!document.body.classList.contains('desktop-mode');
     const verb=isMobile?'Press':'Click';
-    const hint=isNewFile?()=>showToast(verb+' the Hi-Hat button to make energy!'):()=>{};
+    const hint=()=>{};   // v0.2.385: the pad itself says it; the message sat on the first egg
     if(typeof playNewFileIntro==='function'&&!window.__noIntro&&!document.body.classList.contains('mobile-view-mode'))introOn=()=>{if(!playNewFileIntro({onDone:()=>setTimeout(hint,250)}))setTimeout(hint,500);};
     else if(isNewFile)setTimeout(hint,800);
   }

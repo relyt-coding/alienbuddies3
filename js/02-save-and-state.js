@@ -97,7 +97,7 @@ function autoSave(){
     seqMode,
     trailsOn,alienSpeed:alienSpeedMult,
     incEggs,incRacers,incLampsBought,incAllow,founderEggGiven,spliceCount,goldRecords,raceStats,bunkersOwned,bunkerMeta,vaultUnlocked,fuseboxOwned,
-    arrangement:[...arrangement],arrFit:[...arrFit],arrSeeded,patFolders:[...patFolders],planetRescued:Object.assign({},planetRescued),arrFolders:[...arrFolders],songFolders:[...songFolders],savedSongs,
+    arrangement:[...arrangement],arrFit:[...arrFit],arrSeeded,patFolders:[...patFolders],planetRescued:Object.assign({},planetRescued),joulesSeen,arrFolders:[...arrFolders],songFolders:[...songFolders],savedSongs,
     arrangeBars,
     seqLayersSnap,
     pianoRoll:(typeof pianoRoll!=='undefined')?{layers:pianoRoll.layers.map(L=>({soundId:L.soundId,muted:L.muted,notes:L.notes.map(n=>{const o={s:n.s,l:n.l,m:n.m};if(n.v!=null)o.v=n.v;return o;})}))}:undefined,
@@ -404,6 +404,7 @@ updateMatchingBtn();
   arrangement=data.arrangement?[...data.arrangement]:[];
   arrFit=Array.isArray(data.arrFit)?[...data.arrFit]:[];arrSeeded=!!data.arrSeeded;patFolders=Array.isArray(data.patFolders)?[...data.patFolders]:[];
   planetRescued=(data.planetRescued&&typeof data.planetRescued==='object')?Object.assign({},data.planetRescued):{};
+  joulesSeen=!!data.joulesSeen||(+data.score||0)>=100000||(data.drum&&data.drum.seqTracks>1)||(+data.totalAliens||0)>6;   // older files are already past it
   arrFolders=Array.isArray(data.arrFolders)?[...data.arrFolders]:[];songFolders=Array.isArray(data.songFolders)?[...data.songFolders]:[];savedSongs=Array.isArray(data.savedSongs)?data.savedSongs:[];
   arrangeBars=data.arrangeBars||4;
   seqHasAutoMutedAmbience=!!data.seqHasAutoMutedAmbience;

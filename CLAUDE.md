@@ -1,8 +1,8 @@
 # Alien Buddies: notes for building
 
 <!-- ship:auto:start -->
-- Version: 0.2.384 · shipped 2026-12-22
-- Last change: The galaxy map only shows things you unlock on the map. Everything you…
+- Version: 0.2.385 · shipped 2026-12-24
+- Last change: Bright pads: every drum pad glows in its own colour and floods with…
 <!-- ship:auto:end -->
 
 **In flight / next:** the Vault is EMPTY on purpose — Tyler is writing the entries and their recall questions himself in the
@@ -403,6 +403,11 @@ Open the Netlify usage page (build minutes / credits), then retrigger with an em
   have `requires` = nearest visible parent (the drawn link) and `needs` = the retired step really waited for (skillAvailable). A new drum-screen unlock
   must NOT get a visible node: add it to `OFF`. Worlds (99c) now: seq_lvl_6 'More Tracks', sf_lvl_5 (step dots), sm_lvl_1, kr_reverb, key_lvl_2.
   js/89g nextJob no longer stops at the Vault, because skipped jobs can't be bought anywhere else. Party styles 2-7 = disco ball menu only.
+- v0.2.385 **FIRST TWO MINUTES, part 1** (Tyler: people drift off). Bright pads = css end (`::before` colour, `::after` white flash, `.pad-new` burst);
+  the 8 starter sounds have 8 distinct colours (js/03), shared with their sequencer rows. `joulesSeen` (js/01, saved js/02): the file switches mJ → J once at
+  10 J (js/15 → js/82b `joulesArrive`), then score AND prices ≥ 1 J stay in joules. js/82 name card: Bunker on phones / 5 s without a pad hit on computers,
+  leaves when drumming resumes (3 tries). Don't add toasts to the opening. NEXT (agreed list): a real kick/snare/hat beat by ~20 s, early taps snap to the
+  beat, party at ~45 s, then every hatched buddy adds its sound to the loop. Bot timeline before: sequencer 49 s, party 100 s, track 2 at 131 s.
 - Skill-tree descriptions: `gemsOnly` (js/20) strips any written "×N Alien Gems" and appends the node's REAL `gemMult`, so never hand-write gem amounts.
 
 ## Testing without a phone

@@ -3445,3 +3445,23 @@ body.desktop-mode #matchingModal{z-index:310!important;}
   html body.thumb-nav #gemPill.ex .gp-tag{font-size:.76rem!important;letter-spacing:.02em!important;}
   html body.thumb-nav #openBunkerBtn .nb-ico,html body.thumb-nav #gemPill .gp-ico,html body.thumb-nav #settingsOpenBtn svg{display:none!important;}}
 body.phone-land #accountBtn{display:none!important;}   /* sideways phones: it sat on the pads (MY ACCOUNT is also in Settings) */
+
+/* v0.2.385 BRIGHT PADS (Tyler): they were near-black squares on a black screen. Each pad glows in its own colour at rest and
+   floods with it on a hit. Layers: ::before = the colour, ::after = the white flash. No color-mix (iPhone 7). */
+.pad:not(.ghost-pad):not(.no-sound){background:#16171f;border:1.5px solid var(--pc);box-shadow:0 0 16px -7px var(--pc),inset 0 1px 0 rgba(255,255,255,.18);}
+.pad:not(.ghost-pad):not(.no-sound)::before{background:linear-gradient(155deg,var(--pc) 0%,var(--pc) 35%,rgba(0,0,0,.45) 150%),var(--pc);opacity:.5;transition:opacity .32s ease-out;}
+.pad:not(.ghost-pad):not(.no-sound)::after{content:'';position:absolute;top:0;right:0;bottom:0;left:0;border-radius:inherit;pointer-events:none;
+  background:radial-gradient(circle at 50% 50%,rgba(255,255,255,.95) 0%,rgba(255,255,255,.35) 35%,transparent 72%);opacity:0;transition:opacity .3s ease-out;}
+.pad:not(.ghost-pad):not(.no-sound).lit::before{opacity:1;transition:none;}
+.pad:not(.ghost-pad):not(.no-sound).lit::after{opacity:.75;transition:none;}
+.pad:not(.ghost-pad):not(.no-sound).lit{transform:scale(.93);box-shadow:0 0 0 2px var(--pc),0 0 34px 2px var(--pc);}
+.pad:not(.ghost-pad):not(.no-sound) .pad-name{color:#fff;font-size:clamp(.78rem,2.1vw,1rem);text-shadow:0 1px 3px rgba(0,0,0,.75);}
+.pad:not(.ghost-pad):not(.no-sound) .pad-sub{color:rgba(255,255,255,.7);}
+.pad:not(.ghost-pad):not(.no-sound) .pad-key{color:#fff;border-color:rgba(255,255,255,.45);background:rgba(0,0,0,.35);}
+.pad:not(.ghost-pad) .pad-dot{background:#fff;opacity:.6;}
+.pad.ghost-pad{opacity:.62;filter:none;border-color:var(--pc);}
+.pad.ghost-pad.ghost-later{opacity:.34;}
+.pad.ghost-pad.affordable{opacity:1;}
+.pad.ghost-pad .ghost-cost{color:#d5d5de;}
+.pad.pad-new{z-index:4;animation:padNew .8s cubic-bezier(.2,1.6,.4,1);}
+@keyframes padNew{0%{transform:scale(.55);filter:brightness(3)}55%{transform:scale(1.1);filter:brightness(1.7)}100%{transform:scale(1);filter:brightness(1)}}

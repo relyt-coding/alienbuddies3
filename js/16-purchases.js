@@ -19,8 +19,9 @@ function buyNextPad(){
   rebuildPadGrid();
   updateSoundboardUnlocked();
   updateBouncerToggleVisibility();
-  if(idx>=3&&!padSounds[idx])showToast('🥁 New pad unlocked! Tap it to assign a sound.');
-  showToast('Pad unlocked — your Drum Multiplier increased by ×1.2!');
+  if(!padSounds[idx])showToast('New pad! Tap it to pick a sound.');
+  // v0.2.385: no multiplier message over the sequencer any more: the new pad bursts into colour instead
+  {const np=padEls[idx];if(np){np.classList.add('pad-new');setTimeout(()=>np.classList.remove('pad-new'),900);}}
   renderUI();autoSave();
 }
 
@@ -55,7 +56,6 @@ function buySeqTrack(free){
   const cost=seqTrackCost(tracks);if(!free){if(score<cost)return;score-=cost;}drum.seqTracks++;
   if(tracks===0&&typeof seqMuteHum==='function')seqMuteHum();   // the hum fades out as the sequencer arrives
   playSfxPurchase();flashBuy('#33ff99');
-  if(tracks>0)showToast('Sequencer track unlocked — your Drum Multiplier increased by ×1.2!');
   if(tracks===0){
     // First track — unlock sequencer, auto-show it
     seqEnergy=SEQ_ENERGY_MAX;

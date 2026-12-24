@@ -33,11 +33,15 @@ function formatNum(n){n=Math.floor(n);const T=1e12;function sci(x){const e=Math.
 //   fmtJps(n)    → "0.4 mJ/s"  (a rate in internal units per second)
 const J_PER_UNIT=1e-4;
 const J_UNITS=['mJ','J','kJ','MJ','GJ','TJ','PJ','EJ','ZJ','YJ','RJ','QJ'];   // J_UNITS[k] = 1000^(k-1) joules
+// v0.2.385: a file changes from millijoules to joules ONCE, the first time it holds 10 J, and never flips back. Before, the score
+//   jumped 9,999 -> 10 (it looked like you lost energy), fell back to mJ whenever you spent some, and prices sat in mJ under
+//   a score in J. `joulesSeen` is saved per file (js/02); js/15 sets it and plays the little change-over (js/82b).
+let joulesSeen=false;
 function jParts(n,sig){n=Math.max(0,+n||0);sig=sig||4;
   const j=n*J_PER_UNIT;
   if(j<=0)return['0','mJ'];
   // v0.2.195: anything under 100 J stays in millijoules (5,000 mJ, not 5 J): bigger numbers feel better
-  if(j<100){const m=j*1000;return[m>=1000?Math.floor(m).toLocaleString('en-US'):String(Math.round(m*100)/100),'mJ'];}
+  if(j<(joulesSeen?1:100)){const m=j*1000;return[m>=1000?Math.floor(m).toLocaleString('en-US'):String(Math.round(m*100)/100),'mJ'];}
   const k=Math.max(0,Math.floor(Math.log10(j)/3)+1);
   if(k>=J_UNITS.length){const e=Math.floor(Math.log10(j));return[(j/Math.pow(10,e)).toFixed(2).replace(/\.?0+$/,'')+'e'+e,'J'];}
   let v=j/Math.pow(1000,k-1),t=v.toPrecision(sig);
@@ -55,8 +59,8 @@ function fmtJps(n,sig){return fmtJ(n,sig||3)+'/s';}
 // the score itself: MILLIJOULES and JOULES spelled out (so new players learn the word), then kJ, MJ, GJ … from 1 kJ up
 // v0.2.193: the score stays in a unit until it reaches 10,000 of it (5,874 MILLIJOULES, not 5.8742 JOULES), with at most 2 decimals
 function scoreParts(n){n=Math.max(0,Math.floor(n||0));const j=n*J_PER_UNIT;
-  if(j<=0)return['0','MILLIJOULES'];
-  let k=0;while(k+1<J_UNITS.length&&j/Math.pow(1000,k-1)>=(k===0?10000:10000))k++;   // mJ until 10 J (v0.2.201), then each unit until 10,000 of it
+  if(j<=0)return['0',joulesSeen?'JOULES':'MILLIJOULES'];
+  let k=joulesSeen?1:0;while(k+1<J_UNITS.length&&j/Math.pow(1000,k-1)>=(k===0?10000:10000))k++;   // mJ until 10 J (v0.2.201), then each unit until 10,000 of it
   const v=j/Math.pow(1000,k-1);if(v>=10000)return jParts(n,6);   // past QJ: scientific
   const t=v>=1000?Math.floor(v).toLocaleString('en-US'):String(Math.floor(v*100+1e-9)/100);
   if(k===0)return[t,t==='1'?'MILLIJOULE':'MILLIJOULES'];
@@ -107,7 +111,7 @@ function alienDiscount(n){
 const _disc=c=>{const d=progressDiscount();return d>1?Math.max(1,Math.round(c/d)):c;};
 // Knowledge Vault (js/68): each finished tab pays one permanent ×1.25 tap multiplier, on top of the ×1.05 per entry
 const VAULT_BADGE_MULT=1.25;
-const GAME_VERSION = '0.2.384'; // bump on every delivered build (shown in Settings and on the home screen)
+const GAME_VERSION = '0.2.385'; // bump on every delivered build (shown in Settings and on the home screen)
 const BASE_CPS=5;
 const UNLOCK_COST=Math.round((bump30(60000000))*SHOP_SALE);
 const ALIEN_POWER_UNLOCK_COST=Math.round((bump30(600000000))*SHOP_SALE);

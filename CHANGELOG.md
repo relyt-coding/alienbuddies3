@@ -2,6 +2,13 @@
 
 Newest first. Maintained by sync-alienbuddies.ps1.
 
+## v0.2.385 - 2026-12-24 07:55
+- Bright pads: every drum pad glows in its own colour and floods with light when you hit it. The starter sounds each have their own colour now, on the pads and in the sequencer
+- A new pad bursts into colour instead of putting a message over the sequencer
+- "What's your name?" no longer sits on your pads. It waits for a calm moment and slides away if you go back to drumming
+- Going from millijoules to joules is a little celebration, and it happens once: your score and prices stay in joules after that
+- Fewer messages in the way at the start of the game
+
 ## v0.2.384 - 2026-12-22 21:02
 - The galaxy map only shows things you unlock on the map. Everything you get on the drum pad screen is off it: pads, the sequencer and its first five tracks, BPM, arrangement, song, 32 steps, Buddy Keys and the party
 - Things that arrive by themselves (Matching Game, Planet Hop's first world, the first sequencer dots) are off the map too

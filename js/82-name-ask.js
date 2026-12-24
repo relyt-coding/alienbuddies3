@@ -3,6 +3,9 @@
 //  When an unnamed save file first reaches 25 J, a small card slides up from the bottom: "Oh, by the way… what's your
 //  name?" Typing a name and tapping OK names the save slot (setSlotName, shown on the file select). It never pauses or
 //  covers the pads' music (design rule: no pop-ups that break the music): it's a small card, and LATER / ✕ dismiss it.
+//  v0.2.385 (Tyler): it popped up on the pads right after the party and sat on them. Now it waits for a calm moment: on a
+//  phone, when you're looking at the Bunker; on a computer, once you haven't hit a pad for a few seconds. If you go back to
+//  drumming it slides away by itself and may ask again later (3 times at most).
 //  It asks once per slot (localStorage ab2_nameAsked_N), so it never nags. The text box is only focused by the player's
 //  own tap (iPhone shows the keyboard only for a focus inside a tap).
 // ══════════════════════════════════════════════
@@ -57,14 +60,26 @@
     if(k==='Escape'){e.preventDefault();e.stopImmediatePropagation();close();return;}
   },true);
   new MutationObserver(()=>{if(card.classList.contains('on')){naSel=0;naPaint();setTimeout(naPaint,0);}else naPaint();}).observe(card,{attributes:true,attributeFilter:['class']});
+  let shownAt=0,tries=0,triesSlot=-1;
+  const quiet=ms=>performance.now()-(window._lastPadHit||0)>ms;
+  setInterval(()=>{   // back to drumming (or off the Bunker) with nothing typed: get out of the way
+    if(!card.classList.contains('on')||inp.value.trim()||document.activeElement===inp)return;
+    const desk=document.body.classList.contains('desktop-mode');
+    if((window._lastPadHit||0)>shownAt||(!desk&&!document.body.classList.contains('bunker-open'))){
+      close();if(++tries<3)try{localStorage.removeItem(key());}catch(e){}}
+  },200);
   setInterval(()=>{
     if(card.classList.contains('on')||typeof activeSlot==='undefined'||activeSlot<0||!document.body.classList.contains('game-active'))return;
     if(typeof score!=='number'||score<AT||document.body.classList.contains('intro-run'))return;
     let asked=false;try{asked=!!localStorage.getItem(key());}catch(e){}
     if(asked||(typeof getSlotName==='function'&&getSlotName(activeSlot)))return;
-    if(typeof overlayUp==='function'&&overlayUp())return;
-    if(['store-open','bunker-open','vault-open','cockpit-open','race-open','egg-page-open'].some(c=>document.body.classList.contains(c)))return;   // only on the pads screen   // wait until nothing covers the pads
+    if(triesSlot!==activeSlot){triesSlot=activeSlot;tries=0;}
+    const desk=document.body.classList.contains('desktop-mode'),bk=document.body.classList.contains('bunker-open');
+    if(desk?!quiet(5000):(!bk||!quiet(1500)))return;
+    if(typeof overlayUp==='function'&&!bk&&overlayUp())return;
+    if([...document.querySelectorAll('#eggReveal,#alienNameModal,#matchingModal')].some(e=>e.offsetParent!==null||(getComputedStyle(e).display!=='none'&&e.getBoundingClientRect().width>0)))return;
+    if(['store-open','vault-open','cockpit-open','race-open','egg-page-open'].some(c=>document.body.classList.contains(c)))return;   // only on the pads screen   // wait until nothing covers the pads
     try{localStorage.setItem(key(),'1');}catch(e){}
-    inp.value='';card.classList.add('on');
+    inp.value='';shownAt=performance.now();card.classList.add('on');
   },1500);
 })();

@@ -46,10 +46,12 @@ function buyNextSound(){
 }
 
 // Drum: buy sequencer track
+function partyGate(){return typeof runFile!=='undefined'&&runFile?1:3;}   // tracks you can own before the party
 function buySeqTrack(free){
   const tracks=drum.seqTracks;if(tracks>=MAX_SEQ_TRACKS)return;
   // v0.2.336: the order is track 1, then the ALIEN PARTY (disco ball), then tracks 2 and 3 and the rest
-  if(tracks>=1&&!(typeof shop!=='undefined'&&(shop.partyLevel||0)>0)){
+  // v0.2.388 (Tyler): the party drops on the full beat now: tracks 1-3, then the party, then track 4. A New Game+ run keeps the old order.
+  if(tracks>=partyGate()&&!(typeof shop!=='undefined'&&(shop.partyLevel||0)>0)){
     if(typeof showToast==='function')showToast('Unlock the ALIEN PARTY (the disco ball) first, then come back for track '+(tracks+1)+'!');
     return;
   }

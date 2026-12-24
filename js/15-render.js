@@ -169,10 +169,10 @@ function renderStore(){
     document.getElementById('seqPrice').textContent='MAX';
   }else{
     const cost=seqTrackCost(tracks);const canBuy=score>=cost;
-    // v0.2.336: track 2 waits for the ALIEN PARTY (Tyler's order: sequencer, party, then tracks 2 and 3)
-    const needParty=tracks>=1&&!(typeof shop!=='undefined'&&(shop.partyLevel||0)>0);
+    // v0.2.388: track 4 waits for the ALIEN PARTY (track 2 in a New Game+ run): partyGate() in js/16
+    const needParty=tracks>=(typeof partyGate==='function'?partyGate():1)&&!(typeof shop!=='undefined'&&(shop.partyLevel||0)>0);
     document.getElementById('seqMain').textContent=tracks===0?'UNLOCK SEQUENCER':needParty?'ALIEN PARTY FIRST':`UNLOCK TRACK ${tracks+1}`;
-    document.getElementById('seqSub2').textContent=tracks===0?'1-track loop · every step earns while it plays':needParty?'Buy the ALIEN PARTY (the disco ball) to open track 2':`Add track ${tracks+1} of 6 — layer more sounds`+' · +×1.2 tap mult';
+    document.getElementById('seqSub2').textContent=tracks===0?'1-track loop · every step earns while it plays':needParty?'Buy the ALIEN PARTY (the disco ball) to open track '+(tracks+1):`Add track ${tracks+1} of 6 — layer more sounds`+' · +×1.2 tap mult';
     const btn=document.getElementById('seqBtn');btn.className='drum-buy-btn '+((canBuy&&!needParty)?'buyable':'locked');
     const pr=document.getElementById('seqPrice');pr.className='drum-price'+(canBuy?'':' cant-afford');
     pr.innerHTML=canBuy?`${jHtml(cost)}`:`${jHtml(cost)}`;

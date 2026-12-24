@@ -3,7 +3,7 @@
 //  Tyler: people drift off in the first two minutes, because it doesn't sound like music yet. In a normal file:
 //    · the SEQUENCER costs FIRST_SEQ_COST (it used to be 5 J, a minute of tapping) and starts with the hi-hat.
 //    · v0.2.387 (Tyler: "I don't want multiple tracks to start at the same time, keep them separate and cheaper"): then the
-//      party, then the KICK, then the SNARE, each its own cheap unlock (prices: EARLY in js/89g). Every track arrives with its
+//      KICK, then the SNARE, then the party on top of the full beat (v0.2.388), each its own cheap unlock (prices: EARLY in js/89g). Every track arrives with its
 //      part of the beat already in it, so you hear what you just bought.
 //    · while that beat is all you have (up to 3 tracks), a tap that is a hair early waits for the next step, so anyone
 //      sounds in time. Taps are never pulled further than SNAP seconds, and the pad lights up at once either way.

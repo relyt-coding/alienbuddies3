@@ -2,6 +2,11 @@
 
 Newest first. Maintained by sync-alienbuddies.ps1.
 
+## v0.2.388 - 2026-12-24 10:05
+- The Alien Party now drops on a full beat: hi-hat, kick, snare, then the disco ball comes down about a bar after the snare starts
+- New prices to match: 100 mJ for the kick, 300 mJ for the snare, 800 mJ for the party
+- New Game+ keeps its own order and prices
+
 ## v0.2.387 - 2026-12-24 09:41
 - One track at a time again: the sequencer starts with just the hi-hat, then you unlock the Alien Party, the kick and the snare one by one
 - They are much cheaper and closer together: 100 mJ for the party, 300 mJ for track 2, 800 mJ for track 3, 30 J for track 4 and 400 J for track 5

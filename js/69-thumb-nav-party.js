@@ -227,7 +227,8 @@ body.phone-land #partyTeaser .pt-tag{font-size:12px;padding:2px 6px 1px;}
     // v0.2.373 (Tyler): the first time, it waits until you have seen the Bunker (the first buddy's cutscene leaves it
     //   open) and are back on the drum pads, then drops in 5 s later. Phones only: on a computer the bunker is a side panel.
     if(!shownOnce&&!seqWasLoaded&&!B.contains('desktop-mode')&&B.contains('bunker-open')){readyAt=0;show(false);return;}
-    if(!readyAt){readyAt=performance.now()+(seqWasLoaded?0:5000);seqWasLoaded=false;}   // loaded with the sequencer already: no wait
+    if(!readyAt){readyAt=performance.now()+(seqWasLoaded?0:typeof partyGate==='function'&&partyGate()>1?2400:5000);   // v0.2.388: one bar of the full beat, then it drops
+     seqWasLoaded=false;}   // loaded with the sequencer already: no wait
     const want=performance.now()>=readyAt&&!(typeof overlayUp==='function'&&overlayUp())&&!B.contains('roll-full')&&!B.contains('vox-full');
     show(want);if(!want)return;shownOnce=true;
     const c=job.cost||0,ready=c>0?score>=c:true;tz.classList.toggle('ready',ready);

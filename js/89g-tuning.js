@@ -55,9 +55,11 @@
   // v0.2.386 (Tyler: "I'm having to grind for them at a time where it doesn't sound like music"): in a normal file the
   //   party and tracks 2-5 are cheap and close together (v0.2.387: one track per unlock, never several at once). A New
   //   Game+ run (the hard mode, from the Cockpit) keeps the old prices and buys every track.
-  const EARLY={party1:1000,trk2:3000,trk3:8000,trk4:300000,trk5:4000000};
+  const EARLY={trk2:1000,trk3:3000,party1:8000,trk4:300000,trk5:4000000};
   STEPS.forEach((s,i)=>{const hard=s.free?0:price(i);
     Object.defineProperty(s,'cost',{get(){return !(typeof runFile!=='undefined'&&runFile)&&EARLY[s.id]!=null?EARLY[s.id]:hard;}});});
+
+  const LINE=['trk2','trk3','party1'].map(id=>STEPS.find(s=>s.id===id));STEPS.forEach(s=>{if(!LINE.includes(s))LINE.push(s);});
 
   // ── look ─────────────────────────────────────────────────────────────────
   const css=document.createElement('style');css.textContent=`
@@ -122,7 +124,9 @@
     //   later thing (styles, 64 steps, tracks 6-10) is bought on the skill tree.
     // v0.2.384: these jobs are ONLY sold here now (js/97b took them off the map), so a file that got the Vault early still
     //   gets offered whatever it skipped. With nothing missing the loop finds nothing and the line ends as before.
-    for(const s of STEPS){let has=false;try{has=!!s.have();}catch(e){has=true;}if(!has)return s;}
+    // v0.2.388 (Tyler: "party on snare"): in a normal file the kick and the snare come before the party, so it drops on a full beat
+    const line=typeof runFile!=='undefined'&&runFile?STEPS:LINE;
+    for(const s of line){let has=false;try{has=!!s.have();}catch(e){has=true;}if(!has)return s;}
     return null;
   }
   const isTrack=s=>!!s&&/^trk/.test(s.id||'');

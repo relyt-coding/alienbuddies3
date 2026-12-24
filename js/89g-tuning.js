@@ -52,7 +52,12 @@
      have:()=>typeof vaultUnlocked!=='undefined'&&!!vaultUnlocked,
      buy:()=>{vaultUnlocked=true;if(typeof syncVault==='function')syncVault();}},
   ];
-  STEPS.forEach((s,i)=>{s.cost=s.free?0:price(i);});
+  // v0.2.386 (Tyler: "I'm having to grind for them at a time where it doesn't sound like music"): in a normal file the
+  //   party is cheap and tracks 2 and 3 come with the sequencer (js/66b), so the line is smooth again from there. A New
+  //   Game+ run (the hard mode, from the Cockpit) keeps the old prices and buys every track.
+  const EARLY={party1:20000,trk2:50000,trk3:200000,trk4:2000000,trk5:20000000};
+  STEPS.forEach((s,i)=>{const hard=s.free?0:price(i);
+    Object.defineProperty(s,'cost',{get(){return !(typeof runFile!=='undefined'&&runFile)&&EARLY[s.id]!=null?EARLY[s.id]:hard;}});});
 
   // ── look ─────────────────────────────────────────────────────────────────
   const css=document.createElement('style');css.textContent=`
@@ -183,7 +188,6 @@
     const s=nextJob();if(!s)return;
     if(typeof score==='number'&&score<(s.cost||0)){
       card.classList.remove('nope');void card.offsetWidth;card.classList.add('nope');
-      if(typeof showToast==='function')showToast('Save '+fmtJh(s.cost)+' first');
       return;
     }
     busy=true;

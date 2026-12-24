@@ -1,8 +1,8 @@
 # Alien Buddies: notes for building
 
 <!-- ship:auto:start -->
-- Version: 0.2.385 · shipped 2026-12-24
-- Last change: Bright pads: every drum pad glows in its own colour and floods with…
+- Version: 0.2.386 · shipped 2026-12-24
+- Last change: A real beat, much sooner: the sequencer now costs 60 mJ and arrives…
 <!-- ship:auto:end -->
 
 **In flight / next:** the Vault is EMPTY on purpose — Tyler is writing the entries and their recall questions himself in the
@@ -408,6 +408,12 @@ Open the Netlify usage page (build minutes / credits), then retrigger with an em
   10 J (js/15 → js/82b `joulesArrive`), then score AND prices ≥ 1 J stay in joules. js/82 name card: Bunker on phones / 5 s without a pad hit on computers,
   leaves when drumming resumes (3 tries). Don't add toasts to the opening. NEXT (agreed list): a real kick/snare/hat beat by ~20 s, early taps snap to the
   beat, party at ~45 s, then every hatched buddy adds its sound to the loop. Bot timeline before: sequencer 49 s, party 100 s, track 2 at 131 s.
+- v0.2.386 **THE FIRST BEAT (js/66b)** (Tyler: the grind before it sounds like music was too long). Normal files: seqTrackCost(0) = 600 units (60 mJ) and
+  js/66b `join()`s kick, then snare one bar later as tracks 2-3 (state-driven, so a reload mid-build carries on; skipped once the party is owned).
+  js/89g `EARLY` = party1 2 J, trk2 5 J, trk3 20 J (older files only), trk4 200 J, trk5 2 kJ; `s.cost` is a getter. HARD MODE = `runFile` (NG+ / NG++):
+  old prices, one track at a time, no snapping. `earlySnap(t,idx)` (called in js/05 firePad) delays a tap by up to 75 ms to the next 16th while seqTracks
+  is 1-3 (late taps can't be moved earlier); the pad flash is never delayed. Bot timeline: full beat 21 s, party 32 s at 5 taps/s; 36 s / 59 s at ~2.5.
+  NEXT (agreed): every hatched buddy adds its sound to the loop and bounces when it plays.
 - Skill-tree descriptions: `gemsOnly` (js/20) strips any written "×N Alien Gems" and appends the node's REAL `gemMult`, so never hand-write gem amounts.
 
 ## Testing without a phone

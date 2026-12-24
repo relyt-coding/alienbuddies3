@@ -2,6 +2,12 @@
 
 Newest first. Maintained by sync-alienbuddies.ps1.
 
+## v0.2.386 - 2026-12-24 08:56
+- A real beat, much sooner: the sequencer now costs 60 mJ and arrives with hi-hat, kick and snare, joining one after the other
+- The Alien Party comes much earlier, and tracks 4 and 5 are cheaper too
+- While that first beat is playing, a tap that is a little early waits for the beat, so your drumming sounds in time. Once you have track 4, the timing is all yours
+- New Game+ in the Cockpit is the hard mode: it keeps the old prices, and you earn every track yourself
+
 ## v0.2.385 - 2026-12-24 07:55
 - Bright pads: every drum pad glows in its own colour and floods with light when you hit it. The starter sounds each have their own colour now, on the pads and in the sequencer
 - A new pad bursts into colour instead of putting a message over the sequencer

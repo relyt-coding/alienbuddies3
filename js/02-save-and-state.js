@@ -404,7 +404,7 @@ updateMatchingBtn();
   arrangement=data.arrangement?[...data.arrangement]:[];
   arrFit=Array.isArray(data.arrFit)?[...data.arrFit]:[];arrSeeded=!!data.arrSeeded;patFolders=Array.isArray(data.patFolders)?[...data.patFolders]:[];
   planetRescued=(data.planetRescued&&typeof data.planetRescued==='object')?Object.assign({},data.planetRescued):{};
-  joulesSeen=!!data.joulesSeen||(+data.score||0)>=100000||(data.drum&&data.drum.seqTracks>1)||(+data.totalAliens||0)>6;   // older files are already past it
+  joulesSeen=!!data.joulesSeen||(+data.score||0)>=100000||(data.drum&&data.drum.seqTracks>3)||(+data.totalAliens||0)>6;   // older files are already past it
   arrFolders=Array.isArray(data.arrFolders)?[...data.arrFolders]:[];songFolders=Array.isArray(data.songFolders)?[...data.songFolders]:[];savedSongs=Array.isArray(data.savedSongs)?data.savedSongs:[];
   arrangeBars=data.arrangeBars||4;
   seqHasAutoMutedAmbience=!!data.seqHasAutoMutedAmbience;

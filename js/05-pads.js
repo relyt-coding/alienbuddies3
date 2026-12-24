@@ -568,7 +568,7 @@ function padTapTime(ev){
 function firePad(idx,ev){
   const sndId=padSounds[idx];if(!sndId)return;
   if(document.body.classList.contains('keys-on'))return;   // Buddy Keys are showing instead of the pads
-  getCtx();playSound(sndId,undefined,padTapTime(ev));
+  getCtx();{const tt=padTapTime(ev);playSound(sndId,undefined,typeof window.earlySnap==='function'?window.earlySnap(tt,idx):tt);}   // v0.2.386: js/66b
   window._lastPadHit=performance.now();   // floating buddies hold still while you drum
   if(typeof addSeqEnergy==='function')addSeqEnergy(SEQ_ENERGY_PER_TAP); // every pad hit recharges the sequencer energy meter
   const el=padEls[idx];

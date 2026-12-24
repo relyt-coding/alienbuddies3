@@ -69,7 +69,7 @@ function buySeqTrack(free){
     // the sequencer boots up on screen first, then starts playing
     // (the functions are picked up now, so a quiet test-mode buy stays quiet)
     if(typeof playSeqUnlockFx==='function'){const st=startSeq,toast=showToast;let go=false;
-      const start=()=>{if(go)return;go=true;if(!seqPlaying&&drum.seqTracks>0)st();toast('🎛 Sequencer unlocked — every step now makes energy! Click steps to set beats.');};
+      const start=()=>{if(go)return;go=true;if(!seqPlaying&&drum.seqTracks>0)st();};
       playSeqUnlockFx(start);setTimeout(start,3500);}
     else startSeq();
     // (the background hum keeps playing; the old ♪ groove was removed in v0.2.157)
@@ -80,7 +80,8 @@ function buySeqTrack(free){
     const defaults=['hihat','snare','kick','clap','sub','chord'];
     addSeqLayer(defaults[drum.seqTracks-1]||unlockedSounds()[0]);
     updateSeqAddBtn();
-    showToast(`🎛 Track ${drum.seqTracks} unlocked and added!`);
+    // (v0.2.386: no message: the new row lights up in the sequencer)
+    {const L=seqLayers[seqLayers.length-1],r=L&&L.stepEls&&L.stepEls[0]&&L.stepEls[0].closest('.seq-layer-row');if(r){r.classList.add('seq-row-in');setTimeout(()=>r.classList.remove('seq-row-in'),1000);}}
   }
   renderUI();autoSave();
 }

@@ -232,6 +232,8 @@
     demo=true;tz.classList.add('demo');
     const c=typeof getCtx==='function'?getCtx():null,t0=c?c.currentTime+.05:0,STEP=.15;
     STARTER.forEach(i=>{try{if(c)playSound('hihat',1,t0+i*STEP);}catch(e){}});
+    // v0.2.386: the taste is the whole beat you'll get (js/66b)
+    if(!(typeof runFile!=='undefined'&&runFile))[['kick',window.STARTER_KICK],['snare',window.STARTER_SNARE]].forEach(([id,st])=>(st||[]).forEach(i=>{try{if(c)playSound(id,1,t0+i*STEP);}catch(e){}}));
     tzSteps.forEach((s,i)=>{setTimeout(()=>{tzSteps.forEach(x=>x.classList.remove('lit'));s.classList.add('lit');if(STARTER.includes(i))s.classList.add('on');},50+i*STEP*1000);});
     setTimeout(()=>{tzSteps.forEach(x=>x.classList.remove('lit'));tz.classList.add('fade');
       setTimeout(()=>{tzSteps.forEach(x=>x.classList.remove('on'));tz.classList.remove('fade','demo');demo=false;},650);},50+16*STEP*1000);

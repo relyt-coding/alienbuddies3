@@ -2,6 +2,9 @@
 
 Newest first. Maintained by sync-alienbuddies.ps1.
 
+## v0.2.389 - 2026-12-27 14:04
+- Matching Game: when the last row has fewer cards than the rest, it sits in the middle instead of hanging to the left
+
 ## v0.2.388 - 2026-12-24 10:05
 - The Alien Party now drops on a full beat: hi-hat, kick, snare, then the disco ball comes down about a bar after the snare starts
 - New prices to match: 100 mJ for the kick, 300 mJ for the snare, 800 mJ for the party

@@ -1,8 +1,8 @@
 # Alien Buddies: notes for building
 
 <!-- ship:auto:start -->
-- Version: 0.2.388 · shipped 2026-12-24
-- Last change: The Alien Party now drops on a full beat: hi-hat, kick, snare, then the…
+- Version: 0.2.389 · shipped 2026-12-27
+- Last change: Matching Game: when the last row has fewer cards than the rest, it sits…
 <!-- ship:auto:end -->
 
 **In flight / next:** the Vault is EMPTY on purpose — Tyler is writing the entries and their recall questions himself in the
@@ -422,6 +422,8 @@ Open the Netlify usage page (build minutes / credits), then retrigger with an em
   before the party (3; 1 in a run); js/15's shop card uses it too. js/89g `LINE` = trk2, trk3, party1, then the rest (a run walks `STEPS` = the old order).
   `EARLY`: trk2 100 mJ, trk3 300 mJ, party1 800 mJ. js/69: the ball drops 2.4 s after the snare (5 s in a run). Bot: sequencer / kick / snare / party =
   18 / 25 / 29 / 32 s at 5 taps/s, 31 / 42 / 47 / 55 s at ~2.5.
+- v0.2.389: matching game last row is CENTRED (Tyler). js/08 layoutMatchGrid makes 2 half-columns per card (`grid-column:span 2`) and a
+  `<style id="matchCentre">` moves the first leftover card in by (cols - extra) half-columns; cleared on the one-card intro. Card sizes unchanged.
 - Skill-tree descriptions: `gemsOnly` (js/20) strips any written "×N Alien Gems" and appends the node's REAL `gemMult`, so never hand-write gem amounts.
 
 ## Testing without a phone

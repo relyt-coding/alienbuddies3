@@ -137,7 +137,7 @@ function buildLevel0Grid(){
   matchWrongPending=null;matchCardEls=[];matchFlipped=[];matchMatched=[];matchLocked=false;matchPairs=0;
   document.getElementById('matchPairsDisplay').textContent='FLIP THE CARD';
   document.getElementById('matchProgressBar').style.width='0%';
-  grid.style.gridTemplateColumns='1fr';
+  grid.style.gridTemplateColumns='1fr';{const c=document.getElementById('matchCentre');if(c)c.textContent='';}   // one card on its own: no half-columns
   grid.style.gridAutoRows='';grid.style.justifyContent='';
   grid.style.gridTemplateRows='';
   grid.style.maxWidth=document.body.classList.contains('desktop-mode')?'360px':'290px';
@@ -506,10 +506,15 @@ function layoutMatchGrid(grid,total){
     }
   }
   const cols=best.cols;
-  if(desktop&&capped){grid.style.gridTemplateColumns='repeat('+cols+','+best.w+'px)';grid.style.gridAutoRows='';grid.style.justifyContent='center';}
-  else if(desktop){grid.style.gridTemplateColumns='repeat('+cols+',1fr)';grid.style.gridAutoRows='';grid.style.justifyContent='';}
+  // v0.2.389 (Tyler): a last row with fewer cards sits in the MIDDLE. Every column is two half-columns (a card spans both), so
+  //   the leftover row can start half a card in when it has to. Same card size as before.
+  const half='repeat('+cols*2+','+(best.w-gap)/2+'px)',extra=total%cols;
+  let cen=document.getElementById('matchCentre');if(!cen){cen=document.createElement('style');cen.id='matchCentre';document.head.appendChild(cen);}
+  cen.textContent='#matchGrid>.match-card{grid-column:span 2;}'+(extra?'#matchGrid>.match-card:nth-child('+(total-extra+1)+'){grid-column:'+(cols-extra+1)+' / span 2;}':'');
+  if(desktop&&capped){grid.style.gridTemplateColumns=half;grid.style.gridAutoRows='';grid.style.justifyContent='center';}
+  else if(desktop){grid.style.gridTemplateColumns='repeat('+cols*2+',1fr)';grid.style.gridAutoRows='';grid.style.justifyContent='';}
   else{ // phone: fixed card size so cards can never balloon to full width
-    grid.style.gridTemplateColumns='repeat('+cols+','+best.w+'px)';
+    grid.style.gridTemplateColumns=half;
     grid.style.gridAutoRows=Math.round(best.w*4/3)+'px';
     grid.style.justifyContent='center';
   }

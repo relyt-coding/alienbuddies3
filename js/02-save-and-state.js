@@ -84,7 +84,7 @@ function autoSave(){
   writeSlot(activeSlot,{
     score,tiers,autoTiers,
     shop:{seqMultLevel:shop.seqMultLevel,multLevel:shop.multLevel,alienBoostLevel:shop.alienBoostLevel,multiClickLevel:shop.multiClickLevel,seqMultiClickLevel:shop.seqMultiClickLevel,seqMultiClickUnlocked:shop.seqMultiClickUnlocked,dismissed:shop.dismissed||[],alienBoostUnlocked:shop.alienBoostUnlocked,multiClickUnlocked:shop.multiClickUnlocked,drumDotsUnlocked:shop.drumDotsUnlocked,seqDotsUnlocked:shop.seqDotsUnlocked,seqStepsLevel:shop.seqStepsLevel||0,partyLevel:shop.partyLevel||0,partySeen:!!shop.partySeen,seqFeat:shop.seqFeat||0,seqFeatOn:shop.seqFeatOn||null,keysLevel:shop.keysLevel||0,keysSeen:!!shop.keysSeen,keysOn:!!shop.keysOn,keysVoice:shop.keysVoice||0,keysOct:shop.keysOct||0,keysV2:true},
-    totalAliens,alienData,
+    totalAliens,alienData,buddyPrice:window.buddyPrice||undefined,
     drum:{pads:drum.pads,extraSounds:drum.extraSounds,seqTracks:drum.seqTracks},
     matchLevelsCompleted,matchingMultiplier,matchSavedState,matchCrystals,wormMultiplier,wormProgress,phMultiplier,phProgress,phCrystals,bossShot,
     mgBought:(typeof mgBought!=='undefined')?mgBought:undefined,bdProgress:(typeof bdProgress!=='undefined')?bdProgress:undefined,tipsOwned,tipsSet,tipsMult,vaultSeen,vaultOwned,vaultKnown,vaultBadges,deckRead,tabFaces,accountSeen,tuneWifi,drumTrackerActive,seqTrackerActive,shopOpenCount,hasSeenSeqHint,

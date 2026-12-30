@@ -69,7 +69,7 @@ function scoreParts(n){n=Math.max(0,Math.floor(n||0));const j=n*J_PER_UNIT;
 function fmtScore(n){const p=scoreParts(n);return p[0]+' '+p[1];}
 function scoreHtml(n){const p=scoreParts(n);return p[0]+' '+(/^[A-Z]+$/.test(p[1])?p[1]:'<span class="ju">'+p[1]+'</span>');}
 // the exact energy in joules (the small line under the score once it's in kJ and up)
-function fmtJoulesExact(n){n=Math.max(0,Math.floor(n||0));const v=n*J_PER_UNIT;return v.toLocaleString('en-US',{maximumFractionDigits:n<1e12?2:0})+(v===1?' joule':' joules');}
+function fmtJoulesExact(n){n=Math.max(0,Math.floor(n||0));const v=n*J_PER_UNIT;if(v>=1e21)return '';/* v0.2.390: past here the score itself is scientific and this line was 80 unreadable digits */return v.toLocaleString('en-US',{maximumFractionDigits:n<1e12?2:0})+(v===1?' joule':' joules');}
 // old names (v0.2.162–179), kept so nothing that still calls them breaks
 const fmtW=fmtJ,wHtml=jHtml,wParts=jParts;
 function formatSci(n){n=Math.floor(n);if(n===0)return '0';const e=Math.floor(Math.log10(Math.max(1,n)));return (n/Math.pow(10,e)).toFixed(3).replace(/\.?0+$/,'')+'e'+e;}
@@ -111,7 +111,7 @@ function alienDiscount(n){
 const _disc=c=>{const d=progressDiscount();return d>1?Math.max(1,Math.round(c/d)):c;};
 // Knowledge Vault (js/68): each finished tab pays one permanent ×1.25 tap multiplier, on top of the ×1.05 per entry
 const VAULT_BADGE_MULT=1.25;
-const GAME_VERSION = '0.2.389'; // bump on every delivered build (shown in Settings and on the home screen)
+const GAME_VERSION = '0.2.390'; // bump on every delivered build (shown in Settings and on the home screen)
 const BASE_CPS=5;
 const UNLOCK_COST=Math.round((bump30(60000000))*SHOP_SALE);
 const ALIEN_POWER_UNLOCK_COST=Math.round((bump30(600000000))*SHOP_SALE);

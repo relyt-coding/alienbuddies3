@@ -62,7 +62,7 @@ function buildScoreStats(){
 
   // ── SCORE ──
   scoreStatsList.appendChild(ssLabel('ENERGY'));
-  scoreStatsList.appendChild(ssRow('⚡','ENERGY','All the energy your music has made · '+fmtJoulesExact(score),scoreHtml(score),true,'gold'));
+  scoreStatsList.appendChild(ssRow('⚡','ENERGY','All the energy your music has made'+(fmtJoulesExact(score)?' · '+fmtJoulesExact(score):''),scoreHtml(score),true,'gold'));
 
   // ── PER TAP ──
   scoreStatsList.appendChild(ssLabel('PER TAP'));

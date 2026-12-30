@@ -2,6 +2,12 @@
 
 Newest first. Maintained by sync-alienbuddies.ps1.
 
+## v0.2.390 - 2026-12-30 14:40
+- The buddy wall is gone: filling your bunker with 99 buddies takes about 17 to 27 hours of play. Before, prices ran away around buddy 30 to 45 and 99 was out of reach
+- From buddy 8 on, each price is set by how much energy your music makes, and it stays put once it's set. Upgrades and matching levels get you to every buddy sooner
+- New Game+ can be finished now too
+- The tiny line of digits under a gigantic score is gone
+
 ## v0.2.389 - 2026-12-27 14:04
 - Matching Game: when the last row has fewer cards than the rest, it sits in the middle instead of hanging to the left
 

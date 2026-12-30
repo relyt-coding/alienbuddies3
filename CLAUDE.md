@@ -1,8 +1,8 @@
 # Alien Buddies: notes for building
 
 <!-- ship:auto:start -->
-- Version: 0.2.389 · shipped 2026-12-27
-- Last change: Matching Game: when the last row has fewer cards than the rest, it sits…
+- Version: 0.2.390 · shipped 2026-12-30
+- Last change: The buddy wall is gone: filling your bunker with 99 buddies takes about…
 <!-- ship:auto:end -->
 
 **In flight / next:** the Vault is EMPTY on purpose — Tyler is writing the entries and their recall questions himself in the
@@ -424,6 +424,11 @@ Open the Netlify usage page (build minutes / credits), then retrigger with an em
   18 / 25 / 29 / 32 s at 5 taps/s, 31 / 42 / 47 / 55 s at ~2.5.
 - v0.2.389: matching game last row is CENTRED (Tyler). js/08 layoutMatchGrid makes 2 half-columns per card (`grid-column:span 2`) and a
   `<style id="matchCentre">` moves the first leftover card in by (cols - extra) half-columns; cleared on the one-card intro. Card sizes unchanged.
+- v0.2.390 **BUDDY PACE (js/16b)** (Tyler: 99 buddies in 30 h max; fixes the KNOWN WALL in v0.2.382). alienCost(n>=7) = seqEarningsPerSec() × wait(n)
+  (1.5 → 23.5 min) × skill (.7-1.3 vs `TYPICAL` log10 income), rounded to 3 digits, latched per buddy in `buddyPrice {n,c}` (saved in js/02). `_alienCurve`
+  is only used for buddies 1-7 now. alienCost(k) for k < totalAliens returns the latched price, k > totalAliens a typical file's. Past 99: 15 min each.
+  Bunkers (20× a buddy) ≈ 5 h; lamps are still ×100 per step (a wall after the first). Sims: /home/claude/preview/pace.js + t_pace2.py (rewrites
+  TYPICAL; rerun if upgrades / matching rewards change), t_99.py plays to 99 for real. Applies to New Game+ runs too.
 - Skill-tree descriptions: `gemsOnly` (js/20) strips any written "×N Alien Gems" and appends the node's REAL `gemMult`, so never hand-write gem amounts.
 
 ## Testing without a phone

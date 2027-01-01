@@ -1,8 +1,8 @@
 # Alien Buddies: notes for building
 
 <!-- ship:auto:start -->
-- Version: 0.2.391 · shipped 2027-01-01
-- Last change: NEW: the Playroom. Your Bunker now opens on a room where a few of your…
+- Version: 0.2.392 · shipped 2027-01-01
+- Last change: NEW LOOK: the Playroom is now a proper music den in space, with a big…
 <!-- ship:auto:end -->
 
 **In flight / next:** the Vault is EMPTY on purpose — Tyler is writing the entries and their recall questions himself in the
@@ -435,6 +435,11 @@ Open the Netlify usage page (build minutes / credits), then retrigger with an em
   tramp fall sleep pet tag flee fetch carry held; world x 0..1, z 0 back..1 glass, h px. Toys SPK / TRP / BED + `ball`. Beat from `_seqMark`.
   Closed eyes = drawBuddy t:12.08. `playRoomHold()` stops js/22 swipes while holding something; SPACE = `playRoomThrow()` when no egg is affordable,
   arrows = grid, ESC in the grid = room (js/99b). Hook `__room`; tests /home/claude/preview/t_room*.py. Pays nothing on purpose.
+- v0.2.392 **PLAYROOM LOOK (js/99j-play-room-art.js, `roomArt`, loads before 99j-play-room.js)** (Tyler: "make it look 10 times better"). Everything that isn't a
+  buddy: `paint(G)` bakes the room once per size; `back()` / `front()` are the live layers (stage tiles, bulbs, neon, disco ball when partyLevel>0, shafts,
+  leaves); toys `speaker/tramp/bed(half)/ball`. Blur = drawn tiny and scaled up (no canvas `filter`). js/99j draws each buddy into its own sprite canvas,
+  tints it with the room light and stamps it again upside down as a reflection when `hq`; `hq` switches off for good under ~38 fps, half frames under ~24
+  (never at 30 = Low Power Mode). Look shots: /home/claude/preview/t_look.py.
 - Skill-tree descriptions: `gemsOnly` (js/20) strips any written "×N Alien Gems" and appends the node's REAL `gemMult`, so never hand-write gem amounts.
 
 ## Testing without a phone

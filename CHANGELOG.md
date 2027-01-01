@@ -2,6 +2,13 @@
 
 Newest first. Maintained by sync-alienbuddies.ps1.
 
+## v0.2.392 - 2027-01-01 03:19
+- NEW LOOK: the Playroom is now a proper music den in space, with a big window on a ringed planet, glowing string lights, a neon sign and a shelf of records.
+- The dance floor is made of light-up tiles that flash with your beat.
+- Every toy is redrawn: a wooden speaker with a lava lamp on top, a striped trampoline, a sprinkled donut bed and a shiny beach ball.
+- Own the Alien Party? A disco ball hangs in the Playroom and throws coloured spots around the room.
+- Buddies are lit by the room and, on faster phones, reflect in the glossy floor.
+
 ## v0.2.391 - 2027-01-01 02:52
 - NEW: the Playroom. Your Bunker now opens on a room where a few of your buddies hang out: they dance at the speaker, bounce on the trampoline, play tag, kick the ball and nap on the cushion
 - Play with them: tap to hear them sing, rub to pet them, lift one up and drop it on a toy, throw the ball and they race to bring it back, or tap the floor to call them over

@@ -1,8 +1,8 @@
 # Alien Buddies: notes for building
 
 <!-- ship:auto:start -->
-- Version: 0.2.392 · shipped 2027-01-01
-- Last change: NEW LOOK: the Playroom is now a proper music den in space, with a big…
+- Version: 0.2.393 · shipped 2027-01-01
+- Last change: Everything in the Playroom is now drawn from the same angle, so it all…
 <!-- ship:auto:end -->
 
 **In flight / next:** the Vault is EMPTY on purpose — Tyler is writing the entries and their recall questions himself in the
@@ -440,6 +440,9 @@ Open the Netlify usage page (build minutes / credits), then retrigger with an em
   leaves); toys `speaker/tramp/bed(half)/ball`. Blur = drawn tiny and scaled up (no canvas `filter`). js/99j draws each buddy into its own sprite canvas,
   tints it with the room light and stamps it again upside down as a reflection when `hq`; `hq` switches off for good under ~38 fps, half frames under ~24
   (never at 30 = Low Power Mode). Look shots: /home/claude/preview/t_look.py.
+- v0.2.393 **ONE CAMERA IN THE PLAYROOM** (Tyler: fix the perspective of the speaker and plant). js/99j art: `K()` = how squashed a floor circle looks (.42, .3
+  sideways) and `at(x,y,s,right,away,up)` = the shared projection; stage, toys, pots and shadows all use them. The speaker is a turned box whose front is drawn flat
+  and laid on with a canvas transform; `roomArt.woof` = woofer spot for the sound waves. New toys must use K / at, never their own ellipse ratio.
 - Skill-tree descriptions: `gemsOnly` (js/20) strips any written "×N Alien Gems" and appends the node's REAL `gemMult`, so never hand-write gem amounts.
 
 ## Testing without a phone

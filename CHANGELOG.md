@@ -2,6 +2,11 @@
 
 Newest first. Maintained by sync-alienbuddies.ps1.
 
+## v0.2.393 - 2027-01-01 10:17
+- Everything in the Playroom is now drawn from the same angle, so it all sits properly in the room.
+- The speaker is a solid wooden cabinet turned towards the dance floor, and the big plant is a full 3D plant with leaves arching out of a round pot.
+- The dance floor is wider, the window sill and shelf have depth, and sleepy buddies sink into the donut bed.
+
 ## v0.2.392 - 2027-01-01 03:19
 - NEW LOOK: the Playroom is now a proper music den in space, with a big window on a ringed planet, glowing string lights, a neon sign and a shelf of records.
 - The dance floor is made of light-up tiles that flash with your beat.

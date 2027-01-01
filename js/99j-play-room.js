@@ -75,7 +75,7 @@ body.phone-land.bk-room #bunkerDock #matchingGameLock:empty{display:none;}`;
   }
   const fy=z=>yb+(yf-yb)*z,sc=z=>.7+.36*z,P=z=>land()?.9+.1*z:.8+.2*z,sx=(x,z)=>W/2+(x-.5)*W*P(z);
   const unX=(px,z)=>clamp((px-W/2)/(W*P(z))+.5,.05,.95),unZ=py=>clamp((py-yb)/(yf-yb),.06,1);
-  const SPK={x:.1,z:.05},TRP={x:.83,z:.3},BED={x:.17,z:.74};
+  const SPK={x:.11,z:.06},TRP={x:.83,z:.3},BED={x:.17,z:.74};
 
   // ── music ──
   function beatNow(){   // beats since the bar started (0..4) while the sequencer plays, else null
@@ -229,8 +229,8 @@ body.phone-land.bk-room #bunkerDock #matchingGameLock:empty{display:none;}`;
   }
   function drawOne(b,now){
     const s=S*sc(b.z),x=sx(b.x,b.z),y=fy(b.z),sleep=b.st==='sleep',on=b.st==='tramp';
-    const bob=b.run&&b.h<1?Math.abs(Math.sin(b.ph*Math.PI*2))*s*.05:0,lift=b.h+bob-(sleep?s*.035:0),f=Math.min(1,lift/(S*3));
-    if(!on&&!sleep)A.shadow(g,x,y,s*.34*(1-f*.4),s*.095*(1-f*.4),.62*(1-f*.65));
+    const bob=b.run&&b.h<1?Math.abs(Math.sin(b.ph*Math.PI*2))*s*.05:0,lift=b.h+bob-(sleep?s*.12:0),f=Math.min(1,lift/(S*3));
+    if(!on&&!sleep)A.shadow(g,x,y,s*.34*(1-f*.4),s*.34*A.K()*(1-f*.4),.62*(1-f*.65));
     const q=b.sq*.2,br=sleep?Math.sin(now/620)*.025:0,sp=sprite(b,now,s),X=1+q-br,Y=1-q+br;
     if(hq&&!on&&!sleep){g.save();g.translate(x,y+lift*.9);g.scale(X,-Y*.9);g.globalAlpha=.2*(1-f*.8);g.drawImage(sp.c,0,0,sp.w*D,sp.h*D,-sp.w/2,-sp.base,sp.w,sp.h);g.restore();}
     g.save();g.translate(x,y-lift);if(b.st==='held')g.rotate(clamp((b.sw||0),-.5,.5));
@@ -241,13 +241,13 @@ body.phone-land.bk-room #bunkerDock #matchingGameLock:empty{display:none;}`;
     const s=S*sc(b.z),x=sx(b.x,b.z),fs=Math.round(clamp(s*.165,13,18)),y=Math.min(H-fs*.75,fy(b.z)+s*.155);
     g.font=fs+"px 'Bebas Neue',sans-serif";g.textAlign='center';g.textBaseline='middle';g.lineWidth=4;g.lineJoin='round';g.strokeStyle='rgba(12,2,34,.78)';g.strokeText(nm,x,y);g.fillStyle=buddyLook(b.i).accent;g.fillText(nm,x,y);
   }
-  function waves(){   // the woofer pushing air
-    if(pulse<.05)return;const x=sx(SPK.x,SPK.z)+S*.5,y=fy(SPK.z)-S*.45;g.globalCompositeOperation='lighter';g.strokeStyle='#ff6fb4';g.lineWidth=3;g.lineCap='round';
-    for(let i=0;i<3;i++){g.globalAlpha=pulse*(.5-.13*i);g.beginPath();g.arc(x,y,S*(.16+.17*i+.2*(1-pulse)),-.62,.62);g.stroke();}g.globalAlpha=1;g.globalCompositeOperation='source-over';
+  function waves(){   // the woofer pushing air towards the stage
+    if(pulse<.05)return;const o=A.woof,r=o.r||S*.26;g.save();g.translate(o.x+r*.55,o.y);g.transform(.86,-.16,0,1,0,0);g.globalCompositeOperation='lighter';g.strokeStyle='#ff6fb4';g.lineWidth=3;g.lineCap='round';
+    for(let i=0;i<3;i++){g.globalAlpha=pulse*(.5-.13*i);g.beginPath();g.arc(0,0,r*(.7+.62*i+.75*(1-pulse)),-.62,.62);g.stroke();}g.restore();g.globalAlpha=1;
   }
   function drawBall(now){
     const k=sc(ball.z),r=br()*k,x=sx(ball.x,ball.z),y=fy(ball.z)-ball.h-r,f=Math.min(1,ball.h/(S*3));
-    A.shadow(g,x,fy(ball.z),r*1.05*(1-f*.4),r*.32*(1-f*.4),.62*(1-f*.6));
+    A.shadow(g,x,fy(ball.z),r*1.05*(1-f*.4),r*1.05*A.K()*(1-f*.4),.62*(1-f*.6));
     if(hq&&ball.h<S){g.save();g.globalAlpha=.2*(1-f);g.translate(0,2*fy(ball.z));g.scale(1,-1);A.ball(g,x,fy(ball.z)-ball.h-r,r,ball.r);g.restore();}
     A.ball(g,x,y,r,ball.r);
   }

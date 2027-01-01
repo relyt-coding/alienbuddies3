@@ -52,6 +52,14 @@
     if((k==='Space'||k==='Enter'||k==='NumpadEnter'||e.key===' ')){
       if(hatchNext()){e.preventDefault();e.stopImmediatePropagation();return;}
     }
+    // v0.2.391: the playroom has no grid to walk: SPACE throws the ball, the arrows go to the grid (ESC there comes back)
+    if(document.body.classList.contains('bk-room')){
+      if(k==='Escape')return;
+      e.preventDefault();e.stopImmediatePropagation();
+      if(/^Arrow/.test(k)){if(window.bunkerRoom)bunkerRoom(false);}else if(!e.repeat&&window.playRoomThrow)playRoomThrow();
+      return;
+    }
+    if(k==='Escape'&&!shown&&window.bunkerRoom){e.preventDefault();e.stopImmediatePropagation();bunkerRoom(true);return;}
     if(k==='Escape'){if(shown){e.preventDefault();e.stopImmediatePropagation();shown=false;paint();}return;}
     if(!shown){
       shown=true;clamp();paint();

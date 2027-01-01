@@ -1,8 +1,8 @@
 # Alien Buddies: notes for building
 
 <!-- ship:auto:start -->
-- Version: 0.2.390 · shipped 2026-12-30
-- Last change: The buddy wall is gone: filling your bunker with 99 buddies takes about…
+- Version: 0.2.391 · shipped 2027-01-01
+- Last change: NEW: the Playroom. Your Bunker now opens on a room where a few of your…
 <!-- ship:auto:end -->
 
 **In flight / next:** the Vault is EMPTY on purpose — Tyler is writing the entries and their recall questions himself in the
@@ -429,6 +429,12 @@ Open the Netlify usage page (build minutes / credits), then retrigger with an em
   is only used for buddies 1-7 now. alienCost(k) for k < totalAliens returns the latched price, k > totalAliens a typical file's. Past 99: 15 min each.
   Bunkers (20× a buddy) ≈ 5 h; lamps are still ×100 per step (a wall after the first). Sims: /home/claude/preview/pace.js + t_pace2.py (rewrites
   TYPICAL; rerun if upgrades / matching rewards change), t_99.py plays to 99 for real. Applies to New Game+ runs too.
+- v0.2.391 **THE PLAYROOM (js/99j)** (Tyler: bunker = a few buddies playing "like Nintendogs", grid = a button). `#playRoom` = one canvas, first child of
+  .bunker-body; `body.bk-room` = showing (hides stats / toggles / grid / zoom / progress, and #alienLayer on phones); `bunkerRoom(true|false)` switches, every
+  bunker visit starts in the room. Cast = 4-6 of `bunkerIds(viewingBunker)`, newest always in, one swap per 30 s. Buddy states: idle walk leave hello dance
+  tramp fall sleep pet tag flee fetch carry held; world x 0..1, z 0 back..1 glass, h px. Toys SPK / TRP / BED + `ball`. Beat from `_seqMark`.
+  Closed eyes = drawBuddy t:12.08. `playRoomHold()` stops js/22 swipes while holding something; SPACE = `playRoomThrow()` when no egg is affordable,
+  arrows = grid, ESC in the grid = room (js/99b). Hook `__room`; tests /home/claude/preview/t_room*.py. Pays nothing on purpose.
 - Skill-tree descriptions: `gemsOnly` (js/20) strips any written "×N Alien Gems" and appends the node's REAL `gemMult`, so never hand-write gem amounts.
 
 ## Testing without a phone

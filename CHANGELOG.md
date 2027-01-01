@@ -2,6 +2,12 @@
 
 Newest first. Maintained by sync-alienbuddies.ps1.
 
+## v0.2.391 - 2027-01-01 02:52
+- NEW: the Playroom. Your Bunker now opens on a room where a few of your buddies hang out: they dance at the speaker, bounce on the trampoline, play tag, kick the ball and nap on the cushion
+- Play with them: tap to hear them sing, rub to pet them, lift one up and drop it on a toy, throw the ball and they race to bring it back, or tap the floor to call them over
+- Own more than a few? They take turns, and your newest buddy always comes in to say hi
+- The full grid is one tap away: press ALL BUDDIES, and PLAYROOM to come back
+
 ## v0.2.390 - 2026-12-30 14:40
 - The buddy wall is gone: filling your bunker with 99 buddies takes about 17 to 27 hours of play. Before, prices ran away around buddy 30 to 45 and 99 was out of reach
 - From buddy 8 on, each price is set by how much energy your music makes, and it stays put once it's set. Upgrades and matching levels get you to every buddy sooner

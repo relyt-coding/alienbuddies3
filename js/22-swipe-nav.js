@@ -31,6 +31,7 @@
       if(t.closest('#stDetailPop'))return true;
       return !t.closest('#skillTreeHeader');
     }
+    if(typeof playRoomHold==='function'&&playRoomHold())return true;   // v0.2.391: holding a buddy or the ball in the playroom
     if(t.closest('#vaultTabs,input,select,textarea,.pad-area,.seq-area,#seqFullModal,#autoTiersCol,#padCountSelector,[id$="Modal"],.modal,.modal-overlay,#settingsBox'))return true;
     var pops=document.querySelectorAll('[id$="Modal"]');
     for(var i=0;i<pops.length;i++){var s=pops[i];if(s.id==='skillTreeModal')continue;if(s.classList.contains('open')||(s.style.display&&s.style.display!=='none'&&s.style.display!==''))return true;}

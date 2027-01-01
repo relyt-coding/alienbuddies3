@@ -151,6 +151,10 @@ let alienSpeedMult=1;
 // v0.2.184 Egg Incubator (js/77): eggs (tray + lamps), hatched racers, shop lamps / allowance, the 0.1 founder egg flag
 let incEggs=[],incRacers=[],incLampsBought=0,incAllow=0,founderEggGiven=false;
 let spliceCount=0;
+function bunkerMetaIn(m){   // a bunker's settings from a save; songs = its playlist (js/99k)
+  const o={name:String(m.name||'').slice(0,14),theme:String(m.theme||'')},S=Array.isArray(m.songs)?m.songs:[];
+  const ok=S.filter(e=>e&&(['pat','arr','song'].includes(e.k)?typeof e.u==='string':e.k==='beat'&&e.p&&Array.isArray(e.p.layers)&&e.p.layers.every(l=>l&&typeof l.soundId==='string'&&Array.isArray(l.steps)))).slice(0,12);
+  ok.forEach(e=>{e.x=[1,2,4,8].includes(e.x)?e.x:4;e.name=String(e.name||'').slice(0,28);});if(ok.length)o.songs=ok;return o;}
 let bunkersOwned=1,bunkerMeta=[];   // v0.2.188 extra bunkers (js/80): how many bunkers (1–10), [{name,theme}] per bunker; alienData[i].box = which bunker
 let vaultUnlocked=false;   // v0.2.205: the Vault is bought in the Fusebox (js/89)
 let fuseboxOwned=false;    // v0.2.208: the Fusebox is earned after the sequencer (js/89 teaser); older saves with the sequencer keep it
@@ -331,7 +335,7 @@ function loadFromSave(data){
   tuneWifi=!!data.tuneWifi;
   vaultMult=Math.pow(1.05,vaultOwned.length)*Math.pow(1.02,deckRead.length)*Math.pow(VAULT_BADGE_MULT,vaultBadges.length);
   incEggs=Array.isArray(data.incEggs)?data.incEggs.filter(e=>e&&typeof e==='object'):[];incRacers=Array.isArray(data.incRacers)?data.incRacers.filter(e=>e&&typeof e==='object'):[];
-  incLampsBought=Math.max(0,Math.min(6,+data.incLampsBought||0));incAllow=Math.max(0,Math.min(3,+data.incAllow||0));founderEggGiven=!!data.founderEggGiven;spliceCount=Math.max(0,+data.spliceCount||0);goldRecords=Math.max(0,Math.floor(+data.goldRecords||0));vaultUnlocked=!!data.vaultUnlocked;fuseboxOwned=data.fuseboxOwned!==undefined?!!data.fuseboxOwned:!!(data.drum&&data.drum.seqTracks>=1);bunkersOwned=Math.max(1,Math.min(10,Math.floor(+data.bunkersOwned||1)));bunkerMeta=Array.isArray(data.bunkerMeta)?data.bunkerMeta.slice(0,10).map(m=>m&&typeof m==='object'?{name:String(m.name||'').slice(0,14),theme:String(m.theme||'')}:{}):[];raceStats=data.raceStats&&typeof data.raceStats==='object'?{races:+data.raceStats.races||0,wins:+data.raceStats.wins||0}:{races:0,wins:0};
+  incLampsBought=Math.max(0,Math.min(6,+data.incLampsBought||0));incAllow=Math.max(0,Math.min(3,+data.incAllow||0));founderEggGiven=!!data.founderEggGiven;spliceCount=Math.max(0,+data.spliceCount||0);goldRecords=Math.max(0,Math.floor(+data.goldRecords||0));vaultUnlocked=!!data.vaultUnlocked;fuseboxOwned=data.fuseboxOwned!==undefined?!!data.fuseboxOwned:!!(data.drum&&data.drum.seqTracks>=1);bunkersOwned=Math.max(1,Math.min(10,Math.floor(+data.bunkersOwned||1)));bunkerMeta=Array.isArray(data.bunkerMeta)?data.bunkerMeta.slice(0,10).map(m=>m&&typeof m==='object'?bunkerMetaIn(m):{}):[];raceStats=data.raceStats&&typeof data.raceStats==='object'?{races:+data.raceStats.races||0,wins:+data.raceStats.wins||0}:{races:0,wins:0};
   trailsOn=data.trailsOn!==false;alienSpeedMult=Math.min(3,Math.max(.5,+data.alienSpeed||1));
   // v0.2.246: the DRUMPAD dot tracker is simply ON in a normal game — dots start climbing with the very first tap and the
   //   player never faces a 1 mJ gate in front of the whole multiplier ladder. A New Game+ / NG++ run (runFile) is the

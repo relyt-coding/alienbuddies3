@@ -804,11 +804,12 @@ function startSeq(){
 function seqRunStep(quiet,delayMs,audioAt){
   delayMs=delayMs||0;
   const _at=(audioAt!==undefined)?audioAt:Tnow()+delayMs/1000; // audio-clock time this step should sound
-  window._seqMark={st:seqStep,at:_at};   // party styles read this to hop on the real beat (js/36)
+  window._seqMark={st:seqMode==='arrange'?arrBarStep:seqMode==='song'?songArrBarStep:seqStep,at:_at};   // party styles read this to hop on the real beat (js/36)
   if(!quiet&&typeof grooveSeqStep==='function')grooveSeqStep(seqMode==='pattern'?seqStep:seqMode==='arrange'?arrBarStep:songArrBarStep,_at);
   const later=fn=>{if(delayMs>6)setTimeout(fn,delayMs);else fn();};
   // while vocals are recording the sequencer is in "studio time": it doesn't score (and doesn't use energy)
   if(!(typeof voxIsRecording==='function'&&voxIsRecording()))scoreSeqStep(quiet);
+  if(typeof bunkerSongStep==='function'&&bunkerSongStep(_at,quiet))quiet=true;   // v0.2.394: a bunker's own song is playing (js/99k); the sequencer carries on silently
   if(typeof voxStep==='function')voxStep(quiet,_at); // vocal takes that start in this step (every mode)
   if(seqMode==='pattern'){
     if(!quiet){

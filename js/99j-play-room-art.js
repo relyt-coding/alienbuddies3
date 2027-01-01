@@ -184,12 +184,32 @@ window.roomArt=(function(){
     g.globalCompositeOperation='source-over';
     drawStage(g,t,mu);drawNeon(g,t,mu);drawBulbs(g,t,mu);
   }
+  // v0.2.394: the floor IS the sequencer (js/99k seqFloor): one ring per track, first track outside; 16 steps clockwise from the back
+  function drawDisc(g,x,y,a,b,mu){
+    const F=mu.floor,n=Math.max(3,F.rows.length),R0=n>5?.16:.24,N=16,w=(.975-R0)/n,da=TAU/N,A0=-Math.PI/2-da/2,ph=mu.playing?mu.bt*4:0,cur=mu.playing?Math.floor(ph)%N:-1;
+    const tile=(k,i)=>{const r1=.975-k*w,r0=r1-w+.022,p=.012/r1,q=.012/r0,s=A0+i*da,e=s+da;g.moveTo(x+Math.cos(s+p)*a*r1,y+Math.sin(s+p)*b*r1);g.ellipse(x,y,a*r1,b*r1,0,s+p,e-p);g.ellipse(x,y,a*r0,b*r0,0,e-q,s+q,true);g.closePath();};
+    // dark tiles in one go per shade: the four beats take turns so you can count them
+    [0,1].forEach(h=>{g.beginPath();for(let k=0;k<n;k++)for(let i=0;i<N;i++)if((Math.floor(i/4)&1)===h)tile(k,i);g.fillStyle=h?'#1f1450':'#31196c';g.fill();});
+    F.rows.forEach((r,k)=>{for(let i=0;i<N;i++){if(!r.on(i))continue;const age=cur<0?99:((ph-i)%N+N)%N,hot=age<3.5?Math.pow(1-age/3.5,1.6):0,m=A0+(i+.5)*da,rr=.975-(k+.5)*w;
+      g.beginPath();tile(k,i);g.globalAlpha=cur<0?.85:.82+.18*hot;g.fillStyle=r.c;g.fill();
+      if(hot>.02){g.globalAlpha=hot*.7;g.fillStyle='#fff';g.fill();g.globalCompositeOperation='lighter';light(g,r.c,x+Math.cos(m)*a*rr,y+Math.sin(m)*b*rr,a*(.16+w*.5),b*(.2+w*.6),.75*hot);g.globalCompositeOperation='source-over';}}});
+    g.globalAlpha=1;
+    if(cur>=0){   // the playhead: the step being played, and a soft tail behind it
+      g.globalCompositeOperation='lighter';[[0,.26],[1,.1],[2,.04]].forEach(([d,al])=>{const s=A0+(cur-d)*da;g.beginPath();g.ellipse(x,y,a*.985,b*.985,0,s,s+da);g.ellipse(x,y,a*R0,b*R0,0,s+da,s,true);g.closePath();g.fillStyle='rgba(200,180,255,'+al+')';g.fill();});g.globalCompositeOperation='source-over';
+    }
+    // step 1 marker on the rim, and the hub beating in the middle
+    g.fillStyle='#fff';g.beginPath();g.ellipse(x,y,a*1.035,b*1.04,0,-Math.PI/2-.05,-Math.PI/2+.05);g.ellipse(x,y,a*.99,b*.99,0,-Math.PI/2+.05,-Math.PI/2-.05,true);g.closePath();g.fill();
+    const h=R0*(.72+.16*mu.pulse);ell(g,x,y,a*h,b*h);g.fillStyle=rad(g,x,y,0,a*h,[0,'#fff'],[.3,'#c9a8ff'],[1,'#5a2fb0']);g.globalAlpha=.45+.55*mu.pulse;g.fill();g.globalAlpha=1;
+  }
   function drawStage(g,t,mu){
-    const{x,y,a,b}=stage(),R=[[.06,.34,8],[.37,.66,14],[.69,.97,20]],beat=mu.playing?Math.floor(mu.bt*2):0;
+    const{x,y,a,b}=stage();
+    if(mu.floor)drawDisc(g,x,y,a,b,mu);else{
+    const R=[[.06,.34,8],[.37,.66,14],[.69,.97,20]],beat=mu.playing?Math.floor(mu.bt*2):0;
     R.forEach(([r0,r1,n],k)=>{for(let i=0;i<n;i++){const s=i/n*TAU+(k%2?.11:0),e=s+TAU/n-.05/(r1+.15),c=LIGHTS[(i+k*2+(mu.playing?Math.floor(mu.bt):0))%6];
 const lit=mu.playing?(i+k+beat)%3===0?.72+.28*mu.pulse:.10:.24+.2*Math.sin(t*1.3+i*.8+k*1.7);
       g.beginPath();g.ellipse(x,y,a*r1,b*r1,0,s,e);g.ellipse(x,y,a*r0,b*r0,0,e,s,true);g.closePath();g.globalAlpha=1;g.fillStyle=['#2b1668','#1c1a66','#3a1464'][(i+k)%3];g.fill();g.globalAlpha=Math.max(.06,lit);g.fillStyle=c;g.fill();
       if(lit>.5){const m=(s+e)/2,q=(r0+r1)/2;g.globalCompositeOperation='lighter';light(g,c,x+Math.cos(m)*a*q,y+Math.sin(m)*b*q,a*.24,b*.3,.34*lit);g.globalCompositeOperation='source-over';}}});
+    }
     g.globalAlpha=1;
     // glass over the lights: a sheen from the window, and the light it throws up
     ell(g,x,y,a*.985,b*.985);g.fillStyle=lin(g,x-a*.5,y-b,x+a*.4,y+b,[0,'rgba(210,200,255,.20)'],[.3,'rgba(210,200,255,0)'],[1,'rgba(10,0,40,.12)']);g.fill();
@@ -240,7 +260,7 @@ const lit=mu.playing?(i+k+beat)%3===0?.72+.28*mu.pulse:.10:.24+.2*Math.sin(t*1.3
   }
   const woof={x:0,y:0,a:1,b:0};
   function speaker(g,x,y,S,now,mu){
-    S=Math.min(S,(y-8)/(G.land?1.95:2.02));const w=.78,d=.56,h=1.24,th=.44,C=Math.cos(th),N=Math.sin(th),p=mu.pulse,t=now/1000;
+    S=Math.min(S,G.land?(y-8)/1.95:(y-34)/2.02);const w=.78,d=.56,h=1.24,th=.44,C=Math.cos(th),N=Math.sin(th),p=mu.pulse,t=now/1000;
     // corners on the floor: front left is nearest to you, the front runs away to the right so it faces the stage
     const cx=(w*C-d*N)/2,cd=(w*N+d*C)/2,q=(u,v,z)=>at(x,y-S*.02,S,u*w*C-v*d*N-cx,u*w*N+v*d*C-cd*.6,z);
     shadow(g,x+S*.06,y-S*.04,S*.62,S*.62*K(),.7);

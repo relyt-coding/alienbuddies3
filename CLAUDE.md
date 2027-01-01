@@ -1,8 +1,8 @@
 # Alien Buddies: notes for building
 
 <!-- ship:auto:start -->
-- Version: 0.2.393 · shipped 2027-01-01
-- Last change: Everything in the Playroom is now drawn from the same angle, so it all…
+- Version: 0.2.394 · shipped 2027-01-01
+- Last change: NEW: give every bunker its own song. Save the beat you're playing to a…
 <!-- ship:auto:end -->
 
 **In flight / next:** the Vault is EMPTY on purpose — Tyler is writing the entries and their recall questions himself in the
@@ -443,6 +443,12 @@ Open the Netlify usage page (build minutes / credits), then retrigger with an em
 - v0.2.393 **ONE CAMERA IN THE PLAYROOM** (Tyler: fix the perspective of the speaker and plant). js/99j art: `K()` = how squashed a floor circle looks (.42, .3
   sideways) and `at(x,y,s,right,away,up)` = the shared projection; stage, toys, pots and shadows all use them. The speaker is a turned box whose front is drawn flat
   and laid on with a canvas transform; `roomArt.woof` = woofer spot for the sound waves. New toys must use K / at, never their own ellipse ratio.
+- v0.2.394 **BUNKER SONGS + SEQUENCER FLOOR (js/99k-bunker-songs.js)** (Tyler: "make a song for each bunker, or even a playlist, and the floor is a circular view
+  of the sequencer"). `bunkerMeta[v].songs` (max 12; read by `bunkerMetaIn` in js/02, which drops unknown fields: add new bunker settings THERE) = {k:'beat',p} copies
+  or {k:'pat'|'arr'|'song',u} links to a library item's `.uid`. js/06 seqRunStep calls `bunkerSongStep(at,quiet)`: true = it made the sound and the sequencer runs
+  on silently, so income / energy / clock never change; music only switches on a bar line. Phones: auto on walking in; computers: the ▶ on `#bkSong`.
+  `seqFloor()` feeds `drawDisc` (js/99j art): ring per track (first outside, max 8), 16 steps a turn, step 1 at the back. `_seqMark.st` now follows
+  arrange / song mode too. Hook `__bks`; tests t_song.py / t_song2.py. NEXT: bunker customizing (Tyler wants "hella ways"): themes, furniture, floors, windows.
 - Skill-tree descriptions: `gemsOnly` (js/20) strips any written "×N Alien Gems" and appends the node's REAL `gemMult`, so never hand-write gem amounts.
 
 ## Testing without a phone

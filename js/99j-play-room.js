@@ -119,7 +119,7 @@ body.phone-land.bk-room #bunkerDock #matchingGameLock:empty{display:none;}`;
   function think(b){   // what next?
     const q=performance.now()-touchedAt>45000?2.2:1,o=[];
     const add=(w,f)=>{if(w>0)o.push([w,f]);};
-    add(2.2,()=>go(b,R(.1,.9),R(.2,1),R(.7,1.1)));
+    add(2.2,()=>{let x,z,n=0;do{x=R(.07,.93);z=R(.2,1);}while(n++<5&&((x-.5)/.38)**2+((z-.56)/.36)**2<1);go(b,x,z,R(.7,1.1));});   // mostly around the floor, so you can see the beat on it
     add(1.2,()=>set(b,'idle',R(1.2,3)));
     add(playing?2.4*b.hb.dance:0,()=>go(b,clamp(SPK.x+R(.1,.4),.08,.9),R(.16,.42),1.1,{to:'dance',f:()=>set(b,'dance',R(5,10))}));
     add(taken('tramp',b)?0:1.1*b.hb.jump,()=>go(b,TRP.x-.02,TRP.z+.02,1.2,{to:'tramp',f:()=>tramp(b)}));
@@ -252,7 +252,7 @@ body.phone-land.bk-room #bunkerDock #matchingGameLock:empty{display:none;}`;
     A.ball(g,x,y,r,ball.r);
   }
   function draw(now,dt){
-    const mu={bt,playing,pulse},T=cast.find(b=>b.st==='tramp'),ts=S*sc(TRP.z),bs=S*sc(BED.z);
+    const mu={bt,playing,pulse,floor:typeof seqFloor==='function'?seqFloor(now,playing):null},T=cast.find(b=>b.st==='tramp'),ts=S*sc(TRP.z),bs=S*sc(BED.z);
     g.setTransform(D,0,0,D,0,0);A.back(g,now,mu);
     const L=[{z:SPK.z,f:()=>{A.speaker(g,sx(SPK.x,SPK.z),fy(SPK.z),S,now,mu);waves();}},{z:TRP.z,f:()=>A.tramp(g,sx(TRP.x,TRP.z),fy(TRP.z),ts,T?T.sq*ts*.1:0)},
       {z:BED.z,f:()=>A.bed(g,sx(BED.x,BED.z),fy(BED.z),bs,'back')},{z:BED.z+.02,f:()=>A.bed(g,sx(BED.x,BED.z),fy(BED.z),bs,'front')},{z:ball.st==='held'?1.1:ball.z,f:()=>drawBall(now)}];

@@ -2,6 +2,12 @@
 
 Newest first. Maintained by sync-alienbuddies.ps1.
 
+## v0.2.394 - 2027-01-01 12:38
+- NEW: give every bunker its own song. Save the beat you're playing to a bunker, or build a playlist from your patterns, arrangements and songs.
+- Walk into a bunker and its music takes over right on the bar. Walk out and your own beat comes back. On computers, press play next to the song's name.
+- The Playroom's dance floor is now your sequencer in a circle: one ring for each track, going round with the beat.
+- Buddies hang out around the edge of the floor more, so you can see the beat light up.
+
 ## v0.2.393 - 2027-01-01 10:17
 - Everything in the Playroom is now drawn from the same angle, so it all sits properly in the room.
 - The speaker is a solid wooden cabinet turned towards the dance floor, and the big plant is a full 3D plant with leaves arching out of a round pot.
